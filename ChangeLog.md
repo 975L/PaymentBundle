@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.30.0
+
+Basket validated one request at a time per session
+
+- `basket_validate` locked per session on its post by `#[Lock]`, a second click on "pay" waiting for the first (30/11/2026)
+- Requires `symfony/framework-bundle`, `symfony/http-kernel` and `symfony/lock` ^8.2, and `symfony/expression-language` (30/11/2026)
+
 ## v6.29.3
 
 Markdown lint allows the centred README banner

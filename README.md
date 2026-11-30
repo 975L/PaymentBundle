@@ -140,6 +140,7 @@ Add PaymentBundle on top of the shared [UiBundle](https://github.com/975L/UiBund
 - [c975L/CoreBundle](https://github.com/975L/CoreBundle) (ships ConfigBundle and UiBundle)
 - Stripe PHP SDK (`stripe/stripe-php`)
 - Symfony HttpClient (`symfony/http-client`), which is what the Revolut gateway calls the Merchant API over
+- Symfony Lock (`symfony/lock`) and FrameworkBundle 8.2, which queues a second click on "pay" behind the first (see [Baskets and sessions](#baskets-and-sessions))
 - EasyAdmin
 
 ---
@@ -781,6 +782,12 @@ a shared computer opens nothing. On the way out, the cookie mirrors what the ses
 it, an order, an emptied basket or a purged row takes it away. **Nothing to declare in your application**, and
 nothing overridable is involved: the subscriber only ever re-seats the basket's id in the session, which
 `BasketService` reads as it always has.
+
+A basket is validated **one request at a time per session**: `basket_validate` carries Symfony's `#[Lock]` on its
+post, so a second click on "pay" waits for the first rather than racing it over the same basket, its checkout and its
+code, then finds the order validated and opens the checkout again. The lock comes from the `default` lock resource,
+a file on the server unless `framework.lock` names another store - enough on one server, a shared store (Redis,
+database) being needed behind several.
 
 ---
 

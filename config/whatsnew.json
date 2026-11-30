@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "A customer clicking \"pay\" twice no longer sends two checkouts racing over the same basket: the second click waits for the first, then opens the checkout again.",
+                "fr": "Un client qui clique deux fois sur « payer » n'envoie plus deux paiements se disputer le même panier : le second clic attend la fin du premier, puis rouvre le paiement.",
+                "es": "Un cliente que pulsa dos veces en «pagar» ya no envía dos pagos que se disputan la misma cesta: el segundo clic espera a que termine el primero y vuelve a abrir el pago."
+            }
+        ]
+    },
+    {
         "date": "2026-11-23",
         "description": [
             {

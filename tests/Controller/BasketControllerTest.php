@@ -29,6 +29,8 @@ use c975L\UiBundle\Service\RateLimiterGuard;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use Symfony\Component\ExpressionLanguage\Expression;
+use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -36,6 +38,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\Component\HttpKernel\Attribute\Lock;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
@@ -646,5 +649,24 @@ class BasketControllerTest extends TestCase
         $container->method('get')->willReturnCallback(static fn (string $id) => $services[$id] ?? null);
 
         return $container;
+    }
+
+    // A double click on "pay" is queued behind the first rather than racing it: one lock per visitor's session, taken on the post only, the display of the form left free
+    public function testValidateIsLockedPerSessionOnItsPost(): void
+    {
+        $attributes = new \ReflectionMethod(BasketController::class, 'validate')->getAttributes(Lock::class);
+        $this->assertCount(1, $attributes);
+
+        $lock = $attributes[0]->newInstance();
+        $this->assertTrue($lock->blocking);
+        $this->assertSame(['POST'], $lock->methods);
+        $this->assertInstanceOf(Expression::class, $lock->key);
+
+        $session = new Session(new MockArraySessionStorage());
+        $session->setId('session-1');
+        $request = Request::create('/shop/basket/validate', 'POST');
+        $request->setSession($session);
+
+        $this->assertSame('basket-validate-session-1', new ExpressionLanguage()->evaluate($lock->key, ['request' => $request]));
     }
 }

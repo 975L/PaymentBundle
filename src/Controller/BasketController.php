@@ -27,10 +27,12 @@ use c975L\UiBundle\Service\AgeVerifier;
 use c975L\UiBundle\Service\RateLimiterGuard;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use Symfony\Component\HttpKernel\Attribute\Lock;
 use Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
@@ -139,6 +141,8 @@ class BasketController extends AbstractController
         name: 'basket_validate',
         methods: ['GET', 'POST']
     )]
+    // One validation at a time per visitor: a second click on "pay" waits for the first to finish rather than racing it over the same basket, its checkout and its code, then finds the order validated and opens the checkout again
+    #[Lock(new Expression('"basket-validate-" ~ request.getSession().getId()'), blocking: true, methods: 'POST')]
     public function validate(Request $request): Response
     {
         $askedLanguage = $this->negotiator->redirectToAskedLanguage($request, $this->everyLanguage(), 'basket_validate');

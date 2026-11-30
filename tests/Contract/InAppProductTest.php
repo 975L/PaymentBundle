@@ -19,7 +19,7 @@ class InAppProductTest extends TestCase
     public function testASlugBecomesAnIdBothStoresAccept(): void
     {
         $this->assertSame('back.chateau_hurlton_orage', InAppProduct::idFor('back', 'chateau-hurlton-orage'));
-        $this->assertSame('back.chateau_hurlton_orage', (new InAppProduct(InAppProduct::idFor('back', 'chateau-hurlton-orage'), 100, ['fr' => 'Orage']))->productId);
+        $this->assertSame('back.chateau_hurlton_orage', new InAppProduct(InAppProduct::idFor('back', 'chateau-hurlton-orage'), 100, ['fr' => 'Orage'])->productId);
     }
 
     // Google refuses a hyphen, and Apple never gives an id back once used: a wrong one must fail here, not at the store
