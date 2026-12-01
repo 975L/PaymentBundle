@@ -140,7 +140,7 @@
             </trans-unit>
             <trans-unit id="NoPky5P">
                 <source>narration.guided_step_payment_gateway_setup_webhook</source>
-                <target>Store the webhook secret: without it the site refuses the provider's notifications and no order is ever marked paid. Stripe hands it over when the webhook is created on its dashboard, where checkout.session.completed, charge.refunded and charge.dispute.closed are to be ticked; for Revolut, a command declares it with ORDER_COMPLETED and DISPUTE_LOST and stores it, as its procedure details.</target>
+                <target>Store the webhook secret: without it the site refuses the provider's notifications and no order is ever marked paid. Stripe hands it over when the webhook is created on its dashboard, where checkout.session.completed, charge.refunded and charge.dispute.closed; on a site selling subscriptions, also tick customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid and invoice.payment_failed are to be ticked; for Revolut, a command declares it with ORDER_COMPLETED and DISPUTE_LOST and stores it, as its procedure details.</target>
             </trans-unit>
             <trans-unit id="b7YjqKV">
                 <source>narration.guided_step_payment_gift_card_issue_amount</source>
@@ -326,6 +326,18 @@
                 <source>narration.guided_step_payment_shop_identity_value</source>
                 <target>Enter the value, then save. Amounts, such as the free delivery threshold, are written in cents.</target>
             </trans-unit>
+            <trans-unit id="bzPEynD">
+                <source>narration.guided_step_payment_subscription_review_detail</source>
+                <target>Open a subscription's detail: the offer, the price, the end of the period paid and the renewal stopped are gathered there.</target>
+            </trans-unit>
+            <trans-unit id="F4w6eGc">
+                <source>narration.guided_step_payment_subscription_review_open</source>
+                <target>Open the subscriptions: the list is kept up to date by the payment provider, nothing is created by hand.</target>
+            </trans-unit>
+            <trans-unit id="pJkYVBb">
+                <source>narration.guided_step_payment_subscription_review_orders</source>
+                <target>Each period paid is also an order, with its invoice, on the orders' screen.</target>
+            </trans-unit>
             <trans-unit id="iXtYQJP">
                 <source>narration.guided_step_payment_test_mode_check</source>
                 <target>Check the customer side: the basket shows its test-payment banner. Run a full payment to check the order does turn into paid.</target>
@@ -373,6 +385,10 @@
             <trans-unit id="By8k1sd">
                 <source>narration.store_purchases</source>
                 <target>"In-app purchases" lists what Apple and Google sold in the mobile app, the account it went to and, if any, the refund that took it back.</target>
+            </trans-unit>
+            <trans-unit id="A5Y5_2A">
+                <source>narration.subscriptions</source>
+                <target>"Subscriptions" lists the members' subscriptions, kept up to date by the payment provider: the offer, the period, the price and the end of the period paid. Each period paid is also an order, with its invoice.</target>
             </trans-unit>
         </body>
     </file>

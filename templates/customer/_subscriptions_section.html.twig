@@ -1,0 +1,12 @@
+{# The member's subscriptions on their own page (see AccountSectionProvider), a page section as a block's, given its "title" and "anchor_id" by ConfigBundle's AccountController #}
+{% trans_default_domain 'payment' %}
+<section class="block-section customer-subscriptions" id="{{ anchor_id }}">
+    <div class="section-wrap">
+        {{ include('@c975LUi/components/Section/_head.html.twig') }}
+        {% if subscriptions is empty %}
+            <p>{{ 'text.no_subscription_yet'|trans }}</p>
+        {% else %}
+            {{ include('@c975LPayment/customer/_subscription_rows.html.twig') }}
+        {% endif %}
+    </div>
+</section>

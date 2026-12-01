@@ -17,6 +17,7 @@ use c975L\PaymentBundle\Management\LinkableRouteProvider;
 use c975L\PaymentBundle\Management\MenuProvider;
 use c975L\PaymentBundle\Management\PaymentGuidedProjectProvider;
 use c975L\PaymentBundle\Management\PaymentShortcutProvider;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -29,10 +30,10 @@ class ManagementTargetsTest extends ManagementTargetsTestCase
         $configService->method('get')->willReturn('ROLE_ADMIN');
 
         return [
-            new MenuProvider(),
+            new MenuProvider(new SubscriptionOfferRegistry([])),
             new LinkableRouteProvider(new SiteLocales(['fr'], 'fr')),
             // The guided projects generate their urls, so they take the recorders this test case reads them back from
-            new PaymentGuidedProjectProvider($this->adminUrlGenerator(), $this->urlGenerator(), $configService),
+            new PaymentGuidedProjectProvider($this->adminUrlGenerator(), $this->urlGenerator(), $configService, new SubscriptionOfferRegistry([])),
             new PaymentShortcutProvider(
                 $this->createStub(TranslatorInterface::class),
                 $configService,

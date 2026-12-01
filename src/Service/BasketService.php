@@ -17,9 +17,12 @@ use c975L\PaymentBundle\Contract\PaymentGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentLinkItem;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Contract\ReturnAwareGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionCharge;
+use c975L\PaymentBundle\Contract\SubscriptionPeriod;
 use c975L\PaymentBundle\Contract\WeighableBasketItemProviderInterface;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Entity\Payment;
+use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\BasketStatus;
 use c975L\PaymentBundle\Enum\PaymentEvent;
 use c975L\PaymentBundle\Exception\BasketNotOrderableException;
@@ -29,6 +32,7 @@ use c975L\PaymentBundle\Message\ConfirmOrderMessage;
 use c975L\PaymentBundle\Message\GiftCardRecipientMessage;
 use c975L\PaymentBundle\Message\ItemsShippedMessage;
 use c975L\PaymentBundle\Provider\PaymentLinkItemProvider;
+use c975L\PaymentBundle\Provider\SubscriptionItemProvider;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
@@ -709,6 +713,62 @@ class BasketService implements BasketServiceInterface
             ['shareToken' => $basket->getShareToken()],
             $this->urlGenerator::ABSOLUTE_URL
         );
+    }
+
+    // Records one period of a subscription paid as an order of its own, numbered, invoiced and confirmed like any other, a refund naming the same transaction finding it back. Written here beside createPaymentLink() as the numbering, the tokens and the delivery are this class's internals; the caller holds a lock on the subscription (see SubscriptionService), and a period already recorded is answered with its order
+    public function recordSubscriptionCharge(Subscription $subscription, SubscriptionCharge $charge, SubscriptionPeriod $period): Basket
+    {
+        // Recorded already: delivered again, paid() being a no-op on an order delivered and the retry of one that failed
+        $existing = $this->entityManager->getRepository(Payment::class)->findOneBy(['gateway' => $subscription->getGateway(), 'transactionId' => $charge->transactionId])?->getBasket();
+        if (null !== $existing) {
+            $this->paid($existing);
+
+            return $existing;
+        }
+
+        $line = $this->line($this->itemProviderRegistry->get(SubscriptionItemProvider::KIND), $period, 1);
+
+        $basket = new Basket()
+            ->setItems([SubscriptionItemProvider::KIND => [SubscriptionPeriod::ID => $line]])
+            ->setTotal($charge->amount)
+            ->setQuantity(1)
+            ->setShipping(0)
+            ->setCurrency($charge->currency)
+            ->setContentFlags(Basket::CONTENT_FLAG_DIGITAL)
+            ->setStatus(BasketStatus::Validated)
+            ->setNumber($this->generateOrderNumber())
+            ->setSecurityToken($this->generateSecurityToken())
+            ->setTestMode($subscription->isTestMode())
+            ->setEmail($subscription->getEmail())
+            ->setLocale($subscription->getLocale())
+            ->setUser($subscription->getUser())
+            // The waiver given at subscription covers every period, and the confirmation of each says so on a durable medium
+            ->setWithdrawalWaived($subscription->getWithdrawalWaived())
+            ->setCreation(new \DateTimeImmutable())
+            ->setModification(new \DateTimeImmutable())
+        ;
+
+        $payment = new Payment()
+            ->setCreation(new \DateTimeImmutable())
+            ->setModification(new \DateTimeImmutable())
+            ->setBasket($basket)
+            ->setUser($subscription->getUser())
+            ->setFinished(true)
+            ->setAmount($charge->amount)
+            ->setCurrency($charge->currency)
+            ->setGateway($subscription->getGateway())
+            ->setTransactionId($charge->transactionId)
+            ->setPaymentMethod($charge->paymentMethod)
+            ->setGatewayReference($charge->reference);
+        $basket->setPayment($payment);
+
+        $this->entityManager->persist($basket);
+        $this->entityManager->persist($payment);
+        $this->entityManager->flush();
+
+        $this->paid($basket);
+
+        return $basket;
     }
 
     // Delivers a basket whose payment is settled - stock, tickets, downloads and the confirmation email. Reached from the provider's webhook and from the customer's own return, never from a url alone

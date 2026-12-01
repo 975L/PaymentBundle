@@ -10,6 +10,7 @@
 
 namespace c975L\PaymentBundle\Email;
 
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\UiBundle\Contract\EmailTemplateProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -38,6 +39,7 @@ class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
 
     public function __construct(
         private readonly TranslatorInterface $translator,
+        private readonly SubscriptionOfferRegistry $offerRegistry,
     ) {
     }
 
@@ -100,6 +102,35 @@ class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
             ],
             'basket_reminder_first' => $this->reminder('label.basket_reminder_first', $locale),
             'basket_reminder_second' => $this->reminder('label.basket_reminder_second', $locale),
+        ] + $this->subscriptions($locale);
+    }
+
+    // The three e-mails a subscription sends of its own, declared only on a site selling one: the others are neither seeded with them nor told by the health check they are missing
+    /**
+     * @return array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>>
+     */
+    private function subscriptions(string $locale): array
+    {
+        if ($this->offerRegistry->isEmpty()) {
+            return [];
+        }
+
+        $button = ['button', null, null, null, $this->trans('label.my_subscriptions', $locale), '{{ subscriptions_url }}'];
+
+        return [
+            'subscription_renewal_notice' => [
+                $this->text('label.subscription_renewal_notice', $locale, ['%offer%' => '{{ offer }}', '%date%' => '{{ period_end }}', '%amount%' => '{{ amount }}']),
+                $this->text('label.subscription_renewal_how_to_stop', $locale),
+                $button,
+            ],
+            'subscription_payment_failed' => [
+                $this->text('label.subscription_payment_failed', $locale, ['%offer%' => '{{ offer }}']),
+                $button,
+            ],
+            'subscription_canceled' => [
+                $this->text('label.subscription_canceled', $locale, ['%offer%' => '{{ offer }}']),
+                $button,
+            ],
         ];
     }
 

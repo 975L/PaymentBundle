@@ -1,5 +1,20 @@
 # UPGRADE
 
+## v6.31 > v6.32
+
+**Subscriptions.** `payment_subscription` is a new table: generate the migration with `doctrine:migrations:diff` and
+run it before deploying, even on a site selling none (the account deletion and the export read it). A site selling
+subscriptions adds `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`,
+`invoice.paid` and `invoice.payment_failed` to its Stripe webhook, gives a restricted key write access to
+Subscriptions and Customer portal and read access to Invoices, and configures the customer portal in the Stripe
+dashboard (see the README, *Selling subscriptions*). A site selling none has nothing to do.
+
+`StripeGateway` takes a `StripeSubscriptionReader`; `MenuProvider`, `PaymentEmailTemplateProvider`,
+`PaymentGuidedProjectProvider` and `PaymentAdminTools` a `SubscriptionOfferRegistry`; `AccountSectionProvider` a
+`SubscriptionRepository` and a `SubscriptionOfferRegistry`; `AccountDataProvider` a `SubscriptionRepository`;
+`AccountDeletionSubscriber` and `PaymentWebhookController` a `SubscriptionService`: nothing to do with autowiring.
+`StripeGateway::getCheckoutDomains()` also names `billing.stripe.com`.
+
 ## v6.26 > v6.27
 
 **Entity dates are immutable** (same SQL columns, no migration): their getters return `\DateTimeImmutable`.
@@ -591,7 +606,6 @@ unchanged; only the catalog they are looked up in is.
 
 **Two keys are new rather than moved**: `label.info_basket` and `label.info_payment`, the intro paragraphs of the
 Basket and Payment CRUD index pages, existed in no catalog at all and were rendering as their own key.
-
 
 **`Service\EmailService` and `Service\EmailServiceInterface` are gone.** The three transactional emails they sent
 now go through UiBundle's `EmailService`, which resolves the addresses, honours the `email-debug` preview and

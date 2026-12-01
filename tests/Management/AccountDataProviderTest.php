@@ -15,6 +15,7 @@ use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Enum\BasketStatus;
 use c975L\PaymentBundle\Management\AccountDataProvider;
 use c975L\PaymentBundle\Repository\BasketRepository;
+use c975L\PaymentBundle\Repository\SubscriptionRepository;
 use PHPUnit\Framework\TestCase;
 
 class AccountDataProviderTest extends TestCase
@@ -44,6 +45,6 @@ class AccountDataProviderTest extends TestCase
         $repository = $this->createStub(BasketRepository::class);
         $repository->method('findBy')->willReturn($baskets);
 
-        return new AccountDataProvider($repository);
+        return new AccountDataProvider($repository, $this->createStub(SubscriptionRepository::class));
     }
 }

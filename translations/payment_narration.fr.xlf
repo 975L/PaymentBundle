@@ -140,7 +140,7 @@
             </trans-unit>
             <trans-unit id="NoPky5P">
                 <source>narration.guided_step_payment_gateway_setup_webhook</source>
-                <target>Enregistrez le secret du webhook : sans lui, le site refuse les notifications du fournisseur et aucune commande n'est marquée payée. Stripe le donne à la création du webhook dans son tableau de bord, où cocher checkout.session.completed, charge.refunded et charge.dispute.closed ; pour Revolut, une commande le déclare avec ORDER_COMPLETED et DISPUTE_LOST et l'enregistre, comme le détaille sa procédure.</target>
+                <target>Enregistrez le secret du webhook : sans lui, le site refuse les notifications du fournisseur et aucune commande n'est marquée payée. Stripe le donne à la création du webhook dans son tableau de bord, où cocher checkout.session.completed, charge.refunded et charge.dispute.closed ; sur un site qui vend des abonnements, cocher aussi customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid et invoice.payment_failed ; pour Revolut, une commande le déclare avec ORDER_COMPLETED et DISPUTE_LOST et l'enregistre, comme le détaille sa procédure.</target>
             </trans-unit>
             <trans-unit id="b7YjqKV">
                 <source>narration.guided_step_payment_gift_card_issue_amount</source>
@@ -326,6 +326,18 @@
                 <source>narration.guided_step_payment_shop_identity_value</source>
                 <target>Saisissez la valeur puis enregistrez. Les montants, comme le seuil de livraison offerte, s'écrivent en centimes.</target>
             </trans-unit>
+            <trans-unit id="bzPEynD">
+                <source>narration.guided_step_payment_subscription_review_detail</source>
+                <target>Ouvrez le détail d'un abonnement : l'offre, le prix, la fin de la période payée et l'arrêt du renouvellement y sont réunis.</target>
+            </trans-unit>
+            <trans-unit id="F4w6eGc">
+                <source>narration.guided_step_payment_subscription_review_open</source>
+                <target>Ouvrez les abonnements : la liste est tenue à jour par le prestataire de paiement, rien ne s'y crée à la main.</target>
+            </trans-unit>
+            <trans-unit id="pJkYVBb">
+                <source>narration.guided_step_payment_subscription_review_orders</source>
+                <target>Chaque période payée est aussi une commande, avec sa facture, sur l'écran des commandes.</target>
+            </trans-unit>
             <trans-unit id="iXtYQJP">
                 <source>narration.guided_step_payment_test_mode_check</source>
                 <target>Vérifiez le tunnel côté client : le panier affiche sa bannière de paiement de test. Procédez à un paiement complet pour vérifier que la commande passe bien en payé.</target>
@@ -373,6 +385,10 @@
             <trans-unit id="By8k1sd">
                 <source>narration.store_purchases</source>
                 <target>« Achats dans l'appli » liste ce qu'Apple et Google ont vendu dans l'appli mobile, le compte qui l'a reçu et, s'il y a lieu, le remboursement qui l'a repris.</target>
+            </trans-unit>
+            <trans-unit id="A5Y5_2A">
+                <source>narration.subscriptions</source>
+                <target>« Abonnements » liste les abonnements des membres, tenus à jour par le prestataire de paiement : l'offre, la période, le prix et la fin de la période payée. Chaque période payée est aussi une commande, avec sa facture.</target>
             </trans-unit>
         </body>
     </file>

@@ -140,7 +140,7 @@
             </trans-unit>
             <trans-unit id="NoPky5P">
                 <source>narration.guided_step_payment_gateway_setup_webhook</source>
-                <target>Guarde el secreto del webhook: sin él, el sitio rechaza las notificaciones del proveedor y ningún pedido se marca como pagado. Stripe lo da al crear el webhook en su panel, donde marcar checkout.session.completed, charge.refunded y charge.dispute.closed; para Revolut, un comando lo declara con ORDER_COMPLETED y DISPUTE_LOST y lo guarda, como detalla su procedimiento.</target>
+                <target>Guarde el secreto del webhook: sin él, el sitio rechaza las notificaciones del proveedor y ningún pedido se marca como pagado. Stripe lo da al crear el webhook en su panel, donde marcar checkout.session.completed, charge.refunded y charge.dispute.closed; en un sitio que vende suscripciones, marque también customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid e invoice.payment_failed; para Revolut, un comando lo declara con ORDER_COMPLETED y DISPUTE_LOST y lo guarda, como detalla su procedimiento.</target>
             </trans-unit>
             <trans-unit id="b7YjqKV">
                 <source>narration.guided_step_payment_gift_card_issue_amount</source>
@@ -326,6 +326,18 @@
                 <source>narration.guided_step_payment_shop_identity_value</source>
                 <target>Introduzca el valor y guarde. Los importes, como el umbral de envío gratuito, se escriben en céntimos.</target>
             </trans-unit>
+            <trans-unit id="bzPEynD">
+                <source>narration.guided_step_payment_subscription_review_detail</source>
+                <target>Abra el detalle de una suscripción: la oferta, el precio, el fin del periodo pagado y la renovación detenida están ahí.</target>
+            </trans-unit>
+            <trans-unit id="F4w6eGc">
+                <source>narration.guided_step_payment_subscription_review_open</source>
+                <target>Abra las suscripciones: la lista la mantiene actualizada el proveedor de pago, nada se crea a mano.</target>
+            </trans-unit>
+            <trans-unit id="pJkYVBb">
+                <source>narration.guided_step_payment_subscription_review_orders</source>
+                <target>Cada periodo pagado es también un pedido, con su factura, en la pantalla de pedidos.</target>
+            </trans-unit>
             <trans-unit id="iXtYQJP">
                 <source>narration.guided_step_payment_test_mode_check</source>
                 <target>Compruebe el recorrido del lado del cliente: la cesta muestra su aviso de pago de prueba. Realice un pago completo para comprobar que el pedido pasa efectivamente a pagado.</target>
@@ -373,6 +385,10 @@
             <trans-unit id="By8k1sd">
                 <source>narration.store_purchases</source>
                 <target>«Compras en la app» lista lo que Apple y Google vendieron en la app móvil, la cuenta que lo recibió y, si lo hay, el reembolso que lo recuperó.</target>
+            </trans-unit>
+            <trans-unit id="A5Y5_2A">
+                <source>narration.subscriptions</source>
+                <target>«Suscripciones» enumera las suscripciones de los miembros, actualizadas por el proveedor de pago: la oferta, el periodo, el precio y el fin del periodo pagado. Cada periodo pagado es también un pedido, con su factura.</target>
             </trans-unit>
         </body>
     </file>

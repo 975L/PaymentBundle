@@ -17,6 +17,7 @@ use c975L\PaymentBundle\Contract\BasketRecommendationProviderInterface;
 use c975L\PaymentBundle\Contract\InAppProductProviderInterface;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\PaymentGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
@@ -31,6 +32,7 @@ class c975LPaymentBundle extends AbstractBundle
         $container->addCompilerPass(new TaggedInterfacePass(PaymentGatewayInterface::class, 'payment.gateway'));
         $container->addCompilerPass(new TaggedInterfacePass(InAppStoreInterface::class, 'payment.in_app_store'));
         $container->addCompilerPass(new TaggedInterfacePass(InAppProductProviderInterface::class, 'payment.in_app_product_provider'));
+        $container->addCompilerPass(new TaggedInterfacePass(SubscriptionOfferProviderInterface::class, 'payment.subscription_offer_provider'));
     }
 
     public function prependExtension(ContainerConfigurator $containerConfigurator, ContainerBuilder $containerBuilder): void

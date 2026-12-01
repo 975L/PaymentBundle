@@ -11,3 +11,20 @@
 	</div>
 </section>
 {% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Subscriptions</h2>
+	<div>
+		A subscription taken out on
+		<strong>{{ legal_var('site-name') }}</strong>
+		gives access, for each period paid, to the content its offer describes, including content added after subscribing. It is paid in advance, monthly or yearly depending on the plan chosen, and renews automatically at the price shown when subscribing.
+		<br>
+		Each period paid is recorded as an order with its invoice, both confirmed by e-mail. As the content is opened upon payment, the user, by subscribing, requests its immediate performance and expressly waives their right of withdrawal, under article L 221-28 of the French consumer code.
+		<br>
+		The user may stop the renewal at any time, in one click, from the "My subscriptions" page of their account: access stays open until the end of the period paid, with no further charge. For a yearly subscription, an e-mail reminds them, no earlier than three months and no later than one month before it falls due, of the renewal date and of their right not to renew, under article L 215-1 of the French consumer code.
+		<br>
+		If a charge fails, access stays open while the payment provider tries again, then closes if none succeeds. Deleting the account ends the subscription at once.
+	</div>
+</section>
+{% endif %}

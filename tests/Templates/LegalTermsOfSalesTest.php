@@ -49,6 +49,7 @@ class LegalTermsOfSalesTest extends TestCase
     {
         $twig = new Environment(new FilesystemLoader(\dirname(__DIR__, 2) . '/templates/legal'));
         $twig->addFunction(new TwigFunction('payment_in_app_stores', static fn (): array => $stores));
+        $twig->addFunction(new TwigFunction('payment_sells_subscriptions', static fn (): bool => false));
         $twig->addFunction(new TwigFunction('legal_var', static fn (string $slug): string => 'site-name' === $slug ? 'Example site' : throw new \LogicException('Unknown legal var ' . $slug)));
 
         return $twig->render('terms-of-sales.' . $locale . '.html.twig');

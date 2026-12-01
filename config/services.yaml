@@ -41,6 +41,10 @@ services:
         arguments:
             $providers: !tagged_iterator payment.basket_item_provider
 
+    c975L\PaymentBundle\Registry\SubscriptionOfferRegistry:
+        arguments:
+            $providers: !tagged_iterator payment.subscription_offer_provider
+
     c975L\PaymentBundle\Registry\BasketRecommendationRegistry:
         arguments:
             $providers: !tagged_iterator payment.basket_recommendation_provider

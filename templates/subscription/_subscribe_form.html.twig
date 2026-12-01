@@ -1,0 +1,17 @@
+{# The form a site places beside an offer to take a subscription out: "offer" is its id, "interval" "month" or "year", "label" the button's text. Depends on the visitor (account, CSRF), so never placed in a cached fragment. A visitor not signed in is sent to sign in first, the subscription being an account's #}
+{% trans_default_domain 'payment' %}
+{% if app.user %}
+    <form method="post" action="{{ path('payment_subscribe', {'offer': offer, 'interval': interval}) }}" class="subscription-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('payment_subscribe') }}">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" name="withdrawal_waiver" id="withdrawal_waiver_{{ offer }}_{{ interval }}" value="1" required>
+            <label class="form-check-label" for="withdrawal_waiver_{{ offer }}_{{ interval }}">{{ 'label.subscription_withdrawal_waiver'|trans }}</label>
+        </div>
+        {% if config('url-terms-of-sales') %}
+            <p class="small">{{ 'label.subscription_terms'|trans }} <a href="{{ config('url-terms-of-sales') }}">{{ 'label.subscription_terms_link'|trans }}</a></p>
+        {% endif %}
+        <button type="submit" class="btn btn-primary">{{ label|default('label.subscribe'|trans) }}</button>
+    </form>
+{% else %}
+    <a href="{{ path('app_login') }}" class="btn btn-primary">{{ 'label.subscription_sign_in'|trans }}</a>
+{% endif %}

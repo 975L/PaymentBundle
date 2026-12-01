@@ -23,6 +23,8 @@ class PaymentMaintenanceTaskProvider implements MaintenanceTaskProviderInterface
             new MaintenanceTask('# #(1-3) * * *', 'c975l:payment:baskets:retention'),
             // Reminders for the orders left unpaid, mid-morning rather than in the small hours: it is an e-mail a customer reads, not a table the site tidies up
             new MaintenanceTask('# #(8-9) * * *', 'c975l:payment:baskets:remind'),
+            // The notice before a yearly renewal, mid-morning too, and a no-op on a site selling no subscription
+            new MaintenanceTask('# #(9-10) * * *', 'c975l:payment:subscriptions:renewal-notice'),
         ];
     }
 }

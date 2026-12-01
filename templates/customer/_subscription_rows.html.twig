@@ -1,0 +1,30 @@
+{# The member's subscriptions as their page and their account section both list them (see SubscriptionController and AccountSectionProvider): what each costs, how far it is paid, and the two gestures - stopping the renewal, reaching the provider's page for the card #}
+{% trans_default_domain 'payment' %}
+{% for subscription in subscriptions %}
+    {% set offer = offers[subscription.offer] ?? null %}
+    <div class="subscription-row">
+        <h3>{{ offer ? offer.name(app.request.locale) : subscription.offer }}</h3>
+        <p>
+            {{ (subscription.amount / 100)|format_currency(subscription.currency) }} / {{ ('label.subscription_per_' ~ subscription.interval.value)|trans }}
+            - {{ ('label.subscription_status_' ~ subscription.status.value)|trans }}
+            {% if subscription.testMode %}<span class="badge bg-warning">{{ 'label.test_mode'|trans }}</span>{% endif %}
+        </p>
+        {% if subscription.periodEnd %}
+            <p>{{ (subscription.cancelAtPeriodEnd or subscription.status.value == 'canceled' ? 'text.subscription_ends_on' : 'text.subscription_renews_on')|trans({'%date%': subscription.periodEnd|date('d/m/Y')}) }}</p>
+        {% endif %}
+        {% if subscription.status.value != 'canceled' %}
+            <div class="subscription-actions">
+                {% if not subscription.cancelAtPeriodEnd %}
+                    <form method="post" action="{{ path('customer_subscription_cancel', {'id': subscription.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('customer_subscription_cancel_' ~ subscription.id) }}">
+                        <button type="submit" class="btn btn-outline-danger">{{ 'label.subscription_cancel'|trans }}</button>
+                    </form>
+                {% endif %}
+                <form method="post" action="{{ path('customer_subscription_manage', {'id': subscription.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('customer_subscription_manage_' ~ subscription.id) }}">
+                    <button type="submit" class="btn btn-outline-primary">{{ 'label.subscription_manage'|trans }}</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+{% endfor %}

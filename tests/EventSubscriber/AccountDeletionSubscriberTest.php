@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Contract\InactivityAwareInterface;
 use c975L\ConfigBundle\Event\UserAnonymizedEvent;
 use c975L\PaymentBundle\EventSubscriber\AccountDeletionSubscriber;
 use c975L\PaymentBundle\Service\BasketRetentionService;
+use c975L\PaymentBundle\Service\SubscriptionService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
@@ -27,7 +28,7 @@ class AccountDeletionSubscriberTest extends TestCase
         $service = $this->createMock(BasketRetentionService::class);
         $service->expects($this->once())->method('deleteUnpaidOf')->with($user)->willReturn(1);
 
-        new AccountDeletionSubscriber($service)->onUserAnonymized(new UserAnonymizedEvent($user));
+        new AccountDeletionSubscriber($service, $this->createStub(SubscriptionService::class))->onUserAnonymized(new UserAnonymizedEvent($user));
     }
 
     // Listening to the event ConfigBundle dispatches, from the account page and from the inactivity cleanup alike

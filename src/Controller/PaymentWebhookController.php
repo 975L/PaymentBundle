@@ -10,9 +10,11 @@
 
 namespace c975L\PaymentBundle\Controller;
 
+use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Service\BasketServiceInterface;
+use c975L\PaymentBundle\Service\SubscriptionService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,6 +27,7 @@ class PaymentWebhookController extends AbstractController
     public function __construct(
         private readonly BasketServiceInterface $basketService,
         private readonly PaymentGatewayRegistry $gatewayRegistry,
+        private readonly SubscriptionService $subscriptionService,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -38,9 +41,16 @@ class PaymentWebhookController extends AbstractController
         }
 
         try {
-            $notification = $this->gatewayRegistry->get($gateway)->readNotification($request);
+            $provider = $this->gatewayRegistry->get($gateway);
+            $notification = $provider->readNotification($request);
             if (null !== $notification) {
                 $this->basketService->applyNotification($notification);
+            }
+
+            // The same event read again by a provider charging subscriptions, which answers null for one that concerns none
+            $subscription = $provider instanceof SubscriptionGatewayInterface ? $provider->readSubscriptionNotification($request) : null;
+            if (null !== $subscription) {
+                $this->subscriptionService->apply($subscription);
             }
 
             return new Response('Webhook received', 200);

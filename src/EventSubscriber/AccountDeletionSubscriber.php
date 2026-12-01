@@ -12,20 +12,23 @@ namespace c975L\PaymentBundle\EventSubscriber;
 
 use c975L\ConfigBundle\Event\UserAnonymizedEvent;
 use c975L\PaymentBundle\Service\BasketRetentionService;
+use c975L\PaymentBundle\Service\SubscriptionService;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-// An account anonymized, by its owner or by the inactivity cleanup, takes its never-validated baskets with it: a validated one waits for the nightly pass, the paid ones stay, nominative, for the accounting retention
+// An account anonymized, by its owner or by the inactivity cleanup, takes its never-validated baskets with it - a validated one waits for the nightly pass, the paid ones stay, nominative, for the accounting retention - and ends its subscriptions at the provider, nobody being charged for an account that no longer exists
 class AccountDeletionSubscriber
 {
     public function __construct(
         private readonly BasketRetentionService $basketRetentionService,
+        private readonly SubscriptionService $subscriptionService,
     ) {
     }
 
-    // Deletes what the account never validated
+    // Ends the subscriptions, then deletes what the account never validated
     #[AsEventListener(event: UserAnonymizedEvent::class)]
     public function onUserAnonymized(UserAnonymizedEvent $event): void
     {
+        $this->subscriptionService->cancelAllOf($event->user);
         $this->basketRetentionService->deleteUnpaidOf($event->user);
     }
 }

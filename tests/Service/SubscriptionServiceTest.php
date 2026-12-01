@@ -1,0 +1,238 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\PaymentBundle\Tests\Service;
+
+use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\SubscriptionCharge;
+use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionNotification;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
+use c975L\PaymentBundle\Contract\SubscriptionPeriod;
+use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\SubscriptionEmailSender;
+use c975L\PaymentBundle\Entity\Subscription;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Enum\SubscriptionStatus;
+use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
+use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use c975L\PaymentBundle\Service\BasketService;
+use c975L\PaymentBundle\Service\PaymentTestModeInterface;
+use c975L\PaymentBundle\Service\SubscriptionService;
+use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\Store\InMemoryStore;
+
+// A subscription's row kept in step with the provider, each period paid recorded as an order, and what a site reads of it
+class SubscriptionServiceTest extends TestCase
+{
+    // The first event of a subscription taken out here writes its row from the checkout's metadata, waiver included
+    public function testTheFirstEventWritesTheRow(): void
+    {
+        $persisted = [];
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('persist')->willReturnCallback(static function (object $entity) use (&$persisted): void {
+            $persisted[] = $entity;
+        });
+
+        $this->service(entityManager: $entityManager)->apply(new SubscriptionNotification($this->state('active')));
+
+        $this->assertCount(1, $persisted);
+        $subscription = $persisted[0];
+        $this->assertInstanceOf(Subscription::class, $subscription);
+        $this->assertSame('item-1', $subscription->getOffer());
+        $this->assertSame(SubscriptionInterval::Year, $subscription->getInterval());
+        $this->assertSame(9000, $subscription->getAmount());
+        $this->assertSame(SubscriptionStatus::Active, $subscription->getStatus());
+        $this->assertSame('item-1@example.test', $subscription->getEmail());
+        $this->assertNotNull($subscription->getWithdrawalWaived());
+        $this->assertFalse($subscription->isTestMode());
+    }
+
+    // A subscription taken out elsewhere names no offer of this site, and is left alone
+    public function testASubscriptionOfNoOfferIsLeftAlone(): void
+    {
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->never())->method('persist');
+
+        $this->service(entityManager: $entityManager)->apply(new SubscriptionNotification($this->state('active', ['offer' => 'item-2'])));
+    }
+
+    // On a Stripe account several sites share, the subscription another site opened is left alone
+    public function testAnotherSitesSubscriptionIsLeftAlone(): void
+    {
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->never())->method('persist');
+
+        $this->service(entityManager: $entityManager)->apply(new SubscriptionNotification($this->state('active', ['site' => 'https://item-2.example.test'])));
+    }
+
+    // A period paid becomes an order, priced at what was charged with the offer's VAT
+    public function testAPeriodPaidIsRecordedAsAnOrder(): void
+    {
+        $subscription = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR');
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findOneByGatewayId')->willReturn($subscription);
+
+        $basketService = $this->createMock(BasketService::class);
+        $basketService->expects($this->once())->method('recordSubscriptionCharge')->with(
+            $subscription,
+            $this->isInstanceOf(SubscriptionCharge::class),
+            $this->callback(static fn (SubscriptionPeriod $period): bool => 9000 === $period->amount && 20.0 === $period->vatRate && 'Item' === $period->name),
+        );
+
+        $this->service(repository: $repository, basketService: $basketService)->apply(new SubscriptionNotification(
+            $this->state('active'),
+            new SubscriptionCharge('in_1', 'pi_1', 9000, 'EUR', 1700000000, 1731536000),
+        ));
+    }
+
+    // A subscription ending tells its member, once
+    public function testAnEndTellsTheMember(): void
+    {
+        $subscription = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')
+            ->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false);
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findOneByGatewayId')->willReturn($subscription);
+
+        $emailSender = $this->createMock(SubscriptionEmailSender::class);
+        $emailSender->expects($this->once())->method('canceled');
+
+        $service = $this->service(repository: $repository, emailSender: $emailSender);
+        $service->apply(new SubscriptionNotification($this->state('canceled')));
+        // Replayed: already ended, nothing more is sent
+        $service->apply(new SubscriptionNotification($this->state('canceled')));
+    }
+
+    // What a site reads: the offers of the running, non-test subscriptions, nothing for a visitor
+    public function testTheOffersAMemberHolds(): void
+    {
+        $user = $this->createStub(UserInterface::class);
+        $user->method('getId')->willReturn(1);
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findByUser')->willReturn([
+            new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+            new Subscription('stripe', 'sub_2', 'cus_1', 'item-2', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Canceled, new \DateTimeImmutable('-1 day'), false),
+            new Subscription('stripe', 'sub_3', 'cus_1', 'item-3', SubscriptionInterval::Month, 900, 'EUR', true)->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+        ]);
+
+        $service = $this->service(repository: $repository);
+
+        $this->assertSame(['item-1'], $service->activeOffers($user));
+        $this->assertTrue($service->isSubscribed($user, 'item-1'));
+        $this->assertFalse($service->isSubscribed($user, 'item-2'));
+        $this->assertSame([], $service->activeOffers(null));
+    }
+
+    // A period not sold, or an offer already held, opens no checkout
+    public function testSubscribingRefusesWhatIsNotSold(): void
+    {
+        $user = $this->createStub(UserInterface::class);
+        $user->method('getId')->willReturn(1);
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->service()->subscribe($user, 'item-1@example.test', 'item-2', SubscriptionInterval::Month, 'fr', 'https://example.test/ok', 'https://example.test/back');
+    }
+
+    // An account deleted ends its subscriptions at once at the provider
+    public function testAnAccountDeletedEndsItsSubscriptions(): void
+    {
+        $subscription = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR');
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findNotCanceledOf')->willReturn([$subscription]);
+
+        $gateway = $this->createMock(SubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->expects($this->once())->method('cancelSubscription')->with('sub_1', false)->willReturn($this->state('canceled'));
+
+        $this->service(repository: $repository, gateway: $gateway)->cancelAllOf($this->createStub(UserInterface::class));
+
+        $this->assertSame(SubscriptionStatus::Canceled, $subscription->getStatus());
+    }
+
+    // A renewal notice sent stamps the period it was sent for and is flushed at once; one that did not leave is tried again next pass
+    public function testARenewalNoticeSentIsStampedOncePerPeriod(): void
+    {
+        $periodEnd = new \DateTimeImmutable('+20 days');
+        $sent = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $periodEnd, false);
+        $failed = new Subscription('stripe', 'sub_2', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $periodEnd, false);
+        // Asked six weeks ahead, inside the one to three months art. L 215-1 allows whatever day the pass runs
+        $repository = $this->createMock(SubscriptionRepository::class);
+        $repository->expects($this->once())->method('findToNotifyRenewal')->with($this->isInstanceOf(\DateTimeImmutable::class), 45)->willReturn([$sent, $failed]);
+
+        $emailSender = $this->createStub(SubscriptionEmailSender::class);
+        $emailSender->method('renewalNotice')->willReturnCallback(static fn (Subscription $subscription): bool => $subscription === $sent);
+
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->once())->method('flush');
+
+        $this->assertSame(1, $this->service(repository: $repository, emailSender: $emailSender, entityManager: $entityManager)->notifyRenewals(new \DateTimeImmutable()));
+        $this->assertSame($periodEnd, $sent->getRenewalNotified());
+        $this->assertNull($failed->getRenewalNotified());
+    }
+
+    // Subscriptions are on sale once an offer is declared and a provider able to charge one holds its keys
+    public function testSubscriptionsAreAvailableWithAnOfferAndAProviderSetUp(): void
+    {
+        $gateway = $this->createStub(SubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->method('isConfigured')->willReturn(true);
+
+        $this->assertTrue($this->service(gateway: $gateway)->isAvailable());
+        $this->assertFalse($this->service()->isAvailable());
+    }
+
+    /** @param array<string, string> $metadata */
+    private function state(string $status, array $metadata = []): SubscriptionState
+    {
+        return new SubscriptionState('stripe', 'sub_1', 'cus_1', $status, time() + 86400, false, $metadata + [
+            'offer' => 'item-1',
+            'interval' => 'year',
+            'user' => '',
+            'email' => 'item-1@example.test',
+            'locale' => 'fr',
+            'withdrawal_waived' => (string) time(),
+            'test' => '0',
+        ]);
+    }
+
+    private function service(
+        ?SubscriptionRepository $repository = null,
+        ?BasketService $basketService = null,
+        ?SubscriptionEmailSender $emailSender = null,
+        ?EntityManagerInterface $entityManager = null,
+        ?SubscriptionGatewayInterface $gateway = null,
+    ): SubscriptionService {
+        $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
+        $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0)]);
+
+        $config = $this->createStub(ConfigServiceInterface::class);
+        $config->method('get')->willReturn('EUR');
+
+        return new SubscriptionService(
+            $repository ?? $this->createStub(SubscriptionRepository::class),
+            new SubscriptionOfferRegistry([$offers]),
+            new PaymentGatewayRegistry(null !== $gateway ? [$gateway] : [], $config),
+            $this->createStub(PaymentTestModeInterface::class),
+            $basketService ?? $this->createStub(BasketService::class),
+            $emailSender ?? $this->createStub(SubscriptionEmailSender::class),
+            $entityManager ?? $this->createStub(EntityManagerInterface::class),
+            new LockFactory(new InMemoryStore()),
+            new NullLogger(),
+            $config,
+        );
+    }
+}

@@ -1,0 +1,313 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\PaymentBundle\Service;
+
+use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
+use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionNotification;
+use c975L\PaymentBundle\Contract\SubscriptionPeriod;
+use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\SubscriptionEmailSender;
+use c975L\PaymentBundle\Entity\Subscription;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Enum\SubscriptionStatus;
+use c975L\PaymentBundle\Exception\PaymentUnavailableException;
+use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
+use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\Lock\LockFactory;
+
+// Takes a member's subscription out, keeps its row in step with the provider and records each period paid as an order. The provider is the truth: every notification reads the subscription back from it and writes it over the row, so replays and events out of order change nothing
+class SubscriptionService implements SubscriptionCheckerInterface
+{
+    // How many days before a yearly renewal the member is reminded they may stop it, mid-way through the one to three months art. L 215-1 of the French consumer code asks, so a pass run late still lands inside
+    public const int RENEWAL_NOTICE_DAYS = 45;
+
+    /** @var array<string, list<string>> */
+    private array $activeOffers = [];
+
+    public function __construct(
+        private readonly SubscriptionRepository $subscriptionRepository,
+        private readonly SubscriptionOfferRegistry $offerRegistry,
+        private readonly PaymentGatewayRegistry $gatewayRegistry,
+        private readonly PaymentTestModeInterface $testMode,
+        private readonly BasketService $basketService,
+        private readonly SubscriptionEmailSender $emailSender,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly LockFactory $lockFactory,
+        private readonly LoggerInterface $logger,
+        private readonly ConfigServiceInterface $configService,
+    ) {
+    }
+
+    // Opens the provider's checkout for an offer, the waiver of the right of withdrawal ticked: where to send the member
+    /**
+     * @throws \InvalidArgumentException   for an offer or a period not on sale, or one the member already holds
+     * @throws PaymentUnavailableException when no provider able to charge on a cadence holds its keys
+     */
+    public function subscribe(UserInterface $user, string $email, string $offerId, SubscriptionInterval $interval, ?string $locale, string $successUrl, string $cancelUrl): string
+    {
+        $offer = $this->offerRegistry->get($offerId);
+        $amount = $offer?->amountFor($interval);
+        if (null === $offer || null === $amount) {
+            throw new \InvalidArgumentException(sprintf('No subscription "%s" is sold by the %s', $offerId, $interval->value));
+        }
+
+        if ($this->isSubscribed($user, $offerId)) {
+            throw new \InvalidArgumentException(sprintf('The member already holds the subscription "%s"', $offerId));
+        }
+
+        $checkout = $this->gateway()->createSubscriptionCheckout(new SubscriptionCheckoutRequest(
+            $this->currency(),
+            $offer->name($locale),
+            $amount,
+            $interval,
+            $successUrl,
+            $cancelUrl,
+            $email,
+            [
+                'offer' => $offer->id,
+                'interval' => $interval->value,
+                'user' => (string) $user->getId(),
+                'email' => $email,
+                'locale' => (string) $locale,
+                // Ticked on the form that leads here (see SubscriptionController), the checkout opening only once it is
+                'withdrawal_waived' => (string) time(),
+                'test' => $this->testMode->isEnabled() ? '1' : '0',
+                // A Stripe account several sites share sends every site the others' events: the site that opened it is the one that keeps it
+                'site' => $this->site(),
+            ],
+        ));
+
+        return $checkout->url;
+    }
+
+    // Writes what a provider's notification says over the subscription's row, created on its first event, and records the period it paid. Held under a lock on the subscription: Stripe sends its events at once and out of order
+    public function apply(SubscriptionNotification $notification): void
+    {
+        $state = $notification->state;
+        $lock = $this->lockFactory->createLock('payment-subscription-' . $state->gateway . '-' . $state->subscriptionId);
+        $lock->acquire(true);
+
+        try {
+            $subscription = $this->subscriptionRepository->findOneByGatewayId($state->gateway, $state->subscriptionId) ?? $this->create($state);
+            if (null === $subscription) {
+                return;
+            }
+
+            $wasRunning = $subscription->getStatus()->grantsAccess();
+            $this->writeState($state, $subscription);
+
+            $this->record($subscription, $notification);
+            $this->tell($subscription, $notification, $wasRunning);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    // Stops the renewal at the end of the period paid, what the member asks from their account: the period paid stays open to its end
+    public function cancel(Subscription $subscription): void
+    {
+        $this->writeState($this->gatewayOf($subscription)->cancelSubscription($subscription->getGatewaySubscriptionId()), $subscription);
+    }
+
+    // The provider's page where the member changes their card and reads their charges
+    public function portalUrl(Subscription $subscription, string $returnUrl): string
+    {
+        return $this->gatewayOf($subscription)->createCustomerPortalUrl($subscription->getGatewayCustomerId(), $returnUrl);
+    }
+
+    // Ends at once every subscription of an account being deleted: nobody is charged for an account that no longer exists. A failure is logged and the next one tried, the deletion going on
+    public function cancelAllOf(UserInterface $user): void
+    {
+        foreach ($this->subscriptionRepository->findNotCanceledOf($user) as $subscription) {
+            // The address goes with the account, nothing being sent any more to whoever held it
+            $subscription->setEmail(null)->setLocale(null);
+
+            try {
+                $this->writeState($this->gatewayOf($subscription)->cancelSubscription($subscription->getGatewaySubscriptionId(), false), $subscription);
+            } catch (\Throwable $exception) {
+                $this->entityManager->flush();
+                $this->logger->critical('Subscription {id} of a deleted account could not be canceled: {error}', ['id' => $subscription->getGatewaySubscriptionId(), 'error' => $exception->getMessage()]);
+            }
+        }
+    }
+
+    // Reminds the yearly members their subscription renews soon and how to stop it, once per period: the number of reminders sent
+    public function notifyRenewals(\DateTimeImmutable $now): int
+    {
+        $sent = 0;
+        foreach ($this->subscriptionRepository->findToNotifyRenewal($now, self::RENEWAL_NOTICE_DAYS) as $subscription) {
+            if ($this->emailSender->renewalNotice($subscription, $this->offerRegistry->get($subscription->getOffer()))) {
+                // Flushed one by one, an e-mail sent never sent again by a pass that fails further on
+                $subscription->setRenewalNotified($subscription->getPeriodEnd());
+                $this->entityManager->flush();
+                ++$sent;
+            }
+        }
+
+        return $sent;
+    }
+
+    public function isSubscribed(?UserInterface $user, string $offer): bool
+    {
+        return \in_array($offer, $this->activeOffers($user), true);
+    }
+
+    public function activeOffers(?UserInterface $user): array
+    {
+        if (null === $user || null === $user->getId()) {
+            return [];
+        }
+
+        // Read once per request and per member, a page asking for every lab it lists
+        $key = (string) $user->getId();
+
+        return $this->activeOffers[$key] ??= array_values(array_unique(array_map(
+            static fn (Subscription $subscription): string => $subscription->getOffer(),
+            array_filter($this->subscriptionRepository->findByUser($user), static fn (Subscription $subscription): bool => $subscription->grantsAccess()),
+        )));
+    }
+
+    // Whether anything installed sells a subscription, and a provider can charge one
+    public function isAvailable(): bool
+    {
+        return !$this->offerRegistry->isEmpty() && null !== $this->findGateway();
+    }
+
+    // The row of a subscription met for the first time, from the metadata given at checkout. A subscription taken out on another site, or outside any, is left alone
+    private function create(SubscriptionState $state): ?Subscription
+    {
+        if ($this->site() !== ($state->metadata['site'] ?? $this->site())) {
+            return null;
+        }
+
+        $offer = $this->offerRegistry->get($state->metadata['offer'] ?? '');
+        $interval = SubscriptionInterval::tryFrom($state->metadata['interval'] ?? '');
+        if (null === $offer || null === $interval || null === $amount = $offer->amountFor($interval)) {
+            $this->logger->warning('Subscription {id} names no offer of this site', ['id' => $state->subscriptionId]);
+
+            return null;
+        }
+
+        $subscription = new Subscription($state->gateway, $state->subscriptionId, $state->customerId, $offer->id, $interval, $amount, $this->currency(), '1' === ($state->metadata['test'] ?? '0'))
+            ->setUser($this->user($state->metadata['user'] ?? ''))
+            ->setEmail($state->metadata['email'] ?? null)
+            ->setLocale($state->metadata['locale'] ?? null ?: null)
+            ->setWithdrawalWaived(ctype_digit($state->metadata['withdrawal_waived'] ?? '') ? self::date((int) $state->metadata['withdrawal_waived']) : null);
+
+        $this->entityManager->persist($subscription);
+
+        return $subscription;
+    }
+
+    // The period a notification paid, recorded as an order of its own
+    private function record(Subscription $subscription, SubscriptionNotification $notification): void
+    {
+        $charge = $notification->charge;
+        if (null === $charge) {
+            return;
+        }
+
+        $offer = $this->offerRegistry->get($subscription->getOffer());
+        $this->basketService->recordSubscriptionCharge($subscription, $charge, new SubscriptionPeriod(
+            $subscription->getOffer(),
+            $offer?->name($subscription->getLocale()) ?? $subscription->getOffer(),
+            $charge->amount,
+            $offer->vatRate ?? 0.0,
+            $charge->currency,
+            self::date($charge->periodStart),
+            self::date($charge->periodEnd),
+        ));
+    }
+
+    // What the member is told of a change: a renewal that failed, a subscription that ended
+    private function tell(Subscription $subscription, SubscriptionNotification $notification, bool $wasRunning): void
+    {
+        $offer = $this->offerRegistry->get($subscription->getOffer());
+        if ($notification->paymentFailed) {
+            $this->emailSender->paymentFailed($subscription, $offer);
+        }
+
+        if ($wasRunning && SubscriptionStatus::Canceled === $subscription->getStatus()) {
+            $this->emailSender->canceled($subscription, $offer);
+        }
+    }
+
+    // The state the provider answered, written over the row
+    private function writeState(SubscriptionState $state, Subscription $subscription): void
+    {
+        $subscription->sync(
+            SubscriptionStatus::fromGateway($state->status),
+            self::date($state->periodEnd) ?? $subscription->getPeriodEnd(),
+            $state->cancelAtPeriodEnd,
+        );
+        $this->entityManager->flush();
+    }
+
+    // A provider's timestamp in the site's own timezone, so it reads back from the database as it was written
+    private static function date(?int $timestamp): ?\DateTimeImmutable
+    {
+        return null !== $timestamp ? new \DateTimeImmutable('@' . $timestamp)->setTimezone(new \DateTimeZone(date_default_timezone_get())) : null;
+    }
+
+    // The member the checkout was opened for, through the interface Doctrine maps onto the site's own User
+    private function user(string $id): ?UserInterface
+    {
+        $user = '' !== $id ? $this->entityManager->find(UserInterface::class, $id) : null;
+
+        return $user instanceof UserInterface ? $user : null;
+    }
+
+    // The provider the subscription was taken out with
+    private function gatewayOf(Subscription $subscription): SubscriptionGatewayInterface
+    {
+        $gateway = $this->gatewayRegistry->has($subscription->getGateway()) ? $this->gatewayRegistry->get($subscription->getGateway()) : null;
+        if (!$gateway instanceof SubscriptionGatewayInterface) {
+            throw new PaymentUnavailableException(sprintf('The provider "%s" charges no subscription', $subscription->getGateway()));
+        }
+
+        return $gateway;
+    }
+
+    // The provider new subscriptions are taken out with: the first of those offered able to charge on a cadence
+    private function gateway(): SubscriptionGatewayInterface
+    {
+        return $this->findGateway() ?? throw new PaymentUnavailableException('No payment gateway able to charge a subscription holds a key');
+    }
+
+    private function findGateway(): ?SubscriptionGatewayInterface
+    {
+        foreach ($this->gatewayRegistry->getOffered() as $gateway) {
+            if ($gateway instanceof SubscriptionGatewayInterface) {
+                return $gateway;
+            }
+        }
+
+        return null;
+    }
+
+    // What tells this site's subscriptions from another's on a shared Stripe account
+    private function site(): string
+    {
+        return (string) $this->configService->get('site-url');
+    }
+
+    // The currency the shop charges in, the one a subscription is priced in too
+    private function currency(): string
+    {
+        return strtoupper((string) $this->configService->get('shop-currency')) ?: 'EUR';
+    }
+}

@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Tests\Email;
 
 use c975L\PaymentBundle\Email\PaymentEmailTemplateProvider;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
@@ -109,7 +110,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
             $translator->addResource('xlf', __DIR__ . '/../../translations/payment.' . $locale . '.xlf', $locale, 'payment');
         }
 
-        return new PaymentEmailTemplateProvider($translator);
+        return new PaymentEmailTemplateProvider($translator, new SubscriptionOfferRegistry([]));
     }
 
     /** @return string[] */

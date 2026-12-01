@@ -1,0 +1,24 @@
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'payment' %}
+
+{# Defines specific variables #}
+{% set title = 'label.my_subscriptions'|trans %}
+{% set summarySocialNetwork = 'label.my_subscriptions'|trans %}
+{# No indexing: the member's own subscriptions, behind the firewall #}
+{% set robots = 'noindex, nofollow' %}
+
+{% block content %}
+    <section class="block-section customer-subscriptions">
+        <div class="section-wrap">
+            <h1>{{ 'label.my_subscriptions'|trans }}</h1>
+            {% if subscribed %}
+                <p class="lead">{{ 'text.subscription_on_its_way'|trans }}</p>
+            {% endif %}
+            {% if subscriptions is empty %}
+                <p class="text text-center lead">{{ 'text.no_subscription_yet'|trans }}</p>
+            {% else %}
+                {{ include('@c975LPayment/customer/_subscription_rows.html.twig') }}
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

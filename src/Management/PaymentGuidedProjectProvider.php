@@ -18,7 +18,9 @@ use c975L\PaymentBundle\Controller\Management\DiscountCrudController;
 use c975L\PaymentBundle\Controller\Management\GiftCardCrudController;
 use c975L\PaymentBundle\Controller\Management\PaymentCrudController;
 use c975L\PaymentBundle\Controller\Management\ShippingZoneCrudController;
+use c975L\PaymentBundle\Controller\Management\SubscriptionCrudController;
 use c975L\PaymentBundle\Enum\BasketStatus;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Form\Type\ComparisonType;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
@@ -37,6 +39,7 @@ class PaymentGuidedProjectProvider implements GuidedProjectProviderInterface
         private readonly AdminUrlGeneratorInterface $adminUrlGenerator,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly ConfigServiceInterface $configService,
+        private readonly SubscriptionOfferRegistry $offerRegistry,
     ) {
     }
 
@@ -51,6 +54,7 @@ class PaymentGuidedProjectProvider implements GuidedProjectProviderInterface
             $this->transactionReviewProject(),
             $this->refundCheckProject(),
             $this->chargedUndeliveredProject(),
+            ...$this->subscriptionReviewProject(),
             $this->paymentLinkProject(),
             $this->giftCardIssueProject(),
             $this->discountCodeProject(),
@@ -327,6 +331,48 @@ class PaymentGuidedProjectProvider implements GuidedProjectProviderInterface
                 ],
             ],
         ];
+    }
+
+    // A subscription is charged and changed at the provider, mirrored here: reading one answers a member - what they took, how far it is paid, whether it renews - each period paid being an order of its own. Offered only on a site selling subscriptions
+    /** @return list<array<string, mixed>> */
+    private function subscriptionReviewProject(): array
+    {
+        if ($this->offerRegistry->isEmpty()) {
+            return [];
+        }
+
+        return [[
+            'slug' => 'payment-subscription-review',
+            'label' => 'label.guided_project_payment_subscription_review',
+            'description' => 'description.guided_project_payment_subscription_review',
+            'translation_domain' => 'payment',
+            // Beside the payments it is read with, before the payment links
+            'order' => 7028,
+            'role' => $this->roleNeeded(),
+            'steps' => [
+                [
+                    'label' => 'label.guided_step_payment_subscription_review_open',
+                    'description' => 'description.guided_step_payment_subscription_review_open',
+                    'narration' => 'narration.guided_step_payment_subscription_review_open',
+                    'url' => $this->adminUrlGenerator
+                        ->unsetAll()
+                        ->setController(SubscriptionCrudController::class)
+                        ->setAction(Action::INDEX)
+                        ->generateUrl(),
+                ],
+                [
+                    'label' => 'label.guided_step_payment_subscription_review_detail',
+                    'description' => 'description.guided_step_payment_subscription_review_detail',
+                    'narration' => 'narration.guided_step_payment_subscription_review_detail',
+                    'highlight' => '.action-detail',
+                ],
+                [
+                    'label' => 'label.guided_step_payment_subscription_review_orders',
+                    'description' => 'description.guided_step_payment_subscription_review_orders',
+                    'narration' => 'narration.guided_step_payment_subscription_review_orders',
+                ],
+            ],
+        ]];
     }
 
     // A refund is made at the provider and read off its webhook: this says what the site did with it, starting from the orders the dashboard's partial refunds alert opens on

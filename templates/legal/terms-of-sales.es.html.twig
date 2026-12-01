@@ -11,3 +11,20 @@
 	</div>
 </section>
 {% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Suscripciones</h2>
+	<div>
+		Una suscripción contratada en
+		<strong>{{ legal_var('site-name') }}</strong>
+		da acceso, durante cada periodo pagado, al contenido que describe su oferta, incluido el añadido después de la suscripción. Se paga por adelantado, cada mes o cada año según la fórmula elegida, y se renueva tácitamente al precio indicado en el momento de la suscripción.
+		<br>
+		Cada periodo pagado da lugar a un pedido y a una factura, confirmados por correo electrónico. Al abrirse el contenido desde el pago, el usuario o la usuaria solicita al suscribirse su ejecución inmediata y renuncia expresamente a su derecho de desistimiento, en aplicación del artículo L 221-28 del código de consumo francés.
+		<br>
+		El usuario o la usuaria puede detener la renovación en cualquier momento, con un clic, desde la página «Mis suscripciones» de su cuenta: el acceso sigue abierto hasta el final del periodo pagado, sin ningún otro cargo. Para una suscripción anual, un correo electrónico recuerda, no antes de tres meses ni después de un mes antes de su vencimiento, la fecha de renovación y la posibilidad de no renovarla, en aplicación del artículo L 215-1 del código de consumo francés.
+		<br>
+		Si un cargo falla, el acceso sigue abierto mientras el proveedor de pago lo reintenta y se cierra si ninguno prospera. La eliminación de la cuenta pone fin a la suscripción de inmediato.
+	</div>
+</section>
+{% endif %}

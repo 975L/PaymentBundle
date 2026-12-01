@@ -17,34 +17,34 @@ use c975L\PaymentBundle\Contract\ShippingBasketItemProviderInterface;
 
 class BasketItemProviderRegistry
 {
-    /** @var array<string, BasketItemProviderInterface> */
-    private array $providers = [];
+    /** @var array<string, BasketItemProviderInterface>|null */
+    private ?array $indexed = null;
 
-    public function __construct(iterable $providers)
-    {
-        foreach ($providers as $provider) {
-            $this->providers[$provider->getKind()] = $provider;
-        }
+    // The providers are only read on first use, so one of them may depend on a service that needs this registry (BasketService, SubscriptionCheckerInterface) without a circular construction
+    /** @param iterable<BasketItemProviderInterface> $providers */
+    public function __construct(
+        private readonly iterable $providers,
+    ) {
     }
 
     public function get(string $kind): BasketItemProviderInterface
     {
-        if (!isset($this->providers[$kind])) {
+        if (!isset($this->providers()[$kind])) {
             throw new \InvalidArgumentException(sprintf('No BasketItemProviderInterface registered for kind "%s"', $kind));
         }
 
-        return $this->providers[$kind];
+        return $this->providers()[$kind];
     }
 
     public function has(string $kind): bool
     {
-        return isset($this->providers[$kind]);
+        return isset($this->providers()[$kind]);
     }
 
     // The listing the basket sends the customer back to, taken from the first provider that has one - null when nothing installed sells out of a catalogue (see CatalogueBasketItemProviderInterface)
     public function getCatalogueUrl(): ?string
     {
-        foreach ($this->providers as $provider) {
+        foreach ($this->providers() as $provider) {
             if ($provider instanceof CatalogueBasketItemProviderInterface && null !== $url = $provider->getCatalogueUrl()) {
                 return $url;
             }
@@ -57,7 +57,7 @@ class BasketItemProviderRegistry
     public function shipsParcels(): bool
     {
         return array_any(
-            $this->providers,
+            $this->providers(),
             static fn (BasketItemProviderInterface $provider): bool => $provider instanceof ShippingBasketItemProviderInterface && $provider->shipsParcels(),
         );
     }
@@ -67,7 +67,7 @@ class BasketItemProviderRegistry
     public function requiresAccount(iterable $kinds): bool
     {
         foreach ($kinds as $kind) {
-            if (($this->providers[$kind] ?? null) instanceof AccountBasketItemProviderInterface) {
+            if (($this->providers()[$kind] ?? null) instanceof AccountBasketItemProviderInterface) {
                 return true;
             }
         }
@@ -78,6 +78,20 @@ class BasketItemProviderRegistry
     /** @return string[] */
     public function getKinds(): array
     {
-        return array_keys($this->providers);
+        return array_keys($this->providers());
+    }
+
+    // The providers keyed on their kind, indexed once
+    /** @return array<string, BasketItemProviderInterface> */
+    private function providers(): array
+    {
+        if (null === $this->indexed) {
+            $this->indexed = [];
+            foreach ($this->providers as $provider) {
+                $this->indexed[$provider->getKind()] = $provider;
+            }
+        }
+
+        return $this->indexed;
     }
 }

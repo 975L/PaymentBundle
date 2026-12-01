@@ -11,8 +11,11 @@
 namespace c975L\PaymentBundle\Tests\Management;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Management\BasketIntegrityHealthCheckProvider;
 use c975L\PaymentBundle\Management\PaymentGuidedProjectProvider;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\TestCase;
@@ -50,16 +53,30 @@ class PaymentGuidedProjectProviderTest extends TestCase
         return $generator;
     }
 
-    private function createProvider(array &$controllers = [], array &$routes = []): PaymentGuidedProjectProvider
+    private function createProvider(array &$controllers = [], array &$routes = [], bool $sellsSubscriptions = true): PaymentGuidedProjectProvider
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('ROLE_ADMIN');
+
+        $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
+        $offers->method('getSubscriptionOffers')->willReturn($sellsSubscriptions ? [new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, null)] : []);
 
         return new PaymentGuidedProjectProvider(
             $this->createAdminUrlGenerator($controllers),
             $this->createUrlGenerator($routes),
             $configService,
+            new SubscriptionOfferRegistry([$offers]),
         );
+    }
+
+    // The subscriptions' parcours is offered on a site selling one, and on no other
+    public function testTheSubscriptionsParcoursFollowsTheOffers(): void
+    {
+        $with = array_column($this->createProvider()->getGuidedProjects(), 'slug');
+        $without = array_column($this->createProvider(sellsSubscriptions: false)->getGuidedProjects(), 'slug');
+
+        $this->assertContains('payment-subscription-review', $with);
+        $this->assertNotContains('payment-subscription-review', $without);
     }
 
     // The 7000 block GuidedProjectProviderInterface reserves this bundle, at the step of 10 it states - an order shared with another provider's leaves their sequence to the order the providers happen to be registered in, which is what a block per bundle exists to prevent
@@ -68,11 +85,11 @@ class PaymentGuidedProjectProviderTest extends TestCase
         $projects = $this->createProvider()->getGuidedProjects();
 
         $this->assertSame(
-            ['payment-gateway-setup', 'payment-in-app-setup', 'payment-shop-identity', 'payment-order-emails', 'payment-test-mode', 'payment-transaction-review', 'payment-refund-check', 'payment-charged-undelivered', 'payment-payment-link', 'payment-gift-card-issue', 'payment-discount-code', 'payment-shipping-grid', 'payment-shipping', 'payment-archived-invoice', 'payment-basket-integrity', 'payment-export'],
+            ['payment-gateway-setup', 'payment-in-app-setup', 'payment-shop-identity', 'payment-order-emails', 'payment-test-mode', 'payment-transaction-review', 'payment-refund-check', 'payment-charged-undelivered', 'payment-subscription-review', 'payment-payment-link', 'payment-gift-card-issue', 'payment-discount-code', 'payment-shipping-grid', 'payment-shipping', 'payment-archived-invoice', 'payment-basket-integrity', 'payment-export'],
             array_column($projects, 'slug'),
         );
-        // 7005, 7006, 7007, 7008, 7025, 7027, 7055 and 7065 slip between two tens rather than being appended: the keys, the app's store keys, the shop's identity and its email sender come before the test mode rehearsing against them, a refund follows the payments it is read against, the delivery grid stands just before the parcel round it prices, and the archive follows the round that ends an order's life
-        $this->assertSame([7005, 7006, 7007, 7008, 7010, 7020, 7025, 7027, 7030, 7040, 7050, 7055, 7060, 7065, 7070, 7080], array_column($projects, 'order'));
+        // 7005, 7006, 7007, 7008, 7025, 7027, 7028, 7055 and 7065 slip between two tens rather than being appended: the keys, the app's store keys, the shop's identity and its email sender come before the test mode rehearsing against them, a refund follows the payments it is read against, the subscriptions are read beside the payments, the delivery grid stands just before the parcel round it prices, and the archive follows the round that ends an order's life
+        $this->assertSame([7005, 7006, 7007, 7008, 7010, 7020, 7025, 7027, 7028, 7030, 7040, 7050, 7055, 7060, 7065, 7070, 7080], array_column($projects, 'order'));
     }
 
     public function testEverySlugIsPrefixedWithTheBundleName(): void
@@ -141,7 +158,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         $routes = [];
         $this->createProvider($controllers, $routes)->getGuidedProjects();
 
-        $this->assertSame(['ConfigCrudController', 'ConfigCrudController', 'ConfigCrudController', 'ConfigCrudController', 'PaymentCrudController', 'BasketCrudController', 'BasketCrudController', 'BasketCrudController', 'GiftCardCrudController', 'DiscountCrudController', 'ShippingZoneCrudController', 'BasketCrudController', 'BasketCrudController', 'BasketCrudController'], array_map(
+        $this->assertSame(['ConfigCrudController', 'ConfigCrudController', 'ConfigCrudController', 'ConfigCrudController', 'PaymentCrudController', 'BasketCrudController', 'BasketCrudController', 'SubscriptionCrudController', 'BasketCrudController', 'GiftCardCrudController', 'DiscountCrudController', 'ShippingZoneCrudController', 'BasketCrudController', 'BasketCrudController', 'BasketCrudController'], array_map(
             static fn (string $fqcn): string => basename(str_replace('\\', '/', $fqcn)),
             $controllers,
         ));
@@ -307,7 +324,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('ROLE_ADMIN');
 
-        new PaymentGuidedProjectProvider($generator, $this->createUrlGenerator(), $configService)->getGuidedProjects();
+        new PaymentGuidedProjectProvider($generator, $this->createUrlGenerator(), $configService, new SubscriptionOfferRegistry([]))->getGuidedProjects();
 
         // The refunds parcours and the one on orders charged and not delivered filter their listing, the only CRUD projects to do so
         $this->assertSame([['group', 'payment'], ['showSensitive', 1], ['group', 'payment'], ['showSensitive', 1], ['group', 'shop'], ['group', 'payment'], ['filters', ['refundedAmount' => ['comparison' => '>', 'value' => 0]]], ['filters', ['status' => ['comparison' => '=', 'value' => 'validated']]]], $parameters);

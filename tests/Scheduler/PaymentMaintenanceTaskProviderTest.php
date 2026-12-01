@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Tests\Scheduler;
 use c975L\ConfigBundle\Scheduler\MaintenanceTask;
 use c975L\PaymentBundle\Command\BasketRetentionCommand;
 use c975L\PaymentBundle\Command\RemindAbandonedBasketsCommand;
+use c975L\PaymentBundle\Command\SubscriptionRenewalNoticeCommand;
 use c975L\PaymentBundle\Scheduler\PaymentMaintenanceTaskProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -20,24 +21,26 @@ use Symfony\Component\Console\Attribute\AsCommand;
 // What a site installing this bundle gets on its schedule without listing anything itself
 class PaymentMaintenanceTaskProviderTest extends TestCase
 {
-    // Two tasks: what the retention rules take away at night, and what the customers are reminded of in the morning
-    public function testItDeclaresBothTasks(): void
+    // Three tasks: what the retention rules take away at night, what the customers are reminded of in the morning, and the notice before a yearly subscription renews
+    public function testItDeclaresEveryTask(): void
     {
         $tasks = new PaymentMaintenanceTaskProvider()->getMaintenanceTasks();
 
-        $this->assertCount(2, $tasks);
+        $this->assertCount(3, $tasks);
         $this->assertContainsOnlyInstancesOf(MaintenanceTask::class, $tasks);
         $this->assertSame('c975l:payment:baskets:retention', $tasks[0]->command);
         $this->assertSame('# #(1-3) * * *', $tasks[0]->expression);
         $this->assertSame('c975l:payment:baskets:remind', $tasks[1]->command);
         $this->assertSame('# #(8-9) * * *', $tasks[1]->expression);
+        $this->assertSame('c975l:payment:subscriptions:renewal-notice', $tasks[2]->command);
+        $this->assertSame('# #(9-10) * * *', $tasks[2]->expression);
     }
 
     // A schedule naming a command that no longer exists fails at night, on a site, with nobody reading it
     public function testTheCommandsItSchedulesExist(): void
     {
         $tasks = new PaymentMaintenanceTaskProvider()->getMaintenanceTasks();
-        $classes = [BasketRetentionCommand::class, RemindAbandonedBasketsCommand::class];
+        $classes = [BasketRetentionCommand::class, RemindAbandonedBasketsCommand::class, SubscriptionRenewalNoticeCommand::class];
 
         foreach ($classes as $index => $class) {
             $attributes = new \ReflectionClass($class)->getAttributes(AsCommand::class);

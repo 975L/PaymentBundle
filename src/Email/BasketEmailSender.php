@@ -12,12 +12,13 @@ namespace c975L\PaymentBundle\Email;
 
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\UiBundle\Service\EmailService;
-use Symfony\Contracts\Translation\LocaleAwareInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 // The one place a basket email is written in the customer's language rather than in whoever's language happens to be current: a reminder goes out from a nightly command and a shipping notice from the shopkeeper's click, and the order is the only thing that remembers what language it was placed in
 class BasketEmailSender
 {
+    use SwitchesTranslatorLocaleTrait;
+
     public function __construct(
         private readonly BasketEmailFactory $basketEmailFactory,
         private readonly EmailService $emailService,
@@ -50,18 +51,5 @@ class BasketEmailSender
     public function getLastError(): ?string
     {
         return $this->emailService->getLastError();
-    }
-
-    // Switches the translator over and hands back what it was on, so a French order following an English one is not written in English
-    private function useLocale(?string $locale): ?string
-    {
-        if (null === $locale || '' === $locale || !$this->translator instanceof LocaleAwareInterface) {
-            return null;
-        }
-
-        $previous = $this->translator->getLocale();
-        $this->translator->setLocale($locale);
-
-        return $previous;
     }
 }

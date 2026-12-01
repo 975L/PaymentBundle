@@ -78,6 +78,10 @@
                 <source>description.guided_project_payment_shop_identity</source>
                 <target>Nommer la boutique, choisir sa devise et écrire ce que portent ses factures, avant la première commande</target>
             </trans-unit>
+            <trans-unit id="YCCCDRX">
+                <source>description.guided_project_payment_subscription_review</source>
+                <target>Retrouver ce qu'un membre a souscrit, jusqu'où c'est payé et si cela se renouvelle.</target>
+            </trans-unit>
             <trans-unit id="wpVNuWZ">
                 <source>description.guided_project_payment_test_mode</source>
                 <target>Vérifier tout le tunnel de paiement sans débiter un client réel</target>
@@ -212,7 +216,7 @@
             </trans-unit>
             <trans-unit id="NCe._ZM">
                 <source>description.guided_step_payment_gateway_setup_webhook</source>
-                <target>Sans lui, le site refuse les notifications du fournisseur et aucune commande n'est marquée payée. Stripe le donne à la création du webhook dans son tableau de bord, où cocher checkout.session.completed, charge.refunded et charge.dispute.closed ; pour Revolut, une commande le déclare avec ORDER_COMPLETED et DISPUTE_LOST et l'enregistre (voir sa procédure).</target>
+                <target>Sans lui, le site refuse les notifications du fournisseur et aucune commande n'est marquée payée. Stripe le donne à la création du webhook dans son tableau de bord, où cocher checkout.session.completed, charge.refunded et charge.dispute.closed ; sur un site qui vend des abonnements, cocher aussi customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid et invoice.payment_failed ; pour Revolut, une commande le déclare avec ORDER_COMPLETED et DISPUTE_LOST et l'enregistre (voir sa procédure).</target>
             </trans-unit>
             <trans-unit id="pMNxMMT">
                 <source>description.guided_step_payment_gift_card_issue_amount</source>
@@ -398,6 +402,18 @@
                 <source>description.guided_step_payment_shop_identity_value</source>
                 <target>Écrivez la valeur puis enregistrez. Les montants, comme le seuil de livraison offerte, s'écrivent en centimes.</target>
             </trans-unit>
+            <trans-unit id="M87C7i9">
+                <source>description.guided_step_payment_subscription_review_detail</source>
+                <target>L'offre, la période, le prix, la fin de la période payée, l'arrêt du renouvellement et la date de renonciation à la rétractation.</target>
+            </trans-unit>
+            <trans-unit id="OAU50fq">
+                <source>description.guided_step_payment_subscription_review_open</source>
+                <target>La liste est tenue à jour par le prestataire de paiement : rien ne s'y crée ni ne s'y modifie à la main.</target>
+            </trans-unit>
+            <trans-unit id="btj2amS">
+                <source>description.guided_step_payment_subscription_review_orders</source>
+                <target>Chaque période payée est une commande, avec sa facture, sur l'écran des commandes : un remboursement s'y lit comme pour toute commande.</target>
+            </trans-unit>
             <trans-unit id="LQKFQtI">
                 <source>description.guided_step_payment_test_mode_check</source>
                 <target>Le panier affiche sa bannière de paiement de test ; procédez à un paiement complet pour vérifier que la commande passe bien en payé.</target>
@@ -530,6 +546,10 @@
                 <source>error.shipping_unavailable</source>
                 <target>La boutique n'expédie pas vers ce pays : contactez-nous pour finaliser la commande</target>
             </trans-unit>
+            <trans-unit id="gpfPxFn">
+                <source>error.subscription_not_addable</source>
+                <target>Un abonnement se souscrit depuis son offre, pas depuis le panier.</target>
+            </trans-unit>
             <trans-unit id="V4BfzVa">
                 <source>flash.age_verification_required</source>
                 <target>Votre panier contient un article réservé aux personnes majeures : vérifiez votre âge avant de payer.</target>
@@ -577,6 +597,30 @@
             <trans-unit id="PDyehaa">
                 <source>flash.sign_in_to_order</source>
                 <target>Connectez-vous ou créez votre compte pour finaliser votre commande, votre panier est conservé.</target>
+            </trans-unit>
+            <trans-unit id="Ck8jCCG">
+                <source>flash.subscription_cancel_failed</source>
+                <target>Le renouvellement n'a pas pu être arrêté, réessayez ou contactez-nous.</target>
+            </trans-unit>
+            <trans-unit id="EoTVyhU">
+                <source>flash.subscription_canceled</source>
+                <target>Le renouvellement est arrêté : votre abonnement reste ouvert jusqu'à la fin de la période payée.</target>
+            </trans-unit>
+            <trans-unit id="TS_GxnT">
+                <source>flash.subscription_expired</source>
+                <target>Le formulaire a expiré, recommencez.</target>
+            </trans-unit>
+            <trans-unit id="_ju.jak">
+                <source>flash.subscription_manage_failed</source>
+                <target>La page de gestion de votre moyen de paiement n'a pas pu être ouverte, réessayez.</target>
+            </trans-unit>
+            <trans-unit id="BYkskh8">
+                <source>flash.subscription_not_available</source>
+                <target>Cet abonnement ne peut pas être souscrit pour le moment.</target>
+            </trans-unit>
+            <trans-unit id="KqrR67J">
+                <source>flash.subscription_waiver_required</source>
+                <target>Cochez la demande d'accès immédiat et la renonciation au droit de rétractation pour vous abonner.</target>
             </trans-unit>
             <trans-unit id="HeErg7y">
                 <source>flash.withdrawal_waiver_required</source>
@@ -1186,6 +1230,10 @@
                 <source>label.guided_project_payment_shop_identity</source>
                 <target>Présenter la boutique et ses factures</target>
             </trans-unit>
+            <trans-unit id="WqwyS0r">
+                <source>label.guided_project_payment_subscription_review</source>
+                <target>Lire l'abonnement d'un membre</target>
+            </trans-unit>
             <trans-unit id="j0f9aZ6">
                 <source>label.guided_project_payment_test_mode</source>
                 <target>Activer les paiements de test</target>
@@ -1506,6 +1554,18 @@
                 <source>label.guided_step_payment_shop_identity_value</source>
                 <target>Saisir la valeur</target>
             </trans-unit>
+            <trans-unit id="FZlNi0R">
+                <source>label.guided_step_payment_subscription_review_detail</source>
+                <target>Ouvrir le détail d'un abonnement</target>
+            </trans-unit>
+            <trans-unit id="V8dUZ1N">
+                <source>label.guided_step_payment_subscription_review_open</source>
+                <target>Ouvrir les abonnements</target>
+            </trans-unit>
+            <trans-unit id="KtXTmMs">
+                <source>label.guided_step_payment_subscription_review_orders</source>
+                <target>Retrouver ses commandes</target>
+            </trans-unit>
             <trans-unit id="CxOYCi2">
                 <source>label.guided_step_payment_test_mode_check</source>
                 <target>Vérifier le tunnel côté client</target>
@@ -1718,6 +1778,10 @@
                 <source>label.info_store_purchase</source>
                 <target>Les achats faits dans l'appli mobile, enregistrés quand Apple ou Google les confirme, avec le compte qui les a reçus et un éventuel remboursement.</target>
             </trans-unit>
+            <trans-unit id="O2e9IcL">
+                <source>label.info_subscription</source>
+                <target>Les abonnements des membres, tenus à jour par le prestataire de paiement. Chaque période payée est une commande, avec sa facture.</target>
+            </trans-unit>
             <trans-unit id="xsfKfLg">
                 <source>label.initial_amount</source>
                 <target>Montant initial</target>
@@ -1769,6 +1833,10 @@
             <trans-unit id="unxSlSL">
                 <source>label.my_orders</source>
                 <target>Mes commandes</target>
+            </trans-unit>
+            <trans-unit id="KdgCmKd">
+                <source>label.my_subscriptions</source>
+                <target>Mes abonnements</target>
             </trans-unit>
             <trans-unit id="aSiMEIt">
                 <source>label.name</source>
@@ -2058,6 +2126,118 @@
                 <source>label.store_purchases</source>
                 <target>Achats dans l'appli</target>
             </trans-unit>
+            <trans-unit id="rJ3OAKB">
+                <source>label.subscribe</source>
+                <target>S'abonner</target>
+            </trans-unit>
+            <trans-unit id="DE5fPN3">
+                <source>label.subscription_cancel</source>
+                <target>Arrêter le renouvellement</target>
+            </trans-unit>
+            <trans-unit id="0yrJaXQ">
+                <source>label.subscription_cancel_at_period_end</source>
+                <target>Renouvellement arrêté</target>
+            </trans-unit>
+            <trans-unit id="kDOcdlI">
+                <source>label.subscription_canceled</source>
+                <target>Votre abonnement « %offer% » est terminé. Merci de nous avoir suivis, vous pouvez vous réabonner à tout moment.</target>
+            </trans-unit>
+            <trans-unit id="xqGWM9C">
+                <source>label.subscription_canceled_subject</source>
+                <target>%site% - Fin de votre abonnement</target>
+            </trans-unit>
+            <trans-unit id="dqmM7jK">
+                <source>label.subscription_interval</source>
+                <target>Période</target>
+            </trans-unit>
+            <trans-unit id="djUzB57">
+                <source>label.subscription_manage</source>
+                <target>Moyen de paiement et factures</target>
+            </trans-unit>
+            <trans-unit id="06vxw45">
+                <source>label.subscription_offer</source>
+                <target>Offre</target>
+            </trans-unit>
+            <trans-unit id="aXIM3Mw">
+                <source>label.subscription_payment_failed</source>
+                <target>Le paiement du renouvellement de votre abonnement « %offer% » a été refusé. Il sera retenté dans les prochains jours ; vous pouvez mettre à jour votre moyen de paiement depuis votre compte.</target>
+            </trans-unit>
+            <trans-unit id=".qWxZz8">
+                <source>label.subscription_payment_failed_subject</source>
+                <target>%site% - Paiement de votre abonnement refusé</target>
+            </trans-unit>
+            <trans-unit id="Mv.xBxN">
+                <source>label.subscription_per_month</source>
+                <target>mois</target>
+            </trans-unit>
+            <trans-unit id="swGRjmm">
+                <source>label.subscription_per_year</source>
+                <target>an</target>
+            </trans-unit>
+            <trans-unit id="QlRL4tN">
+                <source>label.subscription_period_end</source>
+                <target>Fin de la période payée</target>
+            </trans-unit>
+            <trans-unit id="q4dUvXR">
+                <source>label.subscription_renewal_how_to_stop</source>
+                <target>Si vous ne souhaitez pas le reconduire, arrêtez le renouvellement en un clic depuis la page « Mes abonnements » de votre compte avant cette date : rien ne sera prélevé et l'accès restera ouvert jusqu'à la fin de la période payée.</target>
+            </trans-unit>
+            <trans-unit id="ZABzVOu">
+                <source>label.subscription_renewal_notice</source>
+                <target>Votre abonnement « %offer% » sera renouvelé le %date% pour %amount%.</target>
+            </trans-unit>
+            <trans-unit id="4A_QUdT">
+                <source>label.subscription_renewal_notice_subject</source>
+                <target>%site% - Renouvellement de votre abonnement</target>
+            </trans-unit>
+            <trans-unit id="f27SRrY">
+                <source>label.subscription_sign_in</source>
+                <target>Se connecter pour s'abonner</target>
+            </trans-unit>
+            <trans-unit id="IGcVW9y">
+                <source>label.subscription_status_active</source>
+                <target>actif</target>
+            </trans-unit>
+            <trans-unit id="k1GBZ_M">
+                <source>label.subscription_status_canceled</source>
+                <target>terminé</target>
+            </trans-unit>
+            <trans-unit id="yqdrkwb">
+                <source>label.subscription_status_incomplete</source>
+                <target>en attente du premier paiement</target>
+            </trans-unit>
+            <trans-unit id="6WhnpbG">
+                <source>label.subscription_status_past_due</source>
+                <target>paiement en retard</target>
+            </trans-unit>
+            <trans-unit id="nJMQi5c">
+                <source>label.subscription_status_paused</source>
+                <target>en pause</target>
+            </trans-unit>
+            <trans-unit id="NKHwhYm">
+                <source>label.subscription_status_trialing</source>
+                <target>à l'essai</target>
+            </trans-unit>
+            <trans-unit id=".WE8SWo">
+                <source>label.subscription_status_unpaid</source>
+                <target>impayé</target>
+            </trans-unit>
+            <trans-unit id="RDn9OEp">
+                <source>label.subscription_terms</source>
+                <target>En vous abonnant, vous acceptez les conditions générales de vente, abonnements compris.</target>
+            </trans-unit>
+            <trans-unit id="jbRSn7Z">
+                <source>label.subscription_terms_link</source>
+                <target>Lire les conditions générales de vente</target>
+            </trans-unit>
+            <trans-unit id="QVi79Oe">
+                <source>label.subscription_withdrawal_waiver</source>
+                <target>Je demande l'accès immédiat au contenu de l'abonnement et je renonce à mon droit de rétractation.</target>
+            </trans-unit>
+            <trans-unit id="pxiEA2Y">
+                <source>label.subscriptions</source>
+                <target>Abonnements</target>
+            </trans-unit>
             <trans-unit id="o3mFitM">
                 <source>label.subtotal</source>
                 <target>Sous-total</target>
@@ -2150,6 +2330,10 @@
                 <source>label.view_order</source>
                 <target>Voir</target>
             </trans-unit>
+            <trans-unit id="aqt19oY">
+                <source>label.withdrawal_waived_at</source>
+                <target>Renonciation à la rétractation</target>
+            </trans-unit>
             <trans-unit id="qiwMN2y">
                 <source>label.withdrawal_waiver</source>
                 <target><![CDATA[Je demande l'exécution immédiate de ma commande (contenu numérique ou service) et je renonce à mon droit de rétractation pour ce qui m'est fourni avant la fin du délai de 14 jours.]]></target>
@@ -2218,6 +2402,10 @@
                 <source>text.no_order_yet</source>
                 <target>Vous n'avez pas encore passé de commande.</target>
             </trans-unit>
+            <trans-unit id="CD1nrka">
+                <source>text.no_subscription_yet</source>
+                <target>Vous n'avez pas encore d'abonnement.</target>
+            </trans-unit>
             <trans-unit id="7jXivXQ">
                 <source>text.order_refunded</source>
                 <target>Cette commande a été remboursée le %date% : son contenu n'est plus accessible.</target>
@@ -2233,6 +2421,18 @@
             <trans-unit id="rmYUj9r">
                 <source>text.ship_items_confirm</source>
                 <target>Marquer les articles de cette commande comme expédiés et en informer le client par e-mail ?</target>
+            </trans-unit>
+            <trans-unit id="nZ56hoU">
+                <source>text.subscription_ends_on</source>
+                <target>Ouvert jusqu'au %date%, sans renouvellement.</target>
+            </trans-unit>
+            <trans-unit id="Ch2t0.8">
+                <source>text.subscription_on_its_way</source>
+                <target>Merci ! Votre abonnement s'ouvre dès que le paiement est confirmé, en général en quelques secondes.</target>
+            </trans-unit>
+            <trans-unit id="LgBoEBd">
+                <source>text.subscription_renews_on</source>
+                <target>Renouvelé le %date%.</target>
             </trans-unit>
             <trans-unit id="F_L9_hM">
                 <source>text.vat_number_invalid</source>

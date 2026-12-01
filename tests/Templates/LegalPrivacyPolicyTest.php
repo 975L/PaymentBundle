@@ -66,6 +66,7 @@ class LegalPrivacyPolicyTest extends TestCase
     {
         $twig = new Environment(new FilesystemLoader(\dirname(__DIR__, 2) . '/templates/legal'));
         $twig->addFunction(new TwigFunction('payment_in_app_stores', static fn (): array => $stores));
+        $twig->addFunction(new TwigFunction('payment_sells_subscriptions', static fn (): bool => false));
         $twig->addFunction(new TwigFunction('payment_gateways', static fn (): array => $gateways));
 
         return $twig->render('privacy-policy.' . $locale . '.html.twig');

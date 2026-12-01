@@ -17,9 +17,15 @@ use c975L\PaymentBundle\Controller\Management\GiftCardCrudController;
 use c975L\PaymentBundle\Controller\Management\PaymentCrudController;
 use c975L\PaymentBundle\Controller\Management\ShippingZoneCrudController;
 use c975L\PaymentBundle\Controller\Management\StorePurchaseCrudController;
+use c975L\PaymentBundle\Controller\Management\SubscriptionCrudController;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 
 class MenuProvider implements MenuProviderInterface
 {
+    public function __construct(private readonly SubscriptionOfferRegistry $offerRegistry)
+    {
+    }
+
     public function getMenuSection(): array
     {
         return [
@@ -62,6 +68,7 @@ class MenuProvider implements MenuProviderInterface
                 'icon' => 'fas fa-mobile-screen-button',
                 'description' => 'label.info_store_purchase',
             ],
+        ] + $this->subscriptionMenu() + [
             'discount' => [
                 'controller' => DiscountCrudController::class,
                 'label' => 'label.discounts',
@@ -85,6 +92,28 @@ class MenuProvider implements MenuProviderInterface
                 'translation_domain' => 'payment',
                 'icon' => 'fas fa-gift',
                 'description' => 'label.info_gift_card',
+            ],
+        ];
+    }
+
+    // The members' subscriptions, on a site selling any: the others' sidebar stays as it was
+    /** @return array<string, array<string, mixed>> */
+    private function subscriptionMenu(): array
+    {
+        if ($this->offerRegistry->isEmpty()) {
+            return [];
+        }
+
+        return [
+            'subscription' => [
+                'controller' => SubscriptionCrudController::class,
+                // Written by the provider rather than made by an admin: empty, it is no feature left unused (see UnusedFeatureBuilder)
+                'creatable' => false,
+                'label' => 'label.subscriptions',
+                'narration' => 'narration.subscriptions',
+                'translation_domain' => 'payment',
+                'icon' => 'fas fa-arrows-rotate',
+                'description' => 'label.info_subscription',
             ],
         ];
     }

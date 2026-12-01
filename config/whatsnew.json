@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-01",
+        "description": [
+            {
+                "en": "Payments: a site can now sell subscriptions, monthly or yearly, charged through Stripe. Each period paid is an order with its invoice; members read their subscriptions on their account and stop the renewal in one click, a yearly one being reminded about six weeks before it renews. The \"Subscriptions\" screen lists them, on a site selling any.",
+                "fr": "Paiements : un site peut désormais vendre des abonnements, au mois ou à l'année, prélevés par Stripe. Chaque période payée est une commande avec sa facture ; les membres retrouvent leurs abonnements dans leur compte et arrêtent le renouvellement en un clic, un abonnement annuel étant rappelé environ six semaines avant son renouvellement. L'écran « Abonnements » les liste, sur un site qui en vend.",
+                "es": "Pagos: un sitio puede ahora vender suscripciones, mensuales o anuales, cobradas por Stripe. Cada periodo pagado es un pedido con su factura; los miembros consultan sus suscripciones en su cuenta y detienen la renovación con un clic, recordándose una anual unas seis semanas antes de renovarse. La pantalla «Suscripciones» las enumera, en un sitio que las venda."
+            }
+        ]
+    },
+    {
         "date": "2026-11-30",
         "description": [
             {

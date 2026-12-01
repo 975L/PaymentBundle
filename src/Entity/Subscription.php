@@ -1,0 +1,259 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\PaymentBundle\Entity;
+
+use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Enum\SubscriptionStatus;
+use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+// A member's subscription to an offer, mirrored from the provider that charges it: the site reads access from this row alone, never from the provider while a page renders. Each period paid is an order of its own (see BasketService::recordSubscriptionCharge()), so invoices, refunds and accounting stay the orders'
+#[ORM\Entity(repositoryClass: SubscriptionRepository::class)]
+#[ORM\Table(name: 'payment_subscription')]
+#[ORM\UniqueConstraint(name: 'gateway_subscription', columns: ['gateway', 'gateway_subscription_id'])]
+#[ORM\Index(name: 'subscription_user_status', columns: ['user_id', 'status'])]
+class Subscription implements \Stringable
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    // Set null when the account goes: the row stays for the orders it charged, the subscription having been ended at the provider first (see AccountDeletionSubscriber)
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?UserInterface $user = null;
+
+    // Where its orders are confirmed and its notices sent, written at subscription: the account may be gone when the last period's refund comes back
+    #[ORM\Column(length: 180, nullable: true)]
+    #[Assert\Length(max: 180)]
+    private ?string $email = null;
+
+    // The language its e-mails are written in, the one it was taken out in
+    #[ORM\Column(length: 5, nullable: true)]
+    #[Assert\Length(max: 5)]
+    private ?string $locale = null;
+
+    #[ORM\Column(length: 16, enumType: SubscriptionStatus::class)]
+    private SubscriptionStatus $status = SubscriptionStatus::Incomplete;
+
+    // The end of the period paid, after which a canceled subscription stops opening anything
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $periodEnd = null;
+
+    #[ORM\Column]
+    private bool $cancelAtPeriodEnd = false;
+
+    // When the member waived their right of withdrawal at subscription, the content being open at once (art. L 221-28 of the French consumer code)
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $withdrawalWaived = null;
+
+    // The period end the renewal notice was sent for, so a nightly pass sends it once per period
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $renewalNotified = null;
+
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private \DateTimeImmutable $creation;
+
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private \DateTimeImmutable $modification;
+
+    public function __construct(
+        #[ORM\Column(length: 32)]
+        #[Assert\Length(max: 32)]
+        private string $gateway,
+        #[ORM\Column(length: 128)]
+        #[Assert\Length(max: 128)]
+        private string $gatewaySubscriptionId,
+        #[ORM\Column(length: 128)]
+        #[Assert\Length(max: 128)]
+        private string $gatewayCustomerId,
+        // The offer's id (see SubscriptionOffer), which the site reads to know what it opens
+        #[ORM\Column(length: 64)]
+        #[Assert\Length(max: 64)]
+        private string $offer,
+        // Named apart from the property, INTERVAL being a reserved word of MySQL and MariaDB
+        #[ORM\Column(name: 'billing_interval', length: 8, enumType: SubscriptionInterval::class)]
+        private SubscriptionInterval $interval,
+        // What a period costs, frozen at subscription, in cents VAT included
+        #[ORM\Column]
+        #[Assert\Positive]
+        private int $amount,
+        #[ORM\Column(length: 3)]
+        #[Assert\Length(max: 3)]
+        private string $currency,
+        // A rehearsal is charged with test keys and never opens anything real
+        #[ORM\Column]
+        private bool $testMode = false,
+    ) {
+        $this->creation = new \DateTimeImmutable();
+        $this->modification = $this->creation;
+    }
+
+    public function __toString(): string
+    {
+        return $this->offer . ' ' . $this->gatewaySubscriptionId;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getUser(): ?UserInterface
+    {
+        return $this->user;
+    }
+
+    public function setUser(?UserInterface $user): static
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(?string $email): static
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
+    public function getLocale(): ?string
+    {
+        return $this->locale;
+    }
+
+    public function setLocale(?string $locale): static
+    {
+        $this->locale = $locale;
+
+        return $this;
+    }
+
+    public function getGateway(): string
+    {
+        return $this->gateway;
+    }
+
+    public function getGatewaySubscriptionId(): string
+    {
+        return $this->gatewaySubscriptionId;
+    }
+
+    public function getGatewayCustomerId(): string
+    {
+        return $this->gatewayCustomerId;
+    }
+
+    public function getOffer(): string
+    {
+        return $this->offer;
+    }
+
+    public function getInterval(): SubscriptionInterval
+    {
+        return $this->interval;
+    }
+
+    public function getAmount(): int
+    {
+        return $this->amount;
+    }
+
+    public function getCurrency(): string
+    {
+        return $this->currency;
+    }
+
+    public function isTestMode(): bool
+    {
+        return $this->testMode;
+    }
+
+    public function getStatus(): SubscriptionStatus
+    {
+        return $this->status;
+    }
+
+    public function getPeriodEnd(): ?\DateTimeImmutable
+    {
+        return $this->periodEnd;
+    }
+
+    public function isCancelAtPeriodEnd(): bool
+    {
+        return $this->cancelAtPeriodEnd;
+    }
+
+    // The state the provider holds, written over the row: whatever event brought it, the latest read is the truth
+    public function sync(SubscriptionStatus $status, ?\DateTimeImmutable $periodEnd, bool $cancelAtPeriodEnd): static
+    {
+        $this->status = $status;
+        $this->periodEnd = $periodEnd;
+        $this->cancelAtPeriodEnd = $cancelAtPeriodEnd;
+        $this->modification = new \DateTimeImmutable();
+
+        return $this;
+    }
+
+    // Whether it opens what it sells now: running, and a test one never
+    public function grantsAccess(?\DateTimeImmutable $now = null): bool
+    {
+        if ($this->testMode || !$this->status->grantsAccess()) {
+            return false;
+        }
+
+        return null === $this->periodEnd || $this->periodEnd > ($now ?? new \DateTimeImmutable());
+    }
+
+    public function getWithdrawalWaived(): ?\DateTimeImmutable
+    {
+        return $this->withdrawalWaived;
+    }
+
+    public function setWithdrawalWaived(?\DateTimeImmutable $withdrawalWaived): static
+    {
+        $this->withdrawalWaived = $withdrawalWaived;
+
+        return $this;
+    }
+
+    public function getRenewalNotified(): ?\DateTimeImmutable
+    {
+        return $this->renewalNotified;
+    }
+
+    public function setRenewalNotified(?\DateTimeImmutable $renewalNotified): static
+    {
+        $this->renewalNotified = $renewalNotified;
+
+        return $this;
+    }
+
+    public function getCreation(): \DateTimeImmutable
+    {
+        return $this->creation;
+    }
+
+    public function getModification(): \DateTimeImmutable
+    {
+        return $this->modification;
+    }
+}

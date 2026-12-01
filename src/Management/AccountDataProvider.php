@@ -13,21 +13,47 @@ namespace c975L\PaymentBundle\Management;
 use c975L\ConfigBundle\Account\AccountDataProviderInterface;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Entity\Basket;
+use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Repository\BasketRepository;
+use c975L\PaymentBundle\Repository\SubscriptionRepository;
 
-// The orders part of a member's data export (ConfigBundle's /account/export): every basket tied to the account, with what it holds and where it was sent
+// The orders part of a member's data export (ConfigBundle's /account/export): every basket tied to the account, with what it holds and where it was sent, and its subscriptions
 class AccountDataProvider implements AccountDataProviderInterface
 {
-    public function __construct(private readonly BasketRepository $basketRepository)
-    {
+    public function __construct(
+        private readonly BasketRepository $basketRepository,
+        private readonly SubscriptionRepository $subscriptionRepository,
+    ) {
     }
 
-    // Under "orders", newest first
+    // Under "orders" and "subscriptions", newest first, each left out when the account holds none
     public function getAccountData(UserInterface $user): array
     {
         $baskets = $this->basketRepository->findBy(['user' => $user], ['creation' => 'DESC']);
+        $subscriptions = $this->subscriptionRepository->findByUser($user);
 
-        return [] === $baskets ? [] : ['orders' => array_map($this->order(...), $baskets)];
+        return array_filter([
+            'orders' => array_map($this->order(...), $baskets),
+            'subscriptions' => array_map($this->subscription(...), $subscriptions),
+        ]);
+    }
+
+    // One subscription as the member reads it, its amount in the currency's minor unit
+    /** @return array<string, mixed> */
+    private function subscription(Subscription $subscription): array
+    {
+        return [
+            'offer' => $subscription->getOffer(),
+            'interval' => $subscription->getInterval()->value,
+            'amount' => $subscription->getAmount(),
+            'currency' => $subscription->getCurrency(),
+            'status' => $subscription->getStatus()->value,
+            'date' => $subscription->getCreation(),
+            'periodEnd' => $subscription->getPeriodEnd(),
+            'renewalStopped' => $subscription->isCancelAtPeriodEnd(),
+            'withdrawalWaived' => $subscription->getWithdrawalWaived(),
+            'email' => $subscription->getEmail(),
+        ];
     }
 
     // One basket as the member reads it, amounts in the currency's minor unit as stored

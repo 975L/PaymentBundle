@@ -44,7 +44,7 @@ class PaymentMcpProvider implements McpToolProviderInterface
     // How the payments' tools go together
     public function getMcpInstructions(): string
     {
-        return 'Payments and orders are read, amounts in cents of their currency; every tool is an administrator\'s. An order is read by its number, which a payment names. An agent marks a parcel as sent (the customer emailed), delivers again an order charged and not delivered, writes a payment link, writes discount codes, issues and switches off gift cards (their codes masked once issued) and keeps the shipping zones. Refunds and captures are made at the payment provider, invoices and labels printed from the back office.';
+        return 'Payments and orders are read, amounts in cents of their currency; every tool is an administrator\'s. An order is read by its number, which a payment names. On a site selling subscriptions, they are read too, each period paid being an order. An agent marks a parcel as sent (the customer emailed), delivers again an order charged and not delivered, writes a payment link, writes discount codes, issues and switches off gift cards (their codes masked once issued) and keeps the shipping zones. Refunds and captures are made at the payment provider, invoices and labels printed from the back office.';
     }
 
     // The tools of the payments, those writing an administrator's like the reading ones

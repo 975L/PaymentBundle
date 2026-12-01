@@ -11,3 +11,20 @@
 	</div>
 </section>
 {% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abonnements</h2>
+	<div>
+		Un abonnement souscrit sur
+		<strong>{{ legal_var('site-name') }}</strong>
+		donne accès, pendant chaque période payée, au contenu que son offre décrit, y compris celui ajouté après la souscription. Il est payé d'avance, chaque mois ou chaque année selon la formule choisie, et se renouvelle par tacite reconduction au prix affiché lors de la souscription.
+		<br>
+		Chaque période payée fait l'objet d'une commande et d'une facture, confirmées par e-mail. Le contenu étant ouvert dès le paiement, l'utilisateur/trice demande en souscrivant son exécution immédiate et renonce expressément à son droit de rétractation, en application de l'article L 221-28 du code de la consommation.
+		<br>
+		L'utilisateur/trice peut mettre fin au renouvellement à tout moment, en un clic, depuis la page « Mes abonnements » de son compte : l'accès reste ouvert jusqu'à la fin de la période payée, sans autre prélèvement. Pour un abonnement annuel, un e-mail rappelle, au plus tôt trois mois et au plus tard un mois avant son échéance, la date du renouvellement et la faculté de ne pas le reconduire, en application de l'article L 215-1 du code de la consommation.
+		<br>
+		En cas d'échec d'un prélèvement, l'accès reste ouvert pendant les nouvelles tentatives du prestataire de paiement, puis se ferme si aucune n'aboutit. La suppression du compte met fin à l'abonnement immédiatement.
+	</div>
+</section>
+{% endif %}

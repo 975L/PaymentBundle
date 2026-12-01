@@ -1,0 +1,122 @@
+<?php
+
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
+namespace c975L\PaymentBundle\Tests\Controller;
+
+use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\ConfigBundle\Service\LocalizedRouteNegotiator;
+use c975L\ConfigBundle\Service\SiteLocales;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
+use c975L\PaymentBundle\Controller\SubscriptionController;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
+use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use c975L\PaymentBundle\Service\SubscriptionService;
+use PHPUnit\Framework\TestCase;
+use Psr\Container\ContainerInterface;
+use Psr\Log\NullLogger;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Component\Translation\LocaleSwitcher;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
+// Taking a subscription out: the waiver of the right of withdrawal checked on the server, and nothing at all on a site selling none
+class SubscriptionControllerTest extends TestCase
+{
+    // A site selling no subscription has no such page
+    public function testNothingOnASiteSellingNone(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+
+        $this->controller($this->createStub(SubscriptionService::class), false)->subscribe('item-1', 'year', $this->post([]));
+    }
+
+    // A replayed post without the waiver opens no checkout, the member being sent back
+    public function testTheWaiverIsCheckedOnTheServer(): void
+    {
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->never())->method('subscribe');
+
+        $response = $this->controller($service)->subscribe('item-1', 'year', $this->post(['_token' => 'item-1']));
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('/customer_subscriptions', $response->getTargetUrl());
+    }
+
+    // The waiver ticked, the member is sent to the provider's checkout
+    public function testTheWaiverTickedOpensTheCheckout(): void
+    {
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->once())->method('subscribe')->willReturn('https://checkout.stripe.com/c/pay/cs_1');
+
+        $response = $this->controller($service)->subscribe('item-1', 'year', $this->post(['_token' => 'item-1', 'withdrawal_waiver' => '1']));
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('https://checkout.stripe.com/c/pay/cs_1', $response->getTargetUrl());
+    }
+
+    /** @param array<string, string> $data */
+    private function post(array $data): Request
+    {
+        $request = new Request([], $data);
+        $request->setMethod('POST');
+
+        return $request;
+    }
+
+    private function controller(SubscriptionService $service, bool $sells = true): SubscriptionController
+    {
+        $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
+        $offers->method('getSubscriptionOffers')->willReturn($sells ? [new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)] : []);
+
+        $router = $this->createStub(UrlGeneratorInterface::class);
+        $router->method('generate')->willReturnCallback(static fn (string $name): string => '/' . $name);
+        $siteLocales = new SiteLocales(['fr'], 'fr');
+
+        $user = $this->createStub(UserInterface::class);
+        $user->method('getId')->willReturn(1);
+        $user->method('getUserIdentifier')->willReturn('item-1@example.test');
+        $user->method('getRoles')->willReturn(['ROLE_USER']);
+        $tokenStorage = new TokenStorage();
+        $tokenStorage->setToken(new UsernamePasswordToken($user, 'main', ['ROLE_USER']));
+
+        $csrf = $this->createStub(CsrfTokenManagerInterface::class);
+        $csrf->method('isTokenValid')->willReturn(true);
+        $request = new Request();
+        $request->setSession(new Session(new MockArraySessionStorage()));
+        $requestStack = new RequestStack([$request]);
+
+        $services = ['router' => $router, 'security.token_storage' => $tokenStorage, 'security.csrf.token_manager' => $csrf, 'request_stack' => $requestStack];
+        $container = $this->createStub(ContainerInterface::class);
+        $container->method('has')->willReturnCallback(static fn (string $id): bool => isset($services[$id]));
+        $container->method('get')->willReturnCallback(static fn (string $id) => $services[$id] ?? null);
+
+        $controller = new SubscriptionController(
+            $service,
+            $this->createStub(SubscriptionRepository::class),
+            new SubscriptionOfferRegistry([$offers]),
+            new LocalizedRouteNegotiator($siteLocales, new LocaleSwitcher('fr', []), $router),
+            $siteLocales,
+            new NullLogger(),
+            $this->createStub(TranslatorInterface::class),
+        );
+        $controller->setContainer($container);
+
+        return $controller;
+    }
+}

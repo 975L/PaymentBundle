@@ -17,18 +17,26 @@ use c975L\PaymentBundle\Contract\ExpirableGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Contract\ReturnAwareGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
+use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionNotification;
+use c975L\PaymentBundle\Contract\SubscriptionState;
 use c975L\PaymentBundle\Contract\VerifiableGatewayInterface;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
+use Stripe\BillingPortal\Session as StripePortalSession;
 use Stripe\Checkout\Session as StripeSession;
+use Stripe\Event;
 use Stripe\Exception\ApiErrorException;
 use Stripe\Exception\SignatureVerificationException;
+use Stripe\Invoice as StripeInvoice;
 use Stripe\Stripe;
+use Stripe\Subscription as StripeSubscription;
 use Stripe\Webhook;
 use Symfony\Component\HttpFoundation\Request;
 
 // The one place of the bundle importing Stripe\*, which is what makes a second provider a matter of adding a class next to this one. Which pair of keys it uses is decided here and nowhere else: nothing outside reads a key to guess whether the site charges for real (see PaymentTestMode)
-class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, VerifiableGatewayInterface
+class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, SubscriptionGatewayInterface, VerifiableGatewayInterface
 {
     public const string SLUG = 'stripe';
 
@@ -37,6 +45,7 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
         private readonly PaymentTestModeInterface $testMode,
         private readonly StripeSessionReader $sessionReader,
         private readonly StripeChargeReader $chargeReader,
+        private readonly StripeSubscriptionReader $subscriptionReader,
     ) {
     }
 
@@ -90,14 +99,11 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
     // "checkout.session.completed" says a basket is paid, "charge.refunded" and "charge.dispute.closed" that money went back; every other event Stripe is configured to send is authentic and of no interest here, hence a null rather than a refusal
     public function readNotification(Request $request): ?PaymentNotification
     {
-        try {
-            $event = Webhook::constructEvent(
-                $request->getContent(),
-                (string) $request->headers->get('stripe-signature'),
-                $this->getWebhookSecret(),
-            );
-        } catch (SignatureVerificationException | \UnexpectedValueException $e) {
-            throw new InvalidNotificationException($e->getMessage(), 0, $e);
+        $event = $this->event($request);
+
+        // A subscription's checkout pays no basket: its periods are read by readSubscriptionNotification(), each recorded as an order of its own
+        if ('checkout.session.completed' === $event->type && 'subscription' === ($event->data->object['mode'] ?? null)) {
+            return null;
         }
 
         // A payment, a refund (partial ones included, the total decided further on) and a dispute the shop lost are the three events the site acts on - they are the ones to tick in the Stripe dashboard
@@ -107,6 +113,70 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
             'charge.dispute.closed' => $this->chargeReader->readDispute($event->data->object),
             default => null,
         };
+    }
+
+    // Opens a checkout in subscription mode, priced inline as the baskets are: no product nor price has to be created at Stripe beforehand, the offer staying the site's own. The metadata goes on the subscription, which every later event is read from
+    public function createSubscriptionCheckout(SubscriptionCheckoutRequest $request): CheckoutSession
+    {
+        Stripe::setApiKey($this->getSecret());
+        $checkoutSession = StripeSession::create([
+            'mode' => 'subscription',
+            'line_items' => [[
+                'price_data' => [
+                    'currency' => $request->currency,
+                    'product_data' => ['name' => $request->name],
+                    'unit_amount' => $request->amount,
+                    'recurring' => ['interval' => $request->interval->value],
+                ],
+                'quantity' => 1,
+            ]],
+            'success_url' => $request->successUrl,
+            'cancel_url' => $request->cancelUrl,
+            'customer_email' => $request->email,
+            'subscription_data' => ['metadata' => $request->metadata],
+            'metadata' => $request->metadata,
+        ]);
+
+        return new CheckoutSession($checkoutSession->url, $checkoutSession->id);
+    }
+
+    // The subscription an event is about, read back from Stripe as it stands now, with the period paid when the event is a payment. Events of no subscription are readNotification()'s
+    public function readSubscriptionNotification(Request $request): ?SubscriptionNotification
+    {
+        $event = $this->event($request);
+        $subscriptionId = $this->subscriptionReader->subscriptionIdOf($event->type, $event->data->object);
+        if (null === $subscriptionId) {
+            return null;
+        }
+
+        Stripe::setApiKey($this->getSecret());
+        $state = $this->subscriptionReader->state(StripeSubscription::retrieve($subscriptionId));
+
+        // The invoice read again with its payments, which carry the payment intent a refund will name
+        $charge = 'invoice.paid' === $event->type
+            ? $this->subscriptionReader->charge(StripeInvoice::retrieve(['id' => (string) $event->data->object['id'], 'expand' => ['payments']]))
+            : null;
+
+        return new SubscriptionNotification($state, $charge, 'invoice.payment_failed' === $event->type);
+    }
+
+    // Stops the renewal at the end of the period paid, or ends the subscription at once - what an account deleted asks for
+    public function cancelSubscription(string $subscriptionId, bool $atPeriodEnd = true): SubscriptionState
+    {
+        Stripe::setApiKey($this->getSecret());
+        $subscription = $atPeriodEnd
+            ? StripeSubscription::update($subscriptionId, ['cancel_at_period_end' => true])
+            : StripeSubscription::retrieve($subscriptionId)->cancel();
+
+        return $this->subscriptionReader->state($subscription);
+    }
+
+    // Stripe's customer portal, configured in its dashboard: the card, the past charges, the cancellation
+    public function createCustomerPortalUrl(string $customerId, string $returnUrl): string
+    {
+        Stripe::setApiKey($this->getSecret());
+
+        return (string) StripePortalSession::create(['customer' => $customerId, 'return_url' => $returnUrl])->url;
     }
 
     // The customer coming back from Stripe, whose answer is read off the session the payment keeps: a session id typed in the url, one already paid included, confirms nothing, and one that is not the session kept is refused outright. A kept session the url does not name is the url losing it along the way
@@ -128,10 +198,10 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
         return 'https://dashboard.stripe.com/' . ($this->testMode->isEnabled() ? 'test/' : '') . 'payments/' . $transactionId;
     }
 
-    // Where Checkout hosts its payment page, the same host in test mode as live: the redirection leaving the basket form lands there, and the site's form-action has to name it
+    // Where Checkout hosts its payment page, the same host in test mode as live: the redirection leaving the basket form lands there, and the site's form-action has to name it. The customer portal a subscription's member is sent to by a form too lives on its own host
     public function getCheckoutDomains(): array
     {
-        return ['checkout.stripe.com'];
+        return ['checkout.stripe.com', 'billing.stripe.com'];
     }
 
     // Lists a single Checkout Session, which tells a revoked or mistyped key from a well-formed one while asking for nothing the bundle does not already need: a restricted key scoped to Checkout alone answers this, where reading the account would be refused for lack of a permission no payment ever uses
@@ -149,6 +219,20 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
         }
 
         return null;
+    }
+
+    // The event Stripe signed, refused when the signature does not check out
+    private function event(Request $request): Event
+    {
+        try {
+            return Webhook::constructEvent(
+                $request->getContent(),
+                (string) $request->headers->get('stripe-signature'),
+                $this->getWebhookSecret(),
+            );
+        } catch (SignatureVerificationException | \UnexpectedValueException $e) {
+            throw new InvalidNotificationException($e->getMessage(), 0, $e);
+        }
     }
 
     private function getSecret(): string

@@ -1,5 +1,18 @@
 # Changelog
 
+## v6.32.0
+
+Subscriptions charged through Stripe Billing
+
+- Added subscriptions: `SubscriptionOfferProviderInterface` declares the offers, `SubscriptionCheckerInterface` says whether a member holds one, `Subscription` entity kept in step with Stripe (01/12/2026)
+- Added `SubscriptionGatewayInterface`, optional beside `PaymentGatewayInterface`, implemented by `StripeGateway` with Checkout in subscription mode and the customer portal (01/12/2026)
+- Each period paid recorded as a paid order, invoiced and confirmed, by `BasketService::recordSubscriptionCharge()` and `SubscriptionItemProvider` (01/12/2026)
+- Added `/account/subscriptions`, its account section, one-click stop of the renewal and the subscribe form `@c975LPayment/subscription/_subscribe_form.html.twig` (01/12/2026)
+- `BasketItemProviderRegistry` reads its providers on first use, a provider may depend on `SubscriptionCheckerInterface` (01/12/2026)
+- Added `c975l:payment:subscriptions:renewal-notice`, scheduled, six weeks before a yearly renewal, and the `subscription_renewal_notice`, `subscription_payment_failed` and `subscription_canceled` e-mails (01/12/2026)
+- Subscriptions ended at Stripe when their account is deleted (01/12/2026)
+- Added the "Subscriptions" screen, its guided project, the `payment_subscriptions` MCP tool and the subscriptions section of the terms of sale, on a site selling any (01/12/2026)
+
 ## v6.31.0
 
 MCP tools for codes, gift cards, zones and shipping, for admins

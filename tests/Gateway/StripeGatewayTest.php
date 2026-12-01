@@ -11,10 +11,13 @@
 namespace c975L\PaymentBundle\Tests\Gateway;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Gateway\StripeChargeReader;
 use c975L\PaymentBundle\Gateway\StripeGateway;
 use c975L\PaymentBundle\Gateway\StripeSessionReader;
+use c975L\PaymentBundle\Gateway\StripeSubscriptionReader;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use PHPUnit\Framework\TestCase;
 use Stripe\ApiRequestor;
@@ -55,6 +58,12 @@ class StripeGatewayTest extends TestCase
 
         $this->assertSame('https://dashboard.stripe.com/test/payments/pi_1', $this->gateway($configService, true)->getTransactionUrl('pi_1'));
         $this->assertSame('https://dashboard.stripe.com/payments/pi_1', $this->gateway($configService, false)->getTransactionUrl('pi_1'));
+    }
+
+    // Both hosts a form of the site sends the customer to, Checkout and the customer portal of a subscription, so the site's form-action names them
+    public function testTheCheckoutAndThePortalHostsAreDeclared(): void
+    {
+        $this->assertSame(['checkout.stripe.com', 'billing.stripe.com'], $this->gateway($this->configService([]), false)->getCheckoutDomains());
     }
 
     // An unsigned payload is anybody's, and marking a basket paid on it would hand the order away
@@ -138,12 +147,78 @@ class StripeGatewayTest extends TestCase
         }
     }
 
+    // A subscription's checkout pays no basket, its periods being recorded from the subscription's own events
+    public function testASubscriptionsCheckoutPaysNoBasket(): void
+    {
+        $request = $this->signed(['type' => 'checkout.session.completed', 'data' => ['object' => ['id' => 'cs_1', 'object' => 'checkout.session', 'mode' => 'subscription', 'subscription' => 'sub_1']]]);
+
+        $this->assertNull($this->gateway($this->configService(['stripe-webhook-secret' => 'whsec_1']), false)->readNotification($request));
+    }
+
+    // An event of no subscription is readNotification()'s, and Stripe is not asked about it
+    public function testAnEventOfNoSubscriptionIsNotReadAsOne(): void
+    {
+        $httpClient = $this->createMock(ClientInterface::class);
+        $httpClient->expects($this->never())->method('request');
+        ApiRequestor::setHttpClient($httpClient);
+
+        $request = $this->signed(['type' => 'checkout.session.completed', 'data' => ['object' => ['id' => 'cs_1', 'object' => 'checkout.session', 'mode' => 'payment']]]);
+
+        $this->assertNull($this->gateway($this->configService(['stripe-webhook-secret' => 'whsec_1', 'stripe-secret' => 'sk_live_1']), false)->readSubscriptionNotification($request));
+    }
+
+    // The subscription an event names is read back from Stripe as it stands, whatever the event carried
+    public function testASubscriptionEventReadsTheSubscriptionBack(): void
+    {
+        $urls = [];
+        $httpClient = $this->createStub(ClientInterface::class);
+        $httpClient->method('request')->willReturnCallback(static function (string $method, string $url) use (&$urls): array {
+            $urls[] = $url;
+
+            return [json_encode(['id' => 'sub_1', 'object' => 'subscription', 'customer' => 'cus_1', 'status' => 'active', 'cancel_at_period_end' => true, 'items' => ['object' => 'list', 'data' => [['id' => 'si_1', 'object' => 'subscription_item', 'current_period_end' => 1731536000]]], 'metadata' => ['offer' => 'item-1']]), 200, []];
+        });
+        ApiRequestor::setHttpClient($httpClient);
+
+        $request = $this->signed(['type' => 'customer.subscription.updated', 'data' => ['object' => ['id' => 'sub_1', 'object' => 'subscription', 'status' => 'past_due']]]);
+        $notification = $this->gateway($this->configService(['stripe-webhook-secret' => 'whsec_1', 'stripe-secret' => 'sk_live_1']), false)->readSubscriptionNotification($request);
+
+        $this->assertNotNull($notification);
+        $this->assertStringEndsWith('/subscriptions/sub_1', $urls[0]);
+        $this->assertSame('active', $notification->state->status);
+        $this->assertSame(1731536000, $notification->state->periodEnd);
+        $this->assertTrue($notification->state->cancelAtPeriodEnd);
+        $this->assertSame(['offer' => 'item-1'], $notification->state->metadata);
+        $this->assertNull($notification->charge);
+        $this->assertFalse($notification->paymentFailed);
+    }
+
+    // A subscription's checkout is priced inline on the offer's cadence, its metadata set on the subscription every later event is read from
+    public function testASubscriptionsCheckoutIsOpenedOnTheOffersCadence(): void
+    {
+        $params = [];
+        $httpClient = $this->createStub(ClientInterface::class);
+        $httpClient->method('request')->willReturnCallback(static function (string $method, string $url, array $headers, array $sent) use (&$params): array {
+            $params = $sent;
+
+            return [json_encode(['id' => 'cs_1', 'object' => 'checkout.session', 'url' => 'https://checkout.stripe.com/c/cs_1']), 200, []];
+        });
+        ApiRequestor::setHttpClient($httpClient);
+
+        $checkout = $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->createSubscriptionCheckout(new SubscriptionCheckoutRequest('EUR', 'Item', 900, SubscriptionInterval::Month, 'https://example.test/ok', 'https://example.test/back', 'item-1@example.test', ['offer' => 'item-1']));
+
+        $this->assertSame('https://checkout.stripe.com/c/cs_1', $checkout->url);
+        $this->assertSame('subscription', $params['mode']);
+        $this->assertSame('month', $params['line_items'][0]['price_data']['recurring']['interval']);
+        $this->assertSame(900, $params['line_items'][0]['price_data']['unit_amount']);
+        $this->assertSame(['offer' => 'item-1'], $params['subscription_data']['metadata']);
+    }
+
     private function gateway(ConfigServiceInterface $configService, bool $testMode): StripeGateway
     {
         $mode = $this->createStub(PaymentTestModeInterface::class);
         $mode->method('isEnabled')->willReturn($testMode);
 
-        return new StripeGateway($configService, $mode, new StripeSessionReader(), new StripeChargeReader());
+        return new StripeGateway($configService, $mode, new StripeSessionReader(), new StripeChargeReader(), new StripeSubscriptionReader());
     }
 
     private function configService(array $values): ConfigServiceInterface
@@ -152,5 +227,15 @@ class StripeGatewayTest extends TestCase
         $configService->method('get')->willReturnCallback(fn (string $slug) => $values[$slug] ?? null);
 
         return $configService;
+    }
+
+    // A webhook request Stripe would have signed with "whsec_1"
+    /** @param array<string, mixed> $event */
+    private function signed(array $event): Request
+    {
+        $payload = (string) json_encode(['id' => 'evt_1', 'object' => 'event'] + $event);
+        $timestamp = time();
+
+        return new Request([], [], [], [], [], ['HTTP_STRIPE_SIGNATURE' => 't=' . $timestamp . ',v1=' . hash_hmac('sha256', $timestamp . '.' . $payload, 'whsec_1')], $payload);
     }
 }

@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Tests\Management;
 
 use c975L\PaymentBundle\Management\MenuProvider;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use PHPUnit\Framework\TestCase;
 
 // What the menu's own entries point at is ManagementTargetsTest's; this is the section they hang under, which nothing else reads
@@ -23,13 +24,13 @@ class MenuProviderTest extends TestCase
             'label' => 'label.payment',
             'translation_domain' => 'payment',
             'icon' => 'fas fa-credit-card',
-        ], new MenuProvider()->getMenuSection());
+        ], new MenuProvider(new SubscriptionOfferRegistry([]))->getMenuSection());
     }
 
     // An entry drawn with no icon is a caption with a gap where its neighbours have one
     public function testEveryEntryCarriesAnIcon(): void
     {
-        foreach (new MenuProvider()->getMenus() as $slug => $menu) {
+        foreach (new MenuProvider(new SubscriptionOfferRegistry([]))->getMenus() as $slug => $menu) {
             $this->assertArrayHasKey('icon', $menu, sprintf('The "%s" entry is drawn without an icon.', $slug));
             $this->assertNotSame('', $menu['icon']);
         }

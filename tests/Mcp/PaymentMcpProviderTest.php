@@ -21,6 +21,7 @@ use c975L\PaymentBundle\Mcp\PaymentMcpAccess;
 use c975L\PaymentBundle\Mcp\PaymentMcpProvider;
 use c975L\PaymentBundle\Mcp\PaymentOrderActions;
 use c975L\PaymentBundle\Mcp\PaymentOrderTools;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
@@ -180,7 +181,7 @@ class PaymentMcpProviderTest extends TestCase
             $discountRepository ?? $this->createStub(DiscountRepository::class),
             $access,
             new PaymentOrderTools($this->createStub(BasketRepository::class), $access),
-            new PaymentAdminTools($access, $this->createStub(McpGuard::class), $this->createStub(GiftCardService::class), $this->createStub(PaymentTestModeInterface::class), $this->createStub(EntityManagerInterface::class), $config),
+            new PaymentAdminTools($access, $this->createStub(McpGuard::class), $this->createStub(GiftCardService::class), $this->createStub(PaymentTestModeInterface::class), $this->createStub(EntityManagerInterface::class), $config, new SubscriptionOfferRegistry([])),
             new PaymentOrderActions($access, $this->createStub(BasketRepository::class), $this->createStub(BasketService::class)),
         );
     }

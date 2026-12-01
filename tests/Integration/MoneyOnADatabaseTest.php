@@ -25,8 +25,11 @@ use c975L\PaymentBundle\Entity\Discount;
 use c975L\PaymentBundle\Entity\GiftCard;
 use c975L\PaymentBundle\Entity\InvoiceSequence;
 use c975L\PaymentBundle\Entity\StorePurchase;
+use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\BasketStatus;
 use c975L\PaymentBundle\Enum\PaymentEvent;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Exception\BasketNotOrderableException;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Form\PaymentFormFactoryInterface;
@@ -39,6 +42,7 @@ use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\GiftCardRepository;
 use c975L\PaymentBundle\Repository\InvoiceSequenceRepository;
 use c975L\PaymentBundle\Repository\StorePurchaseRepository;
+use c975L\PaymentBundle\Repository\SubscriptionRepository;
 use c975L\PaymentBundle\Service\BasketCodeService;
 use c975L\PaymentBundle\Service\BasketRefundService;
 use c975L\PaymentBundle\Service\BasketRetentionService;
@@ -679,6 +683,28 @@ class MoneyOnADatabaseTest extends TestCase
             $this->assertSame(100, $this->balance());
             $this->assertFalse($this->marker($basket));
         }
+    }
+
+    // A subscription's row on the real schema, its period column named apart from the reserved word, and the yearly ones renewing within the month told once per period
+    public function testTheYearlySubscriptionsRenewingSoonAreToldOncePerPeriod(): void
+    {
+        $now = new \DateTimeImmutable('2027-01-01 10:00');
+        $soon = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+20 days'), false);
+        $monthly = new Subscription('stripe', 'sub_2', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+20 days'), false);
+        $stopped = new Subscription('stripe', 'sub_3', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+20 days'), true);
+        $later = new Subscription('stripe', 'sub_4', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+60 days'), false);
+        foreach ([$soon, $monthly, $stopped, $later] as $subscription) {
+            $this->entityManager->persist($subscription);
+        }
+        $this->entityManager->flush();
+        $repository = new SubscriptionRepository($this->registry);
+
+        $this->assertSame([$soon], $repository->findToNotifyRenewal($now, 30));
+
+        $soon->setRenewalNotified($soon->getPeriodEnd());
+        $this->entityManager->flush();
+        $this->assertSame([], $repository->findToNotifyRenewal($now, 30));
+        $this->assertSame($soon, $repository->findOneByGatewayId('stripe', 'sub_1'));
     }
 
     // Bought, delivered once whatever the replays, retried when the delivery failed, delivered again only after a refund reversed

@@ -29,6 +29,23 @@ class BasketItemProviderRegistryTest extends TestCase
         $this->assertFalse($registry->has('product'));
     }
 
+    // The providers are read on first use only, so one depending on a service built from the registry does not loop at construction
+    public function testProvidersAreReadOnFirstUse(): void
+    {
+        $read = false;
+        $providers = (function () use (&$read): \Generator {
+            $read = true;
+            yield $this->provider('product');
+        })();
+
+        $registry = new BasketItemProviderRegistry($providers);
+        $this->assertFalse($read);
+
+        $this->assertTrue($registry->has('product'));
+        $this->assertTrue($read);
+        $this->assertSame(['product'], $registry->getKinds());
+    }
+
     // Providers are keyed on the kind they claim, which is what a basket line names
     public function testEveryProviderIsKeyedOnItsKind(): void
     {

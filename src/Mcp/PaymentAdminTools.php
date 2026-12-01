@@ -18,6 +18,8 @@ use c975L\PaymentBundle\Entity\GiftCard;
 use c975L\PaymentBundle\Entity\ShippingRate;
 use c975L\PaymentBundle\Entity\ShippingZone;
 use c975L\PaymentBundle\Entity\StorePurchase;
+use c975L\PaymentBundle\Entity\Subscription;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Service\GiftCardService;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -39,6 +41,7 @@ class PaymentAdminTools
         private readonly PaymentTestModeInterface $testMode,
         private readonly EntityManagerInterface $entityManager,
         private readonly ConfigServiceInterface $configService,
+        private readonly SubscriptionOfferRegistry $offerRegistry,
     ) {
     }
 
@@ -54,6 +57,10 @@ class PaymentAdminTools
         yield new McpTool('payment_shipping_zone_save', 'Save a shipping zone', 'Adds a shipping zone, given at least its name, or changes only what is given of one: name, countries (ISO codes, empty for the rest of the world), active, and rates, each a price in cents and a maxWeight in grams (none for any weight), which replace the others.', $this->saveZone(...), true);
         yield new McpTool('payment_shipping_zone_delete', 'Delete a shipping zone', 'Deletes a shipping zone and its rates.', $this->deleteZone(...), true, true);
         yield new McpTool('payment_store_purchases', 'App purchases', 'The purchases made in the mobile app, the latest first: store, product, buyer key, environment, whether delivered and refunded.', $this->storePurchases(...));
+        // Only on a site selling subscriptions, the others' agents told nothing of them
+        if (!$this->offerRegistry->isEmpty()) {
+            yield new McpTool('payment_subscriptions', 'Subscriptions', 'The members\' subscriptions, the latest first, without who holds them: offer, monthly or yearly, amount in cents, status, end of the period paid, whether the renewal is stopped and whether it is a test one. Each period paid is an order of its own, read with the orders\' tools.', $this->subscriptions(...));
+        }
     }
 
     // A discount code added or the one named changed in the fields given only
@@ -233,6 +240,26 @@ class PaymentAdminTools
             'delivered' => $purchase->isDelivered(),
             'refunded' => $purchase->getRefunded()?->format('Y-m-d H:i'),
         ], $this->entityManager->getRepository(StorePurchase::class)->findBy([], ['creation' => 'DESC'], self::LIMIT));
+    }
+
+    // The members' subscriptions, the latest first, without who holds them
+    /** @return list<array<string, mixed>> */
+    public function subscriptions(): array
+    {
+        $this->access->guard();
+
+        return array_map(static fn (Subscription $subscription): array => [
+            'id' => $subscription->getId(),
+            'offer' => $subscription->getOffer(),
+            'interval' => $subscription->getInterval()->value,
+            'amount' => $subscription->getAmount(),
+            'currency' => $subscription->getCurrency(),
+            'status' => $subscription->getStatus()->value,
+            'periodEnd' => $subscription->getPeriodEnd()?->format('Y-m-d H:i'),
+            'renewalStopped' => $subscription->isCancelAtPeriodEnd(),
+            'test' => $subscription->isTestMode(),
+            'created' => $subscription->getCreation()->format('Y-m-d H:i'),
+        ], $this->entityManager->getRepository(Subscription::class)->findBy([], ['creation' => 'DESC'], self::LIMIT));
     }
 
     // A row by its id

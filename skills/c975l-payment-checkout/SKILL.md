@@ -295,7 +295,7 @@ share the same shape: two rows a shop only ever reads apart, put side by side. N
 error page, no email — ever reports any of them.
 
 | Row | Reads |
-|---|---|
+| --- | --- |
 | `#charged-not-delivered` | a finished `Payment` whose `Basket` never reached `paid`/`shipped` — the customer was charged and nothing followed |
 | `#delivered-unpaid` | a delivered order with no finished payment, orders with `getPayable() === 0` excluded (they carry no payment row at all) |
 | `#amount-mismatch` | `Payment::getAmount()` against `Basket::getPayable()`, the currency compared whatever its case |

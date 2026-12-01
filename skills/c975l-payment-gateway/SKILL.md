@@ -78,6 +78,8 @@ The `success_url` carries Stripe's `{CHECKOUT_SESSION_ID}` placeholder, which is
 
 `Gateway\StripeChargeReader` reads money going back: `charge.refunded` (sent on every refund, `amount_refunded` being the running total) and `charge.dispute.closed` (acted on only when `status` is `lost`). The basket id lives on the session and Stripe never copies it onto the charge, so both answer a `PaymentNotification` with a null `basketId`, the payment intent as `transactionId` and a `PaymentEvent` of `Refunded` or `ChargebackLost` — `BasketRefundService` finds the order back from the payment that recorded that intent, and decides full or partial against `getPayable()`.
 
+`StripeGateway` also implements the optional `Contract\SubscriptionGatewayInterface`: Checkout in `subscription` mode, `readSubscriptionNotification()` reading `checkout.session.completed` (subscription mode), `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed`, the subscription always retrieved from Stripe and read by `Gateway\StripeSubscriptionReader`, the customer portal on `billing.stripe.com` declared in `getCheckoutDomains()`. A subscription's checkout makes `readNotification()` answer null, its periods being recorded as orders by the subscription path (see the `c975l-payment-subscriptions` skill).
+
 ## Revolut, as the second one
 
 `Gateway\RevolutGateway` calls the Merchant API over `HttpClientInterface` — Revolut ships no PHP SDK — and `Gateway\RevolutOrderReader` is its counterpart to `StripeSessionReader`: it decides on the payload alone, and both paths read an order through it.

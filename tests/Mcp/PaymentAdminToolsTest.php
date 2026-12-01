@@ -21,6 +21,7 @@ use c975L\PaymentBundle\Enum\BasketStatus;
 use c975L\PaymentBundle\Mcp\PaymentAdminTools;
 use c975L\PaymentBundle\Mcp\PaymentMcpAccess;
 use c975L\PaymentBundle\Mcp\PaymentOrderActions;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Service\BasketService;
 use c975L\PaymentBundle\Service\GiftCardService;
@@ -211,7 +212,7 @@ class PaymentAdminToolsTest extends TestCase
         $config = $this->createStub(ConfigServiceInterface::class);
         $config->method('get')->willReturn('eur');
 
-        return new PaymentAdminTools($this->access(), new McpGuard($this->createStub(Security::class), $config, $validator), $giftCardService ?? $this->createStub(GiftCardService::class), $mode, $entityManager, $config);
+        return new PaymentAdminTools($this->access(), new McpGuard($this->createStub(Security::class), $config, $validator), $giftCardService ?? $this->createStub(GiftCardService::class), $mode, $entityManager, $config, new SubscriptionOfferRegistry([]));
     }
 
     // The access of an administrator

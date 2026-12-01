@@ -52,7 +52,7 @@ Then follow the full [installation](#installation) section below.
 ### Contents
 
 - **Setup** — [requirements](#requirements) · [installation](#installation) · [assets](#install-assets) · [Stripe webhook](#configure-stripe-webhook) · [Revolut keys and webhook](#configure-revolut) · [refunds and chargebacks](#refunds-and-chargebacks) · [Stimulus controllers](#register-stimulus-controllers)
-- **Using it** — [test mode](#test-mode) · [documents attached to the e-mails](#documents-attached-to-the-e-mails) · [adding a payment provider](#adding-a-payment-provider) · [adding a new kind of sellable item](#adding-a-new-kind-of-sellable-item) · [verifying a gateway's credentials](#verifying-a-gateways-credentials) · [what the orders are checked for](#what-the-orders-are-checked-for) · [offering bought files in the customer area](#offering-bought-files-in-the-customer-area) · [gating a media behind a purchase](#gating-a-media-behind-a-purchase) · [offering several providers](#offering-several-providers) · [selling in a mobile app](#selling-in-a-mobile-app) · [block kinds](#block-kinds) · [VAT](#vat) · [payment links](#payment-links) · [routes](#public-routes) · [commands](#commands) · [MCP tools](#mcp-tools) · [AI agent skills](#ai-agent-skills)
+- **Using it** — [test mode](#test-mode) · [documents attached to the e-mails](#documents-attached-to-the-e-mails) · [adding a payment provider](#adding-a-payment-provider) · [adding a new kind of sellable item](#adding-a-new-kind-of-sellable-item) · [verifying a gateway's credentials](#verifying-a-gateways-credentials) · [what the orders are checked for](#what-the-orders-are-checked-for) · [offering bought files in the customer area](#offering-bought-files-in-the-customer-area) · [gating a media behind a purchase](#gating-a-media-behind-a-purchase) · [offering several providers](#offering-several-providers) · [selling in a mobile app](#selling-in-a-mobile-app) · [selling subscriptions](#selling-subscriptions) · [block kinds](#block-kinds) · [VAT](#vat) · [payment links](#payment-links) · [routes](#public-routes) · [commands](#commands) · [MCP tools](#mcp-tools) · [AI agent skills](#ai-agent-skills)
 
 ---
 
@@ -131,6 +131,9 @@ Add PaymentBundle on top of the shared [UiBundle](https://github.com/975L/UiBund
   who it is for
 - Payment links: the shop types a label and an amount in the back-office and gets an address to send, for
   everything the catalogue does not sell - a deposit, a repair, an invoice
+- **Subscriptions** charged monthly or yearly through Stripe Billing, the offers declared by the site and what
+  they open decided by it: each period paid is an order of its own, numbered, invoiced and confirmed, and the
+  member stops the renewal in one click - see [selling subscriptions](#selling-subscriptions)
 
 ---
 
@@ -176,7 +179,9 @@ icons it draws.
 1. Sign in to your [Stripe Dashboard](https://dashboard.stripe.com/)
 2. Go to **Developers > Webhooks** and click **Add endpoint**
 3. Select the events `checkout.session.completed` (a payment), `charge.refunded` (a refund) and
-   `charge.dispute.closed` (a dispute, acted on only when lost)
+   `charge.dispute.closed` (a dispute, acted on only when lost); on a site selling subscriptions, also
+   `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`,
+   `invoice.paid` and `invoice.payment_failed` (see [selling subscriptions](#selling-subscriptions))
 4. Enter `https://your-website.com/payment/webhook/stripe` as the endpoint URL
 5. Copy the signing secret and store it via the ConfigBundle dashboard (`stripe-webhook-secret`)
 
@@ -331,6 +336,10 @@ counterparts or prints.
 | `gift_card_pdf` | `/gift-card/{shareToken}/pdf` | The card as a file to print or keep, its code on it, refused on a card taken out of circulation |
 | `customer_orders` | `/account/orders` | A signed-in buyer's own orders, newest first |
 | `customer_order` | `/account/orders/{number}` | One order: its tracking, its lines and the files it bought |
+| `customer_subscriptions` | `/account/subscriptions` | A signed-in member's subscriptions, with the buttons stopping the renewal and opening Stripe's page for the card - 404 on a site selling none |
+| `customer_subscription_cancel` | `/account/subscriptions/{id}/cancel` (POST) | Stops the renewal of one of the member's own subscriptions, the period paid staying open |
+| `customer_subscription_manage` | `/account/subscriptions/{id}/manage` (POST) | Sends the member to Stripe's customer portal: card and past charges |
+| `payment_subscribe` | `/payment/subscription/{offer}/{interval}` (POST) | Opens Stripe Checkout for an offer, `month` or `year`, once the waiver of the right of withdrawal is ticked - see [selling subscriptions](#selling-subscriptions) |
 | `basket_invoice_pdf` | `/shop/basket/invoice/{number}/{securityToken}` | The order's invoice, linked from the customer's own order page |
 | `items_shipped` | `/shop/basket/items-shipped/{number}/{type}` | Asks for confirmation, then on its POST with a CSRF token marks a kind of item as shipped and emails the customer |
 | `payment_store_notification` | `/payment/store/{store}` (POST) | Where Apple and Google announce a refund of an in-app purchase - see [selling in a mobile app](#selling-in-a-mobile-app) |
@@ -342,7 +351,7 @@ and answer 415 to anything else: a page of another site can post `text/plain` wi
 which is what stands in for a CSRF token on these routes. `basket.js` sends that header; a site calling them from a
 script of its own sends it too.
 
-`basket_display`, `basket_validate`, `customer_orders` and `customer_order` each have a `_localized` twin at
+`basket_display`, `basket_validate`, `customer_orders`, `customer_order` and `customer_subscriptions` each have a `_localized` twin at
 `/{_locale}/...`, answering in every language the site declares: the writing language keeps its bare url, and a
 visitor who asked for another language is moved to the twin. The token urls and the invoice have none - they are read
 in the order's own language. `PaymentLinkLocalizer` rewrites a link stored in content to the basket, its validation
@@ -614,10 +623,11 @@ their mailbox is.
 | `php bin/console c975l:payment:baskets:remind` | Sends the first and second reminder to the customers who validated an order and never paid it |
 | `php bin/console c975l:payment:store:publish [product]` | Creates or updates the in-app products at Apple and Google from what the site's `InAppProductProviderInterface` services sell, all of them or the one named - see [selling in a mobile app](#selling-in-a-mobile-app) |
 | `php bin/console c975l:payment:revolut:webhook` | Declares the site's webhook endpoint at Revolut - which has no screen for it - and stores the signing secret it answers once. Once per Revolut account, `--replace` to declare it again |
+| `php bin/console c975l:payment:subscriptions:renewal-notice` | Reminds the yearly members their subscription renews within six weeks and how to stop it, once per period - see [selling subscriptions](#selling-subscriptions) |
 
-The first two do not have to be scheduled by the site: `Scheduler\PaymentMaintenanceTaskProvider` declares both, the retention
-pass at night and the reminders mid-morning, and a site installing this bundle gets them without listing anything
-in its own `MaintenanceSchedule`.
+The retention, the reminders and the renewal notices do not have to be scheduled by the site:
+`Scheduler\PaymentMaintenanceTaskProvider` declares them, the retention pass at night, the reminders and the notices
+mid-morning, and a site installing this bundle gets them without listing anything in its own `MaintenanceSchedule`.
 
 ---
 
@@ -926,6 +936,85 @@ for the other countries (through the `inappproducts` endpoint, which Google has 
 
 ---
 
+## Selling subscriptions
+
+A member pays every month or every year for access to something the site sells — a space, a catalogue, a
+service. The bundle charges it through **Stripe Billing**, keeps a `Subscription` row in step with Stripe, and
+records **each period paid as an order of its own**: numbered, invoiced in the same series, confirmed by the
+`confirm_order` e-mail, listed in the member's order history, refunded like any order. What a subscription opens
+stays the site's business: the bundle only says whether it is running.
+
+### Declaring the offers
+
+```php
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
+
+// Autoconfigured, no tag to write
+final class CatalogSubscriptionOffers implements SubscriptionOfferProviderInterface
+{
+    public function getSubscriptionOffers(): iterable
+    {
+        // id, names per locale, monthly and yearly price in cents VAT included (null for a period not sold), VAT rate
+        yield new SubscriptionOffer('catalog', ['fr' => 'Tout le catalogue', 'en' => 'The whole catalogue'], 900, 9000, 20.0);
+    }
+}
+```
+
+A site implementing none sees nothing of subscriptions: no menu entry, no account section, no e-mail templates, no
+section in the terms of sale, the routes answering 404.
+
+### Taking one out
+
+Place the form beside an offer, outside any cached fragment (it carries the member's CSRF token):
+
+```twig
+{{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: 'catalog', interval: 'year'}) }}
+```
+
+It asks the member to tick the request for immediate access and the waiver of the right of withdrawal (art.
+L 221-28 of the French consumer code), checked again on the server, then `POST /payment/subscription/{offer}/{interval}`
+opens Stripe Checkout in `subscription` mode, priced inline: nothing is created at Stripe beforehand. A visitor not
+signed in is sent to sign in first. Back from Stripe, the member lands on `/account/subscriptions`.
+
+### Opening what it sells
+
+```php
+use c975L\PaymentBundle\Service\SubscriptionCheckerInterface;
+
+$checker->isSubscribed($user, 'catalog');   // bool
+$checker->activeOffers($user);              // ['catalog']
+```
+
+Read from the rows alone, never from Stripe while a page renders: a subscription opens what it sells while it is
+`active`, `trialing` or `past_due` (Stripe still retrying a renewal) and its period paid has not ended. A test one
+never opens anything.
+
+### What Stripe sends, and what the bundle does with it
+
+Add `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`,
+`invoice.paid` and `invoice.payment_failed` to the webhook (see [Configure Stripe webhook](#configure-stripe-webhook)).
+Every event reads the subscription back from Stripe and writes it over the row, under a lock, so replays and
+events out of order change nothing. `invoice.paid` records the period as an order (`BasketService::recordSubscriptionCharge()`),
+once per payment intent; a refund or a dispute of that period finds that order through the same payment intent.
+A restricted key needs, beside Checkout, write access to **Subscriptions**, read access to **Invoices**, and write
+access to **Customer portal** for the "Payment method and charges" button, configured once in the Stripe dashboard
+(**Settings > Billing > Customer portal**).
+
+### What the member is owed
+
+- **One click to stop the renewal**, on `/account/subscriptions` and in the account section (art. L 215-1-1): the
+  period paid stays open to its end, nothing more is charged.
+- **A notice before a yearly renewal**, about six weeks ahead, with the date, the price and how to stop it (art. L 215-1),
+  sent once per period by `c975l:payment:subscriptions:renewal-notice`, scheduled every morning.
+- **An e-mail when a renewal is refused** by the bank and **when the subscription ends**.
+- **An account deleted ends its subscriptions at once** at Stripe, nobody being charged for an account that no
+  longer exists.
+
+The three e-mails are EmailTemplates an admin composes (`subscription_renewal_notice`, `subscription_payment_failed`,
+`subscription_canceled`), seeded only on a site selling subscriptions. The terms of sale model gains a
+"Subscriptions" section (`data-legal-id="subscriptions"`) on such a site.
+
 ## Adding a payment provider
 
 Implement `c975L\PaymentBundle\Contract\PaymentGatewayInterface` in a service (autoconfigured, no manual tagging
@@ -1117,7 +1206,7 @@ kind. They have one thing in common: each reads two rows that a shop only ever l
 no log line, no error page, no screen — ever says a word about them.
 
 | Row | What it reports |
-|---|---|
+| --- | --- |
 | `#charged-not-delivered` | the provider confirmed the payment and the order was never delivered: no stock decremented, no file minted, no confirmation sent |
 | `#delivered-unpaid` | the other way round, an order that went out with no payment answering for it (an order with nothing to pay carries no payment row at all and is left out) |
 | `#amount-mismatch` | the amount or the currency charged is not the one the order adds up to (`Basket::getPayable()`) |
@@ -1259,10 +1348,11 @@ The payments bring their tools to the site's MCP endpoint, `/api/mcp`, which c97
 | `payment_shipping_zone_save` | A shipping zone added, given at least its `name`, or only what is given changed: `name`, `countries` (ISO codes), `active`, `rates` (each a `price` in cents and a `maxWeight` in grams, none for any weight) replacing the others, a rate without its price refused |
 | `payment_shipping_zone_delete` | A shipping zone deleted with its rates |
 | `payment_store_purchases` | The purchases made in the mobile app: store, product, buyer key, environment, delivered, refunded |
+| `payment_subscriptions` | The members' subscriptions, without who holds them: offer, monthly or yearly, amount, status, end of the period paid, renewal stopped, test - listed only on a site selling subscriptions |
 
 ## AI agent skills
 
-The package ships four skills of its own, written for the coding agent of the site installing this bundle
+The package ships five skills of its own, written for the coding agent of the site installing this bundle
 rather than for someone modifying it. Point your agent at them:
 
 ```text
@@ -1278,6 +1368,8 @@ vendor/c975l/payment-bundle/skills/
   token the app buys under, verifying and restoring, refunds and writing the store products
 - `c975l-payment-items` — plugging a new kind of sellable item in from a satellite bundle: the provider
   contract, the pre/post-payment hooks and the one mistake that loses a customer's data
+- `c975l-payment-subscriptions` — selling a subscription: declaring the offers, placing the form, opening what
+  they sell through `SubscriptionCheckerInterface`, and what the bundle does with each period paid
 
 They hold what an agent gets wrong when left to its own habits — that a setting goes in `config/configs.json`
 and not in `.env`, that nothing outside `StripeGateway` may import `Stripe\*`, that pre-payment data is handed
