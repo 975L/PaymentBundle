@@ -1,5 +1,14 @@
 # Changelog
 
+## v6.31.0
+
+MCP tools for codes, gift cards, zones and shipping, for admins
+
+- Added `payment_order_ship`, `payment_order_redeliver` and `payment_link_create` (`Mcp\PaymentOrderActions`) (30/11/2026)
+- Added `payment_discount_save`, `payment_discount_delete`, `payment_gift_cards`, `payment_gift_card_issue`, `payment_gift_card_edit`, `payment_shipping_zones`, `payment_shipping_zone_save`, `payment_shipping_zone_delete` and `payment_store_purchases` (`Mcp\PaymentAdminTools`) (30/11/2026)
+- Requires `c975l/core-bundle` ^1.107 for `McpGuard` (30/11/2026)
+- Discount code and shipping zone name required by `NotBlank` (01/12/2026)
+
 ## v6.30.0
 
 Basket validated one request at a time per session

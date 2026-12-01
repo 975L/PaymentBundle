@@ -3,6 +3,16 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "Payments: an AI agent connected to the site with an administrator's token now marks parcels as sent, delivers an order again, writes payment links and discount codes, issues gift cards and keeps the shipping zones. Refunds stay at the payment provider.",
+                "fr": "Paiements : un agent IA connecté au site avec le jeton d'un administrateur marque désormais les colis comme envoyés, relivre une commande, écrit des liens de paiement et des codes promo, émet des cartes cadeaux et tient les zones de livraison. Les remboursements restent chez le prestataire de paiement.",
+                "es": "Pagos: un agente de IA conectado al sitio con el token de un administrador marca ahora los paquetes como enviados, vuelve a entregar un pedido, escribe enlaces de pago y códigos de descuento, emite tarjetas regalo y gestiona las zonas de envío. Los reembolsos siguen en el proveedor de pago."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "A customer clicking \"pay\" twice no longer sends two checkouts racing over the same basket: the second click waits for the first, then opens the checkout again.",
                 "fr": "Un client qui clique deux fois sur « payer » n'envoie plus deux paiements se disputer le même panier : le second clic attend la fin du premier, puis rouvre le paiement.",
                 "es": "Un cliente que pulsa dos veces en «pagar» ya no envía dos pagos que se disputan la misma cesta: el segundo clic espera a que termine el primero y vuelve a abrir el pago."

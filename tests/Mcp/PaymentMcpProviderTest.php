@@ -10,17 +10,24 @@
 
 namespace c975L\PaymentBundle\Tests\Mcp;
 
+use c975L\ConfigBundle\Mcp\McpGuard;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Entity\Discount;
 use c975L\PaymentBundle\Entity\Payment;
 use c975L\PaymentBundle\Enum\BasketStatus;
+use c975L\PaymentBundle\Mcp\PaymentAdminTools;
 use c975L\PaymentBundle\Mcp\PaymentMcpAccess;
 use c975L\PaymentBundle\Mcp\PaymentMcpProvider;
+use c975L\PaymentBundle\Mcp\PaymentOrderActions;
 use c975L\PaymentBundle\Mcp\PaymentOrderTools;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
+use c975L\PaymentBundle\Service\BasketService;
+use c975L\PaymentBundle\Service\GiftCardService;
+use c975L\PaymentBundle\Service\PaymentTestModeInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\TestCase;
@@ -30,14 +37,40 @@ class PaymentMcpProviderTest extends TestCase
 {
     use QueryBuilderStubTrait;
 
-    // The tools named under the "payment" key, none of them writing
+    // The tools named under the "payment" key, the reading ones first, deleting a code or a zone the destructive ones
     public function testTools(): void
     {
         $tools = iterator_to_array($this->provider()->getMcpTools(), false);
 
         $this->assertSame('payment', $this->provider()->getMcpKey());
-        $this->assertSame(['payment_list', 'payment_get', 'payment_discount_list', 'payment_order_list', 'payment_order_get'], array_map(static fn ($tool): string => $tool->name, $tools));
-        $this->assertSame([false, false, false, false, false], array_map(static fn ($tool): bool => $tool->writes || $tool->destroys, $tools));
+        $this->assertSame(['payment_list', 'payment_get', 'payment_discount_list', 'payment_order_list', 'payment_order_get', 'payment_order_ship', 'payment_order_redeliver', 'payment_link_create', 'payment_discount_save', 'payment_discount_delete', 'payment_gift_cards', 'payment_gift_card_issue', 'payment_gift_card_edit', 'payment_shipping_zones', 'payment_shipping_zone_save', 'payment_shipping_zone_delete', 'payment_store_purchases'], array_map(static fn ($tool): string => $tool->name, $tools));
+        $this->assertSame(['payment_list', 'payment_get', 'payment_discount_list', 'payment_order_list', 'payment_order_get', 'payment_gift_cards', 'payment_shipping_zones', 'payment_store_purchases'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => !$tool->writes))));
+        $this->assertSame(['payment_discount_delete', 'payment_shipping_zone_delete'], array_values(array_map(static fn ($tool): string => $tool->name, array_filter($tools, static fn ($tool): bool => $tool->destroys))));
+    }
+
+    // An account not administering the payments is refused every tool, before it reads or writes anything
+    public function testEveryToolRefusedWithoutTheRole(): void
+    {
+        foreach ($this->provider(granted: false)->getMcpTools() as $tool) {
+            $arguments = [];
+            foreach (new \ReflectionFunction($tool->handler)->getParameters() as $parameter) {
+                if ($parameter->isOptional()) {
+                    break;
+                }
+                $type = $parameter->getType();
+                $arguments[] = match ($type instanceof \ReflectionNamedType ? $type->getName() : 'string') {
+                    'int' => 1,
+                    'array' => [],
+                    default => 'item-1',
+                };
+            }
+            try {
+                ($tool->handler)(...$arguments);
+                $this->fail(sprintf('%s was not refused.', $tool->name));
+            } catch (ToolCallException $exception) {
+                $this->assertStringContainsString('may not', $exception->getMessage(), $tool->name);
+            }
+        }
     }
 
     // A payment read with its order's figures, never its customer's name, e-mail or address
@@ -142,6 +175,13 @@ class PaymentMcpProviderTest extends TestCase
         $security->method('isGranted')->willReturn($granted);
         $access = new PaymentMcpAccess($config, $security);
 
-        return new PaymentMcpProvider($repository ?? $this->createStub(PaymentRepository::class), $discountRepository ?? $this->createStub(DiscountRepository::class), $access, new PaymentOrderTools($this->createStub(BasketRepository::class), $access));
+        return new PaymentMcpProvider(
+            $repository ?? $this->createStub(PaymentRepository::class),
+            $discountRepository ?? $this->createStub(DiscountRepository::class),
+            $access,
+            new PaymentOrderTools($this->createStub(BasketRepository::class), $access),
+            new PaymentAdminTools($access, $this->createStub(McpGuard::class), $this->createStub(GiftCardService::class), $this->createStub(PaymentTestModeInterface::class), $this->createStub(EntityManagerInterface::class), $config),
+            new PaymentOrderActions($access, $this->createStub(BasketRepository::class), $this->createStub(BasketService::class)),
+        );
     }
 }

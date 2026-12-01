@@ -30,6 +30,8 @@ class PaymentMcpProvider implements McpToolProviderInterface
         private readonly DiscountRepository $discountRepository,
         private readonly PaymentMcpAccess $access,
         private readonly PaymentOrderTools $orderTools,
+        private readonly PaymentAdminTools $adminTools,
+        private readonly PaymentOrderActions $orderActions,
     ) {
     }
 
@@ -42,16 +44,18 @@ class PaymentMcpProvider implements McpToolProviderInterface
     // How the payments' tools go together
     public function getMcpInstructions(): string
     {
-        return 'Payments, discount codes and orders are read only, amounts in cents of their currency. An order is read by its number, which a payment names. Refunds, captures, shipments and codes are handled by a human from the back office.';
+        return 'Payments and orders are read, amounts in cents of their currency; every tool is an administrator\'s. An order is read by its number, which a payment names. An agent marks a parcel as sent (the customer emailed), delivers again an order charged and not delivered, writes a payment link, writes discount codes, issues and switches off gift cards (their codes masked once issued) and keeps the shipping zones. Refunds and captures are made at the payment provider, invoices and labels printed from the back office.';
     }
 
-    // The tools of the payments, none of them writing
+    // The tools of the payments, those writing an administrator's like the reading ones
     public function getMcpTools(): iterable
     {
         yield new McpTool('payment_list', 'Payments', 'The latest payments, gone through or not, with amount, provider, date and the status of the order they pay.', $this->list(...));
         yield new McpTool('payment_get', 'Payment', 'A payment with its provider transaction and its order: totals, discount, refund, invoice, country.', $this->get(...));
         yield new McpTool('payment_discount_list', 'Discount codes', 'The discount codes whose code holds the search words, every code without them, with their value, validity and uses.', $this->discounts(...));
         yield from $this->orderTools->getMcpTools();
+        yield from $this->orderActions->getMcpTools();
+        yield from $this->adminTools->getMcpTools();
     }
 
     // The latest payments, only those gone through or not when asked

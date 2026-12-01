@@ -1238,7 +1238,7 @@ loop over a hundred thumbnails.
 
 ## MCP tools
 
-The payments bring their tools to the site's MCP endpoint, `/api/mcp`, which c975l/core-bundle serves and opens (see its README, "Opening the site to AI agents"): `Mcp\PaymentMcpProvider`, under the `payment` key of the agent tokens, for an account holding `site-role-admin` as on the back office, the orders' tools joined from `Mcp\PaymentOrderTools`. Every tool reads: none refunds, captures, ships, changes a status or writes a code, and none gives the customer's name, e-mail, address, company, message, the order's tokens or a gift card's code, which is masked to its last four characters. Amounts are in cents.
+The payments bring their tools to the site's MCP endpoint, `/api/mcp`, which c975l/core-bundle serves and opens (see its README, "Opening the site to AI agents"): `Mcp\PaymentMcpProvider`, under the `payment` key of the agent tokens, for an account holding `site-role-admin` as on the back office, the orders' tools joined from `Mcp\PaymentOrderTools`. Every tool, reading or writing, asks `site-role-admin`. The writing ones go through the services the screens use (`BasketService::itemsShipped()`, `paid()`, `createPaymentLink()`, `GiftCardService::issue()`) and run the entity's constraints before the flush; refunds and captures stay at the payment provider, invoices and labels on the back office. None gives the customer's name, e-mail, address, company, message or the order's tokens, and a gift card's code is masked to its last four characters, given whole once, when the card is issued. Amounts are in cents.
 
 | Tool | Does |
 | --- | --- |
@@ -1247,6 +1247,18 @@ The payments bring their tools to the site's MCP endpoint, `/api/mcp`, which c97
 | `payment_discount_list` | The discount codes holding the `search` words, every code without them, with their kind, value, validity, minimum total and uses |
 | `payment_order_list` | The latest orders, the archived ones apart, filtered on a `status` (`to_send` for the paid ones with a parcel still to post, `paid`, `shipped`, `refunded` or `archived`), on the days placed `from` and `to` (`YYYY-MM-DD`, the last included) and given `limit` at most (50 by default, 100 at most), with their number, status, totals and what is still to send |
 | `payment_order_get` | An order by its `number`, as a payment names it: status, dates, lines with their frozen totals, discount, shipping and what ships, refund, invoice and credit note numbers, its payment's provider and what is still to send |
+| `payment_order_ship` | The parcel of a paid order (`number`) marked as sent, its products (`product`) or its counterparts (`crowdfunding`), the customer emailed once, a parcel already sent refused, the order shipped once every parcel has left |
+| `payment_order_redeliver` | An order charged and not delivered delivered again, as the screen's button does |
+| `payment_link_create` | An order written for something the catalogue does not sell (`label`, `amount` in cents, payer's `email`, `description`) and the address its payer settles it at |
+| `payment_discount_save` | A discount code added, given at least its code and value, born in the mode the shop charges in, or only the `fields` given of one changed: code (kept unique, upper case), kind, value, currency, validFrom, validUntil (its last day included), minimumTotal, maxUses, active, numbers whole and the switch true or false |
+| `payment_discount_delete` | A discount code deleted when no order used it, switched off otherwise |
+| `payment_gift_cards` | The gift cards, their codes masked |
+| `payment_gift_card_issue` | A gift card issued outside any order (`amount` in cents, `currency` the shop's and `validUntil` its default validity unless given), its code given once |
+| `payment_gift_card_edit` | A gift card switched on or off, or given another last day, included |
+| `payment_shipping_zones` | The shipping zones with their countries and rates |
+| `payment_shipping_zone_save` | A shipping zone added, given at least its `name`, or only what is given changed: `name`, `countries` (ISO codes), `active`, `rates` (each a `price` in cents and a `maxWeight` in grams, none for any weight) replacing the others, a rate without its price refused |
+| `payment_shipping_zone_delete` | A shipping zone deleted with its rates |
+| `payment_store_purchases` | The purchases made in the mobile app: store, product, buyer key, environment, delivered, refunded |
 
 ## AI agent skills
 

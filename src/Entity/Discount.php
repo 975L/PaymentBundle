@@ -35,6 +35,7 @@ class Discount implements \Stringable
 
     // Stored as it is typed, in upper case: a customer reading a code off a flyer types it however they like, and DiscountService normalises before looking it up
     #[ORM\Column(length: 40)]
+    #[Assert\NotBlank]
     #[Assert\Length(max: 40)]
     private ?string $code = null;
 

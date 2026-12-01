@@ -27,8 +27,14 @@ class PaymentMcpAccess
     public function guard(): void
     {
         if (!$this->security->isGranted((string) $this->configService->get('site-role-admin'))) {
-            throw new ToolCallException('This account may not read the payments.');
+            throw new ToolCallException('This account may not handle the payments.');
         }
+    }
+
+    // A last day written YYYY-MM-DD, valid through its last second as GiftCardService::issue() makes it, null when none is given
+    public function lastDay(?string $day): ?\DateTimeImmutable
+    {
+        return $this->day($day)?->setTime(23, 59, 59);
     }
 
     // A day written YYYY-MM-DD, null when none is given - one PHP would roll over refused
