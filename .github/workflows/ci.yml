@@ -24,7 +24,7 @@ jobs:
             CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
 
         steps:
-            - uses: actions/checkout@v5
+            - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
             # pcov measures the coverage, which the development machine does not have; the quality tools are installed here rather than in require-dev, so as not to weigh the bundle down with 17 transitive packages. PHPStan and phpcs aside: PHPStan's deprecation rules and phpcs's VariableAnalysis standard can only come through Composer, and they bring their tool along - which is also why phpcs is gone from the list below, a script's vendor/bin taking precedence over anything setup-php would install here
             - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
@@ -40,7 +40,7 @@ jobs:
 
             # The archives are indexed on their own content, not on a lock file, so caching them costs nothing to the practice of not versioning composer.lock. Without it every package was downloaded again on every run, and codeload.github.com throttles per IP
             - name: Cache des dépendances
-              uses: actions/cache@v6
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: ${{ steps.composer-cache.outputs.dir }}
                   key: composer-${{ runner.os }}-php84-${{ hashFiles('composer.json') }}
@@ -70,7 +70,7 @@ jobs:
 
 
             # Lizard is a Python tool taking its latest release like the PHP ones, as bin/ci.sh and the local one do: pinning one side alone lets the counts drift apart
-            - uses: actions/setup-python@v6
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
               with:
                   python-version: '3.12'
 
@@ -100,7 +100,7 @@ jobs:
                 php: ['8.5', '8.6']
 
         steps:
-            - uses: actions/checkout@v5
+            - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
             - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
               with:
@@ -112,7 +112,7 @@ jobs:
               run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
             - name: Cache des dépendances
-              uses: actions/cache@v6
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
                   path: ${{ steps.composer-cache.outputs.dir }}
                   key: composer-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('composer.json') }}
