@@ -1,6 +1,6 @@
 ---
 name: c975l-payment-in-app
-description: "Use this skill when a site's mobile app sells through Apple's App Store or Google Play — plugging what the site sells in, verifying a purchase sent by the app, restoring purchases, taking back a refund, writing the store products. Triggers on: in-app purchase, IAP, App Store, Google Play, StoreKit, expo-iap, react-native-iap, InAppStoreInterface, InAppProductProviderInterface, InAppProduct, InAppTransaction, InAppPurchaseService, InAppPurchaseServiceInterface, accountToken, appAccountToken, obfuscatedAccountId, verifyPurchase, restore purchases, refund reversed, REFUND_REVERSED, StorePurchase, payment_store_purchase, StorePurchaseCrudController, AppleStore, GooglePlayStore, AppleJwsVerifier, AppleCatalogWriter, App Store Server API, App Store Server Notifications, Pub/Sub, voidedPurchaseNotification, store:publish, product id, non-consumable, payment_in_app_stores, InAppStoreExtension, terms of sale, privacy policy, legal_var."
+description: "Use this skill when a site's mobile app sells through Apple's App Store or Google Play — plugging what the site sells in, verifying a purchase sent by the app, restoring purchases, taking back a refund, writing the store products. Triggers on: in-app purchase, IAP, App Store, Google Play, StoreKit, expo-iap, react-native-iap, InAppStoreInterface, InAppProductProviderInterface, InAppProduct, InAppTransaction, InAppPurchaseService, InAppPurchaseServiceInterface, accountToken, appAccountToken, obfuscatedAccountId, verifyPurchase, restore purchases, refund reversed, REFUND_REVERSED, StorePurchase, payment_store_purchase, StorePurchaseCrudController, AppleStore, GooglePlayStore, AppleJwsVerifier, AppleCatalogWriter, App Store Server API, App Store Server Notifications, Pub/Sub, voidedPurchaseNotification, store:publish, product id, non-consumable, payment_in_app_stores, InAppStoreExtension, terms of sale, privacy policy, legal_var, auto-renewable subscription, StoreSubscriptionService."
 ---
 
 # c975L PaymentBundle — selling in a mobile app
@@ -50,7 +50,9 @@ The back office lists the recorded purchases read-only (*Payment › In-app purc
 
 `apple-bundle-id`, `apple-issuer-id`, `apple-iap-key-id`, `apple-iap-private-key` verify at Apple (a key of type *In-App Purchase*); `apple-app-id`, `apple-key-id`, `apple-private-key` write the catalogue (the team key); `google-play-package-name` and `google-play-service-account` do both at Google. All in `config/configs.json`, never in `.env`.
 
-`php bin/console c975l:payment:store:publish` writes every product into every store whose keys allow it — never create a product by hand in a store console. Apple's price is the French price point matching the price exactly.
+`php bin/console c975l:payment:store:publish` writes every product, and every period of the site's subscription offers, into every store whose keys allow it — never create a product by hand in a store console. Apple's price is the French price point matching the price exactly.
+
+Subscriptions sold in the app are not purchases: they go through `StoreSubscriptionService` and the `c975l-payment-subscriptions` skill, never `InAppPurchaseService::verify()`, which refuses a `sub.*` product.
 
 ## Legal texts
 

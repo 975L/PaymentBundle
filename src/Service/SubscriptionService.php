@@ -22,6 +22,7 @@ use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
+use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
@@ -49,6 +50,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         private readonly LockFactory $lockFactory,
         private readonly LoggerInterface $logger,
         private readonly ConfigServiceInterface $configService,
+        private readonly InAppStoreRegistry $storeRegistry,
     ) {
     }
 
@@ -129,12 +131,16 @@ class SubscriptionService implements SubscriptionCheckerInterface
         return $this->gatewayOf($subscription)->createCustomerPortalUrl($subscription->getGatewayCustomerId(), $returnUrl);
     }
 
-    // Ends at once every subscription of an account being deleted: nobody is charged for an account that no longer exists. A failure is logged and the next one tried, the deletion going on
+    // Ends at once every subscription of an account being deleted: nobody is charged for an account that no longer exists. A failure is logged and the next one tried, the deletion going on. One taken out in a store is stopped there alone, by the member
     public function cancelAllOf(UserInterface $user): void
     {
         foreach ($this->subscriptionRepository->findNotCanceledOf($user) as $subscription) {
             // The address goes with the account, nothing being sent any more to whoever held it
             $subscription->setEmail(null)->setLocale(null);
+            if ($this->isFromStore($subscription)) {
+                $this->entityManager->flush();
+                continue;
+            }
 
             try {
                 $this->writeState($this->gatewayOf($subscription)->cancelSubscription($subscription->getGatewaySubscriptionId(), false), $subscription);
@@ -150,6 +156,10 @@ class SubscriptionService implements SubscriptionCheckerInterface
     {
         $sent = 0;
         foreach ($this->subscriptionRepository->findToNotifyRenewal($now, self::RENEWAL_NOTICE_DAYS) as $subscription) {
+            // A store reminds its own subscribers
+            if ($this->isFromStore($subscription)) {
+                continue;
+            }
             if ($this->emailSender->renewalNotice($subscription, $this->offerRegistry->get($subscription->getOffer()))) {
                 // Flushed one by one, an e-mail sent never sent again by a pass that fails further on
                 $subscription->setRenewalNotified($subscription->getPeriodEnd());
@@ -179,6 +189,12 @@ class SubscriptionService implements SubscriptionCheckerInterface
             static fn (Subscription $subscription): string => $subscription->getOffer(),
             array_filter($this->subscriptionRepository->findByUser($user), static fn (Subscription $subscription): bool => $subscription->grantsAccess()),
         )));
+    }
+
+    // Whether a subscription was taken out in an app store, which charges it and alone can stop it (see StoreSubscriptionService)
+    public function isFromStore(Subscription $subscription): bool
+    {
+        return $this->storeRegistry->has($subscription->getGateway());
     }
 
     // Whether anything installed sells a subscription, and a provider can charge one

@@ -223,6 +223,21 @@ class InAppPurchaseServiceTest extends TestCase
         $this->assertSame([], $this->log);
     }
 
+    // A subscription sent down the one-off path sells nothing here: no purchase row, which would open it for good
+    public function testASubscriptionIsNeverRecordedAsAPurchase(): void
+    {
+        $service = $this->service();
+        $this->answer = new InAppTransaction('apple', 'sub.item_1.month', '1', $service->accountToken('u1'));
+
+        try {
+            $service->verify('apple', 'u1', ['transactionId' => '1']);
+            $this->fail('A subscription was taken as a purchase');
+        } catch (InvalidNotificationException) {
+            $this->assertNull($this->recorded);
+            $this->assertSame([], $this->log);
+        }
+    }
+
     // Apple's review buys in the sandbox from the production app: the account the shop gave the reviewer gets through, and it alone
     public function testASandboxPurchaseIsDeliveredToAHolderTheShopNamed(): void
     {

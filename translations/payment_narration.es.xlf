@@ -204,7 +204,7 @@
             </trans-unit>
             <trans-unit id="IGBV8Vv">
                 <source>narration.guided_step_payment_in_app_setup_notifications</source>
-                <target>Declare luego, en App Store Connect y en Google, la dirección donde cada uno anuncia un reembolso: sin ella, una compra reembolsada sigue adquirida. Las direcciones exactas figuran en la descripción de este paso.</target>
+                <target>Declare luego, en App Store Connect y en Google, la dirección donde cada uno anuncia un reembolso o un cambio de suscripción: sin ella, una compra reembolsada sigue adquirida. Las direcciones exactas figuran en la descripción de este paso.</target>
             </trans-unit>
             <trans-unit id="BHzBaf6">
                 <source>narration.guided_step_payment_in_app_setup_open</source>
@@ -212,7 +212,7 @@
             </trans-unit>
             <trans-unit id="xWLCIoc">
                 <source>narration.guided_step_payment_in_app_setup_publish</source>
-                <target>Por último, el comando de publicación crea los productos en Apple y Google a partir de lo que vende el sitio. Cada compra aparece luego en Compras en la app.</target>
+                <target>Por último, el comando de publicación crea los productos y las suscripciones en Apple y Google a partir de lo que vende el sitio. Cada compra aparece luego en Compras en la app.</target>
             </trans-unit>
             <trans-unit id="9hOtqqY">
                 <source>narration.guided_step_payment_in_app_setup_sandbox</source>

@@ -13,9 +13,13 @@ namespace c975L\PaymentBundle\Tests\Service;
 use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\InAppProductProviderInterface;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
+use c975L\PaymentBundle\Contract\StoreSubscriptionInterface;
+use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Registry\InAppProductProviderRegistry;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Service\InAppCatalogPublisher;
+use c975L\PaymentBundle\Service\StoreSubscriptionService;
 use PHPUnit\Framework\TestCase;
 
 // Every product into every store able to write it, one failure reported without stopping the rest
@@ -26,7 +30,7 @@ class InAppCatalogPublisherTest extends TestCase
         $apple = $this->store('apple', canPublish: true, failsOn: 'back.b');
         $google = $this->store('google', canPublish: false);
 
-        $report = new InAppCatalogPublisher(new InAppStoreRegistry([$apple, $google]), new InAppProductProviderRegistry([$this->provider()]))->publish();
+        $report = new InAppCatalogPublisher(new InAppStoreRegistry([$apple, $google]), new InAppProductProviderRegistry([$this->provider()]), $this->subscriptions())->publish();
 
         $this->assertSame([
             ['product' => 'back.a', 'store' => 'apple', 'error' => null],
@@ -36,9 +40,31 @@ class InAppCatalogPublisherTest extends TestCase
 
     public function testOneProductCanBePublishedAlone(): void
     {
-        $report = new InAppCatalogPublisher(new InAppStoreRegistry([$this->store('apple', canPublish: true)]), new InAppProductProviderRegistry([$this->provider()]))->publish('back.b');
+        $report = new InAppCatalogPublisher(new InAppStoreRegistry([$this->store('apple', canPublish: true)]), new InAppProductProviderRegistry([$this->provider()]), $this->subscriptions())->publish('back.b');
 
         $this->assertSame(['back.b'], array_column($report, 'product'));
+    }
+
+    // Each period of a subscription offer goes to the stores selling subscriptions, a store selling none being skipped
+    public function testEachSubscriptionGoesToEachStoreSellingThem(): void
+    {
+        $google = $this->createStubForIntersectionOfInterfaces([InAppStoreInterface::class, StoreSubscriptionInterface::class]);
+        $google->method('getSlug')->willReturn('google');
+        $google->method('canPublish')->willReturn(true);
+        $subscriptions = $this->createStub(StoreSubscriptionService::class);
+        $subscriptions->method('products')->willReturn([new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 900, ['fr' => 'Item'])]);
+
+        $report = new InAppCatalogPublisher(new InAppStoreRegistry([$google, $this->store('apple', canPublish: true)]), new InAppProductProviderRegistry([]), $subscriptions)->publish();
+
+        $this->assertSame([['product' => 'sub.item_1.month', 'store' => 'google', 'error' => null]], $report);
+    }
+
+    private function subscriptions(): StoreSubscriptionService
+    {
+        $subscriptions = $this->createStub(StoreSubscriptionService::class);
+        $subscriptions->method('products')->willReturn([]);
+
+        return $subscriptions;
     }
 
     private function store(string $slug, bool $canPublish, ?string $failsOn = null): InAppStoreInterface

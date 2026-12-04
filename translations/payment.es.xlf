@@ -280,7 +280,7 @@
             </trans-unit>
             <trans-unit id="Z6TXewN">
                 <source>description.guided_step_payment_in_app_setup_notifications</source>
-                <target>En App Store Connect, Notificaciones del servidor de App Store, versión 2: https://su-sitio/payment/store/apple. En Google, una suscripción push de Pub/Sub hacia https://su-sitio/payment/store/google?token=…, con el token copiado en google-play-notification-token. Sin ellas, un reembolso no recupera nada.</target>
+                <target>En App Store Connect, Notificaciones del servidor de App Store, versión 2: https://su-sitio/payment/store/apple. En Google, una suscripción push de Pub/Sub hacia https://su-sitio/payment/store/google?token=…, con el token copiado en google-play-notification-token. Sin ellas, un reembolso no recupera nada y una suscripción detenida en la tienda sigue abierta.</target>
             </trans-unit>
             <trans-unit id="DzzlYGm">
                 <source>description.guided_step_payment_in_app_setup_open</source>
@@ -288,7 +288,7 @@
             </trans-unit>
             <trans-unit id="5GMquBf">
                 <source>description.guided_step_payment_in_app_setup_publish</source>
-                <target>El comando php bin/console c975l:payment:store:publish crea o actualiza en Apple y Google lo que vende el sitio: nada se introduce a mano en las consolas. Cada compra aparece luego en Pago › Compras en la app.</target>
+                <target>El comando php bin/console c975l:payment:store:publish crea o actualiza en Apple y Google lo que vende el sitio, suscripciones incluidas (un producto por oferta y periodo): nada se introduce a mano en las consolas. Cada compra aparece luego en Pago › Compras en la app.</target>
             </trans-unit>
             <trans-unit id="fxtwo4m">
                 <source>description.guided_step_payment_in_app_setup_sandbox</source>
@@ -2241,6 +2241,14 @@
             <trans-unit id="djUzB57">
                 <source>label.subscription_manage</source>
                 <target>Medio de pago y cargos</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Gestionar en el App Store</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Gestionar en Google Play</target>
             </trans-unit>
             <trans-unit id="06vxw45">
                 <source>label.subscription_offer</source>

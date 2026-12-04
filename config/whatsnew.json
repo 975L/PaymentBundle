@@ -3,6 +3,11 @@
         "date": "2026-12-04",
         "description": [
             {
+                "en": "Payments: the subscriptions a site sells can now be taken out in its mobile app too, through the App Store and Google Play, with the same offers and periods. They open the same content as on the site; the member stops or changes one from the store, their account page sending them there.",
+                "fr": "Paiements : les abonnements vendus par un site se souscrivent désormais aussi dans son application mobile, par l'App Store et Google Play, avec les mêmes offres et périodes. Ils ouvrent les mêmes contenus que sur le site ; l'abonné l'arrête ou le modifie depuis le store, sa page de compte l'y envoyant.",
+                "es": "Pagos: las suscripciones que vende un sitio también se contratan ahora en su aplicación móvil, por el App Store y Google Play, con las mismas ofertas y periodos. Abren los mismos contenidos que en el sitio; el suscriptor la detiene o la modifica desde la tienda, su página de cuenta enviándole allí."
+            },
+            {
                 "en": "Payments: a site selling works written by authors, courses or books, now has an \"Author statement\": month by month, what each author's works really brought in, before VAT, and the share they are owed, set in the payments' configuration (50 % by default). An author reads their own lines only, as does an AI agent working for them.",
                 "fr": "Paiements : un site qui vend des œuvres écrites par des auteurs, cours ou livres, dispose désormais d'un « Relevé des auteurs » : mois par mois, ce que les œuvres de chaque auteur ont réellement rapporté, hors TVA, et la part qui lui revient, réglée dans la configuration des paiements (50 % par défaut). Un auteur n'y lit que ses propres lignes, tout comme un agent IA travaillant pour lui.",
                 "es": "Pagos: un sitio que vende obras escritas por autores, cursos o libros, dispone ahora de una «Liquidación de autores»: mes a mes, lo que las obras de cada autor generaron realmente, sin IVA, y la parte que le corresponde, ajustada en la configuración de los pagos (50 % por defecto). Un autor solo lee sus propias líneas, al igual que un agente de IA que trabaje para él."

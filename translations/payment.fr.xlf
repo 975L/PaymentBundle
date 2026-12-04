@@ -280,7 +280,7 @@
             </trans-unit>
             <trans-unit id="Z6TXewN">
                 <source>description.guided_step_payment_in_app_setup_notifications</source>
-                <target>Dans App Store Connect, Notifications du serveur App Store, version 2 : https://votre-site/payment/store/apple. Chez Google, un abonnement push Pub/Sub vers https://votre-site/payment/store/google?token=…, le jeton recopié dans google-play-notification-token. Sans elles, un remboursement ne reprend rien.</target>
+                <target>Dans App Store Connect, Notifications du serveur App Store, version 2 : https://votre-site/payment/store/apple. Chez Google, un abonnement push Pub/Sub vers https://votre-site/payment/store/google?token=…, le jeton recopié dans google-play-notification-token. Sans elles, un remboursement ne reprend rien et un abonnement arrêté dans le store reste ouvert.</target>
             </trans-unit>
             <trans-unit id="DzzlYGm">
                 <source>description.guided_step_payment_in_app_setup_open</source>
@@ -288,7 +288,7 @@
             </trans-unit>
             <trans-unit id="5GMquBf">
                 <source>description.guided_step_payment_in_app_setup_publish</source>
-                <target>La commande php bin/console c975l:payment:store:publish crée ou met à jour chez Apple et Google ce que le site vend : rien ne se saisit à la main dans les consoles. Chaque achat apparaît ensuite dans Paiement › Achats dans l'appli.</target>
+                <target>La commande php bin/console c975l:payment:store:publish crée ou met à jour chez Apple et Google ce que le site vend, abonnements compris (un produit par offre et par période) : rien ne se saisit à la main dans les consoles. Chaque achat apparaît ensuite dans Paiement › Achats dans l'appli.</target>
             </trans-unit>
             <trans-unit id="fxtwo4m">
                 <source>description.guided_step_payment_in_app_setup_sandbox</source>
@@ -2241,6 +2241,14 @@
             <trans-unit id="djUzB57">
                 <source>label.subscription_manage</source>
                 <target>Moyen de paiement et factures</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Gérer dans l'App Store</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Gérer dans Google Play</target>
             </trans-unit>
             <trans-unit id="06vxw45">
                 <source>label.subscription_offer</source>

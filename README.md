@@ -1015,6 +1015,37 @@ access to **Customer portal** for the "Payment method and charges" button, confi
 - **An account deleted ends its subscriptions at once** at Stripe, nobody being charged for an account that no
   longer exists.
 
+### Selling them in the app too
+
+The same offers are sold in the site's mobile app through the stores, nothing to declare beyond the offers: each
+period of each offer is an auto-renewable product of its own, `StoreSubscriptionProduct::idFor('catalog', SubscriptionInterval::Year)`
+giving `sub.catalog.year`, and both periods of an offer share one Apple subscription group (`sub.catalog`), so a member
+switches period inside it without holding both. `c975l:payment:store:publish` writes them with the one-off products:
+at Apple the group, the subscription, its names, its French price point and its equivalent in every territory
+(only the territories not at their price yet, France last, so a run cut short is finished by the next; members already subscribed keep theirs); at Google a subscription
+of one base plan named after the period (`month`, `year`), priced exactly in France, converted by Google elsewhere,
+then activated.
+
+From the site's app endpoints, the app buying under the same `accountToken($holder)` as a one-off purchase:
+
+```php
+use c975L\PaymentBundle\Service\StoreSubscriptionService;
+
+$storeSubscriptions->products();                                  // every StoreSubscriptionProduct on sale, for the app to list
+$storeSubscriptions->verify($store, $user, $holder, $proof);     // true while it opens what it sells; again on a restore, harmlessly
+```
+
+`verify()` asks the store, checks the account token, keeps a `Subscription` row of gateway `apple` or `google` for
+the member (key: the original transaction at Apple, the purchase token at Google, both surviving renewals) and
+acknowledges it at Google. A sandbox subscription is kept only for a holder named in `payment-store-sandbox-holders`.
+`SubscriptionCheckerInterface` then reads it like any other. Every change the stores notify on `POST /payment/store/{store}`
+(the same urls as the refunds) reads the subscription back from the store and writes it over the row; a Google token
+replacing another ends the replaced row, and one bought again from Google Play once expired goes to the replaced row's member.
+
+The store is the merchant of record: such a row makes **no order, no invoice, no renewal notice, no e-mail**, and an
+account deleted leaves it to the store. It is stopped in the store alone: the member's page shows "Manage in the App
+Store" or "Manage in Google Play" instead of the two buttons (Twig `payment_subscription_store_url(subscription)`).
+
 The three e-mails are EmailTemplates an admin composes (`subscription_renewal_notice`, `subscription_payment_failed`,
 `subscription_canceled`), seeded only on a site selling subscriptions. The terms of sale model gains a
 "Subscriptions" section (`data-legal-id="subscriptions"`) on such a site.

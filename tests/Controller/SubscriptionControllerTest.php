@@ -16,6 +16,8 @@ use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Controller\SubscriptionController;
+use c975L\PaymentBundle\Entity\Subscription;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
 use c975L\PaymentBundle\Service\SubscriptionService;
@@ -70,6 +72,19 @@ class SubscriptionControllerTest extends TestCase
         $this->assertSame('https://checkout.stripe.com/c/pay/cs_1', $response->getTargetUrl());
     }
 
+    // A subscription taken out in a store is stopped there alone: its cancel and portal answer as missing, nothing asked of a provider
+    public function testAStoreSubscriptionIsNotStoppedHere(): void
+    {
+        $subscription = new Subscription('apple', '1000', 'token', 'item-1', SubscriptionInterval::Month, 900, 'EUR');
+        $service = $this->createMock(SubscriptionService::class);
+        $service->method('isFromStore')->willReturn(true);
+        $service->expects($this->never())->method('cancel');
+        $controller = $this->controller($service, subscription: $subscription);
+
+        $this->expectException(NotFoundHttpException::class);
+        $controller->cancel(1, $this->post(['_token' => 'item-1']));
+    }
+
     /** @param array<string, string> $data */
     private function post(array $data): Request
     {
@@ -79,7 +94,7 @@ class SubscriptionControllerTest extends TestCase
         return $request;
     }
 
-    private function controller(SubscriptionService $service, bool $sells = true): SubscriptionController
+    private function controller(SubscriptionService $service, bool $sells = true, ?Subscription $subscription = null): SubscriptionController
     {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
         $offers->method('getSubscriptionOffers')->willReturn($sells ? [new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)] : []);
@@ -106,9 +121,13 @@ class SubscriptionControllerTest extends TestCase
         $container->method('has')->willReturnCallback(static fn (string $id): bool => isset($services[$id]));
         $container->method('get')->willReturnCallback(static fn (string $id) => $services[$id] ?? null);
 
+        $subscription?->setUser($user);
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('find')->willReturn($subscription);
+
         $controller = new SubscriptionController(
             $service,
-            $this->createStub(SubscriptionRepository::class),
+            $repository,
             new SubscriptionOfferRegistry([$offers]),
             new LocalizedRouteNegotiator($siteLocales, new LocaleSwitcher('fr', []), $router),
             $siteLocales,

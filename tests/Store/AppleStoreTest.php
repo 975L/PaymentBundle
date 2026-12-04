@@ -123,6 +123,81 @@ class AppleStoreTest extends TestCase
         $this->assertFalse($this->store(config: ['apple-iap-private-key' => null])->isConfigured());
     }
 
+    // The transaction reported, then its subscription's status asked of the environment that knew it, keyed by the original transaction
+    public function testASubscriptionIsReadFromItsStatus(): void
+    {
+        $urls = [];
+        $client = new MockHttpClient(function (string $method, string $url) use (&$urls) {
+            $urls[] = $url;
+            if (!str_contains($url, 'sandbox')) {
+                return new MockResponse('{}', ['http_code' => 404]);
+            }
+
+            return new MockResponse((string) json_encode(str_contains($url, '/subscriptions/') ? $this->statuses(3) : ['signedTransactionInfo' => $this->subscriptionTransaction()]));
+        });
+
+        $state = $this->store($client)->verifySubscription(['transactionId' => '2000000002']);
+
+        $this->assertSame('https://api.storekit-sandbox.itunes.apple.com/inApps/v1/subscriptions/2000000001', $urls[2]);
+        $this->assertSame(['apple', '2000000001', 'unpaid', 1798000000, true], [$state->gateway, $state->subscriptionId, $state->status, $state->periodEnd, $state->cancelAtPeriodEnd]);
+        $this->assertSame(['product' => 'sub.item_1.year', 'account_token' => '0f3a51c4-8f6e-8d55-9d1a-3c7e5f2b8a10', 'environment' => 'sandbox'], $state->metadata);
+    }
+
+    // Any notification of a subscription transaction reads the subscription back, a one-off purchase's being left to readNotification()
+    public function testASubscriptionNotificationReadsTheSubscriptionBack(): void
+    {
+        $client = new MockHttpClient(fn () => new MockResponse((string) json_encode($this->statuses(1, ['environment' => 'Production']))));
+        $request = Request::create('/payment/store/apple', 'POST', content: (string) json_encode(['signedPayload' => $this->chain->sign([
+            'notificationType' => 'DID_RENEW',
+            'data' => ['signedTransactionInfo' => $this->subscriptionTransaction(['environment' => 'Production'])],
+        ])]));
+        $purchase = Request::create('/payment/store/apple', 'POST', content: (string) json_encode(['signedPayload' => $this->chain->sign([
+            'notificationType' => 'REFUND',
+            'data' => ['signedTransactionInfo' => $this->transaction()],
+        ])]));
+
+        $this->assertSame('active', $this->store($client)->readSubscriptionNotification($request)?->status);
+        $this->assertNull($this->store()->readSubscriptionNotification($purchase));
+    }
+
+    // Apple's statuses as the site's own: a billing retry opens nothing, a grace period keeps access
+    public function testSubscriptionStatusesAreReadAsTheSitesOwn(): void
+    {
+        foreach ([1 => 'active', 2 => 'canceled', 3 => 'unpaid', 4 => 'past_due', 5 => 'canceled'] as $apple => $site) {
+            $client = new MockHttpClient(fn (string $method, string $url) => new MockResponse((string) json_encode(str_contains($url, '/subscriptions/') ? $this->statuses($apple) : ['signedTransactionInfo' => $this->subscriptionTransaction()])));
+
+            $this->assertSame($site, $this->store($client)->verifySubscription(['transactionId' => '2000000002'])->status);
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $overrides
+     *
+     * @return array<string, mixed>
+     */
+    private function statuses(int $status, array $overrides = []): array
+    {
+        return ['data' => [['subscriptionGroupIdentifier' => '21000001', 'lastTransactions' => [[
+            'originalTransactionId' => '2000000001',
+            'status' => $status,
+            'signedTransactionInfo' => $this->subscriptionTransaction($overrides),
+            'signedRenewalInfo' => $this->chain->sign(['autoRenewStatus' => 0, 'productId' => 'sub.item_1.year']),
+        ]]]]];
+    }
+
+    /** @param array<string, mixed> $overrides */
+    private function subscriptionTransaction(array $overrides = []): string
+    {
+        return $this->transaction($overrides + [
+            'productId' => 'sub.item_1.year',
+            'transactionId' => '2000000002',
+            'originalTransactionId' => '2000000001',
+            'type' => 'Auto-Renewable Subscription',
+            'expiresDate' => 1798000000000,
+            'environment' => 'Sandbox',
+        ]);
+    }
+
     /** @param array<string, mixed> $overrides */
     private function transaction(array $overrides = []): string
     {

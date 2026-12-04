@@ -13,7 +13,10 @@ namespace c975L\PaymentBundle\Tests\Store;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
+use c975L\PaymentBundle\Contract\SubscriptionState;
 use c975L\PaymentBundle\Enum\PaymentEvent;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Store\GooglePlayStore;
@@ -107,6 +110,90 @@ class GooglePlayStoreTest extends TestCase
         $this->assertStringContainsString('/inappproducts/back.a?allowMissing=true&autoConvertMissingPrices=true', $this->calls[1]['url']);
         $this->assertSame(['priceMicros' => '2000000', 'currency' => 'EUR'], $this->calls[1]['body']['defaultPrice']);
         $this->assertSame(['fr-FR', 'en-US'], array_keys($this->calls[1]['body']['listings']));
+    }
+
+    // A subscription is read from the subscriptions API under its purchase token, kept as the key across renewals, a stopped renewal staying active to the end of the period
+    public function testASubscriptionIsReadFromTheSubscriptionsApi(): void
+    {
+        $state = $this->store([
+            'subscriptionState' => 'SUBSCRIPTION_STATE_CANCELED',
+            'lineItems' => [['productId' => 'sub.item_1.month', 'expiryTime' => '2027-01-04T10:00:00Z', 'autoRenewingPlan' => ['autoRenewEnabled' => false]]],
+            'externalAccountIdentifiers' => ['obfuscatedExternalAccountId' => 'uuid-1'],
+            'acknowledgementState' => 'ACKNOWLEDGEMENT_STATE_PENDING',
+            'linkedPurchaseToken' => 'old',
+        ])->verifySubscription(['productId' => 'sub.item_1.month', 'purchaseToken' => 'tok']);
+
+        $this->assertStringEndsWith('/purchases/subscriptionsv2/tokens/tok', $this->calls[1]['url']);
+        $this->assertSame(['google', 'token.' . sha1('tok'), 'active', strtotime('2027-01-04T10:00:00Z'), true], [$state->gateway, $state->subscriptionId, $state->status, $state->periodEnd, $state->cancelAtPeriodEnd]);
+        $this->assertSame(['product' => 'sub.item_1.month', 'account_token' => 'uuid-1', 'environment' => 'production', 'purchase_token' => 'tok', 'acknowledged' => '0', 'replaces' => 'token.' . sha1('old')], $state->metadata);
+    }
+
+    // Bought again from Google Play once expired: no account token of its own, the expired subscription's naming its buyer and the token it replaces
+    public function testASubscriptionBoughtAgainInTheStoreNamesTheExpiredOne(): void
+    {
+        $state = $this->store([
+            'subscriptionState' => 'SUBSCRIPTION_STATE_ACTIVE',
+            'lineItems' => [['productId' => 'sub.item_1.month']],
+            'outOfAppPurchaseContext' => ['expiredExternalAccountIdentifiers' => ['obfuscatedExternalAccountId' => 'uuid-1'], 'expiredPurchaseToken' => 'old'],
+        ])->verifySubscription(['purchaseToken' => 'tok']);
+
+        $this->assertSame(['uuid-1', 'uuid-1', 'token.' . sha1('old')], [$state->customerId, $state->metadata['account_token'], $state->metadata['replaces']]);
+    }
+
+    // Google's states read as the site's own: a grace period keeps access, an account hold does not, an expiry ends it
+    public function testSubscriptionStatesAreReadAsTheSitesOwn(): void
+    {
+        foreach (['SUBSCRIPTION_STATE_IN_GRACE_PERIOD' => 'past_due', 'SUBSCRIPTION_STATE_ON_HOLD' => 'unpaid', 'SUBSCRIPTION_STATE_EXPIRED' => 'canceled', 'SUBSCRIPTION_STATE_PENDING' => 'incomplete'] as $google => $site) {
+            $this->assertSame($site, $this->store(['subscriptionState' => $google, 'testPurchase' => []])->verifySubscription(['purchaseToken' => 'tok'])->status);
+        }
+    }
+
+    // Google refunds a subscription left unacknowledged for three days; one already acknowledged is left alone
+    public function testAnUnacknowledgedSubscriptionIsAcknowledged(): void
+    {
+        $store = $this->store([]);
+        $store->acknowledgeSubscription(new SubscriptionState('google', 'token.1', 'uuid-1', 'active', null, false, ['product' => 'sub.item_1.month', 'purchase_token' => 'tok', 'acknowledged' => '1']));
+        $store->acknowledgeSubscription(new SubscriptionState('google', 'token.1', 'uuid-1', 'active', null, false, ['product' => 'sub.item_1.month', 'purchase_token' => 'tok', 'acknowledged' => '0']));
+
+        $this->assertCount(2, $this->calls);
+        $this->assertStringEndsWith('/purchases/subscriptions/sub.item_1.month/tokens/tok:acknowledge', $this->calls[1]['url']);
+    }
+
+    // A subscription notification is read back from Google; a voided purchase is not a subscription's
+    public function testASubscriptionNotificationReadsTheSubscriptionBack(): void
+    {
+        $state = $this->store(['subscriptionState' => 'SUBSCRIPTION_STATE_EXPIRED', 'lineItems' => [['productId' => 'sub.item_1.year']]])
+            ->readSubscriptionNotification($this->notification(['packageName' => 'com.example.app', 'subscriptionNotification' => ['notificationType' => 13, 'purchaseToken' => 'tok']]));
+
+        $this->assertSame(['token.' . sha1('tok'), 'canceled'], [$state?->subscriptionId, $state?->status]);
+        $this->assertNull($this->store([])->readSubscriptionNotification($this->notification(['packageName' => 'com.example.app', 'voidedPurchaseNotification' => ['purchaseToken' => 'tok']])));
+    }
+
+    // One subscription per period, its base plan priced in France exactly and converted by Google elsewhere, then activated
+    public function testASubscriptionIsWrittenPricedAndActivated(): void
+    {
+        $this->store([
+            'convertedRegionPrices' => ['FR' => ['regionCode' => 'FR', 'price' => ['currencyCode' => 'EUR', 'units' => '8', 'nanos' => 990000000]], 'US' => ['regionCode' => 'US', 'price' => ['currencyCode' => 'USD', 'units' => '9', 'nanos' => 990000000]]],
+            'convertedOtherRegionsPrice' => ['usdPrice' => ['currencyCode' => 'USD', 'units' => '9'], 'eurPrice' => ['currencyCode' => 'EUR', 'units' => '9']],
+            'regionVersion' => ['version' => '2022/02'],
+            'basePlans' => [['basePlanId' => 'month', 'state' => 'DRAFT']],
+        ])->publishSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 900, ['fr' => 'Item', 'en' => 'Item'], vatRate: 20.0));
+
+        // Google converts from the price before tax
+        $this->assertStringEndsWith('/pricing:convertRegionPrices', $this->calls[1]['url']);
+        $this->assertSame(['currencyCode' => 'EUR', 'units' => '7', 'nanos' => 500000000], $this->calls[1]['body']['price']);
+        $this->assertSame('PATCH', $this->calls[2]['method']);
+        $this->assertStringContainsString('/subscriptions/sub.item_1.month?allowMissing=true&updateMask=listings%2CbasePlans&regionsVersion.version=2022/02', $this->calls[2]['url']);
+        $plan = $this->calls[2]['body']['basePlans'][0];
+        $this->assertSame(['month', 'P1M'], [$plan['basePlanId'], $plan['autoRenewingBasePlanType']['billingPeriodDuration']]);
+        $this->assertSame([['FR', ['currencyCode' => 'EUR', 'units' => '9', 'nanos' => 0]], ['US', ['currencyCode' => 'USD', 'units' => '9', 'nanos' => 990000000]]], array_map(static fn (array $region): array => [$region['regionCode'], $region['price']], $plan['regionalConfigs']));
+        $this->assertStringEndsWith('/subscriptions/sub.item_1.month/basePlans/month:activate', $this->calls[3]['url']);
+    }
+
+    // The member stops it on Google Play, on the page of the app's subscription
+    public function testTheManagePageNamesTheSubscriptionAndTheApp(): void
+    {
+        $this->assertSame('https://play.google.com/store/account/subscriptions?sku=sub.item_1.month&package=com.example.app', $this->store([])->manageUrl('sub.item_1.month'));
     }
 
     /** @param array<string, mixed> $data */

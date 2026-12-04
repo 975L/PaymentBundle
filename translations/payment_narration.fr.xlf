@@ -204,7 +204,7 @@
             </trans-unit>
             <trans-unit id="IGBV8Vv">
                 <source>narration.guided_step_payment_in_app_setup_notifications</source>
-                <target>Déclarez ensuite, dans App Store Connect et chez Google, l'adresse où chacun annonce un remboursement : sans elle, un achat remboursé reste acquis. Les adresses exactes figurent dans la description de cette étape.</target>
+                <target>Déclarez ensuite, dans App Store Connect et chez Google, l'adresse où chacun annonce un remboursement ou un changement d'abonnement : sans elle, un achat remboursé reste acquis. Les adresses exactes figurent dans la description de cette étape.</target>
             </trans-unit>
             <trans-unit id="BHzBaf6">
                 <source>narration.guided_step_payment_in_app_setup_open</source>
@@ -212,7 +212,7 @@
             </trans-unit>
             <trans-unit id="xWLCIoc">
                 <source>narration.guided_step_payment_in_app_setup_publish</source>
-                <target>Enfin, la commande de publication crée les produits chez Apple et Google à partir de ce que le site vend. Chaque achat apparaît ensuite dans Achats dans l'appli.</target>
+                <target>Enfin, la commande de publication crée les produits et les abonnements chez Apple et Google à partir de ce que le site vend. Chaque achat apparaît ensuite dans Achats dans l'appli.</target>
             </trans-unit>
             <trans-unit id="9hOtqqY">
                 <source>narration.guided_step_payment_in_app_setup_sandbox</source>

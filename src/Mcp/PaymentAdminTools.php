@@ -258,6 +258,7 @@ class PaymentAdminTools
             'periodEnd' => $subscription->getPeriodEnd()?->format('Y-m-d H:i'),
             'renewalStopped' => $subscription->isCancelAtPeriodEnd(),
             'test' => $subscription->isTestMode(),
+            'gateway' => $subscription->getGateway(),
             'created' => $subscription->getCreation()->format('Y-m-d H:i'),
         ], $this->entityManager->getRepository(Subscription::class)->findBy([], ['creation' => 'DESC'], self::LIMIT));
     }

@@ -12,6 +12,8 @@ namespace c975L\PaymentBundle\Tests\Store;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
+use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Store\AppleCatalogWriter;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -108,7 +110,69 @@ class AppleCatalogWriterTest extends TestCase
         ])->write(new InAppProduct('back.a', 100, ['fr' => 'A'], screenshot: '/nowhere.png'));
     }
 
-    /** @param array<string, array<string, mixed>> $answers keyed by "METHOD /path" */
+    // A new subscription: its offer's group created and named, the subscription created by its period and sold everywhere, named, then priced in France and in every territory Apple equalises it to, the members already subscribed keeping their price
+    public function testANewSubscriptionIsCreatedInItsGroupNamedAndPriced(): void
+    {
+        $this->writer([
+            'GET /v1/apps/123/subscriptionGroups' => ['data' => []],
+            'POST /v1/subscriptionGroups' => ['data' => ['id' => 'G1']],
+            'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => []],
+            'POST /v1/subscriptionGroupLocalizations' => ['data' => ['id' => 'GL1']],
+            'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => []],
+            'POST /v1/subscriptions' => ['data' => ['id' => 'S1']],
+            'GET /v1/territories' => ['data' => [['id' => 'FRA'], ['id' => 'USA']]],
+            'POST /v1/subscriptionAvailabilities' => ['data' => ['id' => 'A1']],
+            'GET /v1/subscriptions/S1/subscriptionLocalizations' => ['data' => []],
+            'POST /v1/subscriptionLocalizations' => ['data' => ['id' => 'L1']],
+            'GET /v1/subscriptions/S1/prices' => ['data' => []],
+            'GET /v1/subscriptions/S1/pricePoints' => ['data' => [['id' => 'P8', 'attributes' => ['customerPrice' => '8.99']], ['id' => 'P9', 'attributes' => ['customerPrice' => '9.99']]]],
+            'GET /v1/subscriptionPricePoints/P9/equalizations' => ['data' => [['id' => 'U9', 'attributes' => ['customerPrice' => '10.99'], 'relationships' => ['territory' => ['data' => ['type' => 'territories', 'id' => 'USA']]]]]],
+            'POST /v1/subscriptionPrices' => ['data' => ['id' => 'SP']],
+        ])->writeSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 999, ['fr' => 'Item'], ['fr' => 'Every catalog page']));
+
+        $group = $this->body('POST', '/v1/subscriptionGroups');
+        $this->assertSame('sub.item_1', $group[0]['data']['attributes']['referenceName']);
+        $created = $this->body('POST', '/v1/subscriptions')[0]['data'];
+        $this->assertSame(['sub.item_1.month', 'ONE_MONTH', 'G1'], [$created['attributes']['productId'], $created['attributes']['subscriptionPeriod'], $created['relationships']['group']['data']['id']]);
+        $this->assertSame(['fr-FR', 'Item', 'Every catalog page'], [$this->body('POST', '/v1/subscriptionLocalizations')[0]['data']['attributes']['locale'], $this->body('POST', '/v1/subscriptionLocalizations')[0]['data']['attributes']['name'], $this->body('POST', '/v1/subscriptionLocalizations')[0]['data']['attributes']['description']]);
+        $prices = array_map(static fn (array $body): array => [$body['data']['relationships']['subscriptionPricePoint']['data']['id'], $body['data']['relationships']['territory']['data']['id'], $body['data']['attributes']['preserveCurrentPrice']], $this->body('POST', '/v1/subscriptionPrices'));
+        // France last, a run cut short leaving it unwritten for the next to finish the others
+        $this->assertSame([['U9', 'USA', true], ['P9', 'FRA', true]], $prices);
+    }
+
+    // Only the territories not at their price yet are written: a run cut short is finished by the next, one already done writes nothing
+    public function testOnlyTheTerritoriesNotPricedYetAreWritten(): void
+    {
+        $answers = [
+            'GET /v1/apps/123/subscriptionGroups' => ['data' => [['id' => 'G1']]],
+            'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => [['id' => 'GL1', 'attributes' => ['locale' => 'fr-FR']]]],
+            'PATCH /v1/subscriptionGroupLocalizations/GL1' => ['data' => ['id' => 'GL1']],
+            'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => [['id' => 'S1']]],
+            'GET /v1/subscriptions/S1/subscriptionLocalizations' => ['data' => [['id' => 'L1', 'attributes' => ['locale' => 'fr-FR']]]],
+            'PATCH /v1/subscriptionLocalizations/L1' => ['data' => ['id' => 'L1']],
+            'GET /v1/subscriptions/S1/pricePoints' => ['data' => [['id' => 'P9', 'attributes' => ['customerPrice' => '9.99']]]],
+            'GET /v1/subscriptionPricePoints/P9/equalizations' => ['data' => [
+                ['id' => 'U9', 'attributes' => ['customerPrice' => '10.99'], 'relationships' => ['territory' => ['data' => ['type' => 'territories', 'id' => 'USA']]]],
+                ['id' => 'J9', 'attributes' => ['customerPrice' => '1500'], 'relationships' => ['territory' => ['data' => ['type' => 'territories', 'id' => 'JPN']]]],
+            ]],
+            // The United States written by a run cut short before Japan and France
+            'GET /v1/subscriptions/S1/prices' => [
+                'data' => [['id' => 'SP1', 'relationships' => ['territory' => ['data' => ['id' => 'USA']], 'subscriptionPricePoint' => ['data' => ['id' => 'U9']]]]],
+                'included' => [['type' => 'subscriptionPricePoints', 'id' => 'U9', 'attributes' => ['customerPrice' => '10.99']], ['type' => 'territories', 'id' => 'USA']],
+            ],
+            'POST /v1/subscriptionPrices' => ['data' => ['id' => 'SP']],
+        ];
+        $this->writer($answers)->writeSubscription(new StoreSubscriptionProduct('sub.item_1.year', 'item-1', SubscriptionInterval::Year, 999, ['fr' => 'Item']));
+
+        $this->assertSame(['JPN', 'FRA'], array_map(static fn (array $body): string => $body['data']['relationships']['territory']['data']['id'], $this->body('POST', '/v1/subscriptionPrices')));
+    }
+
+    /** @return list<array<string, mixed>> the bodies of the calls made so */
+    private function body(string $method, string $path): array
+    {
+        return array_values(array_map(static fn (array $call): array => $call['body'], array_filter($this->calls, static fn (array $call): bool => $call['method'] === $method && $call['path'] === $path)));
+    }
+
     private function writer(array $answers): AppleCatalogWriter
     {
         $client = new MockHttpClient(function (string $method, string $url, array $options) use ($answers) {

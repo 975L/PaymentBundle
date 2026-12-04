@@ -1,5 +1,22 @@
 # Changelog
 
+## v6.34.0
+
+Subscription offers sold in the app through Apple and Google
+
+- Added `StoreSubscriptionProduct`: one store product per offer and period, `sub.<offer>.<month|year>` (04/12/2026)
+- Added `StoreSubscriptionInterface`, implemented by `AppleStore` and `GooglePlayStore` (04/12/2026)
+- Added `StoreSubscriptionService`: a store subscription verified, kept as a `Subscription` row of the store's slug and acknowledged (04/12/2026)
+- Store notifications write every subscription change over its row (04/12/2026)
+- `c975l:payment:store:publish` writes the subscriptions, an Apple group per offer, a Google base plan per period, only the Apple territories not priced yet (04/12/2026)
+- A Google subscription bought again in the store goes to the member of the one it replaces (04/12/2026)
+- Added `Subscription::changePlan()`, for a switch of period inside a store (04/12/2026)
+- A store subscription makes no order, no renewal notice, and is not ended at the store when an account is deleted (04/12/2026)
+- The member's page sends a store subscription to the store's page, Twig `payment_subscription_store_url()` (04/12/2026)
+- `InAppPurchaseService::isSandboxHolder()` made public (04/12/2026)
+- The `payment_subscriptions` MCP tool gives who charges each subscription (04/12/2026)
+- Rector 2.9.3 and PHPStan 2.4.0 pinned in require-dev (04/12/2026)
+
 ## v6.33.1
 
 Rector and PHPStan pinned

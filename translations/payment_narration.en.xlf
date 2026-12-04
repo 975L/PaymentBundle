@@ -204,7 +204,7 @@
             </trans-unit>
             <trans-unit id="IGBV8Vv">
                 <source>narration.guided_step_payment_in_app_setup_notifications</source>
-                <target>Then declare, in App Store Connect and at Google, the url each one announces a refund to: without it, a refunded purchase stays held. The exact urls are in this step's description.</target>
+                <target>Then declare, in App Store Connect and at Google, the url each one announces a refund or a subscription change to: without it, a refunded purchase stays held. The exact urls are in this step's description.</target>
             </trans-unit>
             <trans-unit id="BHzBaf6">
                 <source>narration.guided_step_payment_in_app_setup_open</source>
@@ -212,7 +212,7 @@
             </trans-unit>
             <trans-unit id="xWLCIoc">
                 <source>narration.guided_step_payment_in_app_setup_publish</source>
-                <target>Last, the publish command creates the products at Apple and Google from what the site sells. Each purchase then shows in In-app purchases.</target>
+                <target>Last, the publish command creates the products and subscriptions at Apple and Google from what the site sells. Each purchase then shows in In-app purchases.</target>
             </trans-unit>
             <trans-unit id="9hOtqqY">
                 <source>narration.guided_step_payment_in_app_setup_sandbox</source>

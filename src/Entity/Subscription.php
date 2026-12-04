@@ -202,6 +202,19 @@ class Subscription implements \Stringable
         return $this->cancelAtPeriodEnd;
     }
 
+    // The offer and period a store subscription is on now, a member switching period inside the store keeping the same subscription; the amount of the new period is frozen then, a price changed later leaving it as it was
+    public function changePlan(string $offer, SubscriptionInterval $interval, int $amount): static
+    {
+        if ($offer !== $this->offer || $interval !== $this->interval) {
+            $this->offer = $offer;
+            $this->interval = $interval;
+            $this->amount = $amount;
+            $this->modification = new \DateTimeImmutable();
+        }
+
+        return $this;
+    }
+
     // The state the provider holds, written over the row: whatever event brought it, the latest read is the truth
     public function sync(SubscriptionStatus $status, ?\DateTimeImmutable $periodEnd, bool $cancelAtPeriodEnd): static
     {

@@ -10,14 +10,25 @@
 
 namespace c975L\PaymentBundle\Twig;
 
+use c975L\PaymentBundle\Entity\Subscription;
+use c975L\PaymentBundle\Service\StoreSubscriptionService;
 use c975L\PaymentBundle\Service\SubscriptionService;
 use Twig\Attribute\AsTwigFunction;
 
-// What a page may say about subscriptions: a legal text announces them only once an offer is on sale and a provider can charge it
+// What a page may say about subscriptions: a legal text announces them only once an offer is on sale and a provider can charge it, a member's page sends to the store one taken out there
 class SubscriptionExtension
 {
-    public function __construct(private readonly SubscriptionService $subscriptionService)
+    public function __construct(
+        private readonly SubscriptionService $subscriptionService,
+        private readonly StoreSubscriptionService $storeSubscriptionService,
+    ) {
+    }
+
+    // The store's page where a subscription taken out in the app is stopped or changed, null for one of the site
+    #[AsTwigFunction('payment_subscription_store_url')]
+    public function storeUrl(Subscription $subscription): ?string
     {
+        return $this->storeSubscriptionService->manageUrl($subscription);
     }
 
     // Whether the site sells a subscription it can charge

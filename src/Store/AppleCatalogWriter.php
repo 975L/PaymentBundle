@@ -12,9 +12,11 @@ namespace c975L\PaymentBundle\Store;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
+use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Writes a product into App Store Connect with the team key (the one EAS builds with): created once with its availability everywhere, then on every run its names and descriptions, its price for France, and its review screenshot until Apple holds a whole one. Apple caps a store name at 30 characters and a description at 45, so both are cut there
+// Writes a product or a subscription into App Store Connect with the team key (the one EAS builds with): created once with its availability everywhere, then on every run its names and descriptions, its price for France, and a one-off product's review screenshot until Apple holds a whole one. Apple caps a store name at 30 characters and a description at 45, so both are cut there
 class AppleCatalogWriter
 {
     use StoreConfigTrait;
@@ -23,6 +25,9 @@ class AppleCatalogWriter
 
     // The states of a screenshot whose bytes reached Apple, processed or being so; any other is an upload left half done
     private const array UPLOADED = ['UPLOAD_COMPLETE', 'COMPLETE'];
+
+    // Apple's name of each period a subscription is sold by
+    private const array PERIODS = ['month' => 'ONE_MONTH', 'year' => 'ONE_YEAR'];
 
     public function __construct(
         private readonly ConfigServiceInterface $configService,
@@ -40,10 +45,142 @@ class AppleCatalogWriter
     public function write(InAppProduct $product): void
     {
         $id = $this->find($product->productId) ?? $this->create($product);
-        $this->writeLocalizations($id, $product);
+        $this->writeLocalized('/v2/inAppPurchases/' . $id . '/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', ['inAppPurchaseV2' => ['type' => 'inAppPurchases', 'id' => $id]], $product->names, $product->descriptions);
         $this->writePrice($id, $product->price);
         if (null !== $product->screenshot) {
             $this->writeScreenshot($id, $product->screenshot);
+        }
+    }
+
+    // Creates the subscription, and its offer's group, if Apple does not have them, then brings names and price up to date
+    public function writeSubscription(StoreSubscriptionProduct $product): void
+    {
+        $group = $this->group($product);
+        $found = $this->call('GET', '/v1/subscriptionGroups/' . $group . '/subscriptions', query: ['filter[productId]' => $product->productId, 'limit' => 1]);
+        $id = $found['data'][0]['id'] ?? $this->createSubscription($group, $product);
+        $this->writeLocalized('/v1/subscriptions/' . $id . '/subscriptionLocalizations', 'subscriptionLocalizations', ['subscription' => ['type' => 'subscriptions', 'id' => $id]], $product->names, $product->descriptions);
+        $this->writeSubscriptionPrice($id, $product->price);
+    }
+
+    // Apple's id of the group an offer's periods share, created with its names when missing: a member holds one subscription of a group at a time and switches period inside it
+    private function group(StoreSubscriptionProduct $product): string
+    {
+        $found = $this->call('GET', '/v1/apps/' . $this->config('apple-app-id') . '/subscriptionGroups', query: ['filter[referenceName]' => $product->group(), 'limit' => 1]);
+        $id = $found['data'][0]['id'] ?? $this->call('POST', '/v1/subscriptionGroups', ['data' => [
+            'type' => 'subscriptionGroups',
+            'attributes' => ['referenceName' => $product->group()],
+            'relationships' => ['app' => ['data' => ['type' => 'apps', 'id' => $this->config('apple-app-id')]]],
+        ]])['data']['id'];
+        $this->writeLocalized('/v1/subscriptionGroups/' . $id . '/subscriptionGroupLocalizations', 'subscriptionGroupLocalizations', ['subscriptionGroup' => ['type' => 'subscriptionGroups', 'id' => $id]], $product->names);
+
+        return $id;
+    }
+
+    // A new subscription of a group, sold in every territory and in those Apple opens later
+    private function createSubscription(string $group, StoreSubscriptionProduct $product): string
+    {
+        $id = $this->call('POST', '/v1/subscriptions', ['data' => [
+            'type' => 'subscriptions',
+            'attributes' => ['name' => mb_substr(($product->names['fr'] ?? $product->offer) . ' ' . $product->interval->value, 0, 64), 'productId' => $product->productId, 'subscriptionPeriod' => self::PERIODS[$product->interval->value], 'familySharable' => false, 'groupLevel' => SubscriptionInterval::Year === $product->interval ? 1 : 2],
+            'relationships' => ['group' => ['data' => ['type' => 'subscriptionGroups', 'id' => $group]]],
+        ]])['data']['id'];
+
+        $this->call('POST', '/v1/subscriptionAvailabilities', ['data' => [
+            'type' => 'subscriptionAvailabilities',
+            'attributes' => ['availableInNewTerritories' => true],
+            'relationships' => ['subscription' => ['data' => ['type' => 'subscriptions', 'id' => $id]], 'availableTerritories' => ['data' => $this->territories()]],
+        ]]);
+
+        return $id;
+    }
+
+    // The French price as one of Apple's price points, and its equivalent in every other territory, Apple deriving none by itself for a subscription. Only a territory not at its price yet is written, France last, so a run cut short is finished by the next; members already subscribed keep the price they took out
+    private function writeSubscriptionPrice(string $id, int $price): void
+    {
+        $points = $this->call('GET', '/v1/subscriptions/' . $id . '/pricePoints', query: ['filter[territory]' => 'FRA', 'limit' => 8000])['data'];
+        $point = array_find($points, static fn (array $candidate): bool => self::cents($candidate) === $price) ?? throw new \RuntimeException(sprintf('Apple has no subscription price point at %.2f € for France', $price / 100));
+        $current = $this->currentPrices($id);
+
+        $targets = array_map(static fn (array $other): array => ['id' => $other['id'], 'territory' => $other['relationships']['territory']['data']['id'], 'cents' => self::cents($other)], $this->call('GET', '/v1/subscriptionPricePoints/' . $point['id'] . '/equalizations', query: ['include' => 'territory', 'limit' => 8000])['data']);
+        $targets[] = ['id' => $point['id'], 'territory' => 'FRA', 'cents' => $price];
+        foreach ($targets as $target) {
+            if (\in_array($target['cents'], $current[$target['territory']] ?? [], true)) {
+                continue;
+            }
+            $this->call('POST', '/v1/subscriptionPrices', ['data' => [
+                'type' => 'subscriptionPrices',
+                'attributes' => ['startDate' => null, 'preserveCurrentPrice' => true],
+                'relationships' => [
+                    'subscription' => ['data' => ['type' => 'subscriptions', 'id' => $id]],
+                    'subscriptionPricePoint' => ['data' => ['type' => 'subscriptionPricePoints', 'id' => $target['id']]],
+                    'territory' => ['data' => ['type' => 'territories', 'id' => $target['territory']]],
+                ],
+            ]]);
+        }
+    }
+
+    // The prices a subscription has, in cents, by territory
+    /** @return array<string, list<int>> */
+    private function currentPrices(string $id): array
+    {
+        $answer = $this->call('GET', '/v1/subscriptions/' . $id . '/prices', query: ['include' => 'subscriptionPricePoint,territory', 'limit' => 200]);
+        $cents = [];
+        foreach ($answer['included'] ?? [] as $included) {
+            if ('subscriptionPricePoints' === ($included['type'] ?? null)) {
+                $cents[$included['id']] = self::cents($included);
+            }
+        }
+
+        $current = [];
+        foreach ($answer['data'] ?? [] as $set) {
+            $territory = $set['relationships']['territory']['data']['id'] ?? null;
+            $pointId = $set['relationships']['subscriptionPricePoint']['data']['id'] ?? null;
+            if (null !== $territory && isset($cents[$pointId])) {
+                $current[$territory][] = $cents[$pointId];
+            }
+        }
+
+        return $current;
+    }
+
+    // A price point's customer price, in cents
+    /** @param array<string, mixed> $point */
+    private static function cents(array $point): int
+    {
+        return (int) round((float) ($point['attributes']['customerPrice'] ?? 0) * 100);
+    }
+
+    // Every territory Apple sells in
+    /** @return list<array{type: string, id: string}> */
+    private function territories(): array
+    {
+        return array_map(static fn (array $territory): array => ['type' => 'territories', 'id' => $territory['id']], $this->call('GET', '/v1/territories', query: ['limit' => 200])['data']);
+    }
+
+    // The names, and descriptions where given, of each language the stores know: updated where Apple has one, created where it does not
+    /**
+     * @param array<string, array{type: string, id: string}> $relationship
+     * @param array<string, string>                          $names
+     * @param array<string, string>|null                     $descriptions null for a resource that has none (a group)
+     */
+    private function writeLocalized(string $listPath, string $type, array $relationship, array $names, ?array $descriptions = null): void
+    {
+        $existing = [];
+        foreach ($this->call('GET', $listPath, query: ['limit' => 50])['data'] as $localization) {
+            $existing[$localization['attributes']['locale']] = $localization['id'];
+        }
+
+        foreach ($names as $locale => $name) {
+            $storeLocale = InAppProduct::STORE_LOCALES[$locale] ?? null;
+            if (null === $storeLocale) {
+                continue;
+            }
+            $attributes = ['name' => mb_substr($name, 0, 30)] + (null === $descriptions ? [] : ['description' => mb_substr($descriptions[$locale] ?? $name, 0, 45)]);
+            if (isset($existing[$storeLocale])) {
+                $this->call('PATCH', '/v1/' . $type . '/' . $existing[$storeLocale], ['data' => ['type' => $type, 'id' => $existing[$storeLocale], 'attributes' => $attributes]]);
+                continue;
+            }
+            $this->call('POST', '/v1/' . $type, ['data' => ['type' => $type, 'attributes' => $attributes + ['locale' => $storeLocale], 'relationships' => array_map(static fn (array $data): array => ['data' => $data], $relationship)]]);
         }
     }
 
@@ -64,47 +201,20 @@ class AppleCatalogWriter
             'relationships' => ['app' => ['data' => ['type' => 'apps', 'id' => $this->config('apple-app-id')]]],
         ]])['data']['id'];
 
-        $territories = array_map(static fn (array $territory): array => ['type' => 'territories', 'id' => $territory['id']], $this->call('GET', '/v1/territories', query: ['limit' => 200])['data']);
         $this->call('POST', '/v1/inAppPurchaseAvailabilities', ['data' => [
             'type' => 'inAppPurchaseAvailabilities',
             'attributes' => ['availableInNewTerritories' => true],
-            'relationships' => ['inAppPurchase' => ['data' => ['type' => 'inAppPurchases', 'id' => $id]], 'availableTerritories' => ['data' => $territories]],
+            'relationships' => ['inAppPurchase' => ['data' => ['type' => 'inAppPurchases', 'id' => $id]], 'availableTerritories' => ['data' => $this->territories()]],
         ]]);
 
         return $id;
-    }
-
-    // The name and description of each language the stores know, updated where Apple has one, created where it does not
-    private function writeLocalizations(string $id, InAppProduct $product): void
-    {
-        $existing = [];
-        foreach ($this->call('GET', '/v2/inAppPurchases/' . $id . '/inAppPurchaseLocalizations', query: ['limit' => 50])['data'] as $localization) {
-            $existing[$localization['attributes']['locale']] = $localization['id'];
-        }
-
-        foreach ($product->names as $locale => $name) {
-            $storeLocale = InAppProduct::STORE_LOCALES[$locale] ?? null;
-            if (null === $storeLocale) {
-                continue;
-            }
-            $attributes = ['name' => mb_substr($name, 0, 30), 'description' => mb_substr($product->descriptions[$locale] ?? $name, 0, 45)];
-            if (isset($existing[$storeLocale])) {
-                $this->call('PATCH', '/v1/inAppPurchaseLocalizations/' . $existing[$storeLocale], ['data' => ['type' => 'inAppPurchaseLocalizations', 'id' => $existing[$storeLocale], 'attributes' => $attributes]]);
-                continue;
-            }
-            $this->call('POST', '/v1/inAppPurchaseLocalizations', ['data' => [
-                'type' => 'inAppPurchaseLocalizations',
-                'attributes' => $attributes + ['locale' => $storeLocale],
-                'relationships' => ['inAppPurchaseV2' => ['data' => ['type' => 'inAppPurchases', 'id' => $id]]],
-            ]]);
-        }
     }
 
     // The price is one of Apple's price points for France, the one whose customer price is exactly the asked one - 1,00 € is one of them - Apple deriving every other territory from it
     private function writePrice(string $id, int $price): void
     {
         $points = $this->call('GET', '/v2/inAppPurchases/' . $id . '/pricePoints', query: ['filter[territory]' => 'FRA', 'limit' => 8000])['data'];
-        $point = array_find($points, static fn (array $candidate): bool => (int) round((float) $candidate['attributes']['customerPrice'] * 100) === $price);
+        $point = array_find($points, static fn (array $candidate): bool => self::cents($candidate) === $price);
         if (null === $point) {
             throw new \RuntimeException(sprintf('Apple has no price point at %.2f € for France', $price / 100));
         }

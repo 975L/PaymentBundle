@@ -62,7 +62,7 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
             throw new InvalidNotificationException('The purchase was made under another account');
         }
         // A test purchase costs nothing and a sandbox account is all it takes: nothing is recorded, delivered nor acknowledged for it
-        if ('production' !== $transaction->environment && !$this->mayBuyInSandbox($holder)) {
+        if ('production' !== $transaction->environment && !$this->isSandboxHolder($holder)) {
             return false;
         }
         $provider = $this->providerRegistry->forProduct($transaction->productId) ?? throw new InvalidNotificationException(sprintf('Nothing here sells "%s"', $transaction->productId));
@@ -123,7 +123,7 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
     }
 
     // Whether the shop named this holder as one who may buy in a store's test space: the review account it hands Apple, its own testers. Nobody by default (see the "payment-store-sandbox-holders" setting)
-    private function mayBuyInSandbox(string $holder): bool
+    public function isSandboxHolder(string $holder): bool
     {
         $holders = array_map(trim(...), explode(',', (string) $this->configService->get('payment-store-sandbox-holders')));
 

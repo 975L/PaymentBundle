@@ -140,12 +140,12 @@ class SubscriptionController extends AbstractController
         }
     }
 
-    // One of the member's own subscriptions, its form's token checked: another's is answered as missing
+    // One of the member's own subscriptions taken out on the site, its form's token checked: another's, or one a store alone stops, is answered as missing
     private function owned(int $id, Request $request, string $tokenId): Subscription
     {
         $this->guardAvailable();
         $subscription = $this->subscriptionRepository->find($id);
-        if (!$subscription instanceof Subscription || $subscription->getUser() !== $this->member() || !$this->isCsrfTokenValid($tokenId . '_' . $id, (string) $request->request->get('_token'))) {
+        if (!$subscription instanceof Subscription || $subscription->getUser() !== $this->member() || $this->subscriptionService->isFromStore($subscription) || !$this->isCsrfTokenValid($tokenId . '_' . $id, (string) $request->request->get('_token'))) {
             throw new NotFoundHttpException();
         }
 

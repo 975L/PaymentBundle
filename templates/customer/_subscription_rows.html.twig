@@ -1,4 +1,4 @@
-{# The member's subscriptions as their page and their account section both list them (see SubscriptionController and AccountSectionProvider): what each costs, how far it is paid, and the two gestures - stopping the renewal, reaching the provider's page for the card #}
+{# The member's subscriptions as their page and their account section both list them (see SubscriptionController and AccountSectionProvider): what each costs, how far it is paid, and the two gestures - stopping the renewal, reaching the provider's page for the card - or, taken out in the app, the store's page that alone stops it #}
 {% trans_default_domain 'payment' %}
 {% for subscription in subscriptions %}
     {% set offer = offers[subscription.offer] ?? null %}
@@ -12,7 +12,12 @@
         {% if subscription.periodEnd %}
             <p>{{ (subscription.cancelAtPeriodEnd or subscription.status.value == 'canceled' ? 'text.subscription_ends_on' : 'text.subscription_renews_on')|trans({'%date%': subscription.periodEnd|date('d/m/Y')}) }}</p>
         {% endif %}
-        {% if subscription.status.value != 'canceled' %}
+        {% set store_url = payment_subscription_store_url(subscription) %}
+        {% if store_url and subscription.status.value != 'canceled' %}
+            <div class="subscription-actions">
+                <a href="{{ store_url }}" class="btn btn-outline-primary" target="_blank" rel="noopener">{{ ('label.subscription_manage_' ~ subscription.gateway)|trans }}</a>
+            </div>
+        {% elseif subscription.status.value != 'canceled' %}
             <div class="subscription-actions">
                 {% if not subscription.cancelAtPeriodEnd %}
                     <form method="post" action="{{ path('customer_subscription_cancel', {'id': subscription.id}) }}">

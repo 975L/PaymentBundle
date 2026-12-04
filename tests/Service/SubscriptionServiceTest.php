@@ -12,6 +12,7 @@ namespace c975L\PaymentBundle\Tests\Service;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\SubscriptionCharge;
 use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionNotification;
@@ -23,6 +24,7 @@ use c975L\PaymentBundle\Email\SubscriptionEmailSender;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
+use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
@@ -163,6 +165,41 @@ class SubscriptionServiceTest extends TestCase
         $this->assertSame(SubscriptionStatus::Canceled, $subscription->getStatus());
     }
 
+    // A subscription taken out in a store is stopped there by the member: an account deleted only forgets its address, no provider being asked
+    public function testAnAccountDeletedLeavesAStoreSubscriptionToTheStore(): void
+    {
+        $subscription = new Subscription('apple', '1000', 'token', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->setEmail('item-1@example.test');
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findNotCanceledOf')->willReturn([$subscription]);
+        $gateway = $this->createMock(SubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->expects($this->never())->method('cancelSubscription');
+
+        $this->service(repository: $repository, gateway: $gateway, stores: [$this->store('apple')])->cancelAllOf($this->createStub(UserInterface::class));
+
+        $this->assertNull($subscription->getEmail());
+    }
+
+    // A store reminds its own subscribers of a renewal: no notice goes from here
+    public function testAStoreSubscriptionGetsNoRenewalNotice(): void
+    {
+        $subscription = new Subscription('google', 'token.1', 'token', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+20 days'), false);
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findToNotifyRenewal')->willReturn([$subscription]);
+        $emailSender = $this->createMock(SubscriptionEmailSender::class);
+        $emailSender->expects($this->never())->method('renewalNotice');
+
+        $this->assertSame(0, $this->service(repository: $repository, emailSender: $emailSender, stores: [$this->store('google')])->notifyRenewals(new \DateTimeImmutable()));
+    }
+
+    private function store(string $slug): InAppStoreInterface
+    {
+        $store = $this->createStub(InAppStoreInterface::class);
+        $store->method('getSlug')->willReturn($slug);
+
+        return $store;
+    }
+
     // A renewal notice sent stamps the period it was sent for and is flushed at once; one that did not leave is tried again next pass
     public function testARenewalNoticeSentIsStampedOncePerPeriod(): void
     {
@@ -209,12 +246,14 @@ class SubscriptionServiceTest extends TestCase
         ]);
     }
 
+    /** @param list<InAppStoreInterface> $stores */
     private function service(
         ?SubscriptionRepository $repository = null,
         ?BasketService $basketService = null,
         ?SubscriptionEmailSender $emailSender = null,
         ?EntityManagerInterface $entityManager = null,
         ?SubscriptionGatewayInterface $gateway = null,
+        array $stores = [],
     ): SubscriptionService {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
         $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0)]);
@@ -233,6 +272,7 @@ class SubscriptionServiceTest extends TestCase
             new LockFactory(new InMemoryStore()),
             new NullLogger(),
             $config,
+            new InAppStoreRegistry($stores),
         );
     }
 }

@@ -12,11 +12,14 @@ namespace c975L\PaymentBundle\Tests\Controller;
 
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Contract\StoreSubscriptionInterface;
+use c975L\PaymentBundle\Contract\SubscriptionState;
 use c975L\PaymentBundle\Controller\StoreNotificationController;
 use c975L\PaymentBundle\Enum\PaymentEvent;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Service\InAppPurchaseServiceInterface;
+use c975L\PaymentBundle\Service\StoreSubscriptionService;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\HttpFoundation\Request;
@@ -31,6 +34,21 @@ class StoreNotificationControllerTest extends TestCase
         $service->expects($this->once())->method('applyNotification')->with($refund);
 
         $this->assertSame(200, $this->controller(static fn () => $refund, $service)->notify(new Request(), 'apple')->getStatusCode());
+    }
+
+    // A subscription's change goes to the subscriptions, never to the one-off purchases
+    public function testASubscriptionChangeIsHandedToTheSubscriptions(): void
+    {
+        $state = new SubscriptionState('apple', '1000', 'token', 'active', null, false, ['product' => 'sub.item_1.month']);
+        $store = $this->createStubForIntersectionOfInterfaces([InAppStoreInterface::class, StoreSubscriptionInterface::class]);
+        $store->method('getSlug')->willReturn('apple');
+        $store->method('readSubscriptionNotification')->willReturn($state);
+        $subscriptions = $this->createMock(StoreSubscriptionService::class);
+        $subscriptions->expects($this->once())->method('applyNotification')->with($state);
+        $purchases = $this->createMock(InAppPurchaseServiceInterface::class);
+        $purchases->expects($this->never())->method('applyNotification');
+
+        $this->assertSame(200, new StoreNotificationController(new InAppStoreRegistry([$store]), $purchases, $subscriptions, new NullLogger())->notify(new Request(), 'apple')->getStatusCode());
     }
 
     public function testAForgedPayloadIsAnswered400(): void
@@ -49,6 +67,6 @@ class StoreNotificationControllerTest extends TestCase
         $store->method('getSlug')->willReturn('apple');
         $store->method('readNotification')->willReturnCallback($read);
 
-        return new StoreNotificationController(new InAppStoreRegistry([$store]), $service ?? $this->createStub(InAppPurchaseServiceInterface::class), new NullLogger());
+        return new StoreNotificationController(new InAppStoreRegistry([$store]), $service ?? $this->createStub(InAppPurchaseServiceInterface::class), $this->createStub(StoreSubscriptionService::class), new NullLogger());
     }
 }
