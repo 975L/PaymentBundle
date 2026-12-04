@@ -40,9 +40,10 @@
     },
     "require-dev": {
         "chrome-php/chrome": "^1.16",
-        "phpstan/phpstan": "^2.2",
+        "phpstan/phpstan": "2.3.7",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpunit/phpunit": "^13.2",
+        "rector/rector": "2.9.2",
         "sirbrillig/phpcs-variable-analysis": "^3.0"
     },
     "suggest": {
