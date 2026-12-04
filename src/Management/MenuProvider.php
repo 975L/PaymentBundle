@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Management;
 
 use c975L\ConfigBundle\Management\MenuProviderInterface;
+use c975L\PaymentBundle\Controller\Management\AuthorStatementController;
 use c975L\PaymentBundle\Controller\Management\BasketCrudController;
 use c975L\PaymentBundle\Controller\Management\DiscountCrudController;
 use c975L\PaymentBundle\Controller\Management\GiftCardCrudController;
@@ -18,12 +19,16 @@ use c975L\PaymentBundle\Controller\Management\PaymentCrudController;
 use c975L\PaymentBundle\Controller\Management\ShippingZoneCrudController;
 use c975L\PaymentBundle\Controller\Management\StorePurchaseCrudController;
 use c975L\PaymentBundle\Controller\Management\SubscriptionCrudController;
+use c975L\PaymentBundle\Registry\AuthorStatementProviderRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
+use c975L\PaymentBundle\Security\AuthorStatementVoter;
 
 class MenuProvider implements MenuProviderInterface
 {
-    public function __construct(private readonly SubscriptionOfferRegistry $offerRegistry)
-    {
+    public function __construct(
+        private readonly SubscriptionOfferRegistry $offerRegistry,
+        private readonly AuthorStatementProviderRegistry $authorStatementRegistry,
+    ) {
     }
 
     public function getMenuSection(): array
@@ -118,8 +123,23 @@ class MenuProvider implements MenuProviderInterface
         ];
     }
 
+    // The author statement, a screen of its own drawn in this section, on a site selling works of authors: opened to the staff and to the authors, who read their own lines
     public function getLinks(): array
     {
-        return [];
+        if ($this->authorStatementRegistry->isEmpty()) {
+            return [];
+        }
+
+        return [
+            'payment_author_statement' => [
+                'name' => AuthorStatementController::ROUTE,
+                'label' => 'label.author_statement',
+                'narration' => 'narration.author_statement',
+                'translation_domain' => 'payment',
+                'icon' => 'fas fa-file-invoice',
+                'role' => AuthorStatementVoter::READ,
+                'description' => 'label.info_author_statement',
+            ],
+        ];
     }
 }

@@ -227,6 +227,22 @@ class BasketRepository extends ServiceEntityRepository
         return $this->findByUserAndStatuses($user, BasketStatus::SETTLED, $limit);
     }
 
+    // The real orders delivered from one moment up to another, refunded ones included, by the day of their invoice - drawn at delivery for a paid order as for one a gift card covered in full, never in test mode: what an author statement counts
+    /** @return list<Basket> */
+    public function findInvoicedBetween(\DateTimeImmutable $start, \DateTimeImmutable $end): array
+    {
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.status IN (:statuses)')
+            ->andWhere('b.testMode = false')
+            ->andWhere('b.invoiceDate >= :start AND b.invoiceDate < :end')
+            ->setParameter('statuses', BasketStatus::RECORDED)
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->orderBy('b.invoiceDate')
+            ->getQuery()
+            ->getResult();
+    }
+
     // The orders of that user the customer area lists, refunded ones included so the customer still sees what was handed back and when, newest first, the latest few when a limit is given
     /** @return Basket[] */
     public function findOrdersByUser(UserInterface $user, ?int $limit = null): array

@@ -1,0 +1,68 @@
+{# The author statement of a month (see AuthorStatement): one line per work of an author in an order, then each author's total and share #}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}{{ 'label.author_statement_title'|trans({'%month%': month|format_date(pattern: 'MMMM yyyy')}, 'payment') }}{% endblock %}
+
+{% block main %}
+    <p>{{ 'label.info_author_statement'|trans({}, 'payment') }}</p>
+    <p>{{ 'text.author_statement_intro'|trans({'%share%': share}, 'payment') }}</p>
+    <p>
+        <a class="btn btn-secondary" href="{{ previousUrl }}">{{ 'label.author_statement_previous'|trans({}, 'payment') }}</a>
+        <a class="btn btn-secondary" href="{{ nextUrl }}">{{ 'label.author_statement_next'|trans({}, 'payment') }}</a>
+    </p>
+
+    {% if lines is empty %}
+        <p>{{ 'label.author_statement_empty'|trans({}, 'payment') }}</p>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>{{ 'label.author_statement_date'|trans({}, 'payment') }}</th>
+                        <th>{{ 'label.author_statement_order'|trans({}, 'payment') }}</th>
+                        <th>{{ 'label.author_statement_work'|trans({}, 'payment') }}</th>
+                        <th>{{ 'label.author_statement_author'|trans({}, 'payment') }}</th>
+                        <th class="text-end">{{ 'label.author_statement_collected'|trans({}, 'payment') }}</th>
+                        <th class="text-end">{{ 'label.author_statement_net'|trans({}, 'payment') }}</th>
+                        <th class="text-end">{{ 'label.author_statement_share'|trans({}, 'payment') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for line in lines %}
+                        <tr>
+                            <td>{{ line.date|format_date('short') }}</td>
+                            <td>{{ line.order }}</td>
+                            <td>{{ line.work }}</td>
+                            <td>{{ line.author }}</td>
+                            <td class="text-end">{{ (line.collected / 100)|format_currency(currency) }}</td>
+                            <td class="text-end">{{ (line.net / 100)|format_currency(currency) }}</td>
+                            <td class="text-end">{{ (line.share / 100)|format_currency(currency) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2>{{ 'label.author_statement_totals'|trans({}, 'payment') }}</h2>
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>{{ 'label.author_statement_author'|trans({}, 'payment') }}</th>
+                        <th class="text-end">{{ 'label.author_statement_net'|trans({}, 'payment') }}</th>
+                        <th class="text-end">{{ 'label.author_statement_share'|trans({}, 'payment') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for author, total in totals %}
+                        <tr>
+                            <td>{{ author }}</td>
+                            <td class="text-end">{{ (total.net / 100)|format_currency(currency) }}</td>
+                            <td class="text-end"><strong>{{ (total.share / 100)|format_currency(currency) }}</strong></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

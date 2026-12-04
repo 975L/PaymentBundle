@@ -1,5 +1,18 @@
 # Changelog
 
+## v6.33.0
+
+Author statement for sites selling works of authors, OpenSSF Scorecard
+
+- OpenSSF Scorecard run weekly, its badge in the README (04/12/2026)
+- Added `AuthorStatementProviderInterface`, telling which works a basket line covers and who wrote them (04/12/2026)
+- Added `AuthorStatement`: each author's share of what their works collected in a month, before VAT (04/12/2026)
+- Added the `payment-author-share` setting, 50 % by default (04/12/2026)
+- Added the "Author statement" screen, its guided project and the `payment_author_statement` MCP tool (04/12/2026)
+- Added `AuthorStatementVoter`: the staff read every author, an author their own lines (04/12/2026)
+- Added `BasketRepository::findInvoicedBetween()` (04/12/2026)
+- Added the `c975l-payment-authors` skill (04/12/2026)
+
 ## v6.32.2
 
 CI actions bumped, Dependabot grouped in one pull request

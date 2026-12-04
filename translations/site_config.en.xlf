@@ -42,6 +42,10 @@
                 <source>description.google_play_service_account</source>
                 <target>The service account's JSON key file, pasted whole; the account must be invited on the app in the Play Console, with the orders and monetization rights</target>
             </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Percentage of the amount before VAT collected for a work that goes to its author, in the author statement (50 by default, between 0 and 100).</target>
+            </trans-unit>
             <trans-unit id=".WVUEkd">
                 <source>description.payment_gateway</source>
                 <target>The provider the shop charges with, eg. stripe or revolut</target>
@@ -209,6 +213,10 @@
             <trans-unit id="6wr9Amz">
                 <source>label.google_play_service_account</source>
                 <target>Google Play service account (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Authors' share (%)</target>
             </trans-unit>
             <trans-unit id="JAhMYFJ">
                 <source>label.payment_gateway</source>

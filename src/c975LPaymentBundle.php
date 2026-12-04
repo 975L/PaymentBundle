@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle;
 
 use c975L\ConfigBundle\DependencyInjection\Compiler\TaggedInterfacePass;
+use c975L\PaymentBundle\Contract\AuthorStatementProviderInterface;
 use c975L\PaymentBundle\Contract\BasketDownloadProviderInterface;
 use c975L\PaymentBundle\Contract\BasketItemProviderInterface;
 use c975L\PaymentBundle\Contract\BasketRecommendationProviderInterface;
@@ -33,6 +34,7 @@ class c975LPaymentBundle extends AbstractBundle
         $container->addCompilerPass(new TaggedInterfacePass(InAppStoreInterface::class, 'payment.in_app_store'));
         $container->addCompilerPass(new TaggedInterfacePass(InAppProductProviderInterface::class, 'payment.in_app_product_provider'));
         $container->addCompilerPass(new TaggedInterfacePass(SubscriptionOfferProviderInterface::class, 'payment.subscription_offer_provider'));
+        $container->addCompilerPass(new TaggedInterfacePass(AuthorStatementProviderInterface::class, 'payment.author_statement_provider'));
     }
 
     public function prependExtension(ContainerConfigurator $containerConfigurator, ContainerBuilder $containerBuilder): void

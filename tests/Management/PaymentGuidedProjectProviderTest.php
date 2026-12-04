@@ -11,11 +11,14 @@
 namespace c975L\PaymentBundle\Tests\Management;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\AuthorStatementProviderInterface;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Management\BasketIntegrityHealthCheckProvider;
 use c975L\PaymentBundle\Management\PaymentGuidedProjectProvider;
+use c975L\PaymentBundle\Registry\AuthorStatementProviderRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
+use c975L\PaymentBundle\Security\AuthorStatementVoter;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use PHPUnit\Framework\TestCase;
@@ -53,7 +56,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         return $generator;
     }
 
-    private function createProvider(array &$controllers = [], array &$routes = [], bool $sellsSubscriptions = true): PaymentGuidedProjectProvider
+    private function createProvider(array &$controllers = [], array &$routes = [], bool $sellsSubscriptions = true, bool $sellsWorks = true): PaymentGuidedProjectProvider
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('ROLE_ADMIN');
@@ -61,12 +64,26 @@ class PaymentGuidedProjectProviderTest extends TestCase
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
         $offers->method('getSubscriptionOffers')->willReturn($sellsSubscriptions ? [new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, null)] : []);
 
+        $authors = $this->createStub(AuthorStatementProviderInterface::class);
+        $authors->method('getKind')->willReturn('item');
+
         return new PaymentGuidedProjectProvider(
             $this->createAdminUrlGenerator($controllers),
             $this->createUrlGenerator($routes),
             $configService,
             new SubscriptionOfferRegistry([$offers]),
+            new AuthorStatementProviderRegistry($sellsWorks ? [$authors] : []),
         );
+    }
+
+    // The author statement's parcours is offered on a site selling works of authors, under the bar its screen states, and on no other
+    public function testTheAuthorStatementParcoursFollowsItsProviders(): void
+    {
+        $with = array_column($this->createProvider()->getGuidedProjects(), 'role', 'slug');
+        $without = array_column($this->createProvider(sellsWorks: false)->getGuidedProjects(), 'slug');
+
+        $this->assertSame(AuthorStatementVoter::READ, $with['payment-author-statement']);
+        $this->assertNotContains('payment-author-statement', $without);
     }
 
     // The subscriptions' parcours is offered on a site selling one, and on no other
@@ -85,11 +102,11 @@ class PaymentGuidedProjectProviderTest extends TestCase
         $projects = $this->createProvider()->getGuidedProjects();
 
         $this->assertSame(
-            ['payment-gateway-setup', 'payment-in-app-setup', 'payment-shop-identity', 'payment-order-emails', 'payment-test-mode', 'payment-transaction-review', 'payment-refund-check', 'payment-charged-undelivered', 'payment-subscription-review', 'payment-payment-link', 'payment-gift-card-issue', 'payment-discount-code', 'payment-shipping-grid', 'payment-shipping', 'payment-archived-invoice', 'payment-basket-integrity', 'payment-export'],
+            ['payment-gateway-setup', 'payment-in-app-setup', 'payment-shop-identity', 'payment-order-emails', 'payment-test-mode', 'payment-transaction-review', 'payment-refund-check', 'payment-charged-undelivered', 'payment-subscription-review', 'payment-author-statement', 'payment-payment-link', 'payment-gift-card-issue', 'payment-discount-code', 'payment-shipping-grid', 'payment-shipping', 'payment-archived-invoice', 'payment-basket-integrity', 'payment-export'],
             array_column($projects, 'slug'),
         );
-        // 7005, 7006, 7007, 7008, 7025, 7027, 7028, 7055 and 7065 slip between two tens rather than being appended: the keys, the app's store keys, the shop's identity and its email sender come before the test mode rehearsing against them, a refund follows the payments it is read against, the subscriptions are read beside the payments, the delivery grid stands just before the parcel round it prices, and the archive follows the round that ends an order's life
-        $this->assertSame([7005, 7006, 7007, 7008, 7010, 7020, 7025, 7027, 7028, 7030, 7040, 7050, 7055, 7060, 7065, 7070, 7080], array_column($projects, 'order'));
+        // 7005, 7006, 7007, 7008, 7025, 7027, 7028, 7029, 7055 and 7065 slip between two tens rather than being appended: the keys, the app's store keys, the shop's identity and its email sender come before the test mode rehearsing against them, a refund follows the payments it is read against, the subscriptions and the author statement are read beside the payments, the delivery grid stands just before the parcel round it prices, and the archive follows the round that ends an order's life
+        $this->assertSame([7005, 7006, 7007, 7008, 7010, 7020, 7025, 7027, 7028, 7029, 7030, 7040, 7050, 7055, 7060, 7065, 7070, 7080], array_column($projects, 'order'));
     }
 
     public function testEverySlugIsPrefixedWithTheBundleName(): void
@@ -107,10 +124,10 @@ class PaymentGuidedProjectProviderTest extends TestCase
         }
     }
 
-    // Every payment management screen sits behind the site's admin role, so a parcours walking them is dropped for anybody else
+    // Every payment management screen sits behind the site's admin role, so a parcours walking them is dropped for anybody else - but the author statement, read by the authors too
     public function testEveryProjectCarriesTheAdminRole(): void
     {
-        foreach ($this->createProvider()->getGuidedProjects() as $project) {
+        foreach ($this->createProvider(sellsWorks: false)->getGuidedProjects() as $project) {
             $this->assertSame('ROLE_ADMIN', $project['role']);
         }
     }
@@ -141,14 +158,14 @@ class PaymentGuidedProjectProviderTest extends TestCase
         }
     }
 
-    // The test-mode toggle lives on the dashboard and the order checks on ConfigBundle's health check screen, neither of them on a CRUD one
+    // The test-mode toggle lives on the dashboard, the author statement on a screen of its own and the order checks on ConfigBundle's health check screen, none of them on a CRUD one
     public function testTheProjectsOpeningOnAPlainRouteNameIt(): void
     {
         $controllers = [];
         $routes = [];
         $this->createProvider($controllers, $routes)->getGuidedProjects();
 
-        $this->assertSame(['management', 'management_health_check_index'], $routes);
+        $this->assertSame(['management', 'management_payment_author_statement', 'management_health_check_index'], $routes);
     }
 
     // Each parcours opens on the listing the task starts from, the five written from the baskets one included, and the keys, the app's store keys and the shop's settings on ConfigBundle's own screen
@@ -324,7 +341,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('ROLE_ADMIN');
 
-        new PaymentGuidedProjectProvider($generator, $this->createUrlGenerator(), $configService, new SubscriptionOfferRegistry([]))->getGuidedProjects();
+        new PaymentGuidedProjectProvider($generator, $this->createUrlGenerator(), $configService, new SubscriptionOfferRegistry([]), new AuthorStatementProviderRegistry([]))->getGuidedProjects();
 
         // The refunds parcours and the one on orders charged and not delivered filter their listing, the only CRUD projects to do so
         $this->assertSame([['group', 'payment'], ['showSensitive', 1], ['group', 'payment'], ['showSensitive', 1], ['group', 'shop'], ['group', 'payment'], ['filters', ['refundedAmount' => ['comparison' => '>', 'value' => 0]]], ['filters', ['status' => ['comparison' => '=', 'value' => 'validated']]]], $parameters);

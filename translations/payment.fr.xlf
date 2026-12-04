@@ -26,6 +26,10 @@
                 <source>description.guided_project_payment_archived_invoice</source>
                 <target>Ressortir une commande archivée, deux ans après, pour en redonner la facture au client</target>
             </trans-unit>
+            <trans-unit id="lwVC22A">
+                <source>description.guided_project_payment_author_statement</source>
+                <target>Retrouver ce que chaque auteur doit recevoir pour un mois, avant de le régler sur sa facture.</target>
+            </trans-unit>
             <trans-unit id="ZqyUp7y">
                 <source>description.guided_project_payment_basket_integrity</source>
                 <target>Prendre l'habitude de lire ce que la vérification hebdomadaire a trouvé, et d'ouvrir les commandes en cause</target>
@@ -105,6 +109,18 @@
             <trans-unit id="iOb_Ujr">
                 <source>description.guided_step_payment_archived_invoice_search</source>
                 <target>Tapez son numéro ou l'adresse e-mail du client : la recherche reste dans les archivées.</target>
+            </trans-unit>
+            <trans-unit id="jEOw3H_">
+                <source>description.guided_step_payment_author_statement_month</source>
+                <target>Les boutons « Mois précédent » et « Mois suivant » passent d'un mois à l'autre ; un auteur règle d'ordinaire le mois écoulé.</target>
+            </trans-unit>
+            <trans-unit id="9mrGjLW">
+                <source>description.guided_step_payment_author_statement_open</source>
+                <target>Le relevé s'ouvre sur le mois en cours : une ligne par œuvre d'un auteur dans chaque commande payée.</target>
+            </trans-unit>
+            <trans-unit id="fCDJyQi">
+                <source>description.guided_step_payment_author_statement_totals</source>
+                <target>Les totaux par auteur, en bas, donnent le hors TVA et la part à verser, le pourcentage se réglant dans la configuration des paiements.</target>
             </trans-unit>
             <trans-unit id="0n9FexF">
                 <source>description.guided_step_payment_basket_integrity_acknowledge</source>
@@ -722,6 +738,58 @@
                 <source>label.article</source>
                 <target>Article</target>
             </trans-unit>
+            <trans-unit id="y2lMvO3">
+                <source>label.author_statement</source>
+                <target>Relevé des auteurs</target>
+            </trans-unit>
+            <trans-unit id="OCMHtSZ">
+                <source>label.author_statement_author</source>
+                <target>Auteur</target>
+            </trans-unit>
+            <trans-unit id="I4QtYnz">
+                <source>label.author_statement_collected</source>
+                <target>Encaissé</target>
+            </trans-unit>
+            <trans-unit id="oZcFxuO">
+                <source>label.author_statement_date</source>
+                <target>Date</target>
+            </trans-unit>
+            <trans-unit id="fHHkUbE">
+                <source>label.author_statement_empty</source>
+                <target>Aucune vente d'œuvre d'auteur ce mois-ci.</target>
+            </trans-unit>
+            <trans-unit id="5_7xJhU">
+                <source>label.author_statement_net</source>
+                <target>Hors TVA</target>
+            </trans-unit>
+            <trans-unit id="no1zJ84">
+                <source>label.author_statement_next</source>
+                <target>Mois suivant</target>
+            </trans-unit>
+            <trans-unit id="J5rtKcr">
+                <source>label.author_statement_order</source>
+                <target>Commande</target>
+            </trans-unit>
+            <trans-unit id="3fJ2TGO">
+                <source>label.author_statement_previous</source>
+                <target>Mois précédent</target>
+            </trans-unit>
+            <trans-unit id="ExgMSXE">
+                <source>label.author_statement_share</source>
+                <target>Part de l'auteur</target>
+            </trans-unit>
+            <trans-unit id="vqupOnf">
+                <source>label.author_statement_title</source>
+                <target>Relevé des auteurs, %month%</target>
+            </trans-unit>
+            <trans-unit id="zz8fXsM">
+                <source>label.author_statement_totals</source>
+                <target>Totaux par auteur</target>
+            </trans-unit>
+            <trans-unit id="cOQz4QL">
+                <source>label.author_statement_work</source>
+                <target>Œuvre</target>
+            </trans-unit>
             <trans-unit id="ILp1c_1">
                 <source>label.back_to_orders</source>
                 <target>Retour à mes commandes</target>
@@ -1178,6 +1246,10 @@
                 <source>label.guided_project_payment_archived_invoice</source>
                 <target>Retrouver une ancienne commande et sa facture</target>
             </trans-unit>
+            <trans-unit id="6CFbMit">
+                <source>label.guided_project_payment_author_statement</source>
+                <target>Lire le relevé des auteurs</target>
+            </trans-unit>
             <trans-unit id="uDn2cDu">
                 <source>label.guided_project_payment_basket_integrity</source>
                 <target>Lire le contrôle des commandes</target>
@@ -1257,6 +1329,18 @@
             <trans-unit id="n3nGlfH">
                 <source>label.guided_step_payment_archived_invoice_search</source>
                 <target>Chercher la commande</target>
+            </trans-unit>
+            <trans-unit id="HNetWxt">
+                <source>label.guided_step_payment_author_statement_month</source>
+                <target>Choisir le mois</target>
+            </trans-unit>
+            <trans-unit id="ItgjS6i">
+                <source>label.guided_step_payment_author_statement_open</source>
+                <target>Ouvrir le relevé des auteurs</target>
+            </trans-unit>
+            <trans-unit id="crOk3eP">
+                <source>label.guided_step_payment_author_statement_totals</source>
+                <target>Lire la part de chaque auteur</target>
             </trans-unit>
             <trans-unit id="xppHcLR">
                 <source>label.guided_step_payment_basket_integrity_acknowledge</source>
@@ -1753,6 +1837,10 @@
             <trans-unit id="MG2va5T">
                 <source>label.increase_quantity</source>
                 <target>Augmenter la quantité</target>
+            </trans-unit>
+            <trans-unit id="W7c5xwF">
+                <source>label.info_author_statement</source>
+                <target>Ce que les œuvres de chaque auteur ont rapporté sur un mois et la part qui lui revient. Un auteur n'y voit que ses propres lignes.</target>
             </trans-unit>
             <trans-unit id="pP.iGmX">
                 <source>label.info_basket</source>
@@ -2341,6 +2429,10 @@
             <trans-unit id="8Inlz5r">
                 <source>label.zip</source>
                 <target>Code postal</target>
+            </trans-unit>
+            <trans-unit id="EwJwspd">
+                <source>text.author_statement_intro</source>
+                <target>Pour chaque commande payée du mois : l'encaissé de chaque œuvre d'un auteur (code promo réparti sur les lignes, remboursements déduits), son montant hors TVA et la part de l'auteur, %share% % du hors TVA. Un pack est partagé à parts égales entre ses œuvres ; les œuvres de la maison ne figurent pas.</target>
             </trans-unit>
             <trans-unit id="rA8h07l">
                 <source>text.basket_reminder_unsubscribe_confirm</source>

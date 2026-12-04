@@ -2,6 +2,10 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="es" datatype="plaintext" original="payment_narration.es.xlf">
         <body>
+            <trans-unit id="1QOOHIw">
+                <source>narration.author_statement</source>
+                <target>«Liquidación de autores» da, mes a mes, lo que las obras de cada autor generaron y la parte que le corresponde. Un autor solo ve sus propias líneas.</target>
+            </trans-unit>
             <trans-unit id="DELxlrC">
                 <source>narration.baskets</source>
                 <target>«Cestas» lista todos los pedidos validados por un cliente, haya prosperado el pago o no.</target>
@@ -29,6 +33,18 @@
             <trans-unit id="d8auclA">
                 <source>narration.guided_step_payment_archived_invoice_search</source>
                 <target>Busque el pedido: escriba su número o la dirección de correo del cliente, la búsqueda se queda en los archivados.</target>
+            </trans-unit>
+            <trans-unit id="bkb3aiW">
+                <source>narration.guided_step_payment_author_statement_month</source>
+                <target>Pase al mes deseado con los botones de arriba; normalmente se paga el mes ya terminado.</target>
+            </trans-unit>
+            <trans-unit id="7PVW1lJ">
+                <source>narration.guided_step_payment_author_statement_open</source>
+                <target>Abra la liquidación de autores: se abre en el mes en curso, una línea por obra de un autor en cada pedido pagado.</target>
+            </trans-unit>
+            <trans-unit id="Ess3iv3">
+                <source>narration.guided_step_payment_author_statement_totals</source>
+                <target>Abajo, los totales por autor dan la parte que hay que pagar a cada uno.</target>
             </trans-unit>
             <trans-unit id="oA7_dbp">
                 <source>narration.guided_step_payment_basket_integrity_acknowledge</source>

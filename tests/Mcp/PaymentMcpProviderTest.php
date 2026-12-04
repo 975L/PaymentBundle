@@ -16,15 +16,19 @@ use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Entity\Discount;
 use c975L\PaymentBundle\Entity\Payment;
 use c975L\PaymentBundle\Enum\BasketStatus;
+use c975L\PaymentBundle\Mcp\AuthorStatementTools;
 use c975L\PaymentBundle\Mcp\PaymentAdminTools;
 use c975L\PaymentBundle\Mcp\PaymentMcpAccess;
 use c975L\PaymentBundle\Mcp\PaymentMcpProvider;
 use c975L\PaymentBundle\Mcp\PaymentOrderActions;
 use c975L\PaymentBundle\Mcp\PaymentOrderTools;
+use c975L\PaymentBundle\Registry\AuthorStatementProviderRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
+use c975L\PaymentBundle\Security\AuthorStatementVoter;
+use c975L\PaymentBundle\Service\AuthorStatement;
 use c975L\PaymentBundle\Service\BasketService;
 use c975L\PaymentBundle\Service\GiftCardService;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
@@ -183,6 +187,7 @@ class PaymentMcpProviderTest extends TestCase
             new PaymentOrderTools($this->createStub(BasketRepository::class), $access),
             new PaymentAdminTools($access, $this->createStub(McpGuard::class), $this->createStub(GiftCardService::class), $this->createStub(PaymentTestModeInterface::class), $this->createStub(EntityManagerInterface::class), $config, new SubscriptionOfferRegistry([])),
             new PaymentOrderActions($access, $this->createStub(BasketRepository::class), $this->createStub(BasketService::class)),
+            new AuthorStatementTools($this->createStub(AuthorStatement::class), new AuthorStatementProviderRegistry([]), $this->createStub(AuthorStatementVoter::class), $security),
         );
     }
 }

@@ -2,6 +2,10 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="en" datatype="plaintext" original="payment_narration.en.xlf">
         <body>
+            <trans-unit id="1QOOHIw">
+                <source>narration.author_statement</source>
+                <target>"Author statement" gives, month by month, what the works of each author brought in and the share they are owed. An author sees their own lines only.</target>
+            </trans-unit>
             <trans-unit id="DELxlrC">
                 <source>narration.baskets</source>
                 <target>"Baskets" lists every order a customer validated, whether the payment went through or not.</target>
@@ -29,6 +33,18 @@
             <trans-unit id="d8auclA">
                 <source>narration.guided_step_payment_archived_invoice_search</source>
                 <target>Search for the order: type its number or the customer's e-mail address, the search staying within the archived ones.</target>
+            </trans-unit>
+            <trans-unit id="bkb3aiW">
+                <source>narration.guided_step_payment_author_statement_month</source>
+                <target>Move to the month you want with the buttons at the top; an author is usually paid for the month just ended.</target>
+            </trans-unit>
+            <trans-unit id="7PVW1lJ">
+                <source>narration.guided_step_payment_author_statement_open</source>
+                <target>Open the author statement: it opens on the current month, one line per work of an author in each paid order.</target>
+            </trans-unit>
+            <trans-unit id="Ess3iv3">
+                <source>narration.guided_step_payment_author_statement_totals</source>
+                <target>At the bottom, the totals by author give the share to pay each one.</target>
             </trans-unit>
             <trans-unit id="oA7_dbp">
                 <source>narration.guided_step_payment_basket_integrity_acknowledge</source>

@@ -72,6 +72,17 @@ class BasketRepositoryTest extends TestCase
         $this->assertStringContainsString('p.id IS NULL OR p.isFinished = false', $this->dql);
     }
 
+    // The author statement reads the real orders delivered in its month, by their invoice day, whatever paid them - a provider or a gift card covering it all - and never a rehearsal
+    public function testTheInvoicedQueryReadsTheRealOrdersOfTheMonth(): void
+    {
+        $this->createRepository()->findInvoicedBetween(new \DateTimeImmutable('2026-11-01'), new \DateTimeImmutable('2026-12-01'));
+
+        $this->assertStringContainsString('b.testMode = false', $this->dql);
+        $this->assertStringContainsString('b.invoiceDate >= :start AND b.invoiceDate < :end', $this->dql);
+        $this->assertStringNotContainsString('b.payment', $this->dql);
+        $this->assertSame(BasketStatus::RECORDED, $this->parameters['statuses']);
+    }
+
     // Nor is its customer reminded to pay it
     public function testTheReminderQueryLeavesTheChargedOrdersOut(): void
     {

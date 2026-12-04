@@ -26,6 +26,17 @@
         "description": "description.payment_gift_card_validity"
     },
     {
+        "label": "label.payment_author_share",
+        "slug": "payment-author-share",
+        "sensitive": false,
+        "restricted": false,
+        "value": "50",
+        "kind": "int",
+        "group": "payment",
+        "severity": null,
+        "description": "description.payment_author_share"
+    },
+    {
         "label": "label.payment_link_vat_rate",
         "slug": "payment-link-vat-rate",
         "sensitive": false,

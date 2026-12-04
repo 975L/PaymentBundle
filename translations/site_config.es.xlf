@@ -42,6 +42,10 @@
                 <source>description.google_play_service_account</source>
                 <target>El archivo de clave JSON de la cuenta de servicio, pegado entero; la cuenta debe estar invitada en la app en Play Console, con los permisos de pedidos y monetización</target>
             </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Porcentaje del importe sin IVA cobrado por una obra que corresponde a su autor, en la liquidación de autores (50 por defecto, entre 0 y 100).</target>
+            </trans-unit>
             <trans-unit id=".WVUEkd">
                 <source>description.payment_gateway</source>
                 <target>Proveedor con el que cobra la tienda, p. ej. stripe o revolut</target>
@@ -209,6 +213,10 @@
             <trans-unit id="6wr9Amz">
                 <source>label.google_play_service_account</source>
                 <target>Cuenta de servicio de Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Parte de los autores (%)</target>
             </trans-unit>
             <trans-unit id="JAhMYFJ">
                 <source>label.payment_gateway</source>

@@ -19,7 +19,7 @@ use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
 use Mcp\Server\Exception\ToolCallException;
 
-// The payments and discount codes on the site's MCP endpoint, for an account administering them on the back office: read only, no refund, capture or code ever written, no customer identity nor address given - the orders' tools joined from PaymentOrderTools
+// The payments and discount codes on the site's MCP endpoint, for an account administering them on the back office: read only, no refund, capture or code ever written, no customer identity nor address given - the orders' tools joined from PaymentOrderTools, the author statement's from AuthorStatementTools under its own bar
 class PaymentMcpProvider implements McpToolProviderInterface
 {
     // Rows a list gives at most
@@ -32,6 +32,7 @@ class PaymentMcpProvider implements McpToolProviderInterface
         private readonly PaymentOrderTools $orderTools,
         private readonly PaymentAdminTools $adminTools,
         private readonly PaymentOrderActions $orderActions,
+        private readonly AuthorStatementTools $authorStatementTools,
     ) {
     }
 
@@ -44,7 +45,7 @@ class PaymentMcpProvider implements McpToolProviderInterface
     // How the payments' tools go together
     public function getMcpInstructions(): string
     {
-        return 'Payments and orders are read, amounts in cents of their currency; every tool is an administrator\'s. An order is read by its number, which a payment names. On a site selling subscriptions, they are read too, each period paid being an order. An agent marks a parcel as sent (the customer emailed), delivers again an order charged and not delivered, writes a payment link, writes discount codes, issues and switches off gift cards (their codes masked once issued) and keeps the shipping zones. Refunds and captures are made at the payment provider, invoices and labels printed from the back office.';
+        return 'Payments and orders are read, amounts in cents of their currency; every tool is an administrator\'s but the author statement, read by the staff and, their own lines only, by an author. An order is read by its number, which a payment names. On a site selling subscriptions, they are read too, each period paid being an order. An agent marks a parcel as sent (the customer emailed), delivers again an order charged and not delivered, writes a payment link, writes discount codes, issues and switches off gift cards (their codes masked once issued) and keeps the shipping zones. Refunds and captures are made at the payment provider, invoices and labels printed from the back office.';
     }
 
     // The tools of the payments, those writing an administrator's like the reading ones
@@ -56,6 +57,7 @@ class PaymentMcpProvider implements McpToolProviderInterface
         yield from $this->orderTools->getMcpTools();
         yield from $this->orderActions->getMcpTools();
         yield from $this->adminTools->getMcpTools();
+        yield from $this->authorStatementTools->getMcpTools();
     }
 
     // The latest payments, only those gone through or not when asked

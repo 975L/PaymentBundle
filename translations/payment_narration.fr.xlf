@@ -2,6 +2,10 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="fr" datatype="plaintext" original="payment_narration.fr.xlf">
         <body>
+            <trans-unit id="1QOOHIw">
+                <source>narration.author_statement</source>
+                <target>« Relevé des auteurs » donne, mois par mois, ce que les œuvres de chaque auteur ont rapporté et la part qui lui revient. Un auteur n'y voit que ses propres lignes.</target>
+            </trans-unit>
             <trans-unit id="DELxlrC">
                 <source>narration.baskets</source>
                 <target>« Paniers » liste toutes les commandes validées par un client, que le paiement ait abouti ou non.</target>
@@ -29,6 +33,18 @@
             <trans-unit id="d8auclA">
                 <source>narration.guided_step_payment_archived_invoice_search</source>
                 <target>Cherchez la commande : tapez son numéro ou l'adresse e-mail du client, la recherche reste dans les archivées.</target>
+            </trans-unit>
+            <trans-unit id="bkb3aiW">
+                <source>narration.guided_step_payment_author_statement_month</source>
+                <target>Passez au mois voulu avec les boutons du haut ; on règle d'ordinaire le mois écoulé.</target>
+            </trans-unit>
+            <trans-unit id="7PVW1lJ">
+                <source>narration.guided_step_payment_author_statement_open</source>
+                <target>Ouvrez le relevé des auteurs : il s'ouvre sur le mois en cours, une ligne par œuvre d'un auteur dans chaque commande payée.</target>
+            </trans-unit>
+            <trans-unit id="Ess3iv3">
+                <source>narration.guided_step_payment_author_statement_totals</source>
+                <target>En bas, les totaux par auteur donnent la part à verser à chacun.</target>
             </trans-unit>
             <trans-unit id="oA7_dbp">
                 <source>narration.guided_step_payment_basket_integrity_acknowledge</source>

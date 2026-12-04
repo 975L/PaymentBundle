@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Management;
 use c975L\ConfigBundle\Controller\Management\ConfigCrudController;
 use c975L\ConfigBundle\Management\GuidedProjectProviderInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Controller\Management\AuthorStatementController;
 use c975L\PaymentBundle\Controller\Management\BasketCrudController;
 use c975L\PaymentBundle\Controller\Management\DiscountCrudController;
 use c975L\PaymentBundle\Controller\Management\GiftCardCrudController;
@@ -20,7 +21,9 @@ use c975L\PaymentBundle\Controller\Management\PaymentCrudController;
 use c975L\PaymentBundle\Controller\Management\ShippingZoneCrudController;
 use c975L\PaymentBundle\Controller\Management\SubscriptionCrudController;
 use c975L\PaymentBundle\Enum\BasketStatus;
+use c975L\PaymentBundle\Registry\AuthorStatementProviderRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
+use c975L\PaymentBundle\Security\AuthorStatementVoter;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Form\Type\ComparisonType;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
@@ -40,6 +43,7 @@ class PaymentGuidedProjectProvider implements GuidedProjectProviderInterface
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly ConfigServiceInterface $configService,
         private readonly SubscriptionOfferRegistry $offerRegistry,
+        private readonly AuthorStatementProviderRegistry $authorStatementRegistry,
     ) {
     }
 
@@ -55,6 +59,7 @@ class PaymentGuidedProjectProvider implements GuidedProjectProviderInterface
             $this->refundCheckProject(),
             $this->chargedUndeliveredProject(),
             ...$this->subscriptionReviewProject(),
+            ...$this->authorStatementProject(),
             $this->paymentLinkProject(),
             $this->giftCardIssueProject(),
             $this->discountCodeProject(),
@@ -370,6 +375,43 @@ class PaymentGuidedProjectProvider implements GuidedProjectProviderInterface
                     'label' => 'label.guided_step_payment_subscription_review_orders',
                     'description' => 'description.guided_step_payment_subscription_review_orders',
                     'narration' => 'narration.guided_step_payment_subscription_review_orders',
+                ],
+            ],
+        ]];
+    }
+
+    // What each author is owed for a month, read before paying them on their invoice: the staff read every author, an author their own lines. Offered only on a site selling works of authors
+    /** @return list<array<string, mixed>> */
+    private function authorStatementProject(): array
+    {
+        if ($this->authorStatementRegistry->isEmpty()) {
+            return [];
+        }
+
+        return [[
+            'slug' => 'payment-author-statement',
+            'label' => 'label.guided_project_payment_author_statement',
+            'description' => 'description.guided_project_payment_author_statement',
+            'translation_domain' => 'payment',
+            // Beside the payments and subscriptions it is read from, before the payment links
+            'order' => 7029,
+            'role' => AuthorStatementVoter::READ,
+            'steps' => [
+                [
+                    'label' => 'label.guided_step_payment_author_statement_open',
+                    'description' => 'description.guided_step_payment_author_statement_open',
+                    'narration' => 'narration.guided_step_payment_author_statement_open',
+                    'url' => $this->urlGenerator->generate(AuthorStatementController::ROUTE),
+                ],
+                [
+                    'label' => 'label.guided_step_payment_author_statement_month',
+                    'description' => 'description.guided_step_payment_author_statement_month',
+                    'narration' => 'narration.guided_step_payment_author_statement_month',
+                ],
+                [
+                    'label' => 'label.guided_step_payment_author_statement_totals',
+                    'description' => 'description.guided_step_payment_author_statement_totals',
+                    'narration' => 'narration.guided_step_payment_author_statement_totals',
                 ],
             ],
         ]];

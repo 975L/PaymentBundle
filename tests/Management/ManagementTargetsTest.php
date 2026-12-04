@@ -13,10 +13,12 @@ namespace c975L\PaymentBundle\Tests\Management;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\ConfigBundle\Test\ManagementTargetsTestCase;
+use c975L\PaymentBundle\Contract\AuthorStatementProviderInterface;
 use c975L\PaymentBundle\Management\LinkableRouteProvider;
 use c975L\PaymentBundle\Management\MenuProvider;
 use c975L\PaymentBundle\Management\PaymentGuidedProjectProvider;
 use c975L\PaymentBundle\Management\PaymentShortcutProvider;
+use c975L\PaymentBundle\Registry\AuthorStatementProviderRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -28,12 +30,16 @@ class ManagementTargetsTest extends ManagementTargetsTestCase
     {
         $configService = $this->createStub(ConfigServiceInterface::class);
         $configService->method('get')->willReturn('ROLE_ADMIN');
+        // A site selling works of authors, so the statement's link and parcours are named and checked
+        $authors = $this->createStub(AuthorStatementProviderInterface::class);
+        $authors->method('getKind')->willReturn('item');
+        $authorStatementRegistry = new AuthorStatementProviderRegistry([$authors]);
 
         return [
-            new MenuProvider(new SubscriptionOfferRegistry([])),
+            new MenuProvider(new SubscriptionOfferRegistry([]), $authorStatementRegistry),
             new LinkableRouteProvider(new SiteLocales(['fr'], 'fr')),
             // The guided projects generate their urls, so they take the recorders this test case reads them back from
-            new PaymentGuidedProjectProvider($this->adminUrlGenerator(), $this->urlGenerator(), $configService, new SubscriptionOfferRegistry([])),
+            new PaymentGuidedProjectProvider($this->adminUrlGenerator(), $this->urlGenerator(), $configService, new SubscriptionOfferRegistry([]), $authorStatementRegistry),
             new PaymentShortcutProvider(
                 $this->createStub(TranslatorInterface::class),
                 $configService,

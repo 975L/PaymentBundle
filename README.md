@@ -4,6 +4,7 @@
 [![Packagist Version](https://img.shields.io/packagist/v/c975l/payment-bundle)](https://packagist.org/packages/c975l/payment-bundle)
 [![PHP Version](https://img.shields.io/packagist/php-v/c975l/payment-bundle)](https://packagist.org/packages/c975l/payment-bundle)
 [![Codacy Grade](https://app.codacy.com/project/badge/Grade/44b3a42b6a63445a8d9da90769659b13)](https://app.codacy.com/gh/975L/PaymentBundle/dashboard)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/975L/PaymentBundle/badge)](https://scorecard.dev/viewer/?uri=github.com/975L/PaymentBundle)
 
 <p align="center"><img src=".github/images/PaymentBundle.svg" alt="PaymentBundle"></p>
 
@@ -52,7 +53,7 @@ Then follow the full [installation](#installation) section below.
 ### Contents
 
 - **Setup** — [requirements](#requirements) · [installation](#installation) · [assets](#install-assets) · [Stripe webhook](#configure-stripe-webhook) · [Revolut keys and webhook](#configure-revolut) · [refunds and chargebacks](#refunds-and-chargebacks) · [Stimulus controllers](#register-stimulus-controllers)
-- **Using it** — [test mode](#test-mode) · [documents attached to the e-mails](#documents-attached-to-the-e-mails) · [adding a payment provider](#adding-a-payment-provider) · [adding a new kind of sellable item](#adding-a-new-kind-of-sellable-item) · [verifying a gateway's credentials](#verifying-a-gateways-credentials) · [what the orders are checked for](#what-the-orders-are-checked-for) · [offering bought files in the customer area](#offering-bought-files-in-the-customer-area) · [gating a media behind a purchase](#gating-a-media-behind-a-purchase) · [offering several providers](#offering-several-providers) · [selling in a mobile app](#selling-in-a-mobile-app) · [selling subscriptions](#selling-subscriptions) · [block kinds](#block-kinds) · [VAT](#vat) · [payment links](#payment-links) · [routes](#public-routes) · [commands](#commands) · [MCP tools](#mcp-tools) · [AI agent skills](#ai-agent-skills)
+- **Using it** — [test mode](#test-mode) · [documents attached to the e-mails](#documents-attached-to-the-e-mails) · [adding a payment provider](#adding-a-payment-provider) · [adding a new kind of sellable item](#adding-a-new-kind-of-sellable-item) · [verifying a gateway's credentials](#verifying-a-gateways-credentials) · [what the orders are checked for](#what-the-orders-are-checked-for) · [offering bought files in the customer area](#offering-bought-files-in-the-customer-area) · [gating a media behind a purchase](#gating-a-media-behind-a-purchase) · [offering several providers](#offering-several-providers) · [selling in a mobile app](#selling-in-a-mobile-app) · [selling subscriptions](#selling-subscriptions) · [paying the authors](#paying-the-authors) · [block kinds](#block-kinds) · [VAT](#vat) · [payment links](#payment-links) · [routes](#public-routes) · [commands](#commands) · [MCP tools](#mcp-tools) · [AI agent skills](#ai-agent-skills)
 
 ---
 
@@ -134,6 +135,9 @@ Add PaymentBundle on top of the shared [UiBundle](https://github.com/975L/UiBund
 - **Subscriptions** charged monthly or yearly through Stripe Billing, the offers declared by the site and what
   they open decided by it: each period paid is an order of its own, numbered, invoiced and confirmed, and the
   member stops the renewal in one click - see [selling subscriptions](#selling-subscriptions)
+- **Author statement**: on a site selling works written by authors (courses, books), what each author's works
+  brought in over a month and the share they are owed, the staff reading every author and an author their own
+  lines - see [paying the authors](#paying-the-authors)
 
 ---
 
@@ -1015,6 +1019,58 @@ The three e-mails are EmailTemplates an admin composes (`subscription_renewal_no
 `subscription_canceled`), seeded only on a site selling subscriptions. The terms of sale model gains a
 "Subscriptions" section (`data-legal-id="subscriptions"`) on such a site.
 
+## Paying the authors
+
+A site selling works written by authors - courses written by trainers, books by their contributors - tells the
+bundle which works a basket line covers and who wrote each, and the "Author statement" screen gives, month by
+month, what each author is owed. It implements `Contract\AuthorStatementProviderInterface`, auto-tagged, one per
+kind of basket line:
+
+```php
+use c975L\PaymentBundle\Contract\AuthorStatementProviderInterface;
+
+final class CatalogAuthors implements AuthorStatementProviderInterface
+{
+    // The kind its BasketItemProviderInterface sells
+    public function getKind(): string
+    {
+        return 'catalog';
+    }
+
+    // A pack covers each of its works, split evenly between them; a single work covers itself
+    public function getWorks(string $code): array
+    {
+        return 'pack-1' === $code ? ['item-1', 'item-2'] : [$code];
+    }
+
+    // The author of a work, null for a work of the house, which owes nothing
+    public function getAuthor(string $work): ?string
+    {
+        return 'item-1' === $work ? 'author-1' : null;
+    }
+
+    // The author the signed-in account writes as, null for anyone else
+    public function getCurrentAuthor(): ?string
+    {
+        return null;
+    }
+}
+```
+
+For every real order delivered in the month, by the day of its invoice (test ones left out, one a gift card covered
+in full counted), `Service\AuthorStatement` counts what was really collected for each work of an author: its line's
+frozen total, a promotional code spread over the lines it lowers (a gift card pays an order, it discounts nothing),
+the shipping left out, a partial refund taken off in proportion of what the provider charged, nothing kept once the
+order is refunded in full. A refund coming later lowers the month of the order's invoice, never the month it came
+in: a month already paid to its author is evened out by hand. That amount is taken before VAT at the line's rate, and the author's share is `payment-author-share` percent of it (50
+by default, kept between 0 and 100), set on the "payment" group of the configuration.
+
+The screen (`AuthorStatementController`, route `management_payment_author_statement`, link of the "Payments"
+section), its guided project and the `payment_author_statement` MCP tool stand behind the voter attribute
+`AuthorStatementVoter::READ`: editors, admins and the super admin read every author, an account `getCurrentAuthor()`
+names reads its own lines alone, anyone else is refused. A site implementing no provider sees none of them. The
+transfer itself is made on the author's invoice, outside the site.
+
 ## Adding a payment provider
 
 Implement `c975L\PaymentBundle\Contract\PaymentGatewayInterface` in a service (autoconfigured, no manual tagging
@@ -1327,7 +1383,7 @@ loop over a hundred thumbnails.
 
 ## MCP tools
 
-The payments bring their tools to the site's MCP endpoint, `/api/mcp`, which c975l/core-bundle serves and opens (see its README, "Opening the site to AI agents"): `Mcp\PaymentMcpProvider`, under the `payment` key of the agent tokens, for an account holding `site-role-admin` as on the back office, the orders' tools joined from `Mcp\PaymentOrderTools`. Every tool, reading or writing, asks `site-role-admin`. The writing ones go through the services the screens use (`BasketService::itemsShipped()`, `paid()`, `createPaymentLink()`, `GiftCardService::issue()`) and run the entity's constraints before the flush; refunds and captures stay at the payment provider, invoices and labels on the back office. None gives the customer's name, e-mail, address, company, message or the order's tokens, and a gift card's code is masked to its last four characters, given whole once, when the card is issued. Amounts are in cents.
+The payments bring their tools to the site's MCP endpoint, `/api/mcp`, which c975l/core-bundle serves and opens (see its README, "Opening the site to AI agents"): `Mcp\PaymentMcpProvider`, under the `payment` key of the agent tokens, for an account holding `site-role-admin` as on the back office, the orders' tools joined from `Mcp\PaymentOrderTools`. Every tool, reading or writing, asks `site-role-admin`, but the author statement, read under the bar of its screen. The writing ones go through the services the screens use (`BasketService::itemsShipped()`, `paid()`, `createPaymentLink()`, `GiftCardService::issue()`) and run the entity's constraints before the flush; refunds and captures stay at the payment provider, invoices and labels on the back office. None gives the customer's name, e-mail, address, company, message or the order's tokens, and a gift card's code is masked to its last four characters, given whole once, when the card is issued. Amounts are in cents.
 
 | Tool | Does |
 | --- | --- |
@@ -1349,10 +1405,11 @@ The payments bring their tools to the site's MCP endpoint, `/api/mcp`, which c97
 | `payment_shipping_zone_delete` | A shipping zone deleted with its rates |
 | `payment_store_purchases` | The purchases made in the mobile app: store, product, buyer key, environment, delivered, refunded |
 | `payment_subscriptions` | The members' subscriptions, without who holds them: offer, monthly or yearly, amount, status, end of the period paid, renewal stopped, test - listed only on a site selling subscriptions |
+| `payment_author_statement` | The author statement of a `month` (`YYYY-MM`, the current one by default): one line per work of an author in each real order paid, collected, before VAT and share, then each author's totals - listed only on a site selling works of authors, and the one tool asking `AuthorStatementVoter::READ` rather than `site-role-admin`: the staff read every author, an author their own lines (`Mcp\AuthorStatementTools`) |
 
 ## AI agent skills
 
-The package ships five skills of its own, written for the coding agent of the site installing this bundle
+The package ships six skills of its own, written for the coding agent of the site installing this bundle
 rather than for someone modifying it. Point your agent at them:
 
 ```text
@@ -1370,6 +1427,8 @@ vendor/c975l/payment-bundle/skills/
   contract, the pre/post-payment hooks and the one mistake that loses a customer's data
 - `c975l-payment-subscriptions` — selling a subscription: declaring the offers, placing the form, opening what
   they sell through `SubscriptionCheckerInterface`, and what the bundle does with each period paid
+- `c975l-payment-authors` — paying the authors of the works a site sells: the provider telling which works a
+  line covers and who wrote them, how the amount owed is counted, and who reads the statement
 
 They hold what an agent gets wrong when left to its own habits — that a setting goes in `config/configs.json`
 and not in `.env`, that nothing outside `StripeGateway` may import `Stripe\*`, that pre-payment data is handed
