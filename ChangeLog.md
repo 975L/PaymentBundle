@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.34.1
+
+An order paid in test mode opens nothing
+
+- `BasketRepository::hasPaidFor()` ignores an order paid in test mode (05/12/2026)
+- Rector and PHPStan no longer pinned, the CI installing Rector in its latest release again (05/12/2026)
+
 ## v6.34.0
 
 Subscription offers sold in the app through Apple and Google

@@ -1396,7 +1396,7 @@ return $this->privateFileResponseFactory->createInlineResponse($absolutePath);
 shipped orders - by account for a `UserInterface`, by address for a string, exactly as `findPaidByUser()` and
 `findPaidByEmail()` do - and says whether one of them holds that item of that kind. `$kind` is the `getKind()` of
 whichever `BasketItemProviderInterface` sells it, `$itemId` the id it was added under. It says the purchase
-happened; it says nothing about a delay, and it never expires on its own.
+happened; it says nothing about a delay, and it never expires on its own. An order paid in test mode never counts.
 
 Three things stay outside this bundle, on purpose:
 

@@ -300,12 +300,12 @@ class BasketRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    // Whether that buyer already paid for one given item, matched on the account or the address as the finders do - a refunded order answers no and a partial refund leaves it paid; a page gating several assets keeps the answer for the request
+    // Whether that buyer already paid for one given item, matched on the account or the address as the finders do - a refunded order answers no, a partial refund leaves it paid and an order paid in test mode never counts; a page gating several assets keeps the answer for the request
     public function hasPaidFor(UserInterface | string $buyer, string $kind, int | string $itemId): bool
     {
         $baskets = $buyer instanceof UserInterface ? $this->findPaidByUser($buyer) : $this->findPaidByEmail($buyer);
 
-        return array_any($baskets, static fn (Basket $basket): bool => $basket->holdsItem($kind, $itemId));
+        return array_any($baskets, static fn (Basket $basket): bool => !$basket->isTestMode() && $basket->holdsItem($kind, $itemId));
     }
 
     /**

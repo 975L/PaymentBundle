@@ -70,6 +70,14 @@ class BasketPaidForTest extends TestCase
         $this->assertFalse($repository->hasPaidFor('buyer@example.org', 'gallery', 4));
     }
 
+    // A test card opens nothing for real, whatever the order holds
+    public function testHasPaidForIgnoresAnOrderPaidInTestMode(): void
+    {
+        $repository = $this->repositoryReturning([], [$this->basketHolding(['gallery' => [3 => []]])->setTestMode(true)]);
+
+        $this->assertFalse($repository->hasPaidFor('buyer@example.org', 'gallery', 3));
+    }
+
     public function testHasPaidForOnABuyerWithNoOrderAtAll(): void
     {
         $repository = $this->repositoryReturning([], []);

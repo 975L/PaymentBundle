@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-05",
+        "description": [
+            {
+                "en": "Payments: an order paid in test mode no longer opens paid content. Testing a paywall with a test card shows the checkout working, but the media stays locked; only a real payment opens it.",
+                "fr": "Paiements : une commande payée en mode test n'ouvre plus les contenus payants. Tester un paywall avec une carte de test montre que le paiement fonctionne, mais le média reste verrouillé ; seul un vrai paiement l'ouvre.",
+                "es": "Pagos: un pedido pagado en modo de prueba ya no abre los contenidos de pago. Probar un muro de pago con una tarjeta de prueba muestra que el pago funciona, pero el contenido sigue bloqueado; solo un pago real lo abre."
+            }
+        ]
+    },
+    {
         "date": "2026-12-04",
         "description": [
             {
