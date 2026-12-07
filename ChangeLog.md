@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.34.2
+
+A purchase tested through the real Stripe gateway
+
+- Added a test of the journey through `StripeGateway`, Stripe's api answered in memory: checkout opened, return read paid, signed webhook delivering once (07/12/2026)
+- Added a test refusing a webhook not signed by Stripe (07/12/2026)
+
 ## v6.34.1
 
 An order paid in test mode opens nothing

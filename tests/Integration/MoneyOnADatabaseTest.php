@@ -31,8 +31,13 @@ use c975L\PaymentBundle\Enum\PaymentEvent;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Exception\BasketNotOrderableException;
+use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Form\PaymentFormFactoryInterface;
+use c975L\PaymentBundle\Gateway\StripeChargeReader;
+use c975L\PaymentBundle\Gateway\StripeGateway;
+use c975L\PaymentBundle\Gateway\StripeSessionReader;
+use c975L\PaymentBundle\Gateway\StripeSubscriptionReader;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use c975L\PaymentBundle\Registry\InAppProductProviderRegistry;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
@@ -72,6 +77,8 @@ use Doctrine\Persistence\ObjectRepository;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
+use Stripe\ApiRequestor;
+use Stripe\HttpClient\ClientInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -92,6 +99,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class MoneyOnADatabaseTest extends TestCase
 {
     private const string CARD = 'AAAABBBBCCCCDDDD';
+
+    private const string WEBHOOK_SECRET = 'whsec_journey';
 
     private EntityManager $entityManager;
 
@@ -118,6 +127,9 @@ class MoneyOnADatabaseTest extends TestCase
     private int $checkouts = 0;
 
     private ?PaymentNotification $returnNotification = null;
+
+    // The real Stripe gateway, in place of the stub, for the journeys that go through it
+    private ?StripeGateway $stripeGateway = null;
 
     protected function setUp(): void
     {
@@ -173,6 +185,14 @@ class MoneyOnADatabaseTest extends TestCase
         $invoiceService = new InvoiceService(new InvoiceSequenceRepository($registry), $this->entityManager, $configService, $this->createStub(PdfGeneratorInterface::class), new VatCalculator($this->createStub(BasketItemProviderRegistry::class)));
 
         $this->refundService = new BasketRefundService($this->basketRepository, $this->codeService, new GiftCardService(new GiftCardRepository($registry), $this->entityManager, $this->createStub(PaymentTestModeInterface::class), $configService), $invoiceService, $this->entityManager, $this->logger(), new BasketItemProviderRegistry([]));
+    }
+
+    // Stripe's api client is static, so the fake one would answer the next test's calls
+    protected function tearDown(): void
+    {
+        ApiRequestor::setHttpClient(null);
+
+        parent::tearDown();
     }
 
     // Every statement of the lot, on the schema the entities really generate: a column named wrong fails here and nowhere else
@@ -286,6 +306,46 @@ class MoneyOnADatabaseTest extends TestCase
         $this->newRequest($basket)->applyNotification($this->paid($basket));
         $this->assertSame(1, $delivered);
         $this->assertSame(0, $this->balance());
+    }
+
+    // The real Stripe gateway in the chain, only Stripe's api answered here: the checkout opened for the basket, the customer's return reading it paid at Stripe, the signed webhook that follows delivering nothing twice
+    public function testTheJourneyThroughStripe(): void
+    {
+        $delivered = 0;
+        $this->onPaid = static function () use (&$delivered): void {
+            ++$delivered;
+        };
+        $stripe = $this->useStripe();
+
+        $basket = $this->storedBasket(BasketStatus::New);
+        $this->service($basket)->validate(new Request());
+        $this->assertSame('post', $stripe->requests[0]['method']);
+        $this->assertStringEndsWith('/v1/checkout/sessions', $stripe->requests[0]['url']);
+        $this->assertSame((string) $basket->getId(), $stripe->requests[0]['params']['metadata']['basket_id']);
+        $this->assertSame(3000, $stripe->requests[0]['params']['line_items'][0]['price_data']['unit_amount']);
+
+        $this->newRequest($basket)->confirmReturn($this->reload($basket), new Request(['session_id' => 'cs_test_1']));
+        $this->assertStringEndsWith('/v1/checkout/sessions/cs_test_1', $stripe->requests[1]['url']);
+        $this->assertSame(BasketStatus::Paid, $this->reload($basket)->getStatus());
+
+        $notification = $this->stripeGateway->readNotification($this->signedWebhook($stripe->session, self::WEBHOOK_SECRET));
+        $this->newRequest($basket)->applyNotification($notification);
+        $this->assertSame(1, $delivered);
+    }
+
+    // A webhook signed with any other secret is refused before it is read, and the basket waits for the real one
+    public function testAStripeWebhookNotSignedByStripeDeliversNothing(): void
+    {
+        $stripe = $this->useStripe();
+        $basket = $this->storedBasket(BasketStatus::New);
+        $this->service($basket)->validate(new Request());
+
+        try {
+            $this->stripeGateway->readNotification($this->signedWebhook($stripe->session, 'whsec_forged'));
+            $this->fail('A forged webhook was read.');
+        } catch (InvalidNotificationException) {
+            $this->assertSame(BasketStatus::Validated, $this->reload($basket)->getStatus());
+        }
     }
 
     // A code covering everything takes the free path: no gateway, no payment, the code spent once all the same
@@ -963,21 +1023,7 @@ class MoneyOnADatabaseTest extends TestCase
         $itemProviderRegistry->method('get')->willReturn($provider);
         $itemProviderRegistry->method('has')->willReturn(true);
 
-        $gateway = $this->createStubForIntersectionOfInterfaces([PaymentGatewayInterface::class, ExpirableGatewayInterface::class, ReturnAwareGatewayInterface::class]);
-        $gateway->method('getSlug')->willReturn('stripe');
-        $gateway->method('createCheckout')->willReturnCallback(function (): CheckoutSession {
-            if ($this->checkoutFails) {
-                throw new \RuntimeException('Stripe is down');
-            }
-
-            ++$this->checkouts;
-
-            return new CheckoutSession('https://checkout.stripe.com/c/pay/cs_' . $this->checkouts, 'cs_' . $this->checkouts);
-        });
-        $gateway->method('expireCheckout')->willReturnCallback(function (string $reference): void {
-            $this->expired[] = $reference;
-        });
-        $gateway->method('readReturn')->willReturnCallback(fn (): ?PaymentNotification => $this->returnNotification);
+        $gateway = $this->stripeGateway ?? $this->stubGateway();
 
         $gatewayRegistry = $this->createStub(PaymentGatewayRegistry::class);
         $gatewayRegistry->method('getOffered')->willReturn(['stripe' => $gateway]);
@@ -1011,5 +1057,65 @@ class MoneyOnADatabaseTest extends TestCase
             $this->createStub(ShippingRateResolverInterface::class),
             $this->refundService,
         );
+    }
+
+    // Stripe's api answered in memory: the checkout session created, then read back paid, as Stripe would once the customer paid
+    private function useStripe(): object
+    {
+        $stripe = new class implements ClientInterface {
+            /** @var list<array{method: string, url: string, params: array<string, mixed>}> */
+            public array $requests = [];
+
+            /** @var array<string, mixed> */
+            public array $session = [];
+
+            public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null)
+            {
+                $this->requests[] = ['method' => $method, 'url' => $absUrl, 'params' => $params];
+                if ('post' === $method && str_ends_with($absUrl, '/v1/checkout/sessions')) {
+                    $this->session = ['id' => 'cs_test_1', 'object' => 'checkout.session', 'url' => 'https://checkout.stripe.com/c/pay/cs_test_1', 'payment_status' => 'paid', 'payment_intent' => 'pi_test_1', 'payment_method_types' => ['card'], 'amount_total' => $params['line_items'][0]['price_data']['unit_amount'] * $params['line_items'][0]['quantity'], 'metadata' => $params['metadata']];
+                }
+
+                return [(string) json_encode($this->session), 200, []];
+            }
+        };
+        ApiRequestor::setHttpClient($stripe);
+
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturnCallback(static fn (string $slug): string => ['stripe-secret' => 'sk_test_journey', 'stripe-webhook-secret' => self::WEBHOOK_SECRET][$slug] ?? '');
+        $this->stripeGateway = new StripeGateway($configService, $this->createStub(PaymentTestModeInterface::class), new StripeSessionReader(), new StripeChargeReader(), new StripeSubscriptionReader());
+
+        return $stripe;
+    }
+
+    // The "checkout.session.completed" event Stripe posts, signed the way it signs it: a timestamp and the hmac of "timestamp.payload"
+    private function signedWebhook(array $session, string $secret): Request
+    {
+        $payload = (string) json_encode(['id' => 'evt_test_1', 'object' => 'event', 'type' => 'checkout.session.completed', 'data' => ['object' => $session]]);
+        $timestamp = time();
+
+        return new Request(server: ['HTTP_STRIPE_SIGNATURE' => 't=' . $timestamp . ',v1=' . hash_hmac('sha256', $timestamp . '.' . $payload, $secret)], content: $payload);
+    }
+
+    // Stands in for the provider: a checkout opened by number, the ones called off and the return answered as the test set them
+    private function stubGateway(): PaymentGatewayInterface
+    {
+        $gateway = $this->createStubForIntersectionOfInterfaces([PaymentGatewayInterface::class, ExpirableGatewayInterface::class, ReturnAwareGatewayInterface::class]);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->method('createCheckout')->willReturnCallback(function (): CheckoutSession {
+            if ($this->checkoutFails) {
+                throw new \RuntimeException('Stripe is down');
+            }
+
+            ++$this->checkouts;
+
+            return new CheckoutSession('https://checkout.stripe.com/c/pay/cs_' . $this->checkouts, 'cs_' . $this->checkouts);
+        });
+        $gateway->method('expireCheckout')->willReturnCallback(function (string $reference): void {
+            $this->expired[] = $reference;
+        });
+        $gateway->method('readReturn')->willReturnCallback(fn (): ?PaymentNotification => $this->returnNotification);
+
+        return $gateway;
     }
 }
