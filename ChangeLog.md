@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.34.3
+
+The return policy says how and at whose cost an article goes back
+
+- `OfferSnippetBuilder::returnPolicy()` publishes `returnMethod` (by mail) and `returnFees` (buyer's cost) for a posted article (12/12/2026)
+- `easycorp/easyadmin-bundle` ^5.11 required (12/12/2026)
+
 ## v6.34.2
 
 A purchase tested through the real Stripe gateway

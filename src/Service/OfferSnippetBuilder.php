@@ -67,8 +67,11 @@ class OfferSnippetBuilder
             'returnPolicyCategory' => $downloaded ? 'https://schema.org/MerchantReturnNotPermitted' : 'https://schema.org/MerchantReturnFiniteReturnWindow',
         ];
 
+        // A posted article goes back by mail at the buyer's cost, as the terms of sales model states it
         if (!$downloaded) {
             $policy['merchantReturnDays'] = $days;
+            $policy['returnMethod'] = 'https://schema.org/ReturnByMail';
+            $policy['returnFees'] = 'https://schema.org/ReturnFeesCustomerResponsibility';
         }
 
         // The terms are configured as a path on most sites, and a relative link is not one a search engine can follow

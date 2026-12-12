@@ -74,6 +74,8 @@ class OfferSnippetBuilderTest extends TestCase
         $this->assertSame('0.00', $builder->shippingDetails(null, true)['shippingRate']['value']);
         $this->assertSame('https://schema.org/MerchantReturnNotPermitted', $builder->returnPolicy(true)['returnPolicyCategory']);
         $this->assertArrayNotHasKey('merchantReturnDays', $builder->returnPolicy(true));
+        $this->assertArrayNotHasKey('returnMethod', $builder->returnPolicy(true));
+        $this->assertArrayNotHasKey('returnFees', $builder->returnPolicy(true));
     }
 
     // A download leaves at once and travels no day, whatever the posted parcels take
@@ -108,6 +110,8 @@ class OfferSnippetBuilderTest extends TestCase
             'applicableCountry' => 'FR',
             'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
             'merchantReturnDays' => 14,
+            'returnMethod' => 'https://schema.org/ReturnByMail',
+            'returnFees' => 'https://schema.org/ReturnFeesCustomerResponsibility',
             'merchantReturnLink' => 'https://example.org/terms',
         ], $this->builder()->returnPolicy());
     }

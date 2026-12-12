@@ -1270,7 +1270,8 @@ ones being no free delivery.
 What a search engine reads of the same grid is built here too: `OfferSnippetBuilder` gives a satellite bundle's
 `Offer` its `shippingDetails` (`shippingDetails($weight, $downloaded)`, the grid's rate to `shop-shipping-country`,
 with a delivery time when `shop-handling-days` and `shop-transit-days` both hold a range such as `1-3`), its
-`hasMerchantReturnPolicy` (`returnPolicy($downloaded)`, from `shop-return-days` and `url-terms-of-sales`) and its
+`hasMerchantReturnPolicy` (`returnPolicy($downloaded)`, from `shop-return-days` and `url-terms-of-sales`, returned by
+mail at the buyer's cost as the terms of sales model says) and its
 `brand($name)`, falling back on `shop-name`. Each answers an empty array when the settings say nothing, so a graph
 never claims what the checkout would not apply.
 
