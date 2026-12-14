@@ -981,6 +981,9 @@ L 221-28 of the French consumer code), checked again on the server, then `POST /
 opens Stripe Checkout in `subscription` mode, priced inline: nothing is created at Stripe beforehand. A visitor not
 signed in is sent to sign in first. Back from Stripe, the member lands on `/account/subscriptions`.
 
+The form is posted outside Turbo (`data-turbo="false"`), whose fetch cannot follow the redirect to Stripe: a site
+overriding it keeps that attribute.
+
 ### Opening what it sells
 
 ```php

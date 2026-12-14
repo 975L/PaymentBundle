@@ -1,5 +1,14 @@
 # Changelog
 
+## v6.34.4
+
+Subscribing reaches Stripe on a site running Turbo
+
+- The subscribe and card forms posted outside Turbo, whose fetch could not follow the redirect to Stripe (14/12/2026)
+- Orders, order and subscriptions pages print their title once (14/12/2026)
+- The waiver's box stands beside its sentence (14/12/2026)
+- README and the subscriptions skill say an overridden subscribe form keeps `data-turbo="false"` (14/12/2026)
+
 ## v6.34.3
 
 The return policy says how and at whose cost an article goes back

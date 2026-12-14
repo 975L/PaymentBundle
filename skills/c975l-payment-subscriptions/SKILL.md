@@ -21,7 +21,7 @@ description: "Use this skill when a site sells a subscription — declaring what
 | `SubscriptionOfferProviderInterface::getSubscriptionOffers()` | yields `SubscriptionOffer` objects: id (`[a-z0-9][a-z0-9_-]{0,63}`), names per locale, monthly and yearly price in cents VAT included (`null` for a period not sold), VAT rate |
 | `SubscriptionCheckerInterface::isSubscribed($user, $offer)` | whether the member holds a running subscription to that offer |
 | `SubscriptionCheckerInterface::activeOffers($user)` | the offers the member holds a running subscription to |
-| `@c975LPayment/subscription/_subscribe_form.html.twig` | the form placed beside an offer: `offer`, `interval` (`month` or `year`), optional `label` |
+| `@c975LPayment/subscription/_subscribe_form.html.twig` | the form placed beside an offer: `offer`, `interval` (`month` or `year`), optional `label`; posted with `data-turbo="false"`, to keep in an override (Turbo cannot follow the redirect to Stripe) |
 
 Autoconfigured: no tag, no YAML. A site implementing no provider sees nothing of subscriptions (menu, account section, e-mail templates, terms of sale section, routes in 404).
 

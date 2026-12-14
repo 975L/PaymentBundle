@@ -475,4 +475,19 @@ body.has-basket-navbar {
   margin: 0 6px;
 }
 
+.subscription-form .form-check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.subscription-form .form-check-input {
+  flex: none;
+  width: auto;
+  margin-top: 0.25em;
+}
+.subscription-form .form-check-label {
+  margin: 0;
+  text-align: left;
+}
+
 /*# sourceMappingURL=styles.css.map */

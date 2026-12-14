@@ -6,6 +6,8 @@
 {% set summarySocialNetwork = title %}
 {# No indexing: the customer's own order, behind the firewall - said all the same, as the account pages are #}
 {% set robots = 'noindex, nofollow' %}
+{# Its own heading is printed below, the layout's left out #}
+{% set headingDisplayed = false %}
 
 {% block content %}
     <h1>{{ 'label.order'|trans }} {{ basket.number }}</h1>

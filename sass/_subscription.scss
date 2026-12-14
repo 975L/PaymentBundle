@@ -1,0 +1,19 @@
+// The form taking a subscription out: each box beside its sentence, the sentence wrapping in its own column
+.subscription-form {
+    .form-check {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+
+    .form-check-input {
+        flex: none;
+        width: auto;
+        margin-top: 0.25em;
+    }
+
+    .form-check-label {
+        margin: 0;
+        text-align: left;
+    }
+}

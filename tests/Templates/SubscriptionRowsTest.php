@@ -40,6 +40,15 @@ class SubscriptionRowsTest extends TestCase
         $this->assertStringContainsString('customer_subscription_manage', $html);
     }
 
+    // Turbo's fetch cannot follow a redirect to the provider's own site: both forms leading there are plain posts
+    public function testTheFormsLeadingToTheProviderArePostedOutsideTurbo(): void
+    {
+        $templates = \dirname(__DIR__, 2) . '/templates/';
+
+        $this->assertMatchesRegularExpression('/customer_subscription_manage[^>]*data-turbo="false"/', (string) file_get_contents($templates . 'customer/_subscription_rows.html.twig'));
+        $this->assertMatchesRegularExpression('/payment_subscribe\'[^>]*data-turbo="false"/', (string) file_get_contents($templates . 'subscription/_subscribe_form.html.twig'));
+    }
+
     private function render(Subscription $subscription, ?string $storeUrl): string
     {
         $subscription->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false);

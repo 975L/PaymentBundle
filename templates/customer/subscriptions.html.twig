@@ -6,6 +6,8 @@
 {% set summarySocialNetwork = 'label.my_subscriptions'|trans %}
 {# No indexing: the member's own subscriptions, behind the firewall #}
 {% set robots = 'noindex, nofollow' %}
+{# Its own heading is printed below, the layout's left out #}
+{% set headingDisplayed = false %}
 
 {% block content %}
     <section class="block-section customer-subscriptions">
