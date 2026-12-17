@@ -30,7 +30,7 @@ class PaymentRepository extends ServiceEntityRepository
     public function findFinishedWithoutDeliveredBasket(\DateTimeInterface $since, \DateTimeInterface $before, int $limit = 50): array
     {
         return $this->createQueryBuilder('p')
-            ->leftJoin('p.basket', 'b')
+            ->leftJoin('p.baskets', 'b')
             ->andWhere('p.isFinished = true')
             ->andWhere('p.modification >= :since')
             ->andWhere('p.modification <= :before')

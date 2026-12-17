@@ -1,5 +1,9 @@
 # UPGRADE
 
+## v6.34 > v6.35
+
+**Payment basket** (same SQL columns, no migration): the inverse side of the link is now the lazy collection `Payment::$baskets`, read only when asked for. `getBasket()` and `setBasket()` keep their signature. A DQL query joining `p.basket` joins `p.baskets` instead.
+
 ## v6.31 > v6.32
 
 **Subscriptions.** `payment_subscription` is a new table: generate the migration with `doctrine:migrations:diff` and

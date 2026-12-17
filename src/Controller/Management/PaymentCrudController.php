@@ -18,7 +18,10 @@ use c975L\PaymentBundle\Entity\Payment;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\ActionGroup;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -26,9 +29,11 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\BooleanFilter;
@@ -37,6 +42,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
+/** @extends AbstractCrudController<Payment> */
 class PaymentCrudController extends AbstractCrudController
 {
     private const string TABLE = 'payment_payment';
@@ -53,13 +59,24 @@ class PaymentCrudController extends AbstractCrudController
     // A payment gone through is part of the accounting records, and one tied to a basket is what the provider's webhook finds its order by: both kept, the admin told why
     public function deleteEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
-        if ($entityInstance instanceof Payment && (null !== $entityInstance->getBasket() || true === $entityInstance->isFinished())) {
+        if (null !== $entityInstance->getBasket() || true === $entityInstance->isFinished()) {
             $this->addFlash('warning', $this->translator->trans('flash.order_not_deletable', [], 'payment'));
 
             return;
         }
 
         parent::deleteEntity($entityManager, $entityInstance);
+    }
+
+    // The basket each payment paid for read with the list, rather than one query per row as each is drawn
+    #[\Override]
+    public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
+    {
+        $queryBuilder = parent::createIndexQueryBuilder($searchDto, $entityDto, $fields, $filters);
+
+        return $queryBuilder
+            ->leftJoin(sprintf('%s.baskets', $queryBuilder->getRootAliases()[0]), 'indexBasket')
+            ->addSelect('indexBasket');
     }
 
     public static function getEntityFqcn(): string
@@ -70,9 +87,10 @@ class PaymentCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            AssociationField::new('basket')
+            // Read through the entity's getter, the inverse side being a collection of one (see Payment::$baskets)
+            Field::new('basket')
                 ->setLabel(t('label.basket', [], 'payment'))
-                ->setFormTypeOption('disabled', 'disabled'),
+                ->setTemplatePath('@c975LPayment/management/field/basket.html.twig'),
             BooleanField::new('isFinished')
                 ->setLabel(t('label.is_finished', [], 'payment')),
             IntegerField::new('amount')

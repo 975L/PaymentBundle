@@ -12,6 +12,8 @@ namespace c975L\PaymentBundle\Entity;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Repository\PaymentRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -60,13 +62,20 @@ class Payment implements \Stringable
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private ?\DateTimeImmutable $modification = null;
 
-    #[ORM\OneToOne(mappedBy: 'payment')]
-    private ?Basket $basket = null;
+    // The basket this payment paid for: a collection holding one basket at most, the unique column of Basket::$payment seeing to it, because an inverse one-to-one cannot be lazy and would cost a query for every payment hydrated - read through getBasket()
+    /** @var Collection<int, Basket> */
+    #[ORM\OneToMany(targetEntity: Basket::class, mappedBy: 'payment')]
+    private Collection $baskets;
 
     // SET NULL: a payment stays for the accounting retention, and must not block deleting the account that placed it
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?UserInterface $user = null;
+
+    public function __construct()
+    {
+        $this->baskets = new ArrayCollection();
+    }
 
     public function __toString(): string
     {
@@ -175,16 +184,20 @@ class Payment implements \Stringable
         return $this;
     }
 
+    // The one basket the collection holds, read only when asked for
     public function getBasket(): ?Basket
     {
-        return $this->basket;
+        $basket = $this->baskets->first();
+
+        return $basket instanceof Basket ? $basket : null;
     }
 
     public function setBasket(?Basket $basket): static
     {
         // unset the owning side of the relation if necessary
-        if (null === $basket && null !== $this->basket) {
-            $this->basket->setPayment(null);
+        $current = $this->getBasket();
+        if (null === $basket && null !== $current) {
+            $current->setPayment(null);
         }
 
         // set the owning side of the relation if necessary
@@ -192,7 +205,10 @@ class Payment implements \Stringable
             $basket->setPayment($this);
         }
 
-        $this->basket = $basket;
+        $this->baskets->clear();
+        if (null !== $basket) {
+            $this->baskets->add($basket);
+        }
 
         return $this;
     }

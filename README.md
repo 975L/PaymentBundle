@@ -653,8 +653,9 @@ archive the CNIL asks for once the data has served its purpose: a date on the or
 back-office list, which is the logical separation it accepts - no second table. Customers still see their own
 archived orders in the customer area, the restriction being on the shop's staff and not on them.
 
-Deleting a basket deletes the payment attached to it: the relation is a `OneToOne` without cascade, and a
-payment whose basket has gone is a row nothing points to any more.
+Deleting a basket deletes the payment attached to it: the relation is a unique `ManyToOne` without cascade, read
+from the payment through the lazy `Payment::$baskets`, and a payment whose basket has gone is a row nothing points
+to any more.
 
 An account deleted or anonymized (ConfigBundle's `UserAnonymizedEvent`) takes its never-validated baskets with
 it at once, through `EventSubscriber\AccountDeletionSubscriber`. A validated one waits for its thirty days, a

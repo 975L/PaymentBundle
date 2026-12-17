@@ -70,7 +70,7 @@ class PaymentMcpProvider implements McpToolProviderInterface
     {
         $this->access->guard();
         $builder = $this->paymentRepository->createQueryBuilder('p')
-            ->leftJoin('p.basket', 'b')
+            ->leftJoin('p.baskets', 'b')
             ->addSelect('b')
             ->orderBy('p.creation', \SortDirection::Descending)
             ->setMaxResults(self::LIMIT);

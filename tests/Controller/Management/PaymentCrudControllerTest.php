@@ -18,6 +18,13 @@ use c975L\PaymentBundle\Entity\Payment;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\QueryBuilder;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Contracts\Orm\EntityRepositoryInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -53,7 +60,27 @@ class PaymentCrudControllerTest extends TestCase
         $this->controller()->deleteEntity($entityManager, new Payment());
     }
 
-    private function controller(): PaymentCrudController
+    // The list reads each payment's basket with it, rather than one query per row as each is drawn
+    public function testTheIndexReadsTheBasketWithEachPayment(): void
+    {
+        $queryBuilder = $this->createMock(QueryBuilder::class);
+        $queryBuilder->method('getRootAliases')->willReturn(['entity']);
+        $queryBuilder->expects($this->once())->method('leftJoin')->with('entity.baskets', 'indexBasket')->willReturnSelf();
+        $queryBuilder->expects($this->once())->method('addSelect')->with('indexBasket')->willReturnSelf();
+        $repository = $this->createStub(EntityRepositoryInterface::class);
+        $repository->method('createQueryBuilder')->willReturn($queryBuilder);
+        $controller = $this->controller([EntityRepositoryInterface::class => $repository]);
+
+        $controller->createIndexQueryBuilder(
+            new SearchDto(new Request(), null, null, [], [], null),
+            new EntityDto(Payment::class, new ClassMetadata(Payment::class)),
+            new FieldCollection([]),
+            new FilterCollection([]),
+        );
+    }
+
+    /** @param array<string, object> $more */
+    private function controller(array $more = []): PaymentCrudController
     {
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
@@ -70,7 +97,7 @@ class PaymentCrudControllerTest extends TestCase
         $request = new Request();
         $request->setSession($this->session);
 
-        $services = ['request_stack' => new RequestStack([$request])];
+        $services = ['request_stack' => new RequestStack([$request])] + $more;
         $container = $this->createStub(ContainerInterface::class);
         $container->method('has')->willReturnCallback(static fn (string $id): bool => isset($services[$id]));
         $container->method('get')->willReturnCallback(static fn (string $id) => $services[$id] ?? null);

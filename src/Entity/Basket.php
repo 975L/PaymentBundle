@@ -155,7 +155,9 @@ class Basket implements \Stringable
     #[ORM\Column(type: 'smallint')]
     private int $contentflags = 0;
 
-    #[ORM\OneToOne(inversedBy: 'basket')]
+    // Unique: a payment pays for one basket only, its inverse side being a lazy collection (see Payment::$baskets)
+    #[ORM\ManyToOne(inversedBy: 'baskets')]
+    #[ORM\JoinColumn(unique: true)]
     private ?Payment $payment = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]

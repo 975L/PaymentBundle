@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.35.0
+
+Payment basket read only when asked for
+
+- [BC-Break] `Payment::$basket` replaced by a lazy `baskets` collection, `getBasket()` and `setBasket()` unchanged (17/12/2026)
+- Payments index reading the basket with each payment (17/12/2026)
+
 ## v6.34.4
 
 Subscribing reaches Stripe on a site running Turbo

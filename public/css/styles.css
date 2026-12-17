@@ -114,7 +114,7 @@
   }
   .basket-table .basket-item,
   .basket-table .basket-free-shipping td {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     width: auto;
   }
   .basket-table .basket-item {

@@ -1,0 +1,4 @@
+{# The basket a payment paid for, linked to its detail page as an association field would link it #}
+{% if field.value is not null %}
+    <a href="{{ ea_url().setController('c975L\\PaymentBundle\\Controller\\Management\\BasketCrudController').setAction('detail').setEntityId(field.value.id) }}">{{ field.value }}</a>
+{% endif %}
