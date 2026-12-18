@@ -46,7 +46,7 @@ class StorePublishCommand extends Command
             return Command::SUCCESS;
         }
 
-        $io->table(['Product', 'Store', 'Result'], array_map(static fn (array $line): array => [$line['product'], $line['store'], $line['error'] ?? 'OK'], $report));
+        $io->table(['Product', 'Store', 'Result'], array_map(static fn (array $line): array => [$line['product'], $line['store'], $line['error'] ?? $line['note'] ?? 'OK'], $report));
         $failed = array_filter($report, static fn (array $line): bool => null !== $line['error']);
         if ([] !== $failed) {
             $io->error(\count($failed) . ' publication(s) failed.');

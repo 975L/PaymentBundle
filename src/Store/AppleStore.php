@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Contract\StoreReviewInterface;
 use c975L\PaymentBundle\Contract\StoreSubscriptionInterface;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
 use c975L\PaymentBundle\Contract\SubscriptionState;
@@ -25,7 +26,7 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface as HttpClientExcep
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 // Apple's App Store: a purchase or a subscription is looked up by its transaction id through the App Store Server API, with the "In-App Purchase" key, and the catalogue is written through the App Store Connect API with the team key (see AppleCatalogWriter)
-class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface
+class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface, StoreReviewInterface
 {
     use StoreConfigTrait;
 
@@ -52,6 +53,7 @@ class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface
         private readonly HttpClientInterface $httpClient,
         private readonly AppleJwsVerifier $verifier,
         private readonly AppleCatalogWriter $catalogWriter,
+        private readonly AppleReviewSubmitter $reviewSubmitter,
     ) {
     }
 
@@ -139,6 +141,11 @@ class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface
     public function publishProduct(InAppProduct $product): void
     {
         $this->catalogWriter->write($product);
+    }
+
+    public function submitForReview(array $productIds): ?string
+    {
+        return $this->reviewSubmitter->submit($productIds);
     }
 
     // The signed payload of App Store Server Notifications V2

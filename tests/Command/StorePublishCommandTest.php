@@ -21,7 +21,7 @@ class StorePublishCommandTest extends TestCase
 {
     public function testEveryPublicationIsListed(): void
     {
-        $tester = $this->tester([['product' => 'back.a', 'store' => 'apple', 'error' => null], ['product' => 'back.a', 'store' => 'google', 'error' => null]]);
+        $tester = $this->tester([['product' => 'back.a', 'store' => 'apple', 'error' => null, 'note' => null], ['product' => 'back.a', 'store' => 'google', 'error' => null, 'note' => null]]);
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
         $this->assertStringContainsString('2 publication(s) done', $tester->getDisplay());
@@ -29,10 +29,19 @@ class StorePublishCommandTest extends TestCase
 
     public function testAFailedPublicationFailsTheRun(): void
     {
-        $tester = $this->tester([['product' => 'back.a', 'store' => 'apple', 'error' => 'No price point']]);
+        $tester = $this->tester([['product' => 'back.a', 'store' => 'apple', 'error' => 'No price point', 'note' => null]]);
 
         $this->assertSame(Command::FAILURE, $tester->execute([]));
         $this->assertStringContainsString('No price point', $tester->getDisplay());
+    }
+
+    // A review under way is told, the daily run not failing for it
+    public function testAReviewUnderWayIsNoFailure(): void
+    {
+        $tester = $this->tester([['product' => 'back.a', 'store' => 'apple', 'error' => null, 'note' => 'In review at Apple']]);
+
+        $this->assertSame(Command::SUCCESS, $tester->execute([]));
+        $this->assertStringContainsString('In review at Apple', $tester->getDisplay());
     }
 
     // No product, or no store holding the catalogue keys: said, not failed
@@ -44,7 +53,7 @@ class StorePublishCommandTest extends TestCase
         $this->assertStringContainsString('Nothing was published', $tester->getDisplay());
     }
 
-    /** @param list<array{product: string, store: string, error: ?string}> $report */
+    /** @param list<array{product: string, store: string, error: ?string, note: ?string}> $report */
     private function tester(array $report): CommandTester
     {
         $publisher = $this->createStub(InAppCatalogPublisher::class);

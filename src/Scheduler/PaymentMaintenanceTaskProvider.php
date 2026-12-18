@@ -25,6 +25,8 @@ class PaymentMaintenanceTaskProvider implements MaintenanceTaskProviderInterface
             new MaintenanceTask('# #(8-9) * * *', 'c975l:payment:baskets:remind'),
             // The notice before a yearly renewal, mid-morning too, and a no-op on a site selling no subscription
             new MaintenanceTask('# #(9-10) * * *', 'c975l:payment:subscriptions:renewal-notice'),
+            // What the site sells brought up to date in the app stores, a no-op on a site holding no key to write there
+            new MaintenanceTask('# #(4-5) * * *', 'c975l:payment:store:publish'),
         ];
     }
 }

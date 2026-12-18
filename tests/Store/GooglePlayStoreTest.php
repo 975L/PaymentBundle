@@ -24,6 +24,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
 
 // What the site takes as Google Play's word, and what it writes there
 class GooglePlayStoreTest extends TestCase
@@ -101,15 +102,53 @@ class GooglePlayStoreTest extends TestCase
         $this->assertNull($this->store([])->readNotification($this->notification(['packageName' => 'com.example.app', 'testNotification' => ['version' => '1.0']])));
     }
 
-    // One upsert call: allowMissing creates, the French price in micros, Google converting the rest
-    public function testAProductIsWrittenInOneCall(): void
+    // A product Google does not have is created with one option to buy it, the French price exact and Google converting the others from a price before its own VAT, then activated
+    public function testANewProductIsWrittenPricedAndActivated(): void
     {
-        $this->store([])->publishProduct(new InAppProduct('back.a', 200, ['fr' => 'Dos A', 'en' => 'Back A']));
+        $this->catalog(null, ['purchaseOptions' => [['purchaseOptionId' => 'buy', 'state' => 'DRAFT']]])->publishProduct(new InAppProduct('back.a', 900, ['fr' => 'Dos A', 'en' => 'Back A'], ['fr' => 'Le dos']));
 
-        $this->assertSame('PUT', $this->calls[1]['method']);
-        $this->assertStringContainsString('/inappproducts/back.a?allowMissing=true&autoConvertMissingPrices=true', $this->calls[1]['url']);
-        $this->assertSame(['priceMicros' => '2000000', 'currency' => 'EUR'], $this->calls[1]['body']['defaultPrice']);
-        $this->assertSame(['fr-FR', 'en-US'], array_keys($this->calls[1]['body']['listings']));
+        $this->assertSame(['GET oneTimeProducts/back.a', 'POST pricing:convertRegionPrices', 'PATCH onetimeproducts/back.a', 'POST oneTimeProducts/back.a/purchaseOptions:batchUpdateStates'], $this->catalogCalls());
+        $this->assertSame(['currencyCode' => 'EUR', 'units' => '7', 'nanos' => 500000000], $this->calls[2]['body']['price']);
+        $this->assertStringContainsString('?allowMissing=true&updateMask=listings%2CpurchaseOptions&regionsVersion.version=2026/01', $this->calls[3]['url']);
+        $this->assertSame([['languageCode' => 'fr-FR', 'title' => 'Dos A', 'description' => 'Le dos'], ['languageCode' => 'en-US', 'title' => 'Back A', 'description' => 'Back A']], $this->calls[3]['body']['listings']);
+        $option = $this->calls[3]['body']['purchaseOptions'][0];
+        $this->assertSame(['buy', ['legacyCompatible' => true]], [$option['purchaseOptionId'], $option['buyOption']]);
+        $this->assertSame([
+            ['regionCode' => 'FR', 'price' => ['currencyCode' => 'EUR', 'units' => '9', 'nanos' => 0], 'availability' => 'AVAILABLE'],
+            ['regionCode' => 'US', 'price' => ['currencyCode' => 'USD', 'units' => '9', 'nanos' => 990000000], 'availability' => 'AVAILABLE'],
+        ], $option['regionalPricingAndAvailabilityConfigs']);
+        $this->assertSame(['usdPrice', 'eurPrice', 'availability'], array_keys($option['newRegionsConfig']));
+        $this->assertSame('buy', $this->calls[4]['body']['requests'][0]['activatePurchaseOptionRequest']['purchaseOptionId']);
+    }
+
+    // Run every day: a product Google already sells so is left alone, the zero part of its price left out by Google, its other regions never compared
+    public function testAnUnchangedProductIsNotWritten(): void
+    {
+        $this->catalog(self::heldProduct())->publishProduct(new InAppProduct('back.a', 900, ['fr' => 'Dos A']));
+
+        $this->assertSame(['GET oneTimeProducts/back.a'], $this->catalogCalls());
+    }
+
+    // A new price, a new name, an option left inactive by a run cut short: each is written, under the option id Google already holds
+    public function testAChangedProductIsWrittenUnderItsOption(): void
+    {
+        $inactive = self::heldProduct();
+        $inactive['purchaseOptions'][0]['state'] = 'DRAFT';
+        foreach ([[self::heldProduct(), 950, 'Dos A'], [self::heldProduct(), 900, 'Dos B'], [$inactive, 900, 'Dos A']] as [$held, $price, $name]) {
+            $this->calls = [];
+            $this->catalog($held, ['purchaseOptions' => [['purchaseOptionId' => 'legacy-base', 'state' => 'ACTIVE']]])->publishProduct(new InAppProduct('back.a', $price, ['fr' => $name]));
+
+            $this->assertSame(['GET oneTimeProducts/back.a', 'POST pricing:convertRegionPrices', 'PATCH onetimeproducts/back.a'], $this->catalogCalls());
+            $this->assertSame('legacy-base', $this->calls[3]['body']['purchaseOptions'][0]['purchaseOptionId']);
+        }
+    }
+
+    // Google down is an error, never a product it does not have
+    public function testAnUnreachableGoogleIsNoMissingProduct(): void
+    {
+        $this->expectException(HttpExceptionInterface::class);
+
+        $this->store([], 500)->publishProduct(new InAppProduct('back.a', 900, ['fr' => 'Dos A']));
     }
 
     // A subscription is read from the subscriptions API under its purchase token, kept as the key across renewals, a stopped renewal staying active to the end of the period
@@ -172,22 +211,29 @@ class GooglePlayStoreTest extends TestCase
     // One subscription per period, its base plan priced in France exactly and converted by Google elsewhere, then activated
     public function testASubscriptionIsWrittenPricedAndActivated(): void
     {
-        $this->store([
-            'convertedRegionPrices' => ['FR' => ['regionCode' => 'FR', 'price' => ['currencyCode' => 'EUR', 'units' => '8', 'nanos' => 990000000]], 'US' => ['regionCode' => 'US', 'price' => ['currencyCode' => 'USD', 'units' => '9', 'nanos' => 990000000]]],
-            'convertedOtherRegionsPrice' => ['usdPrice' => ['currencyCode' => 'USD', 'units' => '9'], 'eurPrice' => ['currencyCode' => 'EUR', 'units' => '9']],
-            'regionVersion' => ['version' => '2022/02'],
-            'basePlans' => [['basePlanId' => 'month', 'state' => 'DRAFT']],
-        ])->publishSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 900, ['fr' => 'Item', 'en' => 'Item'], vatRate: 20.0));
+        $this->catalog(null, ['basePlans' => [['basePlanId' => 'month', 'state' => 'DRAFT']]])->publishSubscription(self::subscription(900));
 
-        // Google converts from the price before tax
-        $this->assertStringEndsWith('/pricing:convertRegionPrices', $this->calls[1]['url']);
-        $this->assertSame(['currencyCode' => 'EUR', 'units' => '7', 'nanos' => 500000000], $this->calls[1]['body']['price']);
-        $this->assertSame('PATCH', $this->calls[2]['method']);
-        $this->assertStringContainsString('/subscriptions/sub.item_1.month?allowMissing=true&updateMask=listings%2CbasePlans&regionsVersion.version=2022/02', $this->calls[2]['url']);
-        $plan = $this->calls[2]['body']['basePlans'][0];
+        $this->assertSame(['GET subscriptions/sub.item_1.month', 'POST pricing:convertRegionPrices', 'PATCH subscriptions/sub.item_1.month', 'POST subscriptions/sub.item_1.month/basePlans/month:activate'], $this->catalogCalls());
+        $this->assertSame(['currencyCode' => 'EUR', 'units' => '7', 'nanos' => 500000000], $this->calls[2]['body']['price']);
+        $this->assertStringContainsString('?allowMissing=true&updateMask=listings%2CbasePlans&regionsVersion.version=2026/01', $this->calls[3]['url']);
+        $plan = $this->calls[3]['body']['basePlans'][0];
         $this->assertSame(['month', 'P1M'], [$plan['basePlanId'], $plan['autoRenewingBasePlanType']['billingPeriodDuration']]);
-        $this->assertSame([['FR', ['currencyCode' => 'EUR', 'units' => '9', 'nanos' => 0]], ['US', ['currencyCode' => 'USD', 'units' => '9', 'nanos' => 990000000]]], array_map(static fn (array $region): array => [$region['regionCode'], $region['price']], $plan['regionalConfigs']));
-        $this->assertStringEndsWith('/subscriptions/sub.item_1.month/basePlans/month:activate', $this->calls[3]['url']);
+        $this->assertSame([['FR', ['currencyCode' => 'EUR', 'units' => '9', 'nanos' => 0], true], ['US', ['currencyCode' => 'USD', 'units' => '9', 'nanos' => 990000000], true]], array_map(static fn (array $region): array => [$region['regionCode'], $region['price'], $region['newSubscriberAvailability']], $plan['regionalConfigs']));
+    }
+
+    // A subscription unchanged is left alone every day, a new price written
+    public function testOnlyAChangedSubscriptionIsWritten(): void
+    {
+        $held = [
+            'listings' => [['languageCode' => 'fr-FR', 'title' => 'Item', 'description' => 'Item']],
+            'basePlans' => [['basePlanId' => 'month', 'state' => 'ACTIVE', 'regionalConfigs' => [['regionCode' => 'FR', 'price' => ['currencyCode' => 'EUR', 'units' => '9']]]]],
+        ];
+        $this->catalog($held)->publishSubscription(self::subscription(900));
+        $this->assertSame(['GET subscriptions/sub.item_1.month'], $this->catalogCalls());
+
+        $this->calls = [];
+        $this->catalog($held, $held)->publishSubscription(self::subscription(990));
+        $this->assertSame(['GET subscriptions/sub.item_1.month', 'POST pricing:convertRegionPrices', 'PATCH subscriptions/sub.item_1.month'], $this->catalogCalls());
     }
 
     // The member stops it on Google Play, on the page of the app's subscription
@@ -202,13 +248,64 @@ class GooglePlayStoreTest extends TestCase
         return Request::create('/payment/store/google?token=' . $token, 'POST', content: (string) json_encode(['message' => ['data' => base64_encode((string) json_encode($data))]]));
     }
 
+    private static function subscription(int $price): StoreSubscriptionProduct
+    {
+        return new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, $price, ['fr' => 'Item'], vatRate: 20.0);
+    }
+
+    // A product on sale at 9,00 €, as Google answers it
+    /** @return array<string, mixed> */
+    private static function heldProduct(): array
+    {
+        return [
+            'listings' => [['languageCode' => 'fr-FR', 'title' => 'Dos A', 'description' => 'Dos A']],
+            'purchaseOptions' => [['purchaseOptionId' => 'legacy-base', 'state' => 'ACTIVE', 'buyOption' => ['legacyCompatible' => true], 'regionalPricingAndAvailabilityConfigs' => [
+                ['regionCode' => 'US', 'price' => ['currencyCode' => 'USD', 'units' => '8', 'nanos' => 490000000]],
+                ['regionCode' => 'FR', 'price' => ['currencyCode' => 'EUR', 'units' => '9']],
+            ]]],
+        ];
+    }
+
+    // The store over a catalogue holding $held, null for nothing, and answering $written to a write
+    /**
+     * @param array<string, mixed>|null $held
+     * @param array<string, mixed>      $written
+     */
+    private function catalog(?array $held, array $written = []): GooglePlayStore
+    {
+        $converted = [
+            'convertedRegionPrices' => ['FR' => ['regionCode' => 'FR', 'price' => ['currencyCode' => 'EUR', 'units' => '8', 'nanos' => 990000000]], 'US' => ['regionCode' => 'US', 'price' => ['currencyCode' => 'USD', 'units' => '9', 'nanos' => 990000000]]],
+            'convertedOtherRegionsPrice' => ['usdPrice' => ['currencyCode' => 'USD', 'units' => '9'], 'eurPrice' => ['currencyCode' => 'EUR', 'units' => '9']],
+            'regionVersion' => ['version' => '2026/01'],
+        ];
+
+        return $this->answering(static fn (string $method, string $url): MockResponse => match (true) {
+            'GET' === $method => new MockResponse((string) json_encode($held ?? []), ['http_code' => null === $held ? 404 : 200]),
+            str_ends_with($url, 'convertRegionPrices') => new MockResponse((string) json_encode($converted)),
+            default => new MockResponse((string) json_encode($written)),
+        });
+    }
+
+    // The calls made to the API after the access token, by method and path inside the app
+    /** @return list<string> */
+    private function catalogCalls(): array
+    {
+        return array_map(static fn (array $call): string => $call['method'] . ' ' . explode('?', explode('/com.example.app/', $call['url'])[1])[0], \array_slice($this->calls, 1));
+    }
+
     /** @param array<string, mixed> $answer what the API answers after the access token */
     private function store(array $answer, int $status = 200): GooglePlayStore
     {
-        $client = new MockHttpClient(function (string $method, string $url, array $options) use ($answer, $status) {
+        return $this->answering(static fn (): MockResponse => new MockResponse((string) json_encode($answer), ['http_code' => $status]));
+    }
+
+    /** @param \Closure(string, string): MockResponse $answer what the API answers a method and a url, after the access token */
+    private function answering(\Closure $answer): GooglePlayStore
+    {
+        $client = new MockHttpClient(function (string $method, string $url, array $options) use ($answer) {
             $this->calls[] = ['method' => $method, 'url' => $url, 'body' => json_decode($options['body'] ?? 'null', true)];
 
-            return str_contains($url, 'oauth2') ? new MockResponse('{"access_token":"at"}') : new MockResponse((string) json_encode($answer), ['http_code' => $status]);
+            return str_contains($url, 'oauth2') ? new MockResponse('{"access_token":"at"}') : $answer($method, $url);
         });
         if ('' === self::$pem) {
             openssl_pkey_export(openssl_pkey_new(['private_key_type' => \OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]), self::$pem);

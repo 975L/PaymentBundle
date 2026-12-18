@@ -629,7 +629,7 @@ their mailbox is.
 | `php bin/console c975l:payment:revolut:webhook` | Declares the site's webhook endpoint at Revolut - which has no screen for it - and stores the signing secret it answers once. Once per Revolut account, `--replace` to declare it again |
 | `php bin/console c975l:payment:subscriptions:renewal-notice` | Reminds the yearly members their subscription renews within six weeks and how to stop it, once per period - see [selling subscriptions](#selling-subscriptions) |
 
-The retention, the reminders and the renewal notices do not have to be scheduled by the site:
+The retention, the reminders, the renewal notices and the publication in the app stores do not have to be scheduled by the site:
 `Scheduler\PaymentMaintenanceTaskProvider` declares them, the retention pass at night, the reminders and the notices
 mid-morning, and a site installing this bundle gets them without listing anything in its own `MaintenanceSchedule`.
 
@@ -933,12 +933,17 @@ nothing.
 | `google-play-package-name`, `google-play-service-account` | Both, the service account invited on the app in the Play Console |
 | `google-play-notification-token` | Telling Google's notifications from anybody's |
 
-**The catalogue** is written by `c975l:payment:store:publish`: at Apple the product is created with its
-availability everywhere, then named in each language (a name or description Apple already holds is not sent again, a pending review refusing
-any write on it), priced on the French price point matching the price
-(1,00 € is one) and given its review screenshot; at Google it is upserted in one call, the French price converted
-for the other countries (through the `inappproducts` endpoint, which Google has since superseded by
-`monetization.onetimeproducts` - the first real run is its test). Apple only lets the first products through review together with a version of the app.
+**The catalogue** is written by `c975l:payment:store:publish`, run every day by `PaymentMaintenanceTaskProvider`: a
+product put on sale on the site, or given a new name or price, reaches the stores within a day. Only what changed is
+written, the prices of the other countries being converted when the French one changes and never with the exchange rate.
+
+- At **Apple** the product is created with its availability everywhere, then named in each language, priced on the French
+  price point matching the price (1,00 € is one) and given its review screenshot, without which Apple reviews nothing. The
+  products ready are then sent to review together (`AppleReviewSubmitter`). Apple takes the first one of an app with a
+  version of the app only: its submission is left prepared, for the next version to be added to it. A product in review is
+  left alone until it is over, which the command tells without failing, as it does for a store down, tried again the next day.
+- At **Google** it is a one-time product (`monetization.onetimeproducts`) with one option to buy it, priced exactly in
+  France, converted by Google elsewhere, then activated. Google reviews no product.
 
 ---
 
@@ -1027,7 +1032,7 @@ period of each offer is an auto-renewable product of its own, `StoreSubscription
 giving `sub.catalog.year`, and both periods of an offer share one Apple subscription group (`sub.catalog`), so a member
 switches period inside it without holding both. `c975l:payment:store:publish` writes them with the one-off products:
 at Apple the group, the subscription, its names, its French price point and its equivalent in every territory
-(only the territories not at their price yet, France last, so a run cut short is finished by the next; members already subscribed keep theirs); at Google a subscription
+(written when the French one changes, only the territories not at their price yet, France last, so a run cut short is finished by the next; members already subscribed keep theirs); at Google a subscription
 of one base plan named after the period (`month`, `year`), priced exactly in France, converted by Google elsewhere,
 then activated.
 

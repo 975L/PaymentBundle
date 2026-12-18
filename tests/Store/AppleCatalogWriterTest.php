@@ -14,10 +14,12 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Exception\StoreReviewPendingException;
 use c975L\PaymentBundle\Store\AppleCatalogWriter;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 
 // What App Store Connect is asked to write for one product
 class AppleCatalogWriterTest extends TestCase
@@ -27,6 +29,7 @@ class AppleCatalogWriterTest extends TestCase
         'GET /v1/apps/123/inAppPurchasesV2' => ['data' => [['id' => 'iap1']]],
         'GET /v2/inAppPurchases/iap1/inAppPurchaseLocalizations' => ['data' => []],
         'POST /v1/inAppPurchaseLocalizations' => ['data' => []],
+        'GET /v2/inAppPurchases/iap1' => ['data' => ['id' => 'iap1']],
         'GET /v2/inAppPurchases/iap1/pricePoints' => ['data' => [['id' => 'pp100', 'attributes' => ['customerPrice' => '1.00']]]],
         'POST /v1/inAppPurchasePriceSchedules' => ['data' => []],
     ];
@@ -45,6 +48,7 @@ class AppleCatalogWriterTest extends TestCase
             'GET /v2/inAppPurchases/iap1/inAppPurchaseLocalizations' => ['data' => [['id' => 'loc-fr', 'attributes' => ['locale' => 'fr-FR']]]],
             'PATCH /v1/inAppPurchaseLocalizations/loc-fr' => ['data' => []],
             'POST /v1/inAppPurchaseLocalizations' => ['data' => []],
+            'GET /v2/inAppPurchases/iap1' => ['data' => ['id' => 'iap1']],
             'GET /v2/inAppPurchases/iap1/pricePoints' => ['data' => [['id' => 'pp099', 'attributes' => ['customerPrice' => '0.99']], ['id' => 'pp100', 'attributes' => ['customerPrice' => '1.00']]]],
             'POST /v1/inAppPurchasePriceSchedules' => ['data' => []],
         ])->write(new InAppProduct('back.chateau_hurlton_orage', 100, ['fr' => 'Hurlton sous l\'orage, le dos animé', 'en' => 'Hurlton under the storm']));
@@ -63,6 +67,36 @@ class AppleCatalogWriterTest extends TestCase
         $this->writer(self::KNOWN_PRODUCT)->write(new InAppProduct('back.a', 100, ['fr' => 'A']));
 
         $this->assertNotContains('POST /v2/inAppPurchases', array_map(static fn (array $call): string => $call['method'] . ' ' . $call['path'], $this->calls));
+    }
+
+    // Run every day: a price Apple already sells at is not sent again, a new one is
+    public function testOnlyANewPriceIsSent(): void
+    {
+        $answers = [
+            'GET /v2/inAppPurchases/iap1' => ['data' => ['id' => 'iap1', 'relationships' => ['iapPriceSchedule' => ['data' => ['id' => 'iap1']]]]],
+            'GET /v1/inAppPurchasePriceSchedules/iap1/manualPrices' => [
+                'data' => [
+                    ['id' => 'old', 'attributes' => ['endDate' => '2026-01-01'], 'relationships' => ['inAppPurchasePricePoint' => ['data' => ['id' => 'pp200']]]],
+                    ['id' => 'now', 'attributes' => ['endDate' => null], 'relationships' => ['inAppPurchasePricePoint' => ['data' => ['id' => 'pp100']]]],
+                ],
+                'included' => [['id' => 'pp200', 'attributes' => ['customerPrice' => '2.0']], ['id' => 'pp100', 'attributes' => ['customerPrice' => '1.0']]],
+            ],
+            'GET /v2/inAppPurchases/iap1/pricePoints' => ['data' => [['id' => 'pp200', 'attributes' => ['customerPrice' => '2.00']]]],
+        ] + self::KNOWN_PRODUCT;
+
+        $this->writer($answers)->write(new InAppProduct('back.a', 100, ['fr' => 'A']));
+        $this->assertSame([], $this->body('POST', '/v1/inAppPurchasePriceSchedules'));
+
+        $this->writer($answers)->write(new InAppProduct('back.a', 200, ['fr' => 'A']));
+        $this->assertCount(1, $this->body('POST', '/v1/inAppPurchasePriceSchedules'));
+    }
+
+    // Apple refuses any write on a product it reviews: nothing is tried
+    public function testAProductInReviewIsLeftAlone(): void
+    {
+        $this->expectException(StoreReviewPendingException::class);
+
+        $this->writer(['GET /v1/apps/123/inAppPurchasesV2' => ['data' => [['id' => 'iap1', 'attributes' => ['state' => 'WAITING_FOR_REVIEW']]]]])->write(new InAppProduct('back.a', 100, ['fr' => 'A']));
     }
 
     public function testAPriceWithoutAPricePointIsReported(): void
@@ -185,6 +219,55 @@ class AppleCatalogWriterTest extends TestCase
         $this->assertCount(1, $this->body('POST', '/v1/subscriptionPrices'));
     }
 
+    // France at its price, nothing is written however Apple's equivalents moved since; a price only kept for earlier members does not count
+    public function testASubscriptionAtItsFrenchPriceIsLeftAlone(): void
+    {
+        $answers = [
+            'GET /v1/apps/123/subscriptionGroups' => ['data' => [['id' => 'G1']]],
+            'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => [['id' => 'GL1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item']]]],
+            'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => [['id' => 'S1']]],
+            'GET /v1/subscriptions/S1/subscriptionLocalizations' => ['data' => [['id' => 'L1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item', 'description' => 'Item']]]],
+            'GET /v1/subscriptions/S1/prices' => [
+                'data' => [
+                    ['id' => 'SP0', 'attributes' => ['preserved' => true], 'relationships' => ['territory' => ['data' => ['id' => 'FRA']], 'subscriptionPricePoint' => ['data' => ['id' => 'P12']]]],
+                    ['id' => 'SP1', 'attributes' => ['preserved' => false], 'relationships' => ['territory' => ['data' => ['id' => 'FRA']], 'subscriptionPricePoint' => ['data' => ['id' => 'P9']]]],
+                ],
+                'included' => [['type' => 'subscriptionPricePoints', 'id' => 'P9', 'attributes' => ['customerPrice' => '9.99']], ['type' => 'subscriptionPricePoints', 'id' => 'P12', 'attributes' => ['customerPrice' => '12.99']]],
+            ],
+            'GET /v1/subscriptions/S1/pricePoints' => ['data' => [['id' => 'P12', 'attributes' => ['customerPrice' => '12.99']]]],
+            'GET /v1/subscriptionPricePoints/P12/equalizations' => ['data' => []],
+            'POST /v1/subscriptionPrices' => ['data' => ['id' => 'SP']],
+        ];
+
+        $this->writer($answers)->writeSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 999, ['fr' => 'Item']));
+        $this->assertNotContains('POST', array_column($this->calls, 'method'));
+
+        $this->writer($answers)->writeSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 1299, ['fr' => 'Item']));
+        $this->assertCount(1, $this->body('POST', '/v1/subscriptionPrices'));
+    }
+
+    // A name changed during a review waits for its end, the same refusal outside a review being an error
+    public function testANameRefusedByAReviewWaits(): void
+    {
+        foreach (['IN_REVIEW' => StoreReviewPendingException::class, 'APPROVED' => ClientExceptionInterface::class] as $state => $expected) {
+            try {
+                $this->writer([
+                    'GET /v1/apps/123/subscriptionGroups' => ['data' => [['id' => 'G1']]],
+                    'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => [['id' => 'S1', 'attributes' => ['state' => $state]]]],
+                    'GET /v1/subscriptions/S1/prices' => [
+                        'data' => [['id' => 'SP1', 'relationships' => ['territory' => ['data' => ['id' => 'FRA']], 'subscriptionPricePoint' => ['data' => ['id' => 'P9']]]]],
+                        'included' => [['type' => 'subscriptionPricePoints', 'id' => 'P9', 'attributes' => ['customerPrice' => '9.99']]],
+                    ],
+                    'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => [['id' => 'GL1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Old']]]],
+                    'PATCH /v1/subscriptionGroupLocalizations/GL1' => new MockResponse('{"errors":[]}', ['http_code' => 409]),
+                ])->writeSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 999, ['fr' => 'Item']));
+                $this->fail('The refusal was not told');
+            } catch (StoreReviewPendingException | ClientExceptionInterface $e) {
+                $this->assertInstanceOf($expected, $e);
+            }
+        }
+    }
+
     /** @return list<array<string, mixed>> the bodies of the calls made so */
     private function body(string $method, string $path): array
     {
@@ -200,7 +283,9 @@ class AppleCatalogWriterTest extends TestCase
                 throw new \LogicException('Unexpected call ' . $method . ' ' . $path);
             }
 
-            return new MockResponse((string) json_encode($answers[$method . ' ' . $path]));
+            $answer = $answers[$method . ' ' . $path];
+
+            return $answer instanceof MockResponse ? $answer : new MockResponse((string) json_encode($answer));
         });
         $key = openssl_pkey_new(['private_key_type' => \OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
         openssl_pkey_export($key, $pem);

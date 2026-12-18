@@ -50,7 +50,9 @@ The back office lists the recorded purchases read-only (*Payment › In-app purc
 
 `apple-bundle-id`, `apple-issuer-id`, `apple-iap-key-id`, `apple-iap-private-key` verify at Apple (a key of type *In-App Purchase*); `apple-app-id`, `apple-key-id`, `apple-private-key` write the catalogue (the team key); `google-play-package-name` and `google-play-service-account` do both at Google. All in `config/configs.json`, never in `.env`.
 
-`php bin/console c975l:payment:store:publish` writes every product, and every period of the site's subscription offers, into every store whose keys allow it — never create a product by hand in a store console. Apple's price is the French price point matching the price exactly.
+`php bin/console c975l:payment:store:publish` writes every product, and every period of the site's subscription offers, into every store whose keys allow it — never create a product by hand in a store console. It runs every day (`PaymentMaintenanceTaskProvider`) and writes only what changed, so a price changed on the site reaches the stores by itself. Apple's price is the French price point matching the price exactly.
+
+Apple reviews each product before selling it, and none without a `screenshot`: give every `InAppProduct` one (the absolute path of a picture of the page it is bought on). The products ready are sent to review by the same command; the first one of an app goes with a version of the app only, its submission being left prepared for that version. A product in review is left alone, reported as a note and not as an error.
 
 Subscriptions sold in the app are not purchases: they go through `StoreSubscriptionService` and the `c975l-payment-subscriptions` skill, never `InAppPurchaseService::verify()`, which refuses a `sub.*` product.
 

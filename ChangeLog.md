@@ -1,5 +1,14 @@
 # Changelog
 
+## v6.36.0
+
+In-app products published to the stores every day
+
+- Google Play one-time products written through `monetization.onetimeproducts`, replacing the `inappproducts` endpoint Google now refuses (18/12/2026)
+- `c975l:payment:store:publish` scheduled daily, writing only the names and French prices that changed (18/12/2026)
+- Products sent to Apple's review once ready, through `StoreReviewInterface` and `AppleReviewSubmitter` (18/12/2026)
+- Product or subscription under Apple's review reported as a note rather than a failure, `StoreReviewPendingException` (18/12/2026)
+
 ## v6.35.2
 
 App Store names sent only when they changed

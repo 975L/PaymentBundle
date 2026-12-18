@@ -288,7 +288,7 @@
             </trans-unit>
             <trans-unit id="5GMquBf">
                 <source>description.guided_step_payment_in_app_setup_publish</source>
-                <target>El comando php bin/console c975l:payment:store:publish crea o actualiza en Apple y Google lo que vende el sitio, suscripciones incluidas (un producto por oferta y periodo): nada se introduce a mano en las consolas. Cada compra aparece luego en Pago › Compras en la app.</target>
+                <target>El comando php bin/console c975l:payment:store:publish crea o actualiza cada día, por sí solo, en Apple y Google lo que vende el sitio, suscripciones incluidas (un producto por oferta y periodo): nada se introduce a mano en las consolas. Cada compra aparece luego en Pago › Compras en la app.</target>
             </trans-unit>
             <trans-unit id="fxtwo4m">
                 <source>description.guided_step_payment_in_app_setup_sandbox</source>

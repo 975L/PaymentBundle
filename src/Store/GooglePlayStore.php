@@ -49,6 +49,15 @@ class GooglePlayStore implements InAppStoreInterface, StoreSubscriptionInterface
     // Google's duration of each period a subscription is sold by
     private const array PERIODS = ['month' => 'P1M', 'year' => 'P1Y'];
 
+    // Google's state of a base plan or purchase option on sale
+    private const string ACTIVE = 'ACTIVE';
+
+    // The id of the one option a product is bought by
+    private const string BUY_OPTION = 'buy';
+
+    // The VAT, in percent, Google adds to a price before tax in France
+    private const int FRENCH_VAT = 20;
+
     private ?string $accessToken = null;
 
     public function __construct(
@@ -156,42 +165,32 @@ class GooglePlayStore implements InAppStoreInterface, StoreSubscriptionInterface
         return \is_string($token) && '' !== $token ? $this->subscriptionState($token) : null;
     }
 
-    // A subscription of its own per period, its one base plan named after the period, priced in France and converted by Google for every other region, then activated
+    // A subscription of its own per period, its one base plan named after the period, priced in France and converted by Google for every other region, then activated; one Google already holds so is left alone
     public function publishSubscription(StoreSubscriptionProduct $product): void
     {
-        $euros = self::money($product->price);
-        // Google converts from a price before tax and gives each region's price tax included
-        $converted = $this->call('POST', 'pricing:convertRegionPrices', ['json' => ['price' => self::money((int) round($product->price / (1 + $product->vatRate / 100)))]])->toArray();
-        $regions = [];
-        foreach ($converted['convertedRegionPrices'] ?? [] as $code => $region) {
-            $regions[] = ['regionCode' => $code, 'newSubscriberAvailability' => true, 'price' => 'FR' === $code ? $euros : $region['price']];
+        $path = 'subscriptions/' . $product->productId;
+        $known = $this->known($path);
+        $listings = self::listings($product->names, $product->descriptions);
+        $plan = $product->interval->value;
+        $held = array_find($known['basePlans'] ?? [], static fn (array $candidate): bool => $plan === $candidate['basePlanId']);
+        if (self::isUpToDate($known, $listings, $held, $held['regionalConfigs'] ?? [], $product->price)) {
+            return;
         }
 
-        $listings = [];
-        foreach ($product->names as $locale => $name) {
-            if (isset(InAppProduct::STORE_LOCALES[$locale])) {
-                $listings[] = ['languageCode' => InAppProduct::STORE_LOCALES[$locale], 'title' => mb_substr($name, 0, 55), 'description' => mb_substr($product->descriptions[$locale] ?? $name, 0, 200)];
-            }
-        }
+        $prices = $this->regionPrices($product->price);
+        $written = $this->write($path, 'listings,basePlans', $prices['version'], [
+            'productId' => $product->productId,
+            'listings' => $listings,
+            'basePlans' => [[
+                'basePlanId' => $plan,
+                'autoRenewingBasePlanType' => ['billingPeriodDuration' => self::PERIODS[$plan], 'legacyCompatible' => true],
+                'regionalConfigs' => array_map(static fn (array $region): array => $region + ['newSubscriberAvailability' => true], $prices['regions']),
+                'otherRegionsConfig' => $prices['others'] + ['newSubscriberAvailability' => true],
+            ]],
+        ]);
 
-        $basePlan = $product->interval->value;
-        $written = $this->call('PATCH', 'subscriptions/' . $product->productId, [
-            'query' => ['allowMissing' => 'true', 'updateMask' => 'listings,basePlans', 'regionsVersion.version' => $converted['regionVersion']['version'] ?? ''],
-            'json' => [
-                'packageName' => $this->config('google-play-package-name'),
-                'productId' => $product->productId,
-                'listings' => $listings,
-                'basePlans' => [[
-                    'basePlanId' => $basePlan,
-                    'autoRenewingBasePlanType' => ['billingPeriodDuration' => self::PERIODS[$basePlan], 'legacyCompatible' => true],
-                    'regionalConfigs' => $regions,
-                    'otherRegionsConfig' => ($converted['convertedOtherRegionsPrice'] ?? []) + ['newSubscriberAvailability' => true],
-                ]],
-            ],
-        ])->toArray();
-
-        if ('ACTIVE' !== ($written['basePlans'][0]['state'] ?? null)) {
-            $this->call('POST', 'subscriptions/' . $product->productId . '/basePlans/' . $basePlan . ':activate')->toArray();
+        if (self::ACTIVE !== ($written['basePlans'][0]['state'] ?? null)) {
+            $this->call('POST', $path . '/basePlans/' . $plan . ':activate')->toArray();
         }
     }
 
@@ -205,28 +204,117 @@ class GooglePlayStore implements InAppStoreInterface, StoreSubscriptionInterface
         return $this->isConfigured();
     }
 
-    // Created or updated in one call, allowMissing doing the creation and Google converting the French price for the other countries
+    // A one-time product with one option to buy it, priced in France and converted by Google for every other region, then activated; one Google already holds so is left alone
     public function publishProduct(InAppProduct $product): void
     {
-        $listings = [];
-        foreach ($product->names as $locale => $name) {
-            if (isset(InAppProduct::STORE_LOCALES[$locale])) {
-                $listings[InAppProduct::STORE_LOCALES[$locale]] = ['title' => mb_substr($name, 0, 55), 'description' => mb_substr($product->descriptions[$locale] ?? $name, 0, 200)];
-            }
+        $known = $this->known('oneTimeProducts/' . $product->productId);
+        $listings = self::listings($product->names, $product->descriptions);
+        // A product Google carried over from its former API keeps the id it gave the option
+        $held = array_find($known['purchaseOptions'] ?? [], static fn (array $candidate): bool => isset($candidate['buyOption']));
+        if (self::isUpToDate($known, $listings, $held, $held['regionalPricingAndAvailabilityConfigs'] ?? [], $product->price)) {
+            return;
         }
 
-        $this->call('PUT', 'inappproducts/' . $product->productId, [
-            'query' => ['allowMissing' => 'true', 'autoConvertMissingPrices' => 'true'],
-            'json' => [
+        $option = $held['purchaseOptionId'] ?? self::BUY_OPTION;
+        $prices = $this->regionPrices($product->price);
+        // Google writes this one path in lower case, the reading and activating ones in camel case, and answers 404 to the other spelling
+        $written = $this->write('onetimeproducts/' . $product->productId, 'listings,purchaseOptions', $prices['version'], [
+            'productId' => $product->productId,
+            'listings' => $listings,
+            'purchaseOptions' => [[
+                'purchaseOptionId' => $option,
+                'buyOption' => ['legacyCompatible' => true],
+                'regionalPricingAndAvailabilityConfigs' => array_map(static fn (array $region): array => $region + ['availability' => 'AVAILABLE'], $prices['regions']),
+                'newRegionsConfig' => $prices['others'] + ['availability' => 'AVAILABLE'],
+            ]],
+        ]);
+
+        if (self::ACTIVE !== ($written['purchaseOptions'][0]['state'] ?? null)) {
+            $this->call('POST', 'oneTimeProducts/' . $product->productId . '/purchaseOptions:batchUpdateStates', ['json' => ['requests' => [['activatePurchaseOptionRequest' => [
                 'packageName' => $this->config('google-play-package-name'),
-                'sku' => $product->productId,
-                'status' => 'active',
-                'purchaseType' => 'managedUser',
-                'defaultLanguage' => InAppProduct::STORE_LOCALES['fr'],
-                'defaultPrice' => ['priceMicros' => (string) ($product->price * 10000), 'currency' => 'EUR'],
-                'listings' => $listings,
-            ],
+                'productId' => $product->productId,
+                'purchaseOptionId' => $option,
+            ]]]]])->toArray();
+        }
+    }
+
+    // A product or a subscription as Google holds it, null when it has none
+    /** @return array<string, mixed>|null */
+    private function known(string $path): ?array
+    {
+        $response = $this->call('GET', $path);
+
+        return 404 === $response->getStatusCode() ? null : $response->toArray();
+    }
+
+    // Creates or updates a product or a subscription, allowMissing doing the creation
+    /**
+     * @param array<string, mixed> $resource
+     *
+     * @return array<string, mixed>
+     */
+    private function write(string $path, string $fields, string $regionsVersion, array $resource): array
+    {
+        return $this->call('PATCH', $path, [
+            'query' => ['allowMissing' => 'true', 'updateMask' => $fields, 'regionsVersion.version' => $regionsVersion],
+            'json' => ['packageName' => $this->config('google-play-package-name')] + $resource,
         ])->toArray();
+    }
+
+    // Whether Google already sells it under these texts and at this French price: the other regions follow the exchange rate of the day they were converted, so they are never compared
+    /**
+     * @param array<string, mixed>|null                                                   $known
+     * @param list<array{languageCode: string, title: string, description: string}>       $listings
+     * @param array<string, mixed>|null                                                   $held     the base plan or purchase option selling it
+     * @param list<array{regionCode: string, price?: array{units?: string, nanos?: int}}> $regions
+     */
+    private static function isUpToDate(?array $known, array $listings, ?array $held, array $regions, int $price): bool
+    {
+        if (self::ACTIVE !== ($held['state'] ?? null)) {
+            return false;
+        }
+
+        $texts = array_column($known['listings'] ?? [], null, 'languageCode');
+        foreach ($listings as $listing) {
+            $text = $texts[$listing['languageCode']] ?? [];
+            if (trim($listing['title']) !== trim($text['title'] ?? '') || trim($listing['description']) !== trim($text['description'] ?? '')) {
+                return false;
+            }
+        }
+        $french = array_find($regions, static fn (array $region): bool => 'FR' === $region['regionCode'])['price'] ?? [];
+
+        // Google leaves out the part of an amount that is zero
+        return $price === (int) ($french['units'] ?? 0) * 100 + intdiv($french['nanos'] ?? 0, 10000000);
+    }
+
+    // The French price exactly, and its equivalent in every other region: Google converts from a price before tax, adding itself the standard VAT of France whatever rate the site sells at
+    /** @return array{regions: list<array{regionCode: string, price: array<string, mixed>}>, others: array<string, mixed>, version: string} */
+    private function regionPrices(int $price): array
+    {
+        $converted = $this->call('POST', 'pricing:convertRegionPrices', ['json' => ['price' => self::money((int) round($price / (1 + self::FRENCH_VAT / 100)))]])->toArray();
+        $regions = [];
+        foreach ($converted['convertedRegionPrices'] ?? [] as $code => $region) {
+            $regions[] = ['regionCode' => $code, 'price' => 'FR' === $code ? self::money($price) : $region['price']];
+        }
+
+        return ['regions' => $regions, 'others' => $converted['convertedOtherRegionsPrice'] ?? [], 'version' => $converted['regionVersion']['version'] ?? ''];
+    }
+
+    // The names and descriptions of each language the stores know, cut to Google's limits
+    /**
+     * @param array<string, string> $names
+     * @param array<string, string> $descriptions
+     *
+     * @return list<array{languageCode: string, title: string, description: string}>
+     */
+    private static function listings(array $names, array $descriptions): array
+    {
+        $listings = [];
+        foreach (array_intersect_key($names, InAppProduct::STORE_LOCALES) as $locale => $name) {
+            $listings[] = ['languageCode' => InAppProduct::STORE_LOCALES[$locale], 'title' => mb_substr($name, 0, 55), 'description' => mb_substr($descriptions[$locale] ?? $name, 0, 200)];
+        }
+
+        return $listings;
     }
 
     // An amount in cents of euros as Google writes money

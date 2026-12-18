@@ -14,17 +14,20 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Exception\StoreReviewPendingException;
+use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 // Writes a product or a subscription into App Store Connect with the team key (the one EAS builds with): created once with its availability everywhere, then on every run its names and descriptions, its price for France, and a one-off product's review screenshot until Apple holds a whole one. Apple caps a store name at 30 characters and a description at 45, so both are cut there
 class AppleCatalogWriter
 {
-    use StoreConfigTrait;
-
-    private const string API = 'https://api.appstoreconnect.apple.com';
+    use AppStoreConnectTrait;
 
     // The states of a screenshot whose bytes reached Apple, processed or being so; any other is an upload left half done
     private const array UPLOADED = ['UPLOAD_COMPLETE', 'COMPLETE'];
+
+    // The states of a product Apple is reviewing, refusing any write on it
+    private const array IN_REVIEW = ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_BINARY_APPROVAL'];
 
     // Apple's name of each period a subscription is sold by
     private const array PERIODS = ['month' => 'ONE_MONTH', 'year' => 'ONE_YEAR'];
@@ -41,10 +44,15 @@ class AppleCatalogWriter
         return '' !== $this->config('apple-app-id') && '' !== $this->config('apple-issuer-id') && '' !== $this->config('apple-key-id') && '' !== $this->config('apple-private-key');
     }
 
-    // Creates the product if Apple does not have it, then brings everything else up to date
+    // Creates the product if Apple does not have it, then brings everything else up to date; nothing is written while Apple reviews it
     public function write(InAppProduct $product): void
     {
-        $id = $this->find($product->productId) ?? $this->create($product);
+        $found = $this->find($product->productId);
+        if (self::isInReview($found)) {
+            throw self::reviewPending();
+        }
+
+        $id = $found['id'] ?? $this->create($product);
         $this->writeLocalized('/v2/inAppPurchases/' . $id . '/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', ['inAppPurchaseV2' => ['type' => 'inAppPurchases', 'id' => $id]], $product->names, $product->descriptions);
         $this->writePrice($id, $product->price);
         if (null !== $product->screenshot) {
@@ -52,28 +60,45 @@ class AppleCatalogWriter
         }
     }
 
-    // Creates the subscription, and its offer's group, if Apple does not have them, then brings names and price up to date
+    // Creates the subscription, and its offer's group, if Apple does not have them, then brings price and names up to date, the names of one under review waiting for its end
     public function writeSubscription(StoreSubscriptionProduct $product): void
     {
         $group = $this->group($product);
-        $found = $this->call('GET', '/v1/subscriptionGroups/' . $group . '/subscriptions', query: ['filter[productId]' => $product->productId, 'limit' => 1]);
-        $id = $found['data'][0]['id'] ?? $this->createSubscription($group, $product);
-        $this->writeLocalized('/v1/subscriptions/' . $id . '/subscriptionLocalizations', 'subscriptionLocalizations', ['subscription' => ['type' => 'subscriptions', 'id' => $id]], $product->names, $product->descriptions);
+        $found = $this->call('GET', '/v1/subscriptionGroups/' . $group . '/subscriptions', query: ['filter[productId]' => $product->productId, 'limit' => 1])['data'][0] ?? null;
+        $id = $found['id'] ?? $this->createSubscription($group, $product);
         $this->writeSubscriptionPrice($id, $product->price);
+
+        try {
+            $this->writeLocalized('/v1/subscriptionGroups/' . $group . '/subscriptionGroupLocalizations', 'subscriptionGroupLocalizations', ['subscriptionGroup' => ['type' => 'subscriptionGroups', 'id' => $group]], $product->names);
+            $this->writeLocalized('/v1/subscriptions/' . $id . '/subscriptionLocalizations', 'subscriptionLocalizations', ['subscription' => ['type' => 'subscriptions', 'id' => $id]], $product->names, $product->descriptions);
+        } catch (ClientExceptionInterface $e) {
+            throw 409 === $e->getResponse()->getStatusCode() && self::isInReview($found) ? self::reviewPending() : $e;
+        }
     }
 
-    // Apple's id of the group an offer's periods share, created with its names when missing: a member holds one subscription of a group at a time and switches period inside it
+    // Whether Apple is reviewing what it holds
+    /** @param array<string, mixed>|null $found */
+    private static function isInReview(?array $found): bool
+    {
+        return \in_array($found['attributes']['state'] ?? null, self::IN_REVIEW, true);
+    }
+
+    // What a write refused by a review under way is told as
+    private static function reviewPending(): StoreReviewPendingException
+    {
+        return new StoreReviewPendingException('In review at Apple, brought up to date once it is over');
+    }
+
+    // Apple's id of the group an offer's periods share, created when missing: a member holds one subscription of a group at a time and switches period inside it
     private function group(StoreSubscriptionProduct $product): string
     {
         $found = $this->call('GET', '/v1/apps/' . $this->config('apple-app-id') . '/subscriptionGroups', query: ['filter[referenceName]' => $product->group(), 'limit' => 1]);
-        $id = $found['data'][0]['id'] ?? $this->call('POST', '/v1/subscriptionGroups', ['data' => [
+
+        return $found['data'][0]['id'] ?? $this->call('POST', '/v1/subscriptionGroups', ['data' => [
             'type' => 'subscriptionGroups',
             'attributes' => ['referenceName' => $product->group()],
             'relationships' => ['app' => ['data' => ['type' => 'apps', 'id' => $this->config('apple-app-id')]]],
         ]])['data']['id'];
-        $this->writeLocalized('/v1/subscriptionGroups/' . $id . '/subscriptionGroupLocalizations', 'subscriptionGroupLocalizations', ['subscriptionGroup' => ['type' => 'subscriptionGroups', 'id' => $id]], $product->names);
-
-        return $id;
     }
 
     // A new subscription of a group, sold in every territory and in those Apple opens later
@@ -94,9 +119,13 @@ class AppleCatalogWriter
         return $id;
     }
 
-    // The French price as one of Apple's price points, and its equivalent in every other territory, Apple deriving none by itself for a subscription. Only a territory not at its price yet is written, France last, so a run cut short is finished by the next; members already subscribed keep the price they took out
+    // The French price as one of Apple's price points, and its equivalent in every other territory, Apple deriving none by itself for a subscription. Nothing is written once France is at its price, Apple's equivalents moving with the exchange rates; else only a territory not at its price yet is, France last, so a run cut short is finished by the next; members already subscribed keep the price they took out
     private function writeSubscriptionPrice(string $id, int $price): void
     {
+        if (\in_array($price, $this->currentPrices($id, 'FRA')['FRA'] ?? [], true)) {
+            return;
+        }
+
         $points = $this->call('GET', '/v1/subscriptions/' . $id . '/pricePoints', query: ['filter[territory]' => 'FRA', 'limit' => 8000])['data'];
         $point = array_find($points, static fn (array $candidate): bool => self::cents($candidate) === $price) ?? throw new \RuntimeException(sprintf('Apple has no subscription price point at %.2f € for France', $price / 100));
         $current = $this->currentPrices($id);
@@ -119,11 +148,11 @@ class AppleCatalogWriter
         }
     }
 
-    // The prices a subscription has, in cents, by territory
+    // The prices a new member pays for a subscription, in cents, by territory, those only kept for earlier members left out
     /** @return array<string, list<int>> */
-    private function currentPrices(string $id): array
+    private function currentPrices(string $id, ?string $only = null): array
     {
-        $answer = $this->call('GET', '/v1/subscriptions/' . $id . '/prices', query: ['include' => 'subscriptionPricePoint,territory', 'limit' => 200]);
+        $answer = $this->call('GET', '/v1/subscriptions/' . $id . '/prices', query: ['include' => 'subscriptionPricePoint,territory', 'limit' => 200] + (null === $only ? [] : ['filter[territory]' => $only]));
         $cents = [];
         foreach ($answer['included'] ?? [] as $included) {
             if ('subscriptionPricePoints' === ($included['type'] ?? null)) {
@@ -135,7 +164,7 @@ class AppleCatalogWriter
         foreach ($answer['data'] ?? [] as $set) {
             $territory = $set['relationships']['territory']['data']['id'] ?? null;
             $pointId = $set['relationships']['subscriptionPricePoint']['data']['id'] ?? null;
-            if (null !== $territory && isset($cents[$pointId])) {
+            if (null !== $territory && isset($cents[$pointId]) && true !== ($set['attributes']['preserved'] ?? false)) {
                 $current[$territory][] = $cents[$pointId];
             }
         }
@@ -187,12 +216,13 @@ class AppleCatalogWriter
         }
     }
 
-    // Apple's id of the product, null when it does not exist there yet
-    private function find(string $productId): ?string
+    // The product as Apple holds it, null when it does not exist there yet
+    /** @return array{id: string, attributes?: array<string, mixed>}|null */
+    private function find(string $productId): ?array
     {
         $found = $this->call('GET', '/v1/apps/' . $this->config('apple-app-id') . '/inAppPurchasesV2', query: ['filter[productId]' => $productId, 'limit' => 1]);
 
-        return $found['data'][0]['id'] ?? null;
+        return $found['data'][0] ?? null;
     }
 
     // A new product, sold in every territory and in those Apple opens later
@@ -213,9 +243,13 @@ class AppleCatalogWriter
         return $id;
     }
 
-    // The price is one of Apple's price points for France, the one whose customer price is exactly the asked one - 1,00 € is one of them - Apple deriving every other territory from it
+    // The price is one of Apple's price points for France, the one whose customer price is exactly the asked one - 1,00 € is one of them - Apple deriving every other territory from it; one already set is not sent again
     private function writePrice(string $id, int $price): void
     {
+        if ($price === $this->currentPrice($id)) {
+            return;
+        }
+
         $points = $this->call('GET', '/v2/inAppPurchases/' . $id . '/pricePoints', query: ['filter[territory]' => 'FRA', 'limit' => 8000])['data'];
         $point = array_find($points, static fn (array $candidate): bool => self::cents($candidate) === $price);
         if (null === $point) {
@@ -238,6 +272,22 @@ class AppleCatalogWriter
                 'relationships' => ['inAppPurchasePricePoint' => ['data' => ['type' => 'inAppPurchasePricePoints', 'id' => $point['id']]]],
             ]],
         ]);
+    }
+
+    // The French price a product is sold at, in cents, null when it has none yet
+    private function currentPrice(string $id): ?int
+    {
+        $answer = $this->call('GET', '/v2/inAppPurchases/' . $id, query: ['include' => 'iapPriceSchedule']);
+        $schedule = $answer['data']['relationships']['iapPriceSchedule']['data']['id'] ?? null;
+        if (null === $schedule) {
+            return null;
+        }
+
+        $prices = $this->call('GET', '/v1/inAppPurchasePriceSchedules/' . $schedule . '/manualPrices', query: ['filter[territory]' => 'FRA', 'include' => 'inAppPurchasePricePoint', 'limit' => 200]);
+        $price = array_find($prices['data'], static fn (array $candidate): bool => null === ($candidate['attributes']['endDate'] ?? null));
+        $point = array_find($prices['included'] ?? [], static fn (array $included): bool => $included['id'] === ($price['relationships']['inAppPurchasePricePoint']['data']['id'] ?? null));
+
+        return null === $point ? null : self::cents($point);
     }
 
     // A screenshot already uploaded is left alone; one whose upload was interrupted is deleted and sent again, so a run left half done is repaired by the next
@@ -280,33 +330,5 @@ class AppleCatalogWriter
             'id' => $reservation['id'],
             'attributes' => ['uploaded' => true, 'sourceFileChecksum' => md5($bytes)],
         ]]);
-    }
-
-    // A call to the App Store Connect API under the team token, its JSON answer decoded
-    /**
-     * @param array<string, mixed>|null $body
-     * @param array<string, mixed>      $query
-     *
-     * @return array<string, mixed>
-     */
-    private function call(string $method, string $path, ?array $body = null, array $query = []): array
-    {
-        $options = ['headers' => ['Authorization' => 'Bearer ' . $this->token()], 'query' => $query];
-        if (null !== $body) {
-            $options['json'] = $body;
-        }
-        $response = $this->httpClient->request($method, self::API . $path, $options);
-
-        return 204 === $response->getStatusCode() ? [] : $response->toArray();
-    }
-
-    // The App Store Connect token, team key, twenty minutes at most
-    private function token(): string
-    {
-        return Jwt::sign(
-            ['kid' => $this->config('apple-key-id')],
-            ['iss' => $this->config('apple-issuer-id'), 'iat' => time(), 'exp' => time() + 1200, 'aud' => 'appstoreconnect-v1'],
-            $this->config('apple-private-key'),
-        );
     }
 }

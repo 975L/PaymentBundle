@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-18",
+        "description": [
+            {
+                "en": "Payments: what the site sells in its mobile app now reaches the App Store and Google Play by itself. A product put on sale, or a changed name or price, is sent within a day, and new products go to Apple's review on their own, the very first one with the next version of the app.",
+                "fr": "Paiements : ce que le site vend dans son application mobile arrive désormais tout seul sur l'App Store et Google Play. Un produit mis en vente, un nom ou un prix modifié est envoyé sous 24 heures, et les nouveaux produits partent d'eux-mêmes en examen chez Apple, le tout premier avec la prochaine version de l'application.",
+                "es": "Pagos: lo que el sitio vende en su aplicación móvil llega ahora por sí solo a la App Store y Google Play. Un producto puesto a la venta, o un nombre o precio modificado, se envía en 24 horas, y los productos nuevos pasan solos a la revisión de Apple, el primero de todos con la próxima versión de la aplicación."
+            }
+        ]
+    },
+    {
         "date": "2026-12-05",
         "description": [
             {

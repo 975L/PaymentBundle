@@ -16,6 +16,7 @@ use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Store\AppleCatalogWriter;
 use c975L\PaymentBundle\Store\AppleJwsVerifier;
+use c975L\PaymentBundle\Store\AppleReviewSubmitter;
 use c975L\PaymentBundle\Store\AppleStore;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -220,6 +221,6 @@ class AppleStoreTest extends TestCase
         $configService->method('get')->willReturnCallback(static fn (string $slug) => $values[$slug] ?? null);
         $client ??= new MockHttpClient();
 
-        return new AppleStore($configService, $client, new AppleJwsVerifier($this->chain->rootPath), new AppleCatalogWriter($configService, $client));
+        return new AppleStore($configService, $client, new AppleJwsVerifier($this->chain->rootPath), new AppleCatalogWriter($configService, $client), new AppleReviewSubmitter($configService, $client));
     }
 }
