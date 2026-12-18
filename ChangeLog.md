@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.35.2
+
+App Store names sent only when they changed
+
+- `AppleCatalogWriter` leaves the names and descriptions Apple already holds, so a price can be published while a review is pending (18/12/2026)
+
 ## v6.35.1
 
 Coordinates form and baskets screen split into short methods

@@ -934,7 +934,8 @@ nothing.
 | `google-play-notification-token` | Telling Google's notifications from anybody's |
 
 **The catalogue** is written by `c975l:payment:store:publish`: at Apple the product is created with its
-availability everywhere, then named in each language, priced on the French price point matching the price
+availability everywhere, then named in each language (a name or description Apple already holds is not sent again, a pending review refusing
+any write on it), priced on the French price point matching the price
 (1,00 € is one) and given its review screenshot; at Google it is upserted in one call, the French price converted
 for the other countries (through the `inappproducts` endpoint, which Google has since superseded by
 `monetization.onetimeproducts` - the first real run is its test). Apple only lets the first products through review together with a version of the app.

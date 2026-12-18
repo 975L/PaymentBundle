@@ -167,6 +167,24 @@ class AppleCatalogWriterTest extends TestCase
         $this->assertSame(['JPN', 'FRA'], array_map(static fn (array $body): string => $body['data']['relationships']['territory']['data']['id'], $this->body('POST', '/v1/subscriptionPrices')));
     }
 
+    // Names Apple already holds are not sent again, even cut on a space, a pending review refusing any write on them, while the price still follows
+    public function testUnchangedNamesAreNotSentAgain(): void
+    {
+        $this->writer([
+            'GET /v1/apps/123/subscriptionGroups' => ['data' => [['id' => 'G1']]],
+            'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => [['id' => 'GL1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item', 'customAppName' => null]]]],
+            'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => [['id' => 'S1']]],
+            'GET /v1/subscriptions/S1/subscriptionLocalizations' => ['data' => [['id' => 'L1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item', 'description' => 'Every catalog page and every volume of it al ']]]],
+            'GET /v1/subscriptions/S1/pricePoints' => ['data' => [['id' => 'P9', 'attributes' => ['customerPrice' => '9.99']]]],
+            'GET /v1/subscriptionPricePoints/P9/equalizations' => ['data' => []],
+            'GET /v1/subscriptions/S1/prices' => ['data' => []],
+            'POST /v1/subscriptionPrices' => ['data' => ['id' => 'SP']],
+        ])->writeSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 999, ['fr' => 'Item'], ['fr' => 'Every catalog page and every volume of it al and more']));
+
+        $this->assertNotContains('PATCH', array_column($this->calls, 'method'));
+        $this->assertCount(1, $this->body('POST', '/v1/subscriptionPrices'));
+    }
+
     /** @return list<array<string, mixed>> the bodies of the calls made so */
     private function body(string $method, string $path): array
     {

@@ -157,7 +157,7 @@ class AppleCatalogWriter
         return array_map(static fn (array $territory): array => ['type' => 'territories', 'id' => $territory['id']], $this->call('GET', '/v1/territories', query: ['limit' => 200])['data']);
     }
 
-    // The names, and descriptions where given, of each language the stores know: updated where Apple has one, created where it does not
+    // The names, and descriptions where given, of each language the stores know: updated where Apple has another, created where it has none; one unchanged is not sent again, Apple refusing any write on it while a review is pending
     /**
      * @param array<string, array{type: string, id: string}> $relationship
      * @param array<string, string>                          $names
@@ -167,7 +167,7 @@ class AppleCatalogWriter
     {
         $existing = [];
         foreach ($this->call('GET', $listPath, query: ['limit' => 50])['data'] as $localization) {
-            $existing[$localization['attributes']['locale']] = $localization['id'];
+            $existing[$localization['attributes']['locale']] = $localization;
         }
 
         foreach ($names as $locale => $name) {
@@ -176,8 +176,11 @@ class AppleCatalogWriter
                 continue;
             }
             $attributes = ['name' => mb_substr($name, 0, 30)] + (null === $descriptions ? [] : ['description' => mb_substr($descriptions[$locale] ?? $name, 0, 45)]);
-            if (isset($existing[$storeLocale])) {
-                $this->call('PATCH', '/v1/' . $type . '/' . $existing[$storeLocale], ['data' => ['type' => $type, 'id' => $existing[$storeLocale], 'attributes' => $attributes]]);
+            $known = $existing[$storeLocale] ?? null;
+            if (null !== $known) {
+                if ([] !== array_diff_assoc($attributes, $known['attributes'])) {
+                    $this->call('PATCH', '/v1/' . $type . '/' . $known['id'], ['data' => ['type' => $type, 'id' => $known['id'], 'attributes' => $attributes]]);
+                }
                 continue;
             }
             $this->call('POST', '/v1/' . $type, ['data' => ['type' => $type, 'attributes' => $attributes + ['locale' => $storeLocale], 'relationships' => array_map(static fn (array $data): array => ['data' => $data], $relationship)]]);
