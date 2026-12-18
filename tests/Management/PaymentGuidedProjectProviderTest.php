@@ -212,12 +212,12 @@ class PaymentGuidedProjectProviderTest extends TestCase
         )), ...$this->customActionNames()];
     }
 
-    // The names this bundle's CRUD controllers declare themselves, read off their source: EasyAdmin renders `action-<name>` for them just the same, and a highlight pointing at one would fail the check above otherwise
+    // The names this bundle's CRUD controllers declare themselves, read off their source whether given to Action::new() or to a private helper building the action: EasyAdmin renders `action-<name>` for them just the same, and a highlight pointing at one would fail the check above otherwise
     private function customActionNames(): array
     {
         $names = [];
         foreach (glob(\dirname(__DIR__, 2) . '/src/Controller/Management/*CrudController.php') ?: [] as $file) {
-            preg_match_all("/Action::new\\('(\\w+)'/", (string) file_get_contents($file), $matches);
+            preg_match_all("/(?:Action::new|\\\$this->\\w+Action)\\('(\\w+)'/", (string) file_get_contents($file), $matches);
             $names = [...$names, ...$matches[1]];
         }
 

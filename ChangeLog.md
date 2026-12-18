@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.35.1
+
+Coordinates form and baskets screen split into short methods
+
+- `CoordinatesType::buildForm()` and `BasketCrudController`'s fields and actions split into private methods (18/12/2026)
+
 ## v6.35.0
 
 Payment basket read only when asked for

@@ -29,105 +29,130 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 class CoordinatesType extends AbstractType
 {
-    // A declaration of fields, one block per field: its length says how much the form asks for, not how much the method decides
+    // Builds the coordinates form, each part asked for only when the basket needs it
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $basket = $options['data'];
         $builder
             ->add('email', EmailType::class, [
                 'label' => 'label.email',
                 'required' => true,
             ])
         ;
-        // Shipping address only when something is posted: digital items, services, credits and an emailed gift card go nowhere
-        if (0 !== ($options['data']->getContentFlags() & Basket::FLAG_NEEDS_SHIPPING)) {
-            $builder
-                ->add('name', TextType::class, [
-                    'label' => 'label.name',
-                    'required' => true,
-                ])
-                ->add('address', TextType::class, [
-                    'label' => 'label.address',
-                ])
-                ->add('city', TextType::class, [
-                    'label' => 'label.city',
-                ])
-                ->add('zip', TextType::class, [
-                    'label' => 'label.zip',
-                ])
-                // A list and not a free text: the delivery is priced on the country, and a zone naming "FR" recognises nothing in "france", "France" or "FRANCE". CountryType stores the ISO 3166-1 alpha-2 code and shows the customer the name in their own language
-                ->add('country', CountryType::class, [
-                    'label' => 'label.country',
-                ])
-                ->add('message', TextareaType::class, [
-                    'required' => false,
-                    'label' => 'label.message',
-                ])
-            ;
+        $this->addShipping($builder, $basket);
+        $this->addGiftCard($builder, $basket);
+        $this->addCrowdfunding($builder, $basket);
+        $this->addBusiness($builder, $basket);
+        $this->addAgreements($builder, $basket, $options['config']);
+    }
+
+    // Shipping address only when something is posted: digital items, services, credits and an emailed gift card go nowhere
+    private function addShipping(FormBuilderInterface $builder, Basket $basket): void
+    {
+        if (0 === ($basket->getContentFlags() & Basket::FLAG_NEEDS_SHIPPING)) {
+            return;
         }
 
-        // Who the gift cards are for. A card is bought for somebody else by definition, and the address asked for here is what lets them open it without an account of their own - left blank, the buyer forwards the link themselves
-        if (0 !== ($options['data']->getContentFlags() & Basket::CONTENT_FLAG_GIFT_CARD)) {
-            $builder
-                ->add('giftCardRecipientEmail', EmailType::class, [
-                    'label' => 'label.gift_card_recipient_email',
-                    'required' => false,
-                    'help' => 'description.gift_card_recipient_email',
-                ])
-                ->add('giftCardRecipientMessage', TextareaType::class, [
-                    'label' => 'label.gift_card_recipient_message',
-                    'required' => false,
-                    'attr' => [
-                        'rows' => 3,
-                    ],
-                ])
-            ;
+        $builder
+            ->add('name', TextType::class, [
+                'label' => 'label.name',
+                'required' => true,
+            ])
+            ->add('address', TextType::class, [
+                'label' => 'label.address',
+            ])
+            ->add('city', TextType::class, [
+                'label' => 'label.city',
+            ])
+            ->add('zip', TextType::class, [
+                'label' => 'label.zip',
+            ])
+            // A list and not a free text: the delivery is priced on the country, and a zone naming "FR" recognises nothing in "france", "France" or "FRANCE". CountryType stores the ISO 3166-1 alpha-2 code and shows the customer the name in their own language
+            ->add('country', CountryType::class, [
+                'label' => 'label.country',
+            ])
+            ->add('message', TextareaType::class, [
+                'required' => false,
+                'label' => 'label.message',
+            ])
+        ;
+    }
+
+    // Who the gift cards are for. A card is bought for somebody else by definition, and the address asked for here is what lets them open it without an account of their own - left blank, the buyer forwards the link themselves
+    private function addGiftCard(FormBuilderInterface $builder, Basket $basket): void
+    {
+        if (0 === ($basket->getContentFlags() & Basket::CONTENT_FLAG_GIFT_CARD)) {
+            return;
         }
 
-        // Message if crowdfunding
-        $items = $options['data']->getItems();
-        if (isset($items['crowdfunding'])) {
-            $builder
-                ->add('contribution', FormType::class, [
-                    'label' => 'label.contributor_message',
-                    'required' => false,
-                    'mapped' => false,
-                    'label_attr' => [
-                        'class' => 'form-section-title',
-                    ],
-                ])
-                ->add('helpText', FormType::class, [
-                    'label' => false,
-                    'required' => false,
-                    'mapped' => false,
-                    'help' => 'label.contributor_help',
-                    'help_attr' => [
-                        'class' => 'alert alert-info',
-                    ],
-                ])
-                // Bounded to the contributor's columns (CrowdfundingContributor: message 255, name 50), which would otherwise cut the text silently
-                ->add('contributorMessage', TextareaType::class, [
-                    'label' => 'label.support_message',
-                    'required' => false,
-                    'mapped' => false,
-                    'constraints' => [new Length(max: 255)],
-                    'attr' => [
-                        'rows' => 3,
-                        'maxlength' => 255,
-                    ],
-                ])
-                ->add('contributorName', TextType::class, [
-                    'label' => 'label.signature',
-                    'required' => false,
-                    'mapped' => false,
-                    'constraints' => [new Length(max: 50)],
-                    'attr' => [
-                        'maxlength' => 50,
-                    ],
-                ])
-            ;
+        $builder
+            ->add('giftCardRecipientEmail', EmailType::class, [
+                'label' => 'label.gift_card_recipient_email',
+                'required' => false,
+                'help' => 'description.gift_card_recipient_email',
+            ])
+            ->add('giftCardRecipientMessage', TextareaType::class, [
+                'label' => 'label.gift_card_recipient_message',
+                'required' => false,
+                'attr' => [
+                    'rows' => 3,
+                ],
+            ])
+        ;
+    }
+
+    // Message if crowdfunding
+    private function addCrowdfunding(FormBuilderInterface $builder, Basket $basket): void
+    {
+        $items = $basket->getItems();
+        if (!isset($items['crowdfunding'])) {
+            return;
         }
 
-        // Invoice made out to a business, optional: the postal address a business invoice has to carry is asked here when the order is entirely digital, and required once a company is given (see validateCompany())
+        $builder
+            ->add('contribution', FormType::class, [
+                'label' => 'label.contributor_message',
+                'required' => false,
+                'mapped' => false,
+                'label_attr' => [
+                    'class' => 'form-section-title',
+                ],
+            ])
+            ->add('helpText', FormType::class, [
+                'label' => false,
+                'required' => false,
+                'mapped' => false,
+                'help' => 'label.contributor_help',
+                'help_attr' => [
+                    'class' => 'alert alert-info',
+                ],
+            ])
+            // Bounded to the contributor's columns (CrowdfundingContributor: message 255, name 50), which would otherwise cut the text silently
+            ->add('contributorMessage', TextareaType::class, [
+                'label' => 'label.support_message',
+                'required' => false,
+                'mapped' => false,
+                'constraints' => [new Length(max: 255)],
+                'attr' => [
+                    'rows' => 3,
+                    'maxlength' => 255,
+                ],
+            ])
+            ->add('contributorName', TextType::class, [
+                'label' => 'label.signature',
+                'required' => false,
+                'mapped' => false,
+                'constraints' => [new Length(max: 50)],
+                'attr' => [
+                    'maxlength' => 50,
+                ],
+            ])
+        ;
+    }
+
+    // Invoice made out to a business, optional: the postal address a business invoice has to carry is asked here when the order is entirely digital, and required once a company is given (see validateCompany())
+    private function addBusiness(FormBuilderInterface $builder, Basket $basket): void
+    {
         $builder
             ->add('business', FormType::class, [
                 'label' => 'label.business_invoice',
@@ -147,7 +172,7 @@ class CoordinatesType extends AbstractType
                 'help' => 'description.vat_number',
             ])
         ;
-        if (0 === ($options['data']->getContentFlags() & Basket::FLAG_NEEDS_SHIPPING)) {
+        if (0 === ($basket->getContentFlags() & Basket::FLAG_NEEDS_SHIPPING)) {
             $builder
                 ->add('address', TextType::class, [
                     'label' => 'label.address',
@@ -168,20 +193,21 @@ class CoordinatesType extends AbstractType
             ;
         }
         $builder->addEventListener(FormEvents::SUBMIT, fn (FormEvent $event) => $this->forgetBusiness($event->getData()));
+    }
 
-        // Checkboxes
+    // Terms of use and of sales, then the waiver of the right of withdrawal where the basket holds something supplied at once (see Basket::asksWithdrawalWaiver()), all checked on the server too: the HTML attribute alone lets a replayed POST through
+    private function addAgreements(FormBuilderInterface $builder, Basket $basket, array $config): void
+    {
         $builder
-            // Terms of use
             ->add('cgu', CheckboxType::class, [
-                'label' => $options['config']['touUrl'],
+                'label' => $config['touUrl'],
                 'label_html' => true,
                 'required' => true,
                 'mapped' => false,
                 'constraints' => [new IsTrue()],
             ])
-            // Terms of sales
             ->add('cgv', CheckboxType::class, [
-                'label' => $options['config']['tosUrl'],
+                'label' => $config['tosUrl'],
                 'label_html' => true,
                 'required' => true,
                 'mapped' => false,
@@ -189,8 +215,7 @@ class CoordinatesType extends AbstractType
             ])
         ;
 
-        // The waiver of the right of withdrawal, where the basket holds something supplied at once (see Basket::asksWithdrawalWaiver()). Checked on the server too: the HTML attribute alone lets a replayed POST through
-        if ($options['data']->asksWithdrawalWaiver()) {
+        if ($basket->asksWithdrawalWaiver()) {
             $builder->add('withdrawalWaiver', CheckboxType::class, [
                 'label' => 'label.withdrawal_waiver',
                 'required' => true,

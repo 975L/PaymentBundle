@@ -102,37 +102,7 @@ class BasketCrudController extends AbstractCrudController
                 ->setLabel(t('label.refunded_amount', [], 'payment'))
                 ->hideOnIndex()
                 ->setFormTypeOption('disabled', 'disabled'),
-            ChoiceField::new('contentFlags')
-                ->setLabel(t('label.content', [], 'payment'))
-                ->setFormTypeOption('disabled', 'disabled')
-                ->setChoices([
-                    'label.digital' => Basket::CONTENT_FLAG_DIGITAL,
-                    'label.physical' => Basket::CONTENT_FLAG_PHYSICAL,
-                    'label.mixed' => Basket::FLAG_PRODUCT_MIXED,
-                    'label.crowdfunding_digital' => Basket::CONTENT_FLAG_CF_DIGITAL,
-                    'label.crowdfunding_shipping' => Basket::CONTENT_FLAG_CF_SHIPPING,
-                    'label.crowdfunding_mixed' => Basket::FLAG_CF_MIXED,
-                    'label.all_mixed' => Basket::FLAG_MIXED,
-                ])
-                ->formatValue(function ($value, $entity) {
-                    if (Basket::FLAG_MIXED == $value) {
-                        return 'Mixed (Digital + Physical + Crowdfunding)';
-                    } elseif (Basket::FLAG_DIGITAL_ONLY == $value) {
-                        return 'Digital Only (Products + Crowdfunding)';
-                    } elseif (Basket::FLAG_NEEDS_SHIPPING == $value) {
-                        return 'Requires Shipping (Physical + Crowdfunding)';
-                    } elseif (Basket::CONTENT_FLAG_DIGITAL == $value) {
-                        return 'Digital Product';
-                    } elseif (Basket::CONTENT_FLAG_PHYSICAL == $value) {
-                        return 'Physical Product';
-                    } elseif (Basket::CONTENT_FLAG_CF_DIGITAL == $value) {
-                        return 'Digital Crowdfunding';
-                    } elseif (Basket::CONTENT_FLAG_CF_SHIPPING == $value) {
-                        return 'Physical Crowdfunding';
-                    }
-
-                    return 'Unknown (' . $value . ')';
-                }),
+            $this->contentFlagsField(),
             IntegerField::new('total')
                 ->setLabel(t('label.total', [], 'payment'))
                 ->setFormTypeOption('disabled', 'disabled'),
@@ -145,6 +115,65 @@ class BasketCrudController extends AbstractCrudController
             IntegerField::new('quantity')
                 ->setLabel(t('label.quantity', [], 'payment'))
                 ->setFormTypeOption('disabled', 'disabled'),
+            ...$this->customerFields(),
+            DateTimeField::new('creation')
+                ->setLabel(t('label.creation', [], 'payment'))
+                ->setFormTypeOption('disabled', 'disabled'),
+            DateTimeField::new('modification')
+                ->setLabel(t('label.modification', [], 'payment'))
+                ->onlyOnDetail()
+                ->setFormTypeOption('disabled', 'disabled'),
+            DateTimeField::new('archived')
+                ->setLabel(t('label.archived', [], 'payment'))
+                ->onlyOnDetail()
+                ->setFormTypeOption('disabled', 'disabled'),
+        ];
+    }
+
+    // The basket's content, said in words on the list and the detail page
+    private function contentFlagsField(): ChoiceField
+    {
+        return ChoiceField::new('contentFlags')
+            ->setLabel(t('label.content', [], 'payment'))
+            ->setFormTypeOption('disabled', 'disabled')
+            ->setChoices([
+                'label.digital' => Basket::CONTENT_FLAG_DIGITAL,
+                'label.physical' => Basket::CONTENT_FLAG_PHYSICAL,
+                'label.mixed' => Basket::FLAG_PRODUCT_MIXED,
+                'label.crowdfunding_digital' => Basket::CONTENT_FLAG_CF_DIGITAL,
+                'label.crowdfunding_shipping' => Basket::CONTENT_FLAG_CF_SHIPPING,
+                'label.crowdfunding_mixed' => Basket::FLAG_CF_MIXED,
+                'label.all_mixed' => Basket::FLAG_MIXED,
+            ])
+            ->formatValue($this->describeContentFlags(...));
+    }
+
+    // Reads a content flag as the kind of basket it stands for
+    private function describeContentFlags(mixed $value): string
+    {
+        if (Basket::FLAG_MIXED == $value) {
+            return 'Mixed (Digital + Physical + Crowdfunding)';
+        } elseif (Basket::FLAG_DIGITAL_ONLY == $value) {
+            return 'Digital Only (Products + Crowdfunding)';
+        } elseif (Basket::FLAG_NEEDS_SHIPPING == $value) {
+            return 'Requires Shipping (Physical + Crowdfunding)';
+        } elseif (Basket::CONTENT_FLAG_DIGITAL == $value) {
+            return 'Digital Product';
+        } elseif (Basket::CONTENT_FLAG_PHYSICAL == $value) {
+            return 'Physical Product';
+        } elseif (Basket::CONTENT_FLAG_CF_DIGITAL == $value) {
+            return 'Digital Crowdfunding';
+        } elseif (Basket::CONTENT_FLAG_CF_SHIPPING == $value) {
+            return 'Physical Crowdfunding';
+        }
+
+        return 'Unknown (' . $value . ')';
+    }
+
+    // Who the order is for and where it goes, read only
+    private function customerFields(): array
+    {
+        return [
             EmailField::new('email')
                 ->setLabel(t('label.email', [], 'payment'))
                 ->setFormTypeOption('disabled', 'disabled'),
@@ -176,102 +205,109 @@ class BasketCrudController extends AbstractCrudController
                 ->setLabel(t('label.country', [], 'payment'))
                 ->hideOnIndex()
                 ->setFormTypeOption('disabled', 'disabled'),
-            DateTimeField::new('creation')
-                ->setLabel(t('label.creation', [], 'payment'))
-                ->setFormTypeOption('disabled', 'disabled')
-                ->setFormTypeOption('disabled', 'disabled'),
-            DateTimeField::new('modification')
-                ->setLabel(t('label.modification', [], 'payment'))
-                ->hideOnIndex()
-                ->setFormTypeOption('disabled', 'disabled')
-                ->onlyOnDetail()
-                ->setFormTypeOption('disabled', 'disabled'),
-            DateTimeField::new('archived')
-                ->setLabel(t('label.archived', [], 'payment'))
-                ->onlyOnDetail()
-                ->setFormTypeOption('disabled', 'disabled'),
         ];
     }
 
-    // A declaration of actions, one block per action: its length says how many buttons the screen wears, not how much the method decides
+    // The list's global and row actions, each granted to the site's admin role only
     public function configureActions(Actions $actions): Actions
     {
+        // EasyAdmin's own Delete and Detail as icons on the list, their label kept as the title
+        $actions->add(Crud::PAGE_INDEX, Action::DETAIL);
+        EasyAdminActionHelper::iconOnlyDefaults($actions, $this->translator, [Action::DELETE, Action::DETAIL]);
+        $actions->disable(Action::NEW, Action::EDIT);
+
+        foreach ([...$this->toolActions(), ...$this->documentActions(), ...$this->filterActions(), ...$this->shipmentActions()] as $action) {
+            $actions->add(Crud::PAGE_INDEX, $action);
+        }
+
         $role = $this->configService->get('site-role-admin');
+        foreach ([Action::INDEX, Action::DELETE, Action::DETAIL, 'filterPaid', 'filterValidated', 'filterNew', 'filterArchived', 'paymentLink', 'retryDelivery', 'shippingLabels', 'invoice', 'creditNote', 'exportSql', 'exportCsv', 'exportJson'] as $actionName) {
+            $actions->setPermission($actionName, $role);
+        }
 
-        // Paid baskets
-        $filterPaid = Action::new('filterPaid', t('label.filter_paid', [], 'payment'), 'fa fa-filter')
-            ->createAsGlobalAction()
-            ->linkToUrl(fn () => $this->adminUrlGenerator
-                ->setController(self::class)
-                ->setAction(Action::INDEX)
-                ->unset('archived')
-                ->set('filters[status][value]', BasketStatus::Paid->value)
-                ->set('filters[status][comparison]', '=')
-                ->generateUrl())
+        return $actions;
+    }
+
+    // The global tools: the export, the payment link and the shipping labels
+    private function toolActions(): array
+    {
+        // Orders leave the site as a flat table dump (see ConfigBundle's TableExporter), never as a re-importable content archive: a basket belongs to the site that took it, and nothing syncs it from dev to prod
+        $exportGroup = ActionGroup::new('export', t('label.export', [], 'payment'), 'fa fa-download')
+            ->createAsGlobalActionGroup()
+            ->addAction(Action::new('exportSql', 'SQL')->linkToCrudAction('exportSql'))
+            ->addAction(Action::new('exportCsv', 'CSV')->linkToCrudAction('exportCsv'))
+            ->addAction(Action::new('exportJson', 'JSON')->linkToCrudAction('exportJson'))
         ;
 
-        // Validated baskets
-        $filterValidated = Action::new('filterValidated', t('label.filter_validated', [], 'payment'), 'fa fa-filter')
+        // Being paid for something the catalogue does not sell - a deposit, a repair, an invoice. A global action: there is no row to start from, the order is written by the form it opens
+        $paymentLink = Action::new('paymentLink', t('label.payment_link', [], 'payment'), 'fa fa-link')
             ->createAsGlobalAction()
-            ->linkToUrl(fn () => $this->adminUrlGenerator
-                ->setController(self::class)
-                ->setAction(Action::INDEX)
-                ->unset('archived')
-                ->set('filters[status][value]', BasketStatus::Validated->value)
-                ->set('filters[status][comparison]', '=')
-                ->generateUrl())
-        ;
+            ->linkToCrudAction('paymentLink');
 
-        // New baskets
-        $filterNew = Action::new('filterNew', t('label.filter_new', [], 'payment'), 'fa fa-filter')
+        // The parcels of the day, printed in one go. A global action and not a per-row one: what a shopkeeper does is print the sheet, stick the labels and post the lot, not fetch one label at a time
+        $shippingLabels = Action::new('shippingLabels', t('label.shipping_labels', [], 'payment'), 'fa fa-tags')
             ->createAsGlobalAction()
-            ->linkToUrl(fn () => $this->adminUrlGenerator
-                ->setController(self::class)
-                ->setAction(Action::INDEX)
-                ->unset('archived')
-                ->set('filters[status][value]', BasketStatus::New->value)
-                ->set('filters[status][comparison]', '=')
-                ->generateUrl())
-        ;
+            ->linkToCrudAction('shippingLabels')
+            ->setHtmlAttributes(['target' => '_blank']);
 
-        // Archived orders, the only view that shows them
-        $filterArchived = Action::new('filterArchived', t('label.filter_archived', [], 'payment'), 'fa fa-box-archive')
-            ->createAsGlobalAction()
-            ->linkToUrl(fn () => $this->adminUrlGenerator
-                ->setController(self::class)
-                ->setAction(Action::INDEX)
-                ->set('archived', 1)
-                ->generateUrl())
-        ;
+        return [$exportGroup, $paymentLink, $shippingLabels];
+    }
 
-        // Send items
-        $sendPhysicalItems = EasyAdminActionHelper::toIconOnly(Action::new('sendPhysicalItems', t('label.send_items', [], 'payment'), 'fa fa-truck')
-            ->linkToRoute('items_shipped', fn (Basket $basket): array => [
+    // The order's own invoice, the same file the customer downloads - a shop is asked for it often enough that hunting for the customer's page is not the answer - and the credit note cancelling it once the order was taken back
+    private function documentActions(): array
+    {
+        return [
+            $this->documentAction('invoice', 'label.invoice', 'fa fa-file-invoice', 'basket_invoice_pdf', static fn (Basket $basket): bool => null !== $basket->getInvoiceNumber()),
+            $this->documentAction('creditNote', 'label.credit_note', 'fa fa-file-circle-minus', 'basket_credit_note_pdf', static fn (Basket $basket): bool => null !== $basket->getCreditNoteNumber()),
+        ];
+    }
+
+    // A row action opening one of the order's documents in a new tab
+    private function documentAction(string $name, string $label, string $icon, string $route, \Closure $displayIf): Action
+    {
+        return EasyAdminActionHelper::toIconOnly(Action::new($name, t($label, [], 'payment'), $icon)
+            ->linkToRoute($route, fn (Basket $basket): array => [
                 'number' => $basket->getNumber(),
-                'type' => 'product',
+                'securityToken' => $basket->getSecurityToken(),
             ])
-            ->setHtmlAttributes([
-                'target' => '_blank',
-            ])
-            ->displayIf(fn (Basket $basket): bool => BasketStatus::Paid === $basket->getStatus()
-                && null !== $basket->getNumber()
-                && ($basket->getContentFlags() & Basket::CONTENT_FLAG_PHYSICAL)
-                && null === $basket->getItemsShipped()), $this->translator->trans('label.send_items', [], 'payment'));
+            ->setHtmlAttributes(['target' => '_blank'])
+            ->displayIf($displayIf), $this->translator->trans($label, [], 'payment'));
+    }
 
-        // Send counterparts
-        $sendCounterparts = EasyAdminActionHelper::toIconOnly(Action::new('sendCounterparts', t('label.send_counterparts', [], 'payment'), 'fa fa-hand-holding-heart')
-            ->linkToRoute('items_shipped', fn (Basket $basket): array => [
-                'number' => $basket->getNumber(),
-                'type' => 'crowdfunding',
-            ])
-            ->setHtmlAttributes([
-                'target' => '_blank',
-            ])
-            ->displayIf(fn (Basket $basket): bool => BasketStatus::Paid === $basket->getStatus()
-                && null !== $basket->getNumber()
-                && ($basket->getContentFlags() & Basket::CONTENT_FLAG_CF_SHIPPING)
-                && null === $basket->getCounterpartsShipped()), $this->translator->trans('label.send_counterparts', [], 'payment'));
+    // The list narrowed to paid, validated or new baskets, and the archived orders, the only view that shows them
+    private function filterActions(): array
+    {
+        return [
+            $this->statusFilterAction('filterPaid', 'label.filter_paid', BasketStatus::Paid),
+            $this->statusFilterAction('filterValidated', 'label.filter_validated', BasketStatus::Validated),
+            $this->statusFilterAction('filterNew', 'label.filter_new', BasketStatus::New),
+            Action::new('filterArchived', t('label.filter_archived', [], 'payment'), 'fa fa-box-archive')
+                ->createAsGlobalAction()
+                ->linkToUrl(fn () => $this->adminUrlGenerator
+                    ->setController(self::class)
+                    ->setAction(Action::INDEX)
+                    ->set('archived', 1)
+                    ->generateUrl()),
+        ];
+    }
 
+    // A global action listing the current baskets of one status
+    private function statusFilterAction(string $name, string $label, BasketStatus $status): Action
+    {
+        return Action::new($name, t($label, [], 'payment'), 'fa fa-filter')
+            ->createAsGlobalAction()
+            ->linkToUrl(fn () => $this->adminUrlGenerator
+                ->setController(self::class)
+                ->setAction(Action::INDEX)
+                ->unset('archived')
+                ->set('filters[status][value]', $status->value)
+                ->set('filters[status][comparison]', '=')
+                ->generateUrl());
+    }
+
+    // The row actions sending a paid order's items and counterparts, and delivering again one charged and not delivered
+    private function shipmentActions(): array
+    {
         // An order the customer paid and did not receive (see Basket::isChargedUndelivered()): delivered again once its cause is settled, the same path a webhook's replay takes
         $retryDelivery = EasyAdminActionHelper::toIconOnly(Action::new('retryDelivery', t('label.retry_delivery', [], 'payment'), 'fa fa-rotate-right')
             ->linkToUrl(fn (Basket $basket): string => $this->adminUrlGenerator
@@ -284,77 +320,28 @@ class BasketCrudController extends AbstractCrudController
             ->renderAsForm()
             ->displayIf(static fn (Basket $basket): bool => $basket->isChargedUndelivered()), $this->translator->trans('label.retry_delivery', [], 'payment'));
 
-        // The parcels of the day, printed in one go. A global action and not a per-row one: what a shopkeeper does is print the sheet, stick the labels and post the lot, not fetch one label at a time
-        $shippingLabels = Action::new('shippingLabels', t('label.shipping_labels', [], 'payment'), 'fa fa-tags')
-            ->createAsGlobalAction()
-            ->linkToCrudAction('shippingLabels')
-            ->setHtmlAttributes(['target' => '_blank']);
+        return [
+            $this->sendAction('sendPhysicalItems', 'label.send_items', 'fa fa-truck', 'product', Basket::CONTENT_FLAG_PHYSICAL, static fn (Basket $basket): bool => null === $basket->getItemsShipped()),
+            $this->sendAction('sendCounterparts', 'label.send_counterparts', 'fa fa-hand-holding-heart', 'crowdfunding', Basket::CONTENT_FLAG_CF_SHIPPING, static fn (Basket $basket): bool => null === $basket->getCounterpartsShipped()),
+            $retryDelivery,
+        ];
+    }
 
-        // The order's own invoice, the same file the customer downloads - a shop is asked for it often enough that hunting for the customer's page is not the answer
-        $invoice = EasyAdminActionHelper::toIconOnly(Action::new('invoice', t('label.invoice', [], 'payment'), 'fa fa-file-invoice')
-            ->linkToRoute('basket_invoice_pdf', fn (Basket $basket): array => [
+    // A row action marking as shipped what a paid order still has to send of one kind
+    private function sendAction(string $name, string $label, string $icon, string $type, int $flag, \Closure $notShipped): Action
+    {
+        return EasyAdminActionHelper::toIconOnly(Action::new($name, t($label, [], 'payment'), $icon)
+            ->linkToRoute('items_shipped', fn (Basket $basket): array => [
                 'number' => $basket->getNumber(),
-                'securityToken' => $basket->getSecurityToken(),
+                'type' => $type,
             ])
-            ->setHtmlAttributes(['target' => '_blank'])
-            ->displayIf(static fn (Basket $basket): bool => null !== $basket->getInvoiceNumber()), $this->translator->trans('label.invoice', [], 'payment'));
-
-        // The credit note cancelling that invoice, once the order was taken back
-        $creditNote = EasyAdminActionHelper::toIconOnly(Action::new('creditNote', t('label.credit_note', [], 'payment'), 'fa fa-file-circle-minus')
-            ->linkToRoute('basket_credit_note_pdf', fn (Basket $basket): array => [
-                'number' => $basket->getNumber(),
-                'securityToken' => $basket->getSecurityToken(),
+            ->setHtmlAttributes([
+                'target' => '_blank',
             ])
-            ->setHtmlAttributes(['target' => '_blank'])
-            ->displayIf(static fn (Basket $basket): bool => null !== $basket->getCreditNoteNumber()), $this->translator->trans('label.credit_note', [], 'payment'));
-
-        // Being paid for something the catalogue does not sell - a deposit, a repair, an invoice. A global action: there is no row to start from, the order is written by the form it opens
-        $paymentLink = Action::new('paymentLink', t('label.payment_link', [], 'payment'), 'fa fa-link')
-            ->createAsGlobalAction()
-            ->linkToCrudAction('paymentLink');
-
-        // Orders leave the site as a flat table dump (see ConfigBundle's TableExporter), never as a re-importable content archive: a basket belongs to the site that took it, and nothing syncs it from dev to prod
-        $exportGroup = ActionGroup::new('export', t('label.export', [], 'payment'), 'fa fa-download')
-            ->createAsGlobalActionGroup()
-            ->addAction(Action::new('exportSql', 'SQL')->linkToCrudAction('exportSql'))
-            ->addAction(Action::new('exportCsv', 'CSV')->linkToCrudAction('exportCsv'))
-            ->addAction(Action::new('exportJson', 'JSON')->linkToCrudAction('exportJson'))
-        ;
-
-        // EasyAdmin's own Delete and Detail as icons on the list, their label kept as the title
-        $actions->add(Crud::PAGE_INDEX, Action::DETAIL);
-        EasyAdminActionHelper::iconOnlyDefaults($actions, $this->translator, [Action::DELETE, Action::DETAIL]);
-
-        return $actions
-            ->disable(Action::NEW, Action::EDIT)
-            ->add(Crud::PAGE_INDEX, $exportGroup)
-            ->add(Crud::PAGE_INDEX, $paymentLink)
-            ->add(Crud::PAGE_INDEX, $shippingLabels)
-            ->add(Crud::PAGE_INDEX, $invoice)
-            ->add(Crud::PAGE_INDEX, $creditNote)
-            ->add(Crud::PAGE_INDEX, $filterPaid)
-            ->add(Crud::PAGE_INDEX, $filterValidated)
-            ->add(Crud::PAGE_INDEX, $filterNew)
-            ->add(Crud::PAGE_INDEX, $filterArchived)
-            ->add(Crud::PAGE_INDEX, $sendPhysicalItems)
-            ->add(Crud::PAGE_INDEX, $sendCounterparts)
-            ->add(Crud::PAGE_INDEX, $retryDelivery)
-            ->setPermission(Action::INDEX, $role)
-            ->setPermission(Action::DELETE, $role)
-            ->setPermission(Action::DETAIL, $role)
-            ->setPermission('filterPaid', $role)
-            ->setPermission('filterValidated', $role)
-            ->setPermission('filterNew', $role)
-            ->setPermission('filterArchived', $role)
-            ->setPermission('paymentLink', $role)
-            ->setPermission('retryDelivery', $role)
-            ->setPermission('shippingLabels', $role)
-            ->setPermission('invoice', $role)
-            ->setPermission('creditNote', $role)
-            ->setPermission('exportSql', $role)
-            ->setPermission('exportCsv', $role)
-            ->setPermission('exportJson', $role)
-        ;
+            ->displayIf(fn (Basket $basket): bool => BasketStatus::Paid === $basket->getStatus()
+                && null !== $basket->getNumber()
+                && ($basket->getContentFlags() & $flag)
+                && $notShipped($basket)), $this->translator->trans($label, [], 'payment'));
     }
 
     public function configureCrud(Crud $crud): Crud
