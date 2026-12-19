@@ -15,7 +15,7 @@ use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Enum\BasketStatus;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Repository\BasketRepository;
-use c975L\PaymentBundle\Service\BasketService;
+use c975L\PaymentBundle\Service\BasketServiceInterface;
 use Mcp\Server\Exception\ToolCallException;
 
 // What an administrator does to the orders from their screen, through the same BasketService: a parcel marked as sent (the customer emailed), an order charged and not delivered delivered again, a payment link written for something the catalogue does not sell
@@ -24,7 +24,7 @@ class PaymentOrderActions
     public function __construct(
         private readonly PaymentMcpAccess $access,
         private readonly BasketRepository $basketRepository,
-        private readonly BasketService $basketService,
+        private readonly BasketServiceInterface $basketService,
     ) {
     }
 

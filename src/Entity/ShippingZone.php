@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Entity;
 
 use c975L\PaymentBundle\Repository\ShippingZoneRepository;
+use c975L\UiBundle\Entity\Trait\CreationTrait;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -22,6 +23,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: 'payment_shipping_zone')]
 class ShippingZone implements \Stringable
 {
+    use CreationTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -54,9 +57,6 @@ class ShippingZone implements \Stringable
     #[ORM\OrderBy(['maxWeight' => \SortDirection::Ascending])]
     #[Assert\Valid]
     private Collection $rates;
-
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    private ?\DateTimeImmutable $creation = null;
 
     public function __construct()
     {
@@ -154,18 +154,6 @@ class ShippingZone implements \Stringable
         if ($this->rates->removeElement($rate) && $rate->getZone() === $this) {
             $rate->setZone(null);
         }
-
-        return $this;
-    }
-
-    public function getCreation(): ?\DateTimeImmutable
-    {
-        return $this->creation;
-    }
-
-    public function setCreation(\DateTimeInterface $creation): static
-    {
-        $this->creation = \DateTimeImmutable::createFromInterface($creation);
 
         return $this;
     }

@@ -10,10 +10,10 @@
 
 namespace c975L\PaymentBundle\Entity;
 
-use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use c975L\UiBundle\Entity\Trait\UserTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -25,15 +25,13 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'subscription_user_status', columns: ['user_id', 'status'])]
 class Subscription implements \Stringable
 {
+    // The subscriber, set null when the account goes: the row stays for the orders it charged, the subscription having been ended at the provider first (see AccountDeletionSubscriber)
+    use UserTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
-
-    // Set null when the account goes: the row stays for the orders it charged, the subscription having been ended at the provider first (see AccountDeletionSubscriber)
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(onDelete: 'SET NULL')]
-    private ?UserInterface $user = null;
 
     // Where its orders are confirmed and its notices sent, written at subscription: the account may be gone when the last period's refund comes back
     #[ORM\Column(length: 180, nullable: true)]
@@ -109,18 +107,6 @@ class Subscription implements \Stringable
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getUser(): ?UserInterface
-    {
-        return $this->user;
-    }
-
-    public function setUser(?UserInterface $user): static
-    {
-        $this->user = $user;
-
-        return $this;
     }
 
     public function getEmail(): ?string

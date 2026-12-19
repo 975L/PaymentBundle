@@ -23,7 +23,7 @@ use c975L\PaymentBundle\Mcp\PaymentMcpAccess;
 use c975L\PaymentBundle\Mcp\PaymentOrderActions;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
-use c975L\PaymentBundle\Service\BasketService;
+use c975L\PaymentBundle\Service\BasketServiceInterface;
 use c975L\PaymentBundle\Service\GiftCardService;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -140,7 +140,7 @@ class PaymentAdminToolsTest extends TestCase
     {
         $paid = new Basket()->setNumber('item-1')->setStatus(BasketStatus::Paid)->setContentFlags(Basket::CONTENT_FLAG_PHYSICAL);
         $sent = new Basket()->setNumber('item-3')->setStatus(BasketStatus::Paid)->setContentFlags(Basket::CONTENT_FLAG_PHYSICAL)->setItemsShipped(new \DateTimeImmutable());
-        $basketService = $this->createMock(BasketService::class);
+        $basketService = $this->createMock(BasketServiceInterface::class);
         $basketService->expects($this->once())->method('itemsShipped')->with('item-1', 'product')->willReturn($paid);
         $actions = new PaymentOrderActions($this->access(), $this->baskets(['item-1' => $paid, 'item-3' => $sent]), $basketService);
 
@@ -156,7 +156,7 @@ class PaymentAdminToolsTest extends TestCase
     {
         $charged = new Basket()->setNumber('item-1')->setStatus(BasketStatus::Validated)->setPayment(new Payment()->setFinished(true));
         $paid = new Basket()->setNumber('item-2')->setStatus(BasketStatus::Paid);
-        $basketService = $this->createStub(BasketService::class);
+        $basketService = $this->createStub(BasketServiceInterface::class);
         $basketService->method('paid')->willReturnCallback(static function (Basket $basket): void {
             $basket->setStatus(BasketStatus::Paid);
         });
@@ -165,7 +165,7 @@ class PaymentAdminToolsTest extends TestCase
         $this->assertSame(['number' => 'item-1', 'delivered' => true], $actions->redeliver('item-1'));
         $this->assertStringContainsString('not charged', $this->refusal(static fn (): array => $actions->redeliver('item-2')));
 
-        $throwing = $this->createStub(BasketService::class);
+        $throwing = $this->createStub(BasketServiceInterface::class);
         $throwing->method('paid')->willThrowException(new \RuntimeException('item-3'));
         $charged->setStatus(BasketStatus::Validated);
         $this->assertFalse(new PaymentOrderActions($this->access(), $this->baskets(['item-1' => $charged]), $throwing)->redeliver('item-1')['delivered']);
@@ -174,7 +174,7 @@ class PaymentAdminToolsTest extends TestCase
     // A payment link refused without a label or a valid email address
     public function testLink(): void
     {
-        $actions = new PaymentOrderActions($this->access(), $this->baskets([]), $this->createStub(BasketService::class));
+        $actions = new PaymentOrderActions($this->access(), $this->baskets([]), $this->createStub(BasketServiceInterface::class));
 
         $this->assertStringContainsString('valid email', $this->refusal(static fn (): array => $actions->link('item-3', 500, 'nobody')));
         $this->assertStringContainsString('valid email', $this->refusal(static fn (): array => $actions->link(' ', 500, 'item@example.com')));

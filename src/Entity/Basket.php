@@ -10,10 +10,12 @@
 
 namespace c975L\PaymentBundle\Entity;
 
-use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Contract\BasketLine;
 use c975L\PaymentBundle\Enum\BasketStatus;
 use c975L\PaymentBundle\Repository\BasketRepository;
+use c975L\UiBundle\Entity\Trait\CreationTrait;
+use c975L\UiBundle\Entity\Trait\ModificationTrait;
+use c975L\UiBundle\Entity\Trait\UserTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -26,6 +28,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[UniqueEntity('number')]
 class Basket implements \Stringable
 {
+    use CreationTrait;
+    use ModificationTrait;
+
+    // The account that placed the order, set null when it goes: a paid order stays for the accounting retention
+    use UserTrait;
+
     public const CONTENT_FLAG_DIGITAL = 1;
     public const CONTENT_FLAG_PHYSICAL = 2;
     public const CONTENT_FLAG_CF_SHIPPING = 4;
@@ -160,12 +168,6 @@ class Basket implements \Stringable
     #[ORM\JoinColumn(unique: true)]
     private ?Payment $payment = null;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    private ?\DateTimeImmutable $creation = null;
-
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    private ?\DateTimeImmutable $modification = null;
-
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $itemsShipped = null;
 
@@ -250,11 +252,6 @@ class Basket implements \Stringable
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $giftCardRecipientMessage = null;
-
-    // SET NULL: a paid order stays for the accounting retention, and must not block deleting the account that placed it
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(onDelete: 'SET NULL')]
-    private ?UserInterface $user = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
@@ -532,30 +529,6 @@ class Basket implements \Stringable
         return 0 !== ($this->contentflags & (self::CONTENT_FLAG_DIGITAL | self::CONTENT_FLAG_SERVICE));
     }
 
-    public function getCreation(): ?\DateTimeImmutable
-    {
-        return $this->creation;
-    }
-
-    public function setCreation(\DateTimeInterface $creation): static
-    {
-        $this->creation = \DateTimeImmutable::createFromInterface($creation);
-
-        return $this;
-    }
-
-    public function getModification(): ?\DateTimeImmutable
-    {
-        return $this->modification;
-    }
-
-    public function setModification(\DateTimeInterface $modification): static
-    {
-        $this->modification = \DateTimeImmutable::createFromInterface($modification);
-
-        return $this;
-    }
-
     public function getItemsShipped(): ?\DateTimeImmutable
     {
         return $this->itemsShipped;
@@ -684,18 +657,6 @@ class Basket implements \Stringable
     public function setPayment(?Payment $payment): static
     {
         $this->payment = $payment;
-
-        return $this;
-    }
-
-    public function getUser(): ?UserInterface
-    {
-        return $this->user;
-    }
-
-    public function setUser(?UserInterface $user): static
-    {
-        $this->user = $user;
 
         return $this;
     }

@@ -29,7 +29,7 @@ use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
 use c975L\PaymentBundle\Security\AuthorStatementVoter;
 use c975L\PaymentBundle\Service\AuthorStatement;
-use c975L\PaymentBundle\Service\BasketService;
+use c975L\PaymentBundle\Service\BasketServiceInterface;
 use c975L\PaymentBundle\Service\GiftCardService;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -186,7 +186,7 @@ class PaymentMcpProviderTest extends TestCase
             $access,
             new PaymentOrderTools($this->createStub(BasketRepository::class), $access),
             new PaymentAdminTools($access, $this->createStub(McpGuard::class), $this->createStub(GiftCardService::class), $this->createStub(PaymentTestModeInterface::class), $this->createStub(EntityManagerInterface::class), $config, new SubscriptionOfferRegistry([])),
-            new PaymentOrderActions($access, $this->createStub(BasketRepository::class), $this->createStub(BasketService::class)),
+            new PaymentOrderActions($access, $this->createStub(BasketRepository::class), $this->createStub(BasketServiceInterface::class)),
             new AuthorStatementTools($this->createStub(AuthorStatement::class), new AuthorStatementProviderRegistry([]), $this->createStub(AuthorStatementVoter::class), $security),
         );
     }

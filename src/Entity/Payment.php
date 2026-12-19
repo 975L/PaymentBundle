@@ -10,11 +10,12 @@
 
 namespace c975L\PaymentBundle\Entity;
 
-use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Repository\PaymentRepository;
+use c975L\UiBundle\Entity\Trait\CreationTrait;
+use c975L\UiBundle\Entity\Trait\ModificationTrait;
+use c975L\UiBundle\Entity\Trait\UserTrait;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -22,6 +23,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: 'payment_payment')]
 class Payment implements \Stringable
 {
+    use CreationTrait;
+    use ModificationTrait;
+
+    // The account that paid, set null when it goes: a payment stays for the accounting retention
+    use UserTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -56,21 +63,10 @@ class Payment implements \Stringable
     #[Assert\Length(max: 255)]
     private ?string $gatewayReference = null;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    private ?\DateTimeImmutable $creation = null;
-
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    private ?\DateTimeImmutable $modification = null;
-
     // The basket this payment paid for: a collection holding one basket at most, the unique column of Basket::$payment seeing to it, because an inverse one-to-one cannot be lazy and would cost a query for every payment hydrated - read through getBasket()
     /** @var Collection<int, Basket> */
     #[ORM\OneToMany(targetEntity: Basket::class, mappedBy: 'payment')]
     private Collection $baskets;
-
-    // SET NULL: a payment stays for the accounting retention, and must not block deleting the account that placed it
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(onDelete: 'SET NULL')]
-    private ?UserInterface $user = null;
 
     public function __construct()
     {
@@ -160,30 +156,6 @@ class Payment implements \Stringable
         return $this->paymentMethod;
     }
 
-    public function getCreation(): ?\DateTimeImmutable
-    {
-        return $this->creation;
-    }
-
-    public function setCreation(\DateTimeInterface $creation): static
-    {
-        $this->creation = \DateTimeImmutable::createFromInterface($creation);
-
-        return $this;
-    }
-
-    public function getModification(): ?\DateTimeImmutable
-    {
-        return $this->modification;
-    }
-
-    public function setModification(\DateTimeInterface $modification): static
-    {
-        $this->modification = \DateTimeImmutable::createFromInterface($modification);
-
-        return $this;
-    }
-
     // The one basket the collection holds, read only when asked for
     public function getBasket(): ?Basket
     {
@@ -221,18 +193,6 @@ class Payment implements \Stringable
     public function setGatewayReference(?string $gatewayReference): static
     {
         $this->gatewayReference = $gatewayReference;
-
-        return $this;
-    }
-
-    public function getUser(): ?UserInterface
-    {
-        return $this->user;
-    }
-
-    public function setUser(?UserInterface $user): static
-    {
-        $this->user = $user;
 
         return $this;
     }
