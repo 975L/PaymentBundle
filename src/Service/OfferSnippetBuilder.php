@@ -21,8 +21,8 @@ class OfferSnippetBuilder
     ) {
     }
 
-    // The OfferShippingDetails node of an article weighing $weight grams, priced on the grid to the one destination the shop names - a rate published without saying where it posts to is a rate for nowhere. A downloaded file costs nothing to deliver, which Google reads from a zero rate rather than from a missing node
-    public function shippingDetails(?int $weight, bool $downloaded = false): array
+    // The OfferShippingDetails node of an article weighing $weight grams, priced on the grid to the one destination the shop names - a rate published without saying where it posts to is a rate for nowhere. A downloaded file costs nothing to deliver, which Google reads from a zero rate rather than from a missing node, and neither does an article priced $price cents at or above the free shipping threshold, as the basket charges it
+    public function shippingDetails(?int $weight, bool $downloaded = false, ?int $price = null): array
     {
         $country = $this->country();
         if ('' === $country) {
@@ -31,6 +31,11 @@ class OfferSnippetBuilder
 
         if ($downloaded) {
             return $this->shippingNode(0, $country, $this->deliveryTime([0, 0], [0, 0]));
+        }
+
+        // The threshold does not lift the carrier's limit: a parcel the checkout refuses is not posted free either
+        if ($this->shipsFree($price) && !$this->shippingRateResolver->exceeds($country, $weight ?? 0)) {
+            return $this->shippingNode(0, $country, $this->configuredDeliveryTime());
         }
 
         // Nothing is claimed for an article nobody weighed: the grid answers per weight and per zone, and publishing one of its tiers as if it covered every parcel would be a guess
@@ -44,11 +49,7 @@ class OfferSnippetBuilder
             return [];
         }
 
-        // Both ranges or no delivery time at all: Google adds them up, and half of the sum is not one
-        $handling = $this->dayRange('shop-handling-days');
-        $transit = $this->dayRange('shop-transit-days');
-
-        return $this->shippingNode($shipping, $country, null === $handling || null === $transit ? [] : $this->deliveryTime($handling, $transit));
+        return $this->shippingNode($shipping, $country, $this->configuredDeliveryTime());
     }
 
     // The return window the shop configured, for the country it sells to - no node at all when either is missing, an incomplete policy being what Google flags. An unfilled int setting reads as zero, so only a window above zero is published, while a downloaded file is not returnable whatever window the posted articles are granted
@@ -121,6 +122,23 @@ class OfferSnippetBuilder
         }
 
         return $node;
+    }
+
+    // Whether an article priced $price cents alone reaches the threshold BasketService waives shipping from, an unset threshold waiving nothing there as here
+    private function shipsFree(?int $price): bool
+    {
+        $freeFrom = (int) $this->configService->get('shop-shipping-free');
+
+        return null !== $price && $freeFrom > 0 && $price >= $freeFrom;
+    }
+
+    // Both ranges the shop configured or no delivery time at all: Google adds them up, and half of the sum is not one
+    private function configuredDeliveryTime(): array
+    {
+        $handling = $this->dayRange('shop-handling-days');
+        $transit = $this->dayRange('shop-transit-days');
+
+        return null === $handling || null === $transit ? [] : $this->deliveryTime($handling, $transit);
     }
 
     // The business days a setting gives as a range an editor types ("1-3", or "2" for exactly two), null when it is empty, unreadable or written backwards

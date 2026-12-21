@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.36.2
+
+Free shipping threshold stated in the offers' shipping details
+
+- `OfferSnippetBuilder::shippingDetails()` taking the article's price, publishing a zero rate with the delivery time at or above `shop-shipping-free` unless the grid refuses the parcel, as the basket charges it (21/12/2026)
+
 ## v6.36.1
 
 Guided projects and shared code moved onto CoreBundle's bases

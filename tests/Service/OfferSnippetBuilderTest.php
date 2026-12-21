@@ -59,6 +59,39 @@ class OfferSnippetBuilderTest extends TestCase
         $this->assertSame([], $this->builder(self::CONFIG, null)->shippingDetails(500));
     }
 
+    // An article reaching the free shipping threshold alone ships free at the basket, so the graph says zero, with the shop's delivery time, weighed or not
+    public function testAnArticleAtTheFreeShippingThresholdShipsFree(): void
+    {
+        $builder = $this->builder(['shop-shipping-free' => 4000] + self::CONFIG);
+
+        foreach ([850, null] as $weight) {
+            $node = $builder->shippingDetails($weight, price: 4000);
+
+            $this->assertSame('0.00', $node['shippingRate']['value']);
+            $this->assertSame(['@type' => 'QuantitativeValue', 'minValue' => 2, 'maxValue' => 4, 'unitCode' => 'DAY'], $node['deliveryTime']['transitTime']);
+        }
+    }
+
+    // Below the threshold, or with none set, the grid's rate stands as the basket charges it
+    public function testTheGridRateStandsBelowOrWithoutAThreshold(): void
+    {
+        $this->assertSame('4.50', $this->builder(['shop-shipping-free' => 4000] + self::CONFIG)->shippingDetails(850, price: 3999)['shippingRate']['value']);
+        $this->assertSame('4.50', $this->builder()->shippingDetails(850, price: 60000)['shippingRate']['value']);
+        $this->assertSame([], $this->builder(['shop-shipping-free' => 4000] + self::CONFIG)->shippingDetails(null, price: 3999));
+    }
+
+    // A parcel the grid refuses is refused at the checkout whatever the basket holds, so no free shipping is claimed for it
+    public function testAnArticleTheGridRefusesIsNotClaimedFree(): void
+    {
+        $configService = $this->createStub(ConfigServiceInterface::class);
+        $configService->method('get')->willReturnCallback(static fn (string $key): mixed => (['shop-shipping-free' => 4000] + self::CONFIG)[$key] ?? null);
+        $resolver = $this->createStub(ShippingRateResolverInterface::class);
+        $resolver->method('resolve')->willReturn(null);
+        $resolver->method('exceeds')->willReturn(true);
+
+        $this->assertSame([], (new OfferSnippetBuilder($configService, $resolver))->shippingDetails(30000, price: 4000));
+    }
+
     // Half of the delivery time is not one, Google adding both ranges up
     public function testAnUnreadableDayRangeDropsTheDeliveryTime(): void
     {

@@ -1278,8 +1278,8 @@ lowest price above zero the whole grid holds - zero only when every tier is free
 ones being no free delivery.
 
 What a search engine reads of the same grid is built here too: `OfferSnippetBuilder` gives a satellite bundle's
-`Offer` its `shippingDetails` (`shippingDetails($weight, $downloaded)`, the grid's rate to `shop-shipping-country`,
-with a delivery time when `shop-handling-days` and `shop-transit-days` both hold a range such as `1-3`), its
+`Offer` its `shippingDetails` (`shippingDetails($weight, $downloaded, $price)`, the grid's rate to `shop-shipping-country`, zero for an
+article priced at or above `shop-shipping-free` the grid does not refuse, with a delivery time when `shop-handling-days` and `shop-transit-days` both hold a range such as `1-3`), its
 `hasMerchantReturnPolicy` (`returnPolicy($downloaded)`, from `shop-return-days` and `url-terms-of-sales`, returned by
 mail at the buyer's cost as the terms of sales model says) and its
 `brand($name)`, falling back on `shop-name`. Each answers an empty array when the settings say nothing, so a graph
