@@ -2274,6 +2274,10 @@
                 <source>label.subscription_period_end</source>
                 <target>Fin de la période payée</target>
             </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>Pour</target>
+            </trans-unit>
             <trans-unit id="q4dUvXR">
                 <source>label.subscription_renewal_how_to_stop</source>
                 <target>Si vous ne souhaitez pas le reconduire, arrêtez le renouvellement en un clic depuis la page « Mes abonnements » de votre compte avant cette date : rien ne sera prélevé et l'accès restera ouvert jusqu'à la fin de la période payée.</target>

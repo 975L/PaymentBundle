@@ -2274,6 +2274,10 @@
                 <source>label.subscription_period_end</source>
                 <target>End of the period paid</target>
             </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>For</target>
+            </trans-unit>
             <trans-unit id="q4dUvXR">
                 <source>label.subscription_renewal_how_to_stop</source>
                 <target>If you do not wish to renew it, stop the renewal in one click from the "My subscriptions" page of your account before that date: nothing will be charged and access will stay open until the end of the period paid.</target>

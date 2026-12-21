@@ -61,6 +61,16 @@ class Subscription implements \Stringable
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $renewalNotified = null;
 
+    // What the subscription pays for when the site sells one per thing (a family, a workspace...) rather than per member, whoever of its members pays
+    #[ORM\Column(length: 64, nullable: true)]
+    #[Assert\Length(max: 64)]
+    private ?string $reference = null;
+
+    // The name of that thing when it was taken out, shown beside the offer's
+    #[ORM\Column(length: 120, nullable: true)]
+    #[Assert\Length(max: 120)]
+    private ?string $referenceLabel = null;
+
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $creation;
 
@@ -242,6 +252,30 @@ class Subscription implements \Stringable
     public function setRenewalNotified(?\DateTimeImmutable $renewalNotified): static
     {
         $this->renewalNotified = $renewalNotified;
+
+        return $this;
+    }
+
+    public function getReference(): ?string
+    {
+        return $this->reference;
+    }
+
+    public function setReference(?string $reference): static
+    {
+        $this->reference = $reference;
+
+        return $this;
+    }
+
+    public function getReferenceLabel(): ?string
+    {
+        return $this->referenceLabel;
+    }
+
+    public function setReferenceLabel(?string $referenceLabel): static
+    {
+        $this->referenceLabel = $referenceLabel;
 
         return $this;
     }

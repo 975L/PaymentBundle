@@ -12,8 +12,10 @@ namespace c975L\PaymentBundle\Tests\Service;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\CheckoutSession;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\SubscriptionCharge;
+use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
 use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionNotification;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
@@ -118,7 +120,7 @@ class SubscriptionServiceTest extends TestCase
         $service->apply(new SubscriptionNotification($this->state('canceled')));
     }
 
-    // What a site reads: the offers of the running, non-test subscriptions, nothing for a visitor
+    // What a site reads: the offers of the running, non-test subscriptions the member holds for themselves, nothing for a visitor
     public function testTheOffersAMemberHolds(): void
     {
         $user = $this->createStub(UserInterface::class);
@@ -128,6 +130,7 @@ class SubscriptionServiceTest extends TestCase
             new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
             new Subscription('stripe', 'sub_2', 'cus_1', 'item-2', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Canceled, new \DateTimeImmutable('-1 day'), false),
             new Subscription('stripe', 'sub_3', 'cus_1', 'item-3', SubscriptionInterval::Month, 900, 'EUR', true)->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+            new Subscription('stripe', 'sub_4', 'cus_1', 'item-4', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false)->setReference('catalog-1'),
         ]);
 
         $service = $this->service(repository: $repository);
@@ -135,6 +138,7 @@ class SubscriptionServiceTest extends TestCase
         $this->assertSame(['item-1'], $service->activeOffers($user));
         $this->assertTrue($service->isSubscribed($user, 'item-1'));
         $this->assertFalse($service->isSubscribed($user, 'item-2'));
+        $this->assertFalse($service->isSubscribed($user, 'item-4'));
         $this->assertSame([], $service->activeOffers(null));
     }
 
@@ -147,6 +151,102 @@ class SubscriptionServiceTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
 
         $this->service()->subscribe($user, 'item-1@example.test', 'item-2', SubscriptionInterval::Month, 'fr', 'https://example.test/ok', 'https://example.test/back');
+    }
+
+    // A subscription taken out for a thing of the site keeps that thing and its name from the checkout's metadata
+    public function testTheFirstEventWritesTheReference(): void
+    {
+        $persisted = [];
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('persist')->willReturnCallback(static function (object $entity) use (&$persisted): void {
+            $persisted[] = $entity;
+        });
+
+        $this->service(entityManager: $entityManager)->apply(new SubscriptionNotification($this->state('active', ['reference' => 'catalog-1', 'reference_label' => 'Catalog'])));
+
+        $this->assertInstanceOf(Subscription::class, $persisted[0]);
+        $this->assertSame('catalog-1', $persisted[0]->getReference());
+        $this->assertSame('Catalog', $persisted[0]->getReferenceLabel());
+    }
+
+    // Only the running, non-test subscriptions of a reference count, whoever pays them
+    public function testCountForReadsTheRunningOnesOfAReference(): void
+    {
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findByReference')->willReturnCallback(static fn (string $offer, string $reference): array => 'catalog-1' === $reference ? [
+            new Subscription('stripe', 'sub_1', 'cus_1', $offer, SubscriptionInterval::Month, 200, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+            new Subscription('stripe', 'sub_2', 'cus_2', $offer, SubscriptionInterval::Month, 200, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+            new Subscription('stripe', 'sub_3', 'cus_1', $offer, SubscriptionInterval::Month, 200, 'EUR', true)->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+            new Subscription('stripe', 'sub_4', 'cus_1', $offer, SubscriptionInterval::Month, 200, 'EUR')->sync(SubscriptionStatus::Canceled, new \DateTimeImmutable('-1 day'), false),
+        ] : []);
+
+        $service = $this->service(repository: $repository);
+
+        $this->assertSame(2, $service->countFor('item-3', 'catalog-1'));
+        $this->assertSame(0, $service->countFor('item-3', 'catalog-2'));
+    }
+
+    // A thing already paid for opens no second checkout of the same offer, whoever asks
+    public function testAReferenceAlreadyPaidRefusesASecondSubscription(): void
+    {
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findByReference')->willReturn([
+            new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+        ]);
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->service(repository: $repository, gateway: $this->checkoutGateway())->subscribe($this->member(), 'item-1@example.test', 'item-1', SubscriptionInterval::Month, 'fr', 'https://example.test/ok', 'https://example.test/back', 'catalog-1', 'Catalog');
+    }
+
+    // A repeatable offer is taken out again for the same thing, the reference and its name carried to the provider
+    public function testARepeatableOfferIsTakenOutAgainForAReference(): void
+    {
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findByReference')->willReturn([
+            new Subscription('stripe', 'sub_1', 'cus_1', 'item-3', SubscriptionInterval::Month, 200, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+        ]);
+        $requests = [];
+        $gateway = $this->checkoutGateway($requests);
+
+        $url = $this->service(repository: $repository, gateway: $gateway)->subscribe($this->member(), 'item-1@example.test', 'item-3', SubscriptionInterval::Month, 'fr', 'https://example.test/ok', 'https://example.test/back', 'catalog-1', 'Catalog');
+
+        $this->assertSame('https://example.test/checkout', $url);
+        $this->assertSame('catalog-1', $requests[0]->metadata['reference']);
+        $this->assertSame('Catalog', $requests[0]->metadata['reference_label']);
+    }
+
+    // A reference the provider's metadata could not carry as it is opens no checkout
+    public function testAMalformedReferenceIsRefused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->service(gateway: $this->checkoutGateway())->subscribe($this->member(), 'item-1@example.test', 'item-3', SubscriptionInterval::Month, 'fr', 'https://example.test/ok', 'https://example.test/back', '../catalog');
+    }
+
+    // A signed-in member
+    private function member(): UserInterface
+    {
+        $user = $this->createStub(UserInterface::class);
+        $user->method('getId')->willReturn(1);
+
+        return $user;
+    }
+
+    // A provider opening a checkout, the requests it was given kept
+    /** @param list<SubscriptionCheckoutRequest> $requests */
+    private function checkoutGateway(array &$requests = []): SubscriptionGatewayInterface
+    {
+        $gateway = $this->createStub(SubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->method('isConfigured')->willReturn(true);
+        $gateway->method('createSubscriptionCheckout')->willReturnCallback(static function (SubscriptionCheckoutRequest $request) use (&$requests): CheckoutSession {
+            $requests[] = $request;
+
+            return new CheckoutSession('https://example.test/checkout');
+        });
+
+        return $gateway;
     }
 
     // An account deleted ends its subscriptions at once at the provider
@@ -256,7 +356,7 @@ class SubscriptionServiceTest extends TestCase
         array $stores = [],
     ): SubscriptionService {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
-        $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0)]);
+        $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0), new SubscriptionOffer('item-3', ['fr' => 'Item'], 200, null, 20.0, [], true)]);
 
         $config = $this->createStub(ConfigServiceInterface::class);
         $config->method('get')->willReturn('EUR');

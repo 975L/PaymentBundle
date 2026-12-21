@@ -46,6 +46,8 @@ class SubscriptionCrudController extends AbstractCrudController
         return [
             TextField::new('offer')
                 ->setLabel(t('label.subscription_offer', [], 'payment')),
+            TextField::new('referenceLabel')
+                ->setLabel(t('label.subscription_reference', [], 'payment')),
             TextField::new('email')
                 ->setLabel(t('label.email', [], 'payment')),
             TextField::new('interval.value')

@@ -40,8 +40,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Exception\JsonException;
+use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException;
@@ -56,7 +58,6 @@ class BasketService implements BasketServiceInterface
     public const int MAX_LINE_QUANTITY = 9999;
 
     private $basket;
-    private $session;
     private $user;
 
     // The provider this order is being charged with, resolved once per run: the checkout is opened with it and the payment row records it, so what the customer picked cannot drift from what they are sent to
@@ -82,11 +83,6 @@ class BasketService implements BasketServiceInterface
         private readonly ShippingRateResolverInterface $shippingRateResolver,
         private readonly BasketRefundService $refundService,
     ) {
-        try {
-            $this->session = $this->requestStack->getSession();
-        } catch (\LogicException) {
-            $this->session = null;
-        }
         $this->getUser();
     }
 
@@ -125,7 +121,7 @@ class BasketService implements BasketServiceInterface
 
         $this->entityManager->persist($basket);
         $this->entityManager->flush();
-        $this->session->set('basket', $basket->getId());
+        $this->session()?->set('basket', $basket->getId());
 
         return $basket;
     }
@@ -141,7 +137,7 @@ class BasketService implements BasketServiceInterface
             $this->entityManager->flush();
         }
 
-        $this->session->remove('basket');
+        $this->session()?->remove('basket');
 
         return [
             'total' => 0,
@@ -149,10 +145,20 @@ class BasketService implements BasketServiceInterface
         ];
     }
 
+    // The visitor's session, read at each call since the service can be built before any request has one
+    private function session(): ?SessionInterface
+    {
+        try {
+            return $this->requestStack->getSession();
+        } catch (SessionNotFoundException) {
+            return null;
+        }
+    }
+
     // Returns current basket
     public function get(): ?Basket
     {
-        $id = $this->session->get('basket');
+        $id = $this->session()?->get('basket');
 
         return null === $id ? null : $this->basketRepository->find($id);
     }
@@ -433,7 +439,7 @@ class BasketService implements BasketServiceInterface
 
         // An order the session still names, its customer having paid and never come back: the session lets go of it and the visitor starts over, rather than numbering a sale a second time and having it charged or delivered again
         if ($this->basket->isOrder()) {
-            $this->session?->remove('basket');
+            $this->session()?->remove('basket');
 
             throw new BasketNotOrderableException($this->translator->trans('error.already_ordered', [], 'payment'));
         }
@@ -447,7 +453,7 @@ class BasketService implements BasketServiceInterface
         if (BasketStatus::Validated === $this->basket->getStatus()) {
             // Opened in the other payment mode, its checkout may still be paid: the order is kept as it stands and the visitor starts a new basket, never told it is paid
             if ($this->isCheckoutOfTheOtherMode($this->basket)) {
-                $this->session?->remove('basket');
+                $this->session()?->remove('basket');
 
                 throw new BasketNotOrderableException($this->translator->trans('error.checkout_other_mode', [], 'payment'));
             }
@@ -558,7 +564,7 @@ class BasketService implements BasketServiceInterface
 
         if ($forSharing) {
             // The order stops being the customer's basket: they go on browsing with a new one, and what they shared can no longer be edited under the payer's feet (see reopen(), which only ever touches the basket the session names)
-            $this->session?->remove('basket');
+            $this->session()?->remove('basket');
 
             return $this->urlGenerator->generate(
                 'basket_shared',
@@ -883,8 +889,8 @@ class BasketService implements BasketServiceInterface
         }
 
         // Whichever path numbered it, an order is no longer the visitor's current basket - but only when the session names this one: on a shared order the visitor here is the payer, and their own basket is none of this order's business
-        if ($basket->isOrder() && $this->session?->get('basket') === $basket->getId()) {
-            $this->session->remove('basket');
+        if ($basket->isOrder() && $this->session()?->get('basket') === $basket->getId()) {
+            $this->session()?->remove('basket');
         }
     }
 
@@ -1048,7 +1054,7 @@ class BasketService implements BasketServiceInterface
 
         // Paid at the provider though nothing had said so yet: the order keeps what it was paid for, and this goes in a new basket
         if (!$this->reopen($this->basket)) {
-            $this->session->remove('basket');
+            $this->session()?->remove('basket');
             $this->basket = $this->create();
         }
 
@@ -1243,8 +1249,8 @@ class BasketService implements BasketServiceInterface
 
         // Opened in the other mode, its checkout is out of reach of the current keys and may still be paid: the order is kept, and the visitor starts a new basket
         if ($this->isCheckoutOfTheOtherMode($basket)) {
-            if ($this->session?->get('basket') === $basket->getId()) {
-                $this->session->remove('basket');
+            if ($this->session()?->get('basket') === $basket->getId()) {
+                $this->session()?->remove('basket');
             }
 
             return true;

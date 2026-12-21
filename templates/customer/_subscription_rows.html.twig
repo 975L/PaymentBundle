@@ -3,7 +3,7 @@
 {% for subscription in subscriptions %}
     {% set offer = offers[subscription.offer] ?? null %}
     <div class="subscription-row">
-        <h3>{{ offer ? offer.name(app.request.locale) : subscription.offer }}</h3>
+        <h3>{{ offer ? offer.name(app.request.locale) : subscription.offer }}{% if subscription.referenceLabel %} - {{ subscription.referenceLabel }}{% endif %}</h3>
         <p>
             {{ (subscription.amount / 100)|format_currency(subscription.currency) }} / {{ ('label.subscription_per_' ~ subscription.interval.value)|trans }}
             - {{ ('label.subscription_status_' ~ subscription.status.value)|trans }}

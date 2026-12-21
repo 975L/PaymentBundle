@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
 use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionNotification;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionPeriod;
 use c975L\PaymentBundle\Contract\SubscriptionState;
 use c975L\PaymentBundle\Email\SubscriptionEmailSender;
@@ -39,6 +40,9 @@ class SubscriptionService implements SubscriptionCheckerInterface
     /** @var array<string, list<string>> */
     private array $activeOffers = [];
 
+    /** @var array<string, int> */
+    private array $counts = [];
+
     public function __construct(
         private readonly SubscriptionRepository $subscriptionRepository,
         private readonly SubscriptionOfferRegistry $offerRegistry,
@@ -54,12 +58,12 @@ class SubscriptionService implements SubscriptionCheckerInterface
     ) {
     }
 
-    // Opens the provider's checkout for an offer, the waiver of the right of withdrawal ticked: where to send the member
+    // Opens the provider's checkout for an offer, the waiver of the right of withdrawal ticked: where to send the member. With a reference, the subscription pays for that thing of the site rather than for the member, the caller having checked they may (see SubscriptionController)
     /**
-     * @throws \InvalidArgumentException   for an offer or a period not on sale, or one the member already holds
+     * @throws \InvalidArgumentException   for an offer or a period not on sale, or one already held
      * @throws PaymentUnavailableException when no provider able to charge on a cadence holds its keys
      */
-    public function subscribe(UserInterface $user, string $email, string $offerId, SubscriptionInterval $interval, ?string $locale, string $successUrl, string $cancelUrl): string
+    public function subscribe(UserInterface $user, string $email, string $offerId, SubscriptionInterval $interval, ?string $locale, string $successUrl, string $cancelUrl, ?string $reference = null, ?string $referenceLabel = null): string
     {
         $offer = $this->offerRegistry->get($offerId);
         $amount = $offer?->amountFor($interval);
@@ -67,9 +71,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
             throw new \InvalidArgumentException(sprintf('No subscription "%s" is sold by the %s', $offerId, $interval->value));
         }
 
-        if ($this->isSubscribed($user, $offerId)) {
-            throw new \InvalidArgumentException(sprintf('The member already holds the subscription "%s"', $offerId));
-        }
+        $this->guardNotHeld($user, $offer, $reference);
 
         $checkout = $this->gateway()->createSubscriptionCheckout(new SubscriptionCheckoutRequest(
             $this->currency(),
@@ -90,6 +92,8 @@ class SubscriptionService implements SubscriptionCheckerInterface
                 'test' => $this->testMode->isEnabled() ? '1' : '0',
                 // A Stripe account several sites share sends every site the others' events: the site that opened it is the one that keeps it
                 'site' => $this->site(),
+                'reference' => (string) $reference,
+                'reference_label' => mb_substr((string) $referenceLabel, 0, 120),
             ],
         ));
 
@@ -187,8 +191,17 @@ class SubscriptionService implements SubscriptionCheckerInterface
 
         return $this->activeOffers[$key] ??= array_values(array_unique(array_map(
             static fn (Subscription $subscription): string => $subscription->getOffer(),
-            array_filter($this->subscriptionRepository->findByUser($user), static fn (Subscription $subscription): bool => $subscription->grantsAccess()),
+            array_filter($this->subscriptionRepository->findByUser($user), static fn (Subscription $subscription): bool => null === $subscription->getReference() && $subscription->grantsAccess()),
         )));
+    }
+
+    public function countFor(string $offer, string $reference): int
+    {
+        // Read once per request, a page asking for every thing it lists
+        return $this->counts[$offer . '|' . $reference] ??= \count(array_filter(
+            $this->subscriptionRepository->findByReference($offer, $reference),
+            static fn (Subscription $subscription): bool => $subscription->grantsAccess(),
+        ));
     }
 
     // Whether a subscription was taken out in an app store, which charges it and alone can stop it (see StoreSubscriptionService)
@@ -222,11 +235,33 @@ class SubscriptionService implements SubscriptionCheckerInterface
             ->setUser($this->user($state->metadata['user'] ?? ''))
             ->setEmail($state->metadata['email'] ?? null)
             ->setLocale($state->metadata['locale'] ?? null ?: null)
-            ->setWithdrawalWaived(ctype_digit($state->metadata['withdrawal_waived'] ?? '') ? self::date((int) $state->metadata['withdrawal_waived']) : null);
+            ->setWithdrawalWaived(ctype_digit($state->metadata['withdrawal_waived'] ?? '') ? self::date((int) $state->metadata['withdrawal_waived']) : null)
+            ->setReference($state->metadata['reference'] ?? null ?: null)
+            ->setReferenceLabel($state->metadata['reference_label'] ?? null ?: null);
 
         $this->entityManager->persist($subscription);
 
         return $subscription;
+    }
+
+    // A subscription is taken out once per member, or once per reference with one; a repeatable offer as many times as wanted
+    private function guardNotHeld(UserInterface $user, SubscriptionOffer $offer, ?string $reference): void
+    {
+        if (null === $reference) {
+            if ($this->isSubscribed($user, $offer->id)) {
+                throw new \InvalidArgumentException(sprintf('The member already holds the subscription "%s"', $offer->id));
+            }
+
+            return;
+        }
+
+        if (1 !== preg_match('/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/', $reference)) {
+            throw new \InvalidArgumentException(sprintf('"%s" is not a subscription reference', $reference));
+        }
+
+        if (!$offer->repeatable && 0 < $this->countFor($offer->id, $reference)) {
+            throw new \InvalidArgumentException(sprintf('The subscription "%s" is already held for "%s"', $offer->id, $reference));
+        }
     }
 
     // The period a notification paid, recorded as an order of its own

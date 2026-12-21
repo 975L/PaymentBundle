@@ -2274,6 +2274,10 @@
                 <source>label.subscription_period_end</source>
                 <target>Fin del periodo pagado</target>
             </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>Para</target>
+            </trans-unit>
             <trans-unit id="q4dUvXR">
                 <source>label.subscription_renewal_how_to_stop</source>
                 <target>Si no desea renovarla, detenga la renovación con un clic desde la página «Mis suscripciones» de su cuenta antes de esa fecha: no se cobrará nada y el acceso seguirá abierto hasta el final del periodo pagado.</target>

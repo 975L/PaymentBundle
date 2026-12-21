@@ -20,6 +20,7 @@ use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use c975L\PaymentBundle\Security\SubscriptionReference;
 use c975L\PaymentBundle\Service\SubscriptionService;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -33,6 +34,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -72,6 +74,32 @@ class SubscriptionControllerTest extends TestCase
         $this->assertSame('https://checkout.stripe.com/c/pay/cs_1', $response->getTargetUrl());
     }
 
+    // A subscription for a thing of the site goes only through the site's voter, which no voter means never
+    public function testAReferenceIsCheckedByTheSitesVoter(): void
+    {
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->never())->method('subscribe');
+
+        $response = $this->controller($service)->subscribe('item-1', 'year', $this->post(['_token' => 'item-1', 'withdrawal_waiver' => '1', 'reference' => 'catalog-1']));
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('/customer_subscriptions', $response->getTargetUrl());
+    }
+
+    // The voter letting the member, the reference and its name reach the checkout
+    public function testAReferenceGrantedOpensTheCheckout(): void
+    {
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->once())->method('subscribe')
+            ->with($this->anything(), $this->anything(), 'item-1', SubscriptionInterval::Year, $this->anything(), $this->anything(), $this->anything(), 'catalog-1', 'Catalog')
+            ->willReturn('https://checkout.stripe.com/c/pay/cs_1');
+
+        $response = $this->controller($service, grants: true)->subscribe('item-1', 'year', $this->post(['_token' => 'item-1', 'withdrawal_waiver' => '1', 'reference' => 'catalog-1', 'reference_label' => 'Catalog']));
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('https://checkout.stripe.com/c/pay/cs_1', $response->getTargetUrl());
+    }
+
     // A subscription taken out in a store is stopped there alone: its cancel and portal answer as missing, nothing asked of a provider
     public function testAStoreSubscriptionIsNotStoppedHere(): void
     {
@@ -94,7 +122,7 @@ class SubscriptionControllerTest extends TestCase
         return $request;
     }
 
-    private function controller(SubscriptionService $service, bool $sells = true, ?Subscription $subscription = null): SubscriptionController
+    private function controller(SubscriptionService $service, bool $sells = true, ?Subscription $subscription = null, bool $grants = false): SubscriptionController
     {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
         $offers->method('getSubscriptionOffers')->willReturn($sells ? [new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)] : []);
@@ -116,7 +144,10 @@ class SubscriptionControllerTest extends TestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         $requestStack = new RequestStack([$request]);
 
-        $services = ['router' => $router, 'security.token_storage' => $tokenStorage, 'security.csrf.token_manager' => $csrf, 'request_stack' => $requestStack];
+        $authorization = $this->createStub(AuthorizationCheckerInterface::class);
+        $authorization->method('isGranted')->willReturnCallback(static fn (string $attribute, mixed $subject = null): bool => SubscriptionReference::SUBSCRIBE === $attribute && 'catalog-1' === $subject && $grants);
+
+        $services = ['router' => $router, 'security.token_storage' => $tokenStorage, 'security.csrf.token_manager' => $csrf, 'request_stack' => $requestStack, 'security.authorization_checker' => $authorization];
         $container = $this->createStub(ContainerInterface::class);
         $container->method('has')->willReturnCallback(static fn (string $id): bool => isset($services[$id]));
         $container->method('get')->willReturnCallback(static fn (string $id) => $services[$id] ?? null);

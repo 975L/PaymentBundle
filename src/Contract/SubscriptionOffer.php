@@ -26,6 +26,8 @@ final readonly class SubscriptionOffer
         public ?int $yearlyAmount,
         public float $vatRate = 0.0,
         public array $descriptions = [],
+        // Taken out several times for the same reference, each one adding a unit (an extra storage tranche...) rather than opening a door once
+        public bool $repeatable = false,
     ) {
         // Carried in the provider's metadata and in a url, so kept to what both take as it is
         if (1 !== preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $id)) {

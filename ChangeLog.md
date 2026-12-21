@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.37.0
+
+Subscriptions sold per thing of the site, repeatable offers
+
+- [BC-Break] `SubscriptionCheckerInterface::countFor($offer, $reference)`, the running subscriptions paying for a thing of the site whoever took them out (21/12/2026)
+- `reference` and `reference_label` on the subscribe form, checked by the site's voter on `SubscriptionReference::SUBSCRIBE` and kept on the row (21/12/2026)
+- Subscription paying for a reference left out of `isSubscribed()` and `activeOffers()` (21/12/2026)
+- `SubscriptionOffer::$repeatable`, taken out several times for the same reference (21/12/2026)
+- Reference name shown on the member's subscriptions, in the back-office and by the MCP `subscriptions` tool (21/12/2026)
+- Basket session read at each call, no longer lost when the service is built before the request has one (21/12/2026)
+
 ## v6.36.4
 
 Test-mode webhook events ignored once the site is live

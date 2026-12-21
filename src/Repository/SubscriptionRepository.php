@@ -39,6 +39,13 @@ class SubscriptionRepository extends ServiceEntityRepository
         return $this->findBy(['user' => $user], ['creation' => 'DESC']);
     }
 
+    // The subscriptions to an offer taken out for a reference, whatever their state
+    /** @return list<Subscription> */
+    public function findByReference(string $offer, string $reference): array
+    {
+        return $this->findBy(['offer' => $offer, 'reference' => $reference]);
+    }
+
     // A member's subscriptions still standing at the provider, which an account deletion ends
     /** @return list<Subscription> */
     public function findNotCanceledOf(UserInterface $user): array

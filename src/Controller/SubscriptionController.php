@@ -17,6 +17,7 @@ use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use c975L\PaymentBundle\Security\SubscriptionReference;
 use c975L\PaymentBundle\Service\SubscriptionService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -60,6 +61,12 @@ class SubscriptionController extends AbstractController
             return $this->refuse($back, 'flash.subscription_waiver_required');
         }
 
+        // A subscription for one of the site's things is taken out only by whom its voter lets
+        $reference = trim($request->request->getString('reference')) ?: null;
+        if (null !== $reference && !$this->isGranted(SubscriptionReference::SUBSCRIBE, $reference)) {
+            return $this->refuse($back, 'flash.subscription_not_available');
+        }
+
         try {
             return new RedirectResponse($this->subscriptionService->subscribe(
                 $this->member(),
@@ -69,6 +76,8 @@ class SubscriptionController extends AbstractController
                 $request->getLocale(),
                 $this->generateUrl('customer_subscriptions', ['subscribed' => 1], UrlGeneratorInterface::ABSOLUTE_URL),
                 $back,
+                $reference,
+                null !== $reference ? trim($request->request->getString('reference_label')) : null,
             ));
         } catch (\InvalidArgumentException) {
             return $this->refuse($back, 'flash.subscription_not_available');

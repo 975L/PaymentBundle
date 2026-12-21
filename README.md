@@ -1006,6 +1006,27 @@ Read from the rows alone, never from Stripe while a page renders: a subscription
 `active`, `trialing` or `past_due` (Stripe still retrying a renewal) and its period paid has not ended. A test one
 never opens anything.
 
+### Sold per thing rather than per member
+
+A site selling a subscription per thing of its own (a family, a workspace...) rather than per member passes that
+thing to the form, its id as `reference` (`[A-Za-z0-9][A-Za-z0-9_.-]{0,63}`) and its name as `reference_label`:
+
+```twig
+{{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: 'catalog', interval: 'year', reference: catalog.uuid, reference_label: catalog.name}) }}
+```
+
+The post goes through only when a voter of the site grants `SubscriptionReference::SUBSCRIBE`
+(`PAYMENT_SUBSCRIBE_FOR`) on that reference: with none, nothing is ever taken out for a reference. The row keeps the
+reference and its name, shown beside the offer's on the member's page and in the back-office.
+
+```php
+$checker->countFor('catalog', $catalog->getUuid());   // running subscriptions paying for it, whoever took them out
+```
+
+An offer declared `repeatable: true` is taken out several times for the same reference, each one adding a unit (an
+extra storage tranche...); any other offer once per reference. A subscription paying for a reference never counts in `isSubscribed()` nor `activeOffers()`, which read
+what the member holds for themselves.
+
 ### What Stripe sends, and what the bundle does with it
 
 Add `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`,

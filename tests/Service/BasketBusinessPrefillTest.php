@@ -39,7 +39,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A company buying again finds its invoice details already filled in, taken from its last business order
+// A company buying again finds its invoice details already filled in, taken from its last business order, and a new basket is kept in the session of the request it is made in
 class BasketBusinessPrefillTest extends TestCase
 {
     // The last business order of the signed-in user fills the new basket's company, VAT number and address
@@ -61,7 +61,21 @@ class BasketBusinessPrefillTest extends TestCase
         $this->assertNull($this->service($this->createStub(UserInterface::class), null)->create()->getCompany());
     }
 
-    private function service(?UserInterface $user, ?Basket $lastBusiness): BasketService
+    // Built while the request has no session yet, the service still keeps the basket once one comes
+    public function testTheSessionIsReadWhenTheBasketIsMadeNotWhenTheServiceIsBuilt(): void
+    {
+        $request = new Request();
+        $service = $this->service(null, null, new RequestStack([$request]));
+        $this->assertNull($service->get());
+
+        $session = new Session(new MockArraySessionStorage());
+        $request->setSession($session);
+        $service->create();
+
+        $this->assertTrue($session->has('basket'));
+    }
+
+    private function service(?UserInterface $user, ?Basket $lastBusiness, ?RequestStack $requestStack = null): BasketService
     {
         $basketRepository = $this->createStub(BasketRepository::class);
         $basketRepository->method('findLastBusinessByUser')->willReturn($lastBusiness);
@@ -83,7 +97,7 @@ class BasketBusinessPrefillTest extends TestCase
             $basketRepository,
             $configService,
             $this->createStub(EntityManagerInterface::class),
-            new RequestStack([$request]),
+            $requestStack ?? new RequestStack([$request]),
             $this->createStub(PaymentFormFactoryInterface::class),
             $this->createStub(TranslatorInterface::class),
             $this->createStub(MessageBusInterface::class),

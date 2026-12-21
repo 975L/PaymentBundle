@@ -251,6 +251,8 @@ class PaymentAdminTools
         return array_map(static fn (Subscription $subscription): array => [
             'id' => $subscription->getId(),
             'offer' => $subscription->getOffer(),
+            'reference' => $subscription->getReference(),
+            'referenceLabel' => $subscription->getReferenceLabel(),
             'interval' => $subscription->getInterval()->value,
             'amount' => $subscription->getAmount(),
             'currency' => $subscription->getCurrency(),
