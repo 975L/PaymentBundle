@@ -100,6 +100,9 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
     public function readNotification(Request $request): ?PaymentNotification
     {
         $event = $this->event($request);
+        if (null === $event) {
+            return null;
+        }
 
         // A subscription's checkout pays no basket: its periods are read by readSubscriptionNotification(), each recorded as an order of its own
         if ('checkout.session.completed' === $event->type && 'subscription' === ($event->data->object['mode'] ?? null)) {
@@ -144,6 +147,10 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
     public function readSubscriptionNotification(Request $request): ?SubscriptionNotification
     {
         $event = $this->event($request);
+        if (null === $event) {
+            return null;
+        }
+
         $subscriptionId = $this->subscriptionReader->subscriptionIdOf($event->type, $event->data->object);
         if (null === $subscriptionId) {
             return null;
@@ -221,15 +228,28 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
         return null;
     }
 
-    // The event Stripe signed, refused when the signature does not check out
-    private function event(Request $request): Event
+    // The event Stripe signed, refused when the signature does not check out. A live site also hears from the endpoint of its test dashboard, whose rehearsals are authentic but concern nothing here: they come back null, so Stripe stops retrying, rather than refused
+    private function event(Request $request): ?Event
     {
         try {
-            return Webhook::constructEvent(
-                $request->getContent(),
-                (string) $request->headers->get('stripe-signature'),
-                $this->getWebhookSecret(),
-            );
+            return $this->constructEvent($request, $this->getWebhookSecret());
+        } catch (InvalidNotificationException $e) {
+            $testSecret = $this->testMode->isEnabled() ? '' : (string) $this->configService->get('stripe-webhook-secret-test');
+            if ('' === $testSecret) {
+                throw $e;
+            }
+
+            $this->constructEvent($request, $testSecret);
+
+            return null;
+        }
+    }
+
+    // Checks the signature against one secret
+    private function constructEvent(Request $request, string $secret): Event
+    {
+        try {
+            return Webhook::constructEvent($request->getContent(), (string) $request->headers->get('stripe-signature'), $secret);
         } catch (SignatureVerificationException | \UnexpectedValueException $e) {
             throw new InvalidNotificationException($e->getMessage(), 0, $e);
         }

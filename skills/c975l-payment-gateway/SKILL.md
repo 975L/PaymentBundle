@@ -115,7 +115,7 @@ Rules that follow, and each is a bug if broken:
 
 ## Keys and test mode
 
-`payment-gateway`, `payment-test-mode`, and per provider a live/test pair for the api key and for the webhook secret — `stripe-secret` / `stripe-secret-test`, `stripe-webhook-secret` / `stripe-webhook-secret-test`, and the same four under `revolut-`. The gateway picks the pair from `payment-test-mode`, never from the shape or contents of the key itself.
+`payment-gateway`, `payment-test-mode`, and per provider a live/test pair for the api key and for the webhook secret — `stripe-secret` / `stripe-secret-test`, `stripe-webhook-secret` / `stripe-webhook-secret-test`, and the same four under `revolut-`. The gateway picks the pair from `payment-test-mode`, never from the shape or contents of the key itself. Once the site is live, a webhook event signed with the test secret (the test dashboard's or the sandbox's endpoint still pointing at the site) is a rehearsal: `readNotification()` and `readSubscriptionNotification()` answer null, so the provider gets a 200 and stops retrying; in test mode an event signed with the live secret stays refused.
 
 `PaymentGatewayRegistry::getActiveOrNull()` answers null rather than throwing when the configured provider holds no usable key; `BasketService::validate()` turns that into a `PaymentUnavailableException` the basket page states, instead of the provider's own 500.
 

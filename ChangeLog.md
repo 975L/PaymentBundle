@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.36.4
+
+Test-mode webhook events ignored once the site is live
+
+- Answered a Stripe event signed with `stripe-webhook-secret-test` with a 200 and ignored it while the site is live, instead of a 400 retried for three days (21/12/2026)
+- Did the same for a Revolut sandbox event signed with `revolut-webhook-secret-test` (21/12/2026)
+
 ## v6.36.3
 
 Composer stability settings removed

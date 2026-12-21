@@ -122,7 +122,9 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
     public function readNotification(Request $request): ?PaymentNotification
     {
         $payload = $request->getContent();
-        $this->verifySignature($request, $payload);
+        if ($this->isRehearsal($request, $payload)) {
+            return null;
+        }
 
         $event = json_decode($payload, true);
 
@@ -268,10 +270,28 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         return $this->orderReader->readDispute($this->call('GET', '/disputes/' . $disputeId, null, self::REFUND_API_VERSION));
     }
 
-    // Refuses an event that is not Revolut's, an event replayed later than the tolerance, and an event arriving on a site holding no signing secret to check it with - a payload nobody signed is anybody's, and marking a basket paid on it would hand the order away
-    private function verifySignature(Request $request, string $payload): void
+    // Whether an authentic event comes from the sandbox while the site takes real payments: a rehearsal the sandbox webhook still sends here, concerning nothing, answered rather than refused so Revolut stops retrying
+    private function isRehearsal(Request $request, string $payload): bool
     {
-        $secret = $this->getWebhookSecret();
+        try {
+            $this->verifySignature($request, $payload, $this->getWebhookSecret());
+
+            return false;
+        } catch (InvalidNotificationException $e) {
+            $testSecret = $this->testMode->isEnabled() ? '' : (string) $this->configService->get('revolut-webhook-secret-test');
+            if ('' === $testSecret) {
+                throw $e;
+            }
+
+            $this->verifySignature($request, $payload, $testSecret);
+
+            return true;
+        }
+    }
+
+    // Refuses an event that is not Revolut's, an event replayed later than the tolerance, and an event arriving on a site holding no signing secret to check it with - a payload nobody signed is anybody's, and marking a basket paid on it would hand the order away
+    private function verifySignature(Request $request, string $payload, string $secret): void
+    {
         $timestamp = (string) $request->headers->get('revolut-request-timestamp');
         $signatures = (string) $request->headers->get('revolut-signature');
 

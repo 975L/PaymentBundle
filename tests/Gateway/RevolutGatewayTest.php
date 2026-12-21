@@ -102,6 +102,25 @@ class RevolutGatewayTest extends TestCase
         $this->gateway($configService, false)->readNotification($this->webhookRequest('{"event":"ORDER_COMPLETED"}', 'wsk_wrong'));
     }
 
+    // A live site hearing from the sandbox webhook answers the rehearsal without asking Revolut about it, so Revolut stops retrying
+    public function testARehearsalReachingALiveSiteIsIgnored(): void
+    {
+        $client = new MockHttpClient(fn () => $this->fail('Revolut is not asked about a rehearsal'));
+        $configService = $this->configService(['revolut-webhook-secret' => 'wsk_1', 'revolut-webhook-secret-test' => 'wsk_test', 'revolut-secret' => 'sk_live_1']);
+
+        $this->assertNull($this->gateway($configService, false, $client)->readNotification($this->webhookRequest('{"event":"ORDER_COMPLETED","order_id":"ord_1"}', 'wsk_test')));
+    }
+
+    // A site in test mode keeps refusing what its live secret signed, a real payment being retried by Revolut until the site goes live again
+    public function testALiveEventReachingASiteInTestModeIsRefused(): void
+    {
+        $configService = $this->configService(['revolut-webhook-secret' => 'wsk_1', 'revolut-webhook-secret-test' => 'wsk_test']);
+
+        $this->expectException(InvalidNotificationException::class);
+
+        $this->gateway($configService, true)->readNotification($this->webhookRequest('{"event":"ORDER_COMPLETED","order_id":"ord_1"}', 'wsk_1'));
+    }
+
     // The signature stays valid for as long as the secret does, so an event caught on the wire and posted again a day later is only stopped by its timestamp
     public function testAnEventOutsideTheTimeWindowIsRefused(): void
     {

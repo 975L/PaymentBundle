@@ -190,8 +190,9 @@ icons it draws.
 5. Copy the signing secret and store it via the ConfigBundle dashboard (`stripe-webhook-secret`)
 
 Do it twice, once in each Stripe space: the test dashboard has its own endpoint and its own signing secret, which
-goes to `stripe-webhook-secret-test`. A dashboard still pointing at ShopBundle's old `/shop/stripe/webhook` has to
-be moved over: that url is gone, and every event sent to it now collects a 404.
+goes to `stripe-webhook-secret-test`. Once the site is live, an event of the test dashboard (a rehearsal run from a
+local checkout) is answered 200 and ignored, so Stripe stops retrying it. A dashboard still pointing at ShopBundle's
+old `/shop/stripe/webhook` has to be moved over: that url is gone, and every event sent to it now collects a 404.
 
 ### Configure Revolut
 
@@ -242,6 +243,7 @@ curl -X POST https://merchant.revolut.com/api/webhooks \
 
 The answer carries a `signing_secret`, which goes to `revolut-webhook-secret`; the sandbox call is the same one
 against `https://sandbox-merchant.revolut.com/api/webhooks`, and its secret goes to `revolut-webhook-secret-test`.
+Once the site is live, a sandbox event is answered 200 and ignored, so Revolut stops retrying it.
 
 Without the signing secret the site refuses Revolut's notifications and no order is ever marked paid. A secret
 mislaid is read back from the webhook's own details rather than by creating the webhook again.

@@ -76,6 +76,26 @@ class StripeGatewayTest extends TestCase
         $this->gateway($configService, false)->readNotification(new Request([], [], [], [], [], [], '{"type":"checkout.session.completed"}'));
     }
 
+    // A live site hearing from its test dashboard's endpoint answers the rehearsal rather than refusing it, so Stripe stops retrying
+    public function testARehearsalReachingALiveSiteIsIgnored(): void
+    {
+        $gateway = $this->gateway($this->configService(['stripe-webhook-secret' => 'whsec_live', 'stripe-webhook-secret-test' => 'whsec_1']), false);
+        $request = $this->signed(['type' => 'customer.subscription.deleted', 'data' => ['object' => ['id' => 'sub_1', 'object' => 'subscription']]]);
+
+        $this->assertNull($gateway->readNotification($request));
+        $this->assertNull($gateway->readSubscriptionNotification($request));
+    }
+
+    // A site in test mode keeps refusing what its live secret signed, a real payment being retried by Stripe until the site goes live again
+    public function testALiveEventReachingASiteInTestModeIsRefused(): void
+    {
+        $gateway = $this->gateway($this->configService(['stripe-webhook-secret' => 'whsec_1', 'stripe-webhook-secret-test' => 'whsec_test']), true);
+
+        $this->expectException(InvalidNotificationException::class);
+
+        $gateway->readNotification($this->signed(['type' => 'checkout.session.completed', 'data' => ['object' => ['id' => 'cs_1', 'object' => 'checkout.session']]]));
+    }
+
     // Without a key there is nothing to authenticate, and saying so beats letting Stripe answer a request made with an empty string
     public function testCredentialsAreNotVerifiedWhenNoKeyIsSet(): void
     {
