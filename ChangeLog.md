@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.36.3
+
+Composer stability settings removed
+
+- Removed `minimum-stability: dev` and `prefer-stable` from `composer.json`, every dependency resolving to a stable release (21/12/2026)
+
 ## v6.36.2
 
 Free shipping threshold stated in the offers' shipping details

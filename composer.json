@@ -49,8 +49,6 @@
         "c975l/shop-bundle": "Plugs a product catalog into the basket - products, their items, their stock and their downloadable files become buyable through BasketItemProviderInterface",
         "c975l/crowdfunding-bundle": "Plugs crowdfunding counterparts into the same basket, a campaign being paid for through this bundle rather than through a checkout of its own"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "autoload": {
         "psr-4": {
             "c975L\\PaymentBundle\\": "src/"
