@@ -245,9 +245,13 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
         }
     }
 
-    // Checks the signature against one secret
+    // Checks the signature against one secret, refused here when the secret is empty rather than left to the Stripe library, as RevolutGateway does
     private function constructEvent(Request $request, string $secret): Event
     {
+        if ('' === $secret) {
+            throw new InvalidNotificationException('No webhook signing secret is set');
+        }
+
         try {
             return Webhook::constructEvent($request->getContent(), (string) $request->headers->get('stripe-signature'), $secret);
         } catch (SignatureVerificationException | \UnexpectedValueException $e) {

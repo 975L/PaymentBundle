@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.37.1
+
+Stripe webhook refused without a signing secret
+
+- Refused a Stripe event when no webhook signing secret is set, checked by the bundle instead of the Stripe library alone (22/12/2026)
+
 ## v6.37.0
 
 Subscriptions sold per thing of the site, repeatable offers

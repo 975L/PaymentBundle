@@ -76,6 +76,15 @@ class StripeGatewayTest extends TestCase
         $this->gateway($configService, false)->readNotification(new Request([], [], [], [], [], [], '{"type":"checkout.session.completed"}'));
     }
 
+    // A site holding no signing secret cannot tell Stripe from anybody signing with an empty key
+    public function testAnEventSignedWithAnEmptySecretIsRefusedWhenNoSecretIsSet(): void
+    {
+        $this->expectException(InvalidNotificationException::class);
+        $this->expectExceptionMessage('No webhook signing secret is set');
+
+        $this->gateway($this->configService([]), false)->readNotification($this->signed(['type' => 'checkout.session.completed', 'data' => ['object' => ['id' => 'cs_1', 'object' => 'checkout.session']]], ''));
+    }
+
     // A live site hearing from its test dashboard's endpoint answers the rehearsal rather than refusing it, so Stripe stops retrying
     public function testARehearsalReachingALiveSiteIsIgnored(): void
     {
@@ -251,11 +260,11 @@ class StripeGatewayTest extends TestCase
 
     // A webhook request Stripe would have signed with "whsec_1"
     /** @param array<string, mixed> $event */
-    private function signed(array $event): Request
+    private function signed(array $event, string $secret = 'whsec_1'): Request
     {
         $payload = (string) json_encode(['id' => 'evt_1', 'object' => 'event'] + $event);
         $timestamp = time();
 
-        return new Request([], [], [], [], [], ['HTTP_STRIPE_SIGNATURE' => 't=' . $timestamp . ',v1=' . hash_hmac('sha256', $timestamp . '.' . $payload, 'whsec_1')], $payload);
+        return new Request([], [], [], [], [], ['HTTP_STRIPE_SIGNATURE' => 't=' . $timestamp . ',v1=' . hash_hmac('sha256', $timestamp . '.' . $payload, $secret)], $payload);
     }
 }
