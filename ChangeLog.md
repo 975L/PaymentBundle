@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.39.3
+
+Subscription offers shown one at a time on a phone
+
+- Added a switch between the cards of `_offers.html.twig` on a phone, opened on the offer paid for, else the featured one (23/12/2026)
+- Kept the button of a card longer than the phone in sight at the bottom of the screen (23/12/2026)
+
 ## v6.39.2
 
 Buttons of the subscription offers at the bottom of the cards

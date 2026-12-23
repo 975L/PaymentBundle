@@ -1006,9 +1006,11 @@ overriding it keeps that attribute.
 Place the **Subscription offers** block on a page: one card per offer that is not `repeatable`, the switch between the
 month and the year, what a year saves, and the subscribe form for a member signed in. A visitor gets a button on each
 card and one under them, all leading where the block says, else to the sign-in. The buttons come last in the cards, lined
-up at the bottom whatever each one lists. Whoever already pays for one of them
-sees it marked and moves to another instead of paying twice: **offers set side by side replace one another**, so one sold
-on top of the others stays out of the cards.
+up at the bottom whatever each one lists. A phone shows one card at a time, picked by its name above them and opened on
+the offer already paid for, else the one put forward (`featured`), its button staying in sight at the bottom of the
+screen; past eight cards, they stay one under the other. Whoever already pays for one of them sees it marked and moves
+to another instead of paying twice: **offers set side by side replace one another**, so one sold on top of the others
+stays out of the cards.
 
 To say what each offer holds, add a free one or put one forward, declare the cards, lowest offer first:
 

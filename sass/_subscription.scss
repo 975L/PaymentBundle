@@ -72,7 +72,7 @@
 .subscription-offers {
     margin-top: 2rem;
 
-    // One under the other on a phone, sharing the row as soon as it holds them
+    // Sharing the row as soon as it holds them
     .subscription-offers__card {
         flex: 1 1 17rem;
         min-width: 0;
@@ -89,6 +89,34 @@
     &:has(.subscription-periods [value="month"]:checked) .subscription-offers__period--year,
     &:has(.subscription-periods [value="year"]:checked) .subscription-offers__period--month {
         display: none;
+    }
+
+    // One card at a time on a phone, by its position up to the eight the template offers a switch for; :where() keeps the rule light enough for the wide screens to undo it
+    @for $i from 1 through 8 {
+        &:where(:has(.subscription-offers__switch [value="#{$i}"]:checked)) .subscription-offers__card:where(:not(:nth-child(#{$i}))) {
+            display: none;
+        }
+    }
+
+    // A list longer than the phone keeps its button in sight, a form being too tall for that
+    .card-data:has(.subscription-offers__pick) {
+        position: sticky;
+        bottom: 0;
+        background-color: var(--card-background);
+    }
+
+    @media (min-width: 48em) {
+        .subscription-offers__switch {
+            display: none;
+        }
+
+        .card-data:has(.subscription-offers__pick) {
+            position: static;
+        }
+
+        .subscription-offers__card {
+            display: flex;
+        }
     }
 }
 

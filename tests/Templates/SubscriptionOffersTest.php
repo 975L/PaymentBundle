@@ -129,6 +129,27 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('subscription-saving', $html);
     }
 
+    // A phone shows one card at a time: the one put forward first, and the one paid for once there is one
+    public function testAPhoneSwitchesBetweenTheCards(): void
+    {
+        $visitor = $this->render(null, null);
+        $subscription = ['offer' => 'item-2'] + $this->subscription('stripe', 'member');
+
+        $this->assertSame(3, substr_count($visitor, 'name="subscription-period-card"'));
+        $this->assertStringContainsString('name="subscription-period-card" value="2" checked', $visitor);
+        $this->assertStringContainsString('name="subscription-period-card" value="3" checked', $this->render('member', $subscription));
+        $this->assertStringContainsString('name="subscription-period-card" value="1" checked', $this->render(null, null, cards: [new SubscriptionCard('item-1', 'First'), new SubscriptionCard('item-2', 'Second')]));
+    }
+
+    // Past the eight positions the style sheet knows, a switch would leave the last cards out of reach: they stay one under the other
+    public function testNoSwitchPastEightCards(): void
+    {
+        $cards = array_map(static fn (int $i): SubscriptionCard => new SubscriptionCard('item-' . $i, 'Item ' . $i), range(1, 9));
+
+        $this->assertStringNotContainsString('subscription-offers__switch', $this->render(null, null, cards: $cards));
+        $this->assertStringContainsString('subscription-offers__switch', $this->render(null, null, cards: \array_slice($cards, 0, 8)));
+    }
+
     // Two blocks without an anchor on one page: each switch its own, or picking the year in one would uncheck the other's
     public function testEachBlockHasASwitchOfItsOwn(): void
     {
@@ -137,6 +158,8 @@ class SubscriptionOffersTest extends TestCase
 
         $this->assertSame(2, substr_count($html, 'name="subscription-period-7"'));
         $this->assertSame(2, substr_count($html, 'name="subscription-period-8"'));
+        $this->assertSame(3, substr_count($html, 'name="subscription-period-7-card"'));
+        $this->assertSame(3, substr_count($html, 'name="subscription-period-8-card"'));
     }
 
     // The payer is compared by identity in the template, so the entity is stood in for by what it reads of it

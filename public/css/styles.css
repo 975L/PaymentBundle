@@ -549,6 +549,46 @@ body.has-basket-navbar {
 .subscription-offers:has(.subscription-periods [value=month]:checked) .subscription-offers__period--year, .subscription-offers:has(.subscription-periods [value=year]:checked) .subscription-offers__period--month {
   display: none;
 }
+.subscription-offers:where(:has(.subscription-offers__switch [value="1"]:checked)) .subscription-offers__card:where(:not(:nth-child(1))) {
+  display: none;
+}
+.subscription-offers:where(:has(.subscription-offers__switch [value="2"]:checked)) .subscription-offers__card:where(:not(:nth-child(2))) {
+  display: none;
+}
+.subscription-offers:where(:has(.subscription-offers__switch [value="3"]:checked)) .subscription-offers__card:where(:not(:nth-child(3))) {
+  display: none;
+}
+.subscription-offers:where(:has(.subscription-offers__switch [value="4"]:checked)) .subscription-offers__card:where(:not(:nth-child(4))) {
+  display: none;
+}
+.subscription-offers:where(:has(.subscription-offers__switch [value="5"]:checked)) .subscription-offers__card:where(:not(:nth-child(5))) {
+  display: none;
+}
+.subscription-offers:where(:has(.subscription-offers__switch [value="6"]:checked)) .subscription-offers__card:where(:not(:nth-child(6))) {
+  display: none;
+}
+.subscription-offers:where(:has(.subscription-offers__switch [value="7"]:checked)) .subscription-offers__card:where(:not(:nth-child(7))) {
+  display: none;
+}
+.subscription-offers:where(:has(.subscription-offers__switch [value="8"]:checked)) .subscription-offers__card:where(:not(:nth-child(8))) {
+  display: none;
+}
+.subscription-offers .card-data:has(.subscription-offers__pick) {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--card-background);
+}
+@media (min-width: 48em) {
+  .subscription-offers .subscription-offers__switch {
+    display: none;
+  }
+  .subscription-offers .card-data:has(.subscription-offers__pick) {
+    position: static;
+  }
+  .subscription-offers .subscription-offers__card {
+    display: flex;
+  }
+}
 
 .subscription-offers__includes {
   margin-top: 1rem;

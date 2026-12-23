@@ -15,9 +15,22 @@
 {% endfor %}
 {# A switch hiding nothing would be one too many: each offer sold for a single period, whichever it is, always shows it #}
 {% set switched = cards|filter(card => card.prices|length > 1)|length > 0 %}
+{# The card a phone opens on: the offer already paid for, else the one put forward, else the first #}
+{% set paid = current ? cards|filter(card => card.offer and card.offer.id == current.offer) : [] %}
+{% set opened = (paid ?: cards|filter(card => card.featured) ?: cards)|first %}
+{% set field = name|default('subscription-period') %}
 <div class="subscription-offers">
+    {# One card at a time on a phone, the style sheet hiding this switch as soon as they stand side by side and knowing eight positions #}
+    {% if cards|length in 2..8 %}
+        <fieldset class="subscription-periods subscription-offers__switch">
+            <legend class="sr-only">{{ 'label.subscription_offer'|trans }}</legend>
+            {% for card in cards %}
+                <label class="subscription-periods__choice"><input type="radio" name="{{ field }}-card" value="{{ loop.index }}"{% if card.id == opened.id %} checked{% endif %}><span>{{ card.name }}</span></label>
+            {% endfor %}
+        </fieldset>
+    {% endif %}
     {% if switched %}
-        {{ include('@c975LPayment/subscription/_periods.html.twig', {periods: ['month', 'year'], shown: current ? current.interval.value : 'year', percent, name: name|default('subscription-period')}, with_context = false) }}
+        {{ include('@c975LPayment/subscription/_periods.html.twig', {periods: ['month', 'year'], shown: current ? current.interval.value : 'year', percent, name: field}, with_context = false) }}
     {% endif %}
     <div class="cards">
         {% for card in cards %}
