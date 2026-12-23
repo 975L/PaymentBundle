@@ -45,6 +45,19 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('subscription-offers__pick', $this->render('member', null, link: '/sign-up'));
     }
 
+    // The buttons close each card, after what it holds, whoever reads
+    public function testTheButtonsComeAfterTheFeatures(): void
+    {
+        $cards = [new SubscriptionCard('item-1', 'Item', new SubscriptionOffer('item-1', ['fr' => 'Item'], 500, 4000), features: ['Feature'])];
+
+        foreach ([$this->render(null, null, link: '/sign-up', cards: $cards), $this->render('member', null, cards: $cards)] as $html) {
+            $this->assertSame(1, substr_count($html, 'class="card-data"'));
+            $this->assertGreaterThan(strpos($html, 'card-features'), strpos($html, 'class="card-data"'));
+            $this->assertStringNotContainsString('<form', strstr($html, 'class="card-data"', true) ?: '');
+        }
+        $this->assertStringNotContainsString('class="card-data"', $this->render(null, null, cards: $cards));
+    }
+
     // Signed in where the offers are only compared: nothing to pick on the free card
     public function testAMemberIsLedToThePaidOffersOnly(): void
     {

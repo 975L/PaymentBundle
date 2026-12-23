@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.39.2
+
+Buttons of the subscription offers at the bottom of the cards
+
+- Moved the buttons of `_offers.html.twig` under the features, lined up at the bottom of the cards (23/12/2026)
+
 ## v6.39.1
 
 Button on each card of the subscription offers

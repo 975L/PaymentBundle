@@ -79,15 +79,10 @@
         max-width: 24rem;
     }
 
-    // In plain flow: UiBundle lays out as a reversed row any div of a form holding a checkbox, meant for a choice's own row
-    .card-body {
-        display: block;
-    }
-
-    // Set apart from the price above it
-    .subscription-form,
-    .subscription-offers__pick {
-        margin-top: 1rem;
+    // The list below brings its own space, which a flex column adds up instead of merging
+    .subscription-offers__period > :last-child,
+    .subscription-offers__includes {
+        margin-bottom: 0;
     }
 
     // One period at a time, both staying shown to a browser without :has()

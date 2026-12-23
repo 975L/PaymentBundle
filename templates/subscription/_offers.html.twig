@@ -32,24 +32,34 @@
                     {% for period, price in card.prices %}
                         <div class="subscription-offers__period{{ card.prices|length > 1 ? ' subscription-offers__period--' ~ period }}">
                             {{ include('@c975LPayment/subscription/_price.html.twig', {price, currency}, with_context = false) }}
-                            {% if payer and current.offer == card.offer.id and current.interval.value == period %}
-                                <p class="subscription-offers__current"><strong>{{ 'label.subscription_current'|trans }}</strong></p>
-                                {% if store_url %}<p><a class="btn btn-secondary" href="{{ store_url }}" target="_blank" rel="noopener">{{ ('label.subscription_manage_' ~ current.gateway)|trans }}</a></p>{% endif %}
-                            {% elseif payer and not store_url %}
-                                <p><a class="btn btn-secondary" href="{{ path('customer_subscription_change', {id: current.id, offer: card.offer.id, interval: period}) }}" rel="nofollow">{{ (current.offer == card.offer.id ? 'label.subscription_change_to_' ~ period : 'label.subscription_change_to')|trans({'%offer%': card.name}) }}</a></p>
-                            {% elseif subscribe and not current %}
-                                {{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: card.offer.id, interval: period, label: 'label.subscription_choose'|trans({'%offer%': card.name}), reference, reference_label: reference_label|default}) }}
-                            {% endif %}
                         </div>
                     {% endfor %}
-                    {% if link and (card.offer or not app.user) %}
-                        <p class="subscription-offers__pick"><a class="btn {{ card.featured ? 'btn-primary' : 'btn-secondary' }}" href="{{ link }}">{{ 'label.subscription_choose'|trans({'%offer%': card.name}) }}</a></p>
-                    {% endif %}
                     {% if card.includes %}<p class="subscription-offers__includes">{{ 'text.subscription_includes'|trans({'%offer%': card.includes}) }}</p>{% endif %}
                     {% if card.features is not empty %}
                         <ul class="card-features">
                             {% for feature in card.features %}<li>{{ feature }}</li>{% endfor %}
                         </ul>
+                    {% endif %}
+                    {# The buttons last, UiBundle pinning ".card-data" to the bottom so they line up whatever each card lists #}
+                    {% if (subscribe and card.offer) or (link and (card.offer or not app.user)) %}
+                        <div class="card-data">
+                            {% if subscribe %}
+                                {% for period in card.prices|keys %}
+                                    <div{% if card.prices|length > 1 %} class="subscription-offers__period--{{ period }}"{% endif %}>
+                                        {% if payer and current.offer == card.offer.id and current.interval.value == period %}
+                                            <p class="subscription-offers__current"><strong>{{ 'label.subscription_current'|trans }}</strong></p>
+                                            {% if store_url %}<p><a class="btn btn-secondary" href="{{ store_url }}" target="_blank" rel="noopener">{{ ('label.subscription_manage_' ~ current.gateway)|trans }}</a></p>{% endif %}
+                                        {% elseif payer and not store_url %}
+                                            <p><a class="btn btn-secondary" href="{{ path('customer_subscription_change', {id: current.id, offer: card.offer.id, interval: period}) }}" rel="nofollow">{{ (current.offer == card.offer.id ? 'label.subscription_change_to_' ~ period : 'label.subscription_change_to')|trans({'%offer%': card.name}) }}</a></p>
+                                        {% elseif not current %}
+                                            {{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: card.offer.id, interval: period, label: 'label.subscription_choose'|trans({'%offer%': card.name}), reference, reference_label: reference_label|default}) }}
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="subscription-offers__pick"><a class="btn {{ card.featured ? 'btn-primary' : 'btn-secondary' }}" href="{{ link }}">{{ 'label.subscription_choose'|trans({'%offer%': card.name}) }}</a></p>
+                            {% endif %}
+                        </div>
                     {% endif %}
                 </div>
             </section>
