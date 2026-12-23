@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.39.4
+
+Buttons of the subscription offers as wide as the cards
+
+- Added `__card__` and `__interval__` to the `link` of `_offers.html.twig`, for a site asking something more before the checkout (23/12/2026)
+- Made the buttons of `_offers.html.twig` as wide as the card (23/12/2026)
+- Showed the button of the free card to signed-in readers too, wherever a `link` is given (23/12/2026)
+
 ## v6.39.3
 
 Subscription offers shown one at a time on a phone

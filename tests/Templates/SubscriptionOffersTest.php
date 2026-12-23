@@ -45,6 +45,26 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('subscription-offers__pick', $this->render('member', null, link: '/sign-up'));
     }
 
+    // An address naming the card and the period: a button per period, the switch showing the one picked
+    public function testTheLinkTellsTheCardAndThePeriod(): void
+    {
+        $html = $this->render(null, null, link: '/spaces?plan=__card__&interval=__interval__');
+
+        $this->assertStringContainsString('subscription-offers__period--month"><a class="btn btn-primary" href="/spaces?plan=item-1&amp;interval=month"', $html);
+        $this->assertStringContainsString('href="/spaces?plan=item-1&amp;interval=year"', $html);
+        $this->assertStringContainsString('href="/spaces?plan=free&amp;interval="', $html);
+        $this->assertSame(5, substr_count($html, 'href="/spaces'));
+        $this->assertStringNotContainsString('__', (string) preg_replace('/[a-z]__[a-z]/', '', $html));
+    }
+
+    // The id of the card goes into the address encoded, whatever the site names it
+    public function testTheCardInTheLinkIsEncoded(): void
+    {
+        $html = $this->render(null, null, cards: [new SubscriptionCard('item 1&x', 'Item')], link: '/spaces?plan=__card__');
+
+        $this->assertStringContainsString('href="/spaces?plan=item%201%26x"', $html);
+    }
+
     // The buttons close each card, after what it holds, whoever reads
     public function testTheButtonsComeAfterTheFeatures(): void
     {
@@ -58,12 +78,12 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('class="card-data"', $this->render(null, null, cards: $cards));
     }
 
-    // Signed in where the offers are only compared: nothing to pick on the free card
-    public function testAMemberIsLedToThePaidOffersOnly(): void
+    // Signed in where the offers are only compared: every card keeps its button, the free one's included
+    public function testAMemberIsLedOnFromEveryCard(): void
     {
         $html = $this->twig('member', null)->render('@c975LPayment/subscription/_offers.html.twig', ['subscribe' => false, 'link' => '/offers', 'cards' => $this->cards()]);
 
-        $this->assertSame(2, substr_count($html, 'href="/offers"'));
+        $this->assertSame(3, substr_count($html, 'href="/offers"'));
     }
 
     // The block leads its buttons where it is written, else to the sign-in, and gives a member the forms instead

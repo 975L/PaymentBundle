@@ -1040,8 +1040,10 @@ The same cards go on a page of the site's own, outside any cached fragment, here
 {{ include('@c975LPayment/subscription/_offers.html.twig', {cards: payment_subscription_cards(), subscribe: true, reference: catalog.uuid, reference_label: catalog.name}) }}
 ```
 
-`subscribe: false` compares without a form, `link` then giving each card a button leading there (the free one's for
-visitors alone). A page drawing its own cards takes only the pieces it needs:
+`subscribe: false` compares without a form, `link` then giving each card a button leading there, the free one
+included and whoever reads. `__card__` and `__interval__` in that address are replaced by the id of the card and the
+period picked (`/spaces?plan=__card__&interval=__interval__`), for a site asking something more before the checkout. A
+page drawing its own cards takes only the pieces it needs:
 `_periods.html.twig` (the switch; `model` names the property of a live component) and `_price.html.twig` (one price), fed
 by `SubscriptionOffer::prices()`, where the price per month and the saving are worked out.
 

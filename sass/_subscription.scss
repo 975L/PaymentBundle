@@ -98,6 +98,13 @@
         }
     }
 
+    // As wide as the card, whatever the site makes of its buttons
+    .card-data .btn {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+    }
+
     // A list longer than the phone keeps its button in sight, a form being too tall for that
     .card-data:has(.subscription-offers__pick) {
         position: sticky;

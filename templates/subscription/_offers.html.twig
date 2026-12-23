@@ -1,4 +1,4 @@
-{# The offers side by side, one period shown at a time: "cards" (see SubscriptionCard), "subscribe" to place the forms, "link" for a button per card leading there when no form is placed (the free card's for visitors alone), "reference" and "reference_label" for a subscription sold per thing of the site. With one of them running, its payer moves it to another instead of paying twice, and nobody else does. Depends on the visitor, so never placed in a cached fragment #}
+{# The offers side by side, one period shown at a time: "cards" (see SubscriptionCard), "subscribe" to place the forms, "link" for a button per card leading there when no form is placed, "__card__" and "__interval__" in it standing for the card and the period picked, "reference" and "reference_label" for a subscription sold per thing of the site. With one of them running, its payer moves it to another instead of paying twice, and nobody else does. Depends on the visitor, so never placed in a cached fragment #}
 {% trans_default_domain 'payment' %}
 {% set currency = currency|default(config('shop-currency') ?: 'EUR') %}
 {% set reference = reference|default(null) %}
@@ -54,7 +54,7 @@
                         </ul>
                     {% endif %}
                     {# The buttons last, UiBundle pinning ".card-data" to the bottom so they line up whatever each card lists #}
-                    {% if (subscribe and card.offer) or (link and (card.offer or not app.user)) %}
+                    {% if (subscribe and card.offer) or link %}
                         <div class="card-data">
                             {% if subscribe %}
                                 {% for period in card.prices|keys %}
@@ -70,7 +70,11 @@
                                     </div>
                                 {% endfor %}
                             {% else %}
-                                <p class="subscription-offers__pick"><a class="btn {{ card.featured ? 'btn-primary' : 'btn-secondary' }}" href="{{ link }}">{{ 'label.subscription_choose'|trans({'%offer%': card.name}) }}</a></p>
+                                {# A button per period only when the address tells them apart #}
+                                {% set told = '__interval__' in link and card.prices|length > 1 %}
+                                {% for period in told ? card.prices|keys : [card.prices|keys|first|default('')] %}
+                                    <p class="subscription-offers__pick{{ told ? ' subscription-offers__period--' ~ period }}"><a class="btn {{ card.featured ? 'btn-primary' : 'btn-secondary' }}" href="{{ link|replace({'__card__': card.id|url_encode, '__interval__': period}) }}">{{ 'label.subscription_choose'|trans({'%offer%': card.name}) }}</a></p>
+                                {% endfor %}
                             {% endif %}
                         </div>
                     {% endif %}

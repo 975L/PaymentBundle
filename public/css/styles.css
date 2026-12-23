@@ -573,6 +573,11 @@ body.has-basket-navbar {
 .subscription-offers:where(:has(.subscription-offers__switch [value="8"]:checked)) .subscription-offers__card:where(:not(:nth-child(8))) {
   display: none;
 }
+.subscription-offers .card-data .btn {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}
 .subscription-offers .card-data:has(.subscription-offers__pick) {
   position: sticky;
   bottom: 0;
