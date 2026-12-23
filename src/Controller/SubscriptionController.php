@@ -125,6 +125,43 @@ class SubscriptionController extends AbstractController
         return $this->redirectToRoute('customer_subscriptions');
     }
 
+    // CHANGE - to another offer or period: what it charges now shown first, then the waiver ticked again and the subscription moved at once
+    #[Route('/account/subscriptions/{id}/change/{offer}/{interval}', name: 'customer_subscription_change', requirements: ['id' => '\d+', 'offer' => '[a-z0-9][a-z0-9_-]{0,63}', 'interval' => 'month|year'], methods: ['GET', 'POST'])]
+    public function change(int $id, string $offer, string $interval, Request $request): Response
+    {
+        $subscription = $this->ownSubscription($id);
+        $period = SubscriptionInterval::from($interval);
+
+        try {
+            if (!$request->isMethod('POST')) {
+                return $this->render('@c975LPayment/subscription/change.html.twig', [
+                    'subscription' => $subscription,
+                    'current' => $this->offerRegistry->get($subscription->getOffer()),
+                    'due' => $this->subscriptionService->previewChange($subscription, $offer, $period),
+                    'offer' => $this->offerRegistry->get($offer),
+                    'interval' => $period,
+                ]);
+            }
+
+            $refusal = $this->changeRefusal($id, $request);
+            if (null !== $refusal) {
+                $this->flash('danger', $refusal);
+
+                return $this->redirectToRoute('customer_subscription_change', ['id' => $id, 'offer' => $offer, 'interval' => $interval]);
+            }
+
+            $this->subscriptionService->change($subscription, $offer, $period);
+            $this->flash('success', 'flash.subscription_changed');
+        } catch (\InvalidArgumentException) {
+            $this->flash('danger', 'flash.subscription_not_available');
+        } catch (\Throwable $exception) {
+            $this->logger->error('Subscription could not be changed', ['id' => $subscription->getGatewaySubscriptionId(), 'offer' => $offer, 'error' => $exception->getMessage()]);
+            $this->flash('danger', 'flash.subscription_change_failed');
+        }
+
+        return $this->redirectToRoute('customer_subscriptions');
+    }
+
     // THE PROVIDER'S PAGE - the card and the past charges, back here afterwards
     #[Route('/account/subscriptions/{id}/manage', name: 'customer_subscription_manage', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function manage(int $id, Request $request): Response
@@ -149,16 +186,37 @@ class SubscriptionController extends AbstractController
         }
     }
 
-    // One of the member's own subscriptions taken out on the site, its form's token checked: another's, or one a store alone stops, is answered as missing
+    // One of the member's own subscriptions, its form's token checked
     private function owned(int $id, Request $request, string $tokenId): Subscription
     {
-        $this->guardAvailable();
-        $subscription = $this->subscriptionRepository->find($id);
-        if (!$subscription instanceof Subscription || $subscription->getUser() !== $this->member() || $this->subscriptionService->isFromStore($subscription) || !$this->isCsrfTokenValid($tokenId . '_' . $id, (string) $request->request->get('_token'))) {
+        $subscription = $this->ownSubscription($id);
+        if (!$this->isCsrfTokenValid($tokenId . '_' . $id, (string) $request->request->get('_token'))) {
             throw new NotFoundHttpException();
         }
 
         return $subscription;
+    }
+
+    // One of the member's own subscriptions taken out on the site: another's, or one a store alone stops, is answered as missing
+    private function ownSubscription(int $id): Subscription
+    {
+        $this->guardAvailable();
+        $subscription = $this->subscriptionRepository->find($id);
+        if (!$subscription instanceof Subscription || $subscription->getUser() !== $this->member() || $this->subscriptionService->isFromStore($subscription)) {
+            throw new NotFoundHttpException();
+        }
+
+        return $subscription;
+    }
+
+    // Why a change posted goes no further, null when it may: the form expired, or the waiver not ticked
+    private function changeRefusal(int $id, Request $request): ?string
+    {
+        return match (true) {
+            !$this->isCsrfTokenValid('customer_subscription_change_' . $id, (string) $request->request->get('_token')) => 'flash.subscription_expired',
+            !$request->request->getBoolean('withdrawal_waiver') => 'flash.subscription_waiver_required',
+            default => null,
+        };
     }
 
     private function member(): UserInterface

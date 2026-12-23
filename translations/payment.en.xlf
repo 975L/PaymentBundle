@@ -622,6 +622,14 @@
                 <source>flash.subscription_canceled</source>
                 <target>The renewal is stopped: your subscription stays open until the end of the period paid.</target>
             </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>The change could not be made and your subscription stays as it was. If your bank refused the payment, change your card and try again.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Your subscription is changed, as of now.</target>
+            </trans-unit>
             <trans-unit id="TS_GxnT">
                 <source>flash.subscription_expired</source>
                 <target>The form has expired, please try again.</target>
@@ -2234,6 +2242,18 @@
                 <source>label.subscription_canceled_subject</source>
                 <target>%site% - End of your subscription</target>
             </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Change subscription</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Confirm the change</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Change and pay %amount%</target>
+            </trans-unit>
             <trans-unit id="dqmM7jK">
                 <source>label.subscription_interval</source>
                 <target>Period</target>
@@ -2525,6 +2545,26 @@
             <trans-unit id="rmYUj9r">
                 <source>text.ship_items_confirm</source>
                 <target>Mark this order's items as shipped and tell the customer by email?</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Nothing is charged today: %amount% are deducted from your next payments.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>%amount% are charged today, the time already paid and not used being deducted.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Today: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>The renewal, which you had stopped, starts again with this change.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>From now on: %offer%, %price% / %period%.</target>
             </trans-unit>
             <trans-unit id="nZ56hoU">
                 <source>text.subscription_ends_on</source>

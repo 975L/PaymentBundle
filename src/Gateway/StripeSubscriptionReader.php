@@ -10,6 +10,7 @@
 
 namespace c975L\PaymentBundle\Gateway;
 
+use c975L\PaymentBundle\Contract\StripeSubscriptionItem;
 use c975L\PaymentBundle\Contract\SubscriptionCharge;
 use c975L\PaymentBundle\Contract\SubscriptionState;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
@@ -76,7 +77,7 @@ class StripeSubscriptionReader
             throw new InvalidNotificationException('Paid invoice names no payment intent');
         }
 
-        $period = $invoice['lines']['data'][0]['period'] ?? null;
+        $period = $this->furthestPeriod($invoice);
 
         return new SubscriptionCharge(
             (string) $invoice['id'],
@@ -87,6 +88,51 @@ class StripeSubscriptionReader
             isset($period['end']) ? (int) $period['end'] : null,
             'card',
         );
+    }
+
+    // The item a subscription bills, with the product and the period length it is on: the subscriptions taken out here hold one
+    /** @param array<string, mixed>|\ArrayAccess<string, mixed> $subscription */
+    public function item(array | \ArrayAccess $subscription): StripeSubscriptionItem
+    {
+        $item = $subscription['items']['data'][0] ?? null;
+        $product = $item['price']['product'] ?? null;
+        if (\is_array($product) || $product instanceof \ArrayAccess) {
+            $product = $product['id'] ?? null;
+        }
+
+        if (!isset($item['id']) || !\is_string($product)) {
+            throw new InvalidNotificationException('Subscription bills no item');
+        }
+
+        return new StripeSubscriptionItem((string) $item['id'], $product, (string) ($item['price']['recurring']['interval'] ?? ''));
+    }
+
+    // What a previewed change charges now: everything when it starts a new period, else its prorations alone, the lines of the next renewal left out. Negative for a credit
+    /** @param array<string, mixed>|\ArrayAccess<string, mixed> $invoice */
+    public function changeAmount(array | \ArrayAccess $invoice, bool $startsPeriod): int
+    {
+        $amount = 0;
+        foreach ($invoice['lines']['data'] ?? [] as $line) {
+            $proration = $line['parent']['subscription_item_details']['proration'] ?? $line['proration'] ?? false;
+            $amount += $startsPeriod || true === $proration ? (int) ($line['amount'] ?? 0) : 0;
+        }
+
+        return $amount;
+    }
+
+    // The period paid: the line running furthest, a change of offer listing first the time given back on the former one
+    /** @return array<string, mixed>|\ArrayAccess<string, mixed>|null */
+    private function furthestPeriod(array | \ArrayAccess $invoice): array | \ArrayAccess | null
+    {
+        $furthest = null;
+        foreach ($invoice['lines']['data'] ?? [] as $line) {
+            $period = $line['period'] ?? null;
+            if (null !== $period && ($period['end'] ?? 0) > ($furthest['end'] ?? 0)) {
+                $furthest = $period;
+            }
+        }
+
+        return $furthest;
     }
 
     // The end of the period paid, carried by the subscription's item since the API of 2025-03-31

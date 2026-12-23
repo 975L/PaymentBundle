@@ -12,8 +12,10 @@ namespace c975L\PaymentBundle\Tests\Service;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\ChangeableSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\CheckoutSession;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
+use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCharge;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
 use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
@@ -26,6 +28,7 @@ use c975L\PaymentBundle\Email\SubscriptionEmailSender;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
+use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
@@ -34,6 +37,7 @@ use c975L\PaymentBundle\Service\BasketService;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use c975L\PaymentBundle\Service\SubscriptionService;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\Lock\LockFactory;
@@ -332,6 +336,128 @@ class SubscriptionServiceTest extends TestCase
         $this->assertFalse($this->service()->isAvailable());
     }
 
+    // Moved to another offer, the row follows what the provider answered: offer, period, price, renewal and the waiver given again
+    public function testAChangeOfOfferIsWrittenOverTheRow(): void
+    {
+        $requests = [];
+        $subscription = $this->running();
+
+        $this->service(gateway: $this->changingGateway($requests))->change($subscription, 'item-5', SubscriptionInterval::Month);
+
+        $this->assertSame(1500, $requests[0]->amount);
+        $this->assertSame('EUR', $requests[0]->currency);
+        $this->assertSame(['offer' => 'item-5', 'interval' => 'month', 'amount' => '1500'], $requests[0]->metadata);
+        $this->assertSame('item-5', $subscription->getOffer());
+        $this->assertSame(SubscriptionInterval::Month, $subscription->getInterval());
+        $this->assertSame(1500, $subscription->getAmount());
+        $this->assertNotNull($subscription->getWithdrawalWaived());
+    }
+
+    // The same offer by another period is a change too
+    public function testThePeriodAloneMayChange(): void
+    {
+        $subscription = $this->running();
+
+        $this->service(gateway: $this->changingGateway())->change($subscription, 'item-1', SubscriptionInterval::Month);
+
+        $this->assertSame('item-1', $subscription->getOffer());
+        $this->assertSame(900, $subscription->getAmount());
+    }
+
+    // The amount shown before is the provider's, nothing being moved for it
+    public function testAPreviewMovesNothing(): void
+    {
+        $subscription = $this->running();
+
+        $this->assertSame(600, $this->service(gateway: $this->changingGateway())->previewChange($subscription, 'item-5', SubscriptionInterval::Month));
+        $this->assertSame('item-1', $subscription->getOffer());
+    }
+
+    // Refused before the provider is asked: an unknown offer, a period not sold, a repeatable offer, the plan it is on
+    #[DataProvider('refusedChanges')]
+    public function testAChangeNotSoldIsRefused(string $offer, SubscriptionInterval $interval): void
+    {
+        $gateway = $this->createMock(ChangeableSubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->expects($this->never())->method('changeSubscription');
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->service(gateway: $gateway)->change($this->running(), $offer, $interval);
+    }
+
+    /** @return iterable<string, array{string, SubscriptionInterval}> */
+    public static function refusedChanges(): iterable
+    {
+        yield 'unknown offer' => ['item-9', SubscriptionInterval::Month];
+        yield 'period not sold' => ['item-5', SubscriptionInterval::Year];
+        yield 'repeatable offer' => ['item-3', SubscriptionInterval::Month];
+        yield 'the plan it is on' => ['item-1', SubscriptionInterval::Year];
+    }
+
+    // A subscription that ended is taken out anew, not moved
+    public function testAnEndedSubscriptionIsNotMoved(): void
+    {
+        $subscription = $this->running()->sync(SubscriptionStatus::Canceled, new \DateTimeImmutable('-1 day'), false);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->service(gateway: $this->changingGateway())->change($subscription, 'item-5', SubscriptionInterval::Month);
+    }
+
+    // An offer another subscription opens already for the same thing would be paid twice
+    public function testAnOfferHeldAlreadyForTheSameThingIsRefused(): void
+    {
+        $held = new Subscription('stripe', 'sub_2', 'cus_2', 'item-5', SubscriptionInterval::Month, 1500, 'EUR')
+            ->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false)->setReference('catalog-1');
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findByReference')->willReturn([$held]);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->service(repository: $repository, gateway: $this->changingGateway())->change($this->running()->setReference('catalog-1'), 'item-5', SubscriptionInterval::Month);
+    }
+
+    // A provider charging on a cadence without moving a subscription says so
+    public function testAProviderMovingNoneIsUnavailable(): void
+    {
+        $this->expectException(PaymentUnavailableException::class);
+        $this->service(gateway: $this->checkoutGateway())->previewChange($this->running(), 'item-5', SubscriptionInterval::Month);
+    }
+
+    // The notification of a change arriving first moves the row as well
+    public function testANotificationCarriesTheChange(): void
+    {
+        $subscription = $this->running();
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findOneByGatewayId')->willReturn($subscription);
+
+        $this->service(repository: $repository)->apply(new SubscriptionNotification($this->state('active', ['offer' => 'item-5', 'interval' => 'month', 'amount' => '1500'])));
+
+        $this->assertSame('item-5', $subscription->getOffer());
+        $this->assertSame(1500, $subscription->getAmount());
+    }
+
+    // A running yearly subscription to "item-1"
+    private function running(): Subscription
+    {
+        return new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')
+            ->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false);
+    }
+
+    // A provider moving subscriptions, answering the metadata it was sent and keeping each request
+    /** @param list<SubscriptionChangeRequest> $requests */
+    private function changingGateway(array &$requests = []): ChangeableSubscriptionGatewayInterface
+    {
+        $gateway = $this->createStub(ChangeableSubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->method('previewSubscriptionChange')->willReturn(600);
+        $gateway->method('changeSubscription')->willReturnCallback(function (string $id, SubscriptionChangeRequest $request) use (&$requests): SubscriptionState {
+            $requests[] = $request;
+
+            return $this->state('active', $request->metadata);
+        });
+
+        return $gateway;
+    }
+
     /** @param array<string, string> $metadata */
     private function state(string $status, array $metadata = []): SubscriptionState
     {
@@ -356,7 +482,7 @@ class SubscriptionServiceTest extends TestCase
         array $stores = [],
     ): SubscriptionService {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
-        $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0), new SubscriptionOffer('item-3', ['fr' => 'Item'], 200, null, 20.0, [], true)]);
+        $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0), new SubscriptionOffer('item-5', ['fr' => 'Item 5'], 1500, null, 20.0), new SubscriptionOffer('item-3', ['fr' => 'Item'], 200, null, 20.0, [], true)]);
 
         $config = $this->createStub(ConfigServiceInterface::class);
         $config->method('get')->willReturn('EUR');

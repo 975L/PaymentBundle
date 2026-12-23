@@ -344,6 +344,7 @@ counterparts or prints.
 | `customer_order` | `/account/orders/{number}` | One order: its tracking, its lines and the files it bought |
 | `customer_subscriptions` | `/account/subscriptions` | A signed-in member's subscriptions, with the buttons stopping the renewal and opening Stripe's page for the card - 404 on a site selling none |
 | `customer_subscription_cancel` | `/account/subscriptions/{id}/cancel` (POST) | Stops the renewal of one of the member's own subscriptions, the period paid staying open |
+| `customer_subscription_change` | `/account/subscriptions/{id}/change/{offer}/{interval}` | Moves one of the member's own subscriptions to another offer or period: GET shows what it charges now, POST makes it |
 | `customer_subscription_manage` | `/account/subscriptions/{id}/manage` (POST) | Sends the member to Stripe's customer portal: card and past charges |
 | `payment_subscribe` | `/payment/subscription/{offer}/{interval}` (POST) | Opens Stripe Checkout for an offer, `month` or `year`, once the waiver of the right of withdrawal is ticked - see [selling subscriptions](#selling-subscriptions) |
 | `basket_invoice_pdf` | `/shop/basket/invoice/{number}/{securityToken}` | The order's invoice, linked from the customer's own order page |
@@ -1027,6 +1028,21 @@ An offer declared `repeatable: true` is taken out several times for the same ref
 extra storage tranche...); any other offer once per reference. A subscription paying for a reference never counts in `isSubscribed()` nor `activeOffers()`, which read
 what the member holds for themselves.
 
+### Moving to another offer or period
+
+A member changes offer, or passes from the month to the year, without a second subscription: link their subscription to
+the change page, which shows what Stripe would charge now, the time left deducted, and asks for the waiver again.
+
+```twig
+<a href="{{ path('customer_subscription_change', {id: subscription.id, offer: 'catalog', interval: 'year'}) }}">...</a>
+```
+
+The change is made at once: the difference is charged or credited, and a card refused leaves the subscription as it
+was. A subscription that ended, one taken out in a store, a `repeatable` offer and an offer already running for the
+same reference are refused. The site picks which of its offers replace one another, and links only those. In PHP:
+`SubscriptionService::previewChange()` and `change()`. A provider able to do it implements
+`ChangeableSubscriptionGatewayInterface`, as Stripe does.
+
 ### What Stripe sends, and what the bundle does with it
 
 Add `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`,
@@ -1034,8 +1050,8 @@ Add `customer.subscription.created`, `customer.subscription.updated`, `customer.
 Every event reads the subscription back from Stripe and writes it over the row, under a lock, so replays and
 events out of order change nothing. `invoice.paid` records the period as an order (`BasketService::recordSubscriptionCharge()`),
 once per payment intent; a refund or a dispute of that period finds that order through the same payment intent.
-A restricted key needs, beside Checkout, write access to **Subscriptions**, read access to **Invoices**, and write
-access to **Customer portal** for the "Payment method and charges" button, configured once in the Stripe dashboard
+A restricted key needs, beside Checkout, write access to **Subscriptions**, **Invoices** and **Products** (the last two for a
+change of offer, read access to **Invoices** being enough without it), and write access to **Customer portal** for the "Payment method and charges" button, configured once in the Stripe dashboard
 (**Settings > Billing > Customer portal**).
 
 ### What the member is owed

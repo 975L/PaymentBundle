@@ -17,6 +17,7 @@ use c975L\PaymentBundle\Controller\BasketController;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Service\BasketServiceInterface;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -88,6 +89,30 @@ class c975LPaymentBundleTest extends TestCase
         new c975LPaymentBundle()->getContainerExtension()->load([], $container);
 
         $this->assertTrue($container->hasDefinition(BasketServiceInterface::class) || $container->hasAlias(BasketServiceInterface::class));
+    }
+
+    // A value object left among the services asks the container for its scalars, and no site compiles
+    public function testNoServiceAsksForAScalarNothingGives(): void
+    {
+        $container = new ContainerBuilder();
+        new c975LPaymentBundle()->getContainerExtension()->load([], $container);
+
+        $missing = [];
+        foreach ($container->getDefinitions() as $id => $definition) {
+            $class = $definition->getClass() ?? $id;
+            if (!str_starts_with($class, 'c975L\\PaymentBundle\\') || $definition->isAbstract() || !class_exists($class)) {
+                continue;
+            }
+            foreach (new \ReflectionClass($class)->getConstructor()?->getParameters() ?? [] as $index => $parameter) {
+                $type = $parameter->getType();
+                $given = $parameter->isOptional() || [] !== $parameter->getAttributes(Autowire::class, \ReflectionAttribute::IS_INSTANCEOF) || array_intersect(['$' . $parameter->getName(), $index], array_keys($definition->getArguments()));
+                if ($type instanceof \ReflectionNamedType && $type->isBuiltin() && !$given) {
+                    $missing[] = $class . '::$' . $parameter->getName();
+                }
+            }
+        }
+
+        $this->assertSame([], $missing);
     }
 
     // The controller is handed the limiter the bundle declares, optionally: a name mistyped here would leave the route unlimited with nothing to say so

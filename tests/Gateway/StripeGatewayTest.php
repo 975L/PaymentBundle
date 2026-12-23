@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Tests\Gateway;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
@@ -240,6 +241,64 @@ class StripeGatewayTest extends TestCase
         $this->assertSame('month', $params['line_items'][0]['price_data']['recurring']['interval']);
         $this->assertSame(900, $params['line_items'][0]['price_data']['unit_amount']);
         $this->assertSame(['offer' => 'item-1'], $params['subscription_data']['metadata']);
+    }
+
+    // A preview prices the new offer on the product subscribed to, nothing being created or moved at Stripe
+    public function testAPreviewCreatesNothing(): void
+    {
+        $calls = [];
+        ApiRequestor::setHttpClient($this->subscriptionClient($calls));
+
+        $due = $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->previewSubscriptionChange('sub_1', $this->changeRequest(SubscriptionInterval::Month));
+
+        $this->assertSame(250, $due);
+        $this->assertCount(2, $calls);
+        $this->assertStringEndsWith('/invoices/create_preview', $calls[1]['url']);
+        $this->assertSame('prod_1', $calls[1]['params']['subscription_details']['items'][0]['price_data']['product']);
+    }
+
+    // The change replaces the item it names, charged at once or refused whole, the metadata naming the new offer
+    public function testAChangeReplacesTheItem(): void
+    {
+        $calls = [];
+        ApiRequestor::setHttpClient($this->subscriptionClient($calls));
+
+        $state = $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->changeSubscription('sub_1', $this->changeRequest(SubscriptionInterval::Year));
+
+        $params = $calls[2]['params'];
+        $this->assertStringEndsWith('/products', $calls[1]['url']);
+        $this->assertStringEndsWith('/subscriptions/sub_1', $calls[2]['url']);
+        $this->assertSame('si_1', $params['items'][0]['id']);
+        $this->assertSame('prod_2', $params['items'][0]['price_data']['product']);
+        $this->assertSame('year', $params['items'][0]['price_data']['recurring']['interval']);
+        $this->assertSame('error_if_incomplete', $params['payment_behavior']);
+        $this->assertSame('always_invoice', $params['proration_behavior']);
+        $this->assertSame(['offer' => 'item-2'], $params['metadata']);
+        $this->assertSame('active', $state->status);
+    }
+
+    private function changeRequest(SubscriptionInterval $interval): SubscriptionChangeRequest
+    {
+        return new SubscriptionChangeRequest('EUR', 'Item 2', 1500, $interval, ['offer' => 'item-2']);
+    }
+
+    // Stripe holding one monthly subscription, each call kept
+    /** @param list<array{url: string, params: array<string, mixed>}> $calls */
+    private function subscriptionClient(array &$calls): ClientInterface
+    {
+        $client = $this->createStub(ClientInterface::class);
+        $client->method('request')->willReturnCallback(static function (string $method, string $url, array $headers, array $params) use (&$calls): array {
+            $calls[] = ['url' => $url, 'params' => $params];
+            $answer = match (true) {
+                str_ends_with($url, '/products') => ['id' => 'prod_2', 'object' => 'product'],
+                str_ends_with($url, '/create_preview') => ['id' => 'upcoming_1', 'object' => 'invoice', 'lines' => ['object' => 'list', 'data' => [['object' => 'line_item', 'amount' => 250, 'parent' => ['subscription_item_details' => ['proration' => true]]], ['object' => 'line_item', 'amount' => 1500]]]],
+                default => ['id' => 'sub_1', 'object' => 'subscription', 'customer' => 'cus_1', 'status' => 'active', 'items' => ['object' => 'list', 'data' => [['id' => 'si_1', 'object' => 'subscription_item', 'current_period_end' => 1731536000, 'price' => ['object' => 'price', 'product' => 'prod_1', 'recurring' => ['interval' => 'month']]]]], 'metadata' => ['offer' => 'item-1']],
+            };
+
+            return [json_encode($answer), 200, []];
+        });
+
+        return $client;
     }
 
     private function gateway(ConfigServiceInterface $configService, bool $testMode): StripeGateway

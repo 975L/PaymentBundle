@@ -113,6 +113,73 @@ class SubscriptionControllerTest extends TestCase
         $controller->cancel(1, $this->post(['_token' => 'item-1']));
     }
 
+    // Moving a subscription charges the member: without the waiver nothing is asked of the provider, and the page comes back
+    public function testAChangeWithoutTheWaiverIsRefused(): void
+    {
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->never())->method('change');
+
+        $response = $this->controller($service, subscription: $this->subscription())->change(1, 'item-1', 'year', $this->post(['_token' => 'item-1']));
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('/customer_subscription_change', $response->getTargetUrl());
+    }
+
+    // The waiver ticked, the subscription is moved and its owner sent back to the list
+    public function testAChangeConfirmedIsMade(): void
+    {
+        $subscription = $this->subscription();
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->once())->method('change')->with($subscription, 'item-1', SubscriptionInterval::Year);
+
+        $response = $this->controller($service, subscription: $subscription)->change(1, 'item-1', 'year', $this->post(['_token' => 'item-1', 'withdrawal_waiver' => '1']));
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('/customer_subscriptions', $response->getTargetUrl());
+    }
+
+    // A card refused leaves the subscription as it was, the member told instead of meeting an error page
+    public function testAChangeTheProviderRefusesIsTold(): void
+    {
+        $service = $this->createStub(SubscriptionService::class);
+        $service->method('change')->willThrowException(new \RuntimeException('Card declined'));
+
+        $response = $this->controller($service, subscription: $this->subscription())->change(1, 'item-1', 'year', $this->post(['_token' => 'item-1', 'withdrawal_waiver' => '1']));
+
+        $this->assertSame('/customer_subscriptions', $response->headers->get('Location'));
+    }
+
+    // An offer the subscription cannot move to sends its owner back to the list, no page priced for it
+    public function testAChangeNotAvailableIsNotPreviewed(): void
+    {
+        $service = $this->createStub(SubscriptionService::class);
+        $service->method('previewChange')->willThrowException(new \InvalidArgumentException('Not sold'));
+
+        $response = $this->controller($service, subscription: $this->subscription())->change(1, 'item-1', 'month', new Request());
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('/customer_subscriptions', $response->getTargetUrl());
+    }
+
+    // Another member's subscription answers as missing, before anything is previewed
+    public function testAnotherMembersSubscriptionIsNotChanged(): void
+    {
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->never())->method('previewChange');
+        $subscription = $this->subscription();
+        $controller = $this->controller($service, subscription: $subscription);
+        $subscription->setUser($this->createStub(UserInterface::class));
+
+        $this->expectException(NotFoundHttpException::class);
+        $controller->change(1, 'item-1', 'year', new Request());
+    }
+
+    // A monthly subscription to "item-1"
+    private function subscription(): Subscription
+    {
+        return new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR');
+    }
+
     /** @param array<string, string> $data */
     private function post(array $data): Request
     {

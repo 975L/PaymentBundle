@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.38.0
+
+Running subscriptions moved to another offer or period
+
+- Added the change of offer or period of a running subscription, with a page showing what it charges now (23/12/2026)
+- Added `ChangeableSubscriptionGatewayInterface`, implemented by Stripe (23/12/2026)
+- Fixed the period recorded on an order when its invoice lists several lines (23/12/2026)
+
 ## v6.37.1
 
 Stripe webhook refused without a signing secret

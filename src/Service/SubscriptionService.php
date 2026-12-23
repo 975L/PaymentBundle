@@ -12,6 +12,8 @@ namespace c975L\PaymentBundle\Service;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\ChangeableSubscriptionGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
 use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionNotification;
@@ -30,6 +32,7 @@ use c975L\PaymentBundle\Repository\SubscriptionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\SharedLockInterface;
 
 // Takes a member's subscription out, keeps its row in step with the provider and records each period paid as an order. The provider is the truth: every notification reads the subscription back from it and writes it over the row, so replays and events out of order change nothing
 class SubscriptionService implements SubscriptionCheckerInterface
@@ -104,8 +107,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
     public function apply(SubscriptionNotification $notification): void
     {
         $state = $notification->state;
-        $lock = $this->lockFactory->createLock('payment-subscription-' . $state->gateway . '-' . $state->subscriptionId);
-        $lock->acquire(true);
+        $lock = $this->lock($state->gateway, $state->subscriptionId);
 
         try {
             $subscription = $this->subscriptionRepository->findOneByGatewayId($state->gateway, $state->subscriptionId) ?? $this->create($state);
@@ -127,6 +129,38 @@ class SubscriptionService implements SubscriptionCheckerInterface
     public function cancel(Subscription $subscription): void
     {
         $this->writeState($this->gatewayOf($subscription)->cancelSubscription($subscription->getGatewaySubscriptionId()), $subscription);
+    }
+
+    // What moving a subscription to another offer or period would charge now, in cents, negative for a credit
+    /**
+     * @throws \InvalidArgumentException   for an offer or a period it cannot be moved to
+     * @throws PaymentUnavailableException when its provider moves no subscription
+     */
+    public function previewChange(Subscription $subscription, string $offerId, SubscriptionInterval $interval): int
+    {
+        return $this->changeableGatewayOf($subscription)->previewSubscriptionChange($subscription->getGatewaySubscriptionId(), $this->changeRequest($subscription, $offerId, $interval));
+    }
+
+    // Moves a running subscription to another offer or period at once, the member having waived their right of withdrawal again. Held under the lock of its notifications, those the change brings waiting for it
+    /**
+     * @throws \InvalidArgumentException   for an offer or a period it cannot be moved to
+     * @throws PaymentUnavailableException when its provider moves no subscription
+     */
+    public function change(Subscription $subscription, string $offerId, SubscriptionInterval $interval): void
+    {
+        $gateway = $this->changeableGatewayOf($subscription);
+        $lock = $this->lock($subscription->getGateway(), $subscription->getGatewaySubscriptionId());
+
+        try {
+            // Read again under the lock, a double click finding the change made
+            $this->entityManager->refresh($subscription);
+            $state = $gateway->changeSubscription($subscription->getGatewaySubscriptionId(), $this->changeRequest($subscription, $offerId, $interval));
+            $subscription->setWithdrawalWaived(new \DateTimeImmutable());
+            $this->writeState($state, $subscription);
+            $this->activeOffers = $this->counts = [];
+        } finally {
+            $lock->release();
+        }
     }
 
     // The provider's page where the member changes their card and reads their charges
@@ -297,9 +331,65 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
+    // What a subscription becomes, refused for one not running, for what it is already and for an offer sold otherwise or held already for the same thing
+    private function changeRequest(Subscription $subscription, string $offerId, SubscriptionInterval $interval): SubscriptionChangeRequest
+    {
+        $offer = $this->offerRegistry->get($offerId);
+        $amount = $offer?->amountFor($interval);
+        $current = $this->offerRegistry->get($subscription->getOffer());
+        if (null === $offer || null === $amount || $offer->repeatable || true === $current?->repeatable || !$subscription->getStatus()->grantsAccess()) {
+            throw new \InvalidArgumentException(sprintf('The subscription cannot be moved to "%s" by the %s', $offerId, $interval->value));
+        }
+
+        if ($offer->id === $subscription->getOffer()) {
+            if ($interval === $subscription->getInterval()) {
+                throw new \InvalidArgumentException(sprintf('The subscription is on "%s" by the %s already', $offerId, $interval->value));
+            }
+        } elseif ($this->holdsAlready($subscription, $offer)) {
+            throw new \InvalidArgumentException(sprintf('The subscription "%s" is already held', $offerId));
+        }
+
+        return new SubscriptionChangeRequest(
+            $subscription->getCurrency(),
+            $offer->name($subscription->getLocale()),
+            $amount,
+            $interval,
+            ['offer' => $offer->id, 'interval' => $interval->value, 'amount' => (string) $amount],
+        );
+    }
+
+    // Whether another subscription opens that offer already, for the same thing or the same member
+    private function holdsAlready(Subscription $subscription, SubscriptionOffer $offer): bool
+    {
+        $reference = $subscription->getReference();
+
+        return null === $reference ? $this->isSubscribed($subscription->getUser(), $offer->id) : 0 < $this->countFor($offer->id, $reference);
+    }
+
+    // The lock every write of a subscription's row waits for
+    private function lock(string $gateway, string $subscriptionId): SharedLockInterface
+    {
+        $lock = $this->lockFactory->createLock('payment-subscription-' . $gateway . '-' . $subscriptionId);
+        $lock->acquire(true);
+
+        return $lock;
+    }
+
+    // The offer and period a change wrote at the provider, followed by whichever of its answer and its notifications comes first
+    private function followPlan(SubscriptionState $state, Subscription $subscription): void
+    {
+        $interval = SubscriptionInterval::tryFrom($state->metadata['interval'] ?? '');
+        $offer = $state->metadata['offer'] ?? '';
+        $amount = $state->metadata['amount'] ?? '';
+        if (null !== $interval && '' !== $offer && ctype_digit($amount)) {
+            $subscription->changePlan($offer, $interval, (int) $amount);
+        }
+    }
+
     // The state the provider answered, written over the row
     private function writeState(SubscriptionState $state, Subscription $subscription): void
     {
+        $this->followPlan($state, $subscription);
         $subscription->sync(
             SubscriptionStatus::fromGateway($state->status),
             self::date($state->periodEnd) ?? $subscription->getPeriodEnd(),
@@ -328,6 +418,17 @@ class SubscriptionService implements SubscriptionCheckerInterface
         $gateway = $this->gatewayRegistry->has($subscription->getGateway()) ? $this->gatewayRegistry->get($subscription->getGateway()) : null;
         if (!$gateway instanceof SubscriptionGatewayInterface) {
             throw new PaymentUnavailableException(sprintf('The provider "%s" charges no subscription', $subscription->getGateway()));
+        }
+
+        return $gateway;
+    }
+
+    // The provider the subscription was taken out with, able to move it to another offer
+    private function changeableGatewayOf(Subscription $subscription): ChangeableSubscriptionGatewayInterface
+    {
+        $gateway = $this->gatewayOf($subscription);
+        if (!$gateway instanceof ChangeableSubscriptionGatewayInterface) {
+            throw new PaymentUnavailableException(sprintf('The provider "%s" moves no subscription to another offer', $subscription->getGateway()));
         }
 
         return $gateway;

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-23",
+        "description": [
+            {
+                "en": "Subscriptions: a member can now move to another offer, or from the month to the year, without taking out a second subscription. The page shows what is charged now, the time left on the current period deducted.",
+                "fr": "Abonnements : un membre peut maintenant passer à une autre offre, ou du mois à l'année, sans prendre un second abonnement. La page affiche ce qui est débité tout de suite, le temps restant sur la période en cours étant déduit.",
+                "es": "Suscripciones: un miembro puede pasar ahora a otra oferta, o del mes al año, sin contratar una segunda suscripción. La página muestra lo que se cobra ahora, descontando el tiempo restante del periodo en curso."
+            }
+        ]
+    },
+    {
         "date": "2026-12-18",
         "description": [
             {

@@ -1,0 +1,38 @@
+{# What moving a subscription to another offer or period charges now, the waiver ticked again before the button that charges it. Posted as it is, nothing here leaving the site #}
+{% extends 'layout.html.twig' %}
+{% trans_default_domain 'payment' %}
+
+{# Defines specific variables #}
+{% set title = 'label.subscription_change'|trans %}
+{% set summarySocialNetwork = 'label.subscription_change'|trans %}
+{# No indexing: the member's own subscription, behind the firewall #}
+{% set robots = 'noindex, nofollow' %}
+{% set headingDisplayed = false %}
+
+{% block content %}
+    <section class="block-section customer-subscriptions">
+        <div class="section-wrap">
+            <h1>{{ 'label.subscription_change'|trans }}{% if subscription.referenceLabel %} - {{ subscription.referenceLabel }}{% endif %}</h1>
+            <p>{{ 'text.subscription_change_from'|trans({'%offer%': current ? current.name(app.request.locale) : subscription.offer, '%price%': (subscription.amount / 100)|format_currency(subscription.currency), '%period%': ('label.subscription_per_' ~ subscription.interval.value)|trans}) }}</p>
+            <p class="lead">{{ 'text.subscription_change_to'|trans({'%offer%': offer.name(app.request.locale), '%price%': (offer.amountFor(interval) / 100)|format_currency(subscription.currency), '%period%': ('label.subscription_per_' ~ interval.value)|trans}) }}</p>
+            {% if 0 != due %}
+                <p>{{ (due > 0 ? 'text.subscription_change_due' : 'text.subscription_change_credit')|trans({'%amount%': ((due > 0 ? due : -due) / 100)|format_currency(subscription.currency)}) }}</p>
+            {% endif %}
+            {% if subscription.cancelAtPeriodEnd %}
+                <p>{{ 'text.subscription_change_renews'|trans }}</p>
+            {% endif %}
+            <form method="post" action="{{ path('customer_subscription_change', {'id': subscription.id, 'offer': offer.id, 'interval': interval.value}) }}" class="subscription-form">
+                <input type="hidden" name="_token" value="{{ csrf_token('customer_subscription_change_' ~ subscription.id) }}">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="withdrawal_waiver" id="withdrawal_waiver" value="1" required>
+                    <label class="form-check-label" for="withdrawal_waiver">{{ 'label.subscription_withdrawal_waiver'|trans }}</label>
+                </div>
+                {% if config('url-terms-of-sales') %}
+                    <p class="small">{{ 'label.subscription_terms'|trans }} <a href="{{ config('url-terms-of-sales') }}">{{ 'label.subscription_terms_link'|trans }}</a></p>
+                {% endif %}
+                <button type="submit" class="btn btn-primary">{{ (due > 0 ? 'label.subscription_change_pay' : 'label.subscription_change_confirm')|trans({'%amount%': (due / 100)|format_currency(subscription.currency)}) }}</button>
+            </form>
+            <p><a href="{{ path('customer_subscriptions') }}">{{ 'label.my_subscriptions'|trans }}</a></p>
+        </div>
+    </section>
+{% endblock %}

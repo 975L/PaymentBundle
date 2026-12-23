@@ -622,6 +622,14 @@
                 <source>flash.subscription_canceled</source>
                 <target>Le renouvellement est arrêté : votre abonnement reste ouvert jusqu'à la fin de la période payée.</target>
             </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>Le changement n'a pas pu être fait et votre abonnement reste le même. Si votre banque a refusé le paiement, changez de carte puis réessayez.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Votre abonnement est changé, dès maintenant.</target>
+            </trans-unit>
             <trans-unit id="TS_GxnT">
                 <source>flash.subscription_expired</source>
                 <target>Le formulaire a expiré, recommencez.</target>
@@ -2234,6 +2242,18 @@
                 <source>label.subscription_canceled_subject</source>
                 <target>%site% - Fin de votre abonnement</target>
             </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Changer d'abonnement</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Confirmer le changement</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Changer et payer %amount%</target>
+            </trans-unit>
             <trans-unit id="dqmM7jK">
                 <source>label.subscription_interval</source>
                 <target>Période</target>
@@ -2525,6 +2545,26 @@
             <trans-unit id="rmYUj9r">
                 <source>text.ship_items_confirm</source>
                 <target>Marquer les articles de cette commande comme expédiés et en informer le client par e-mail ?</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Rien n'est débité aujourd'hui : %amount% sont déduits de vos prochaines échéances.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>%amount% sont débités aujourd'hui, le temps déjà payé et non utilisé étant déduit.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Aujourd'hui : %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>Le renouvellement, que vous aviez arrêté, reprend avec ce changement.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>Désormais : %offer%, %price% / %period%.</target>
             </trans-unit>
             <trans-unit id="nZ56hoU">
                 <source>text.subscription_ends_on</source>

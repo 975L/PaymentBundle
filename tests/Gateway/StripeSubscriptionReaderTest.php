@@ -93,4 +93,49 @@ class StripeSubscriptionReaderTest extends TestCase
 
         new StripeSubscriptionReader()->charge(['id' => 'in_1', 'amount_paid' => 900, 'payments' => ['data' => []]]);
     }
+
+    // A change of offer lists the time given back first: the period paid is the one running furthest
+    public function testTheInvoiceOfAChangeNamesTheNewPeriod(): void
+    {
+        $charge = new StripeSubscriptionReader()->charge([
+            'id' => 'in_1',
+            'amount_paid' => 600,
+            'currency' => 'eur',
+            'lines' => ['data' => [['period' => ['start' => 1700000000, 'end' => 1702592000]], ['period' => ['start' => 1700000000, 'end' => 1731536000]]]],
+            'payments' => ['data' => [['status' => 'paid', 'payment' => ['payment_intent' => 'pi_1']]]],
+        ]);
+
+        $this->assertSame(1731536000, $charge?->periodEnd);
+    }
+
+    // The item a subscription bills, its product expanded or not
+    public function testTheItemOfASubscription(): void
+    {
+        foreach (['prod_1', ['id' => 'prod_1']] as $product) {
+            $item = new StripeSubscriptionReader()->item(['items' => ['data' => [['id' => 'si_1', 'price' => ['product' => $product, 'recurring' => ['interval' => 'month']]]]]]);
+
+            $this->assertSame(['si_1', 'prod_1', 'month'], [$item->id, $item->product, $item->interval]);
+        }
+    }
+
+    // A subscription billing nothing has no item to move
+    public function testASubscriptionWithoutAnItemIsRefused(): void
+    {
+        $this->expectException(InvalidNotificationException::class);
+
+        new StripeSubscriptionReader()->item(['items' => ['data' => []]]);
+    }
+
+    // On the same period the next renewal is left out, a period of another length is billed whole
+    public function testWhatAChangeChargesNow(): void
+    {
+        $invoice = ['lines' => ['data' => [
+            ['amount' => -300, 'parent' => ['subscription_item_details' => ['proration' => true]]],
+            ['amount' => 500, 'parent' => ['subscription_item_details' => ['proration' => true]]],
+            ['amount' => 6000, 'parent' => ['subscription_item_details' => ['proration' => false]]],
+        ]]];
+
+        $this->assertSame(200, new StripeSubscriptionReader()->changeAmount($invoice, false));
+        $this->assertSame(6200, new StripeSubscriptionReader()->changeAmount($invoice, true));
+    }
 }

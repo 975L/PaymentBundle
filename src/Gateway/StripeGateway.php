@@ -11,14 +11,15 @@
 namespace c975L\PaymentBundle\Gateway;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
+use c975L\PaymentBundle\Contract\ChangeableSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\CheckoutRequest;
 use c975L\PaymentBundle\Contract\CheckoutSession;
 use c975L\PaymentBundle\Contract\ExpirableGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Contract\ReturnAwareGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
-use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionNotification;
 use c975L\PaymentBundle\Contract\SubscriptionState;
 use c975L\PaymentBundle\Contract\VerifiableGatewayInterface;
@@ -30,13 +31,14 @@ use Stripe\Event;
 use Stripe\Exception\ApiErrorException;
 use Stripe\Exception\SignatureVerificationException;
 use Stripe\Invoice as StripeInvoice;
+use Stripe\Product as StripeProduct;
 use Stripe\Stripe;
 use Stripe\Subscription as StripeSubscription;
 use Stripe\Webhook;
 use Symfony\Component\HttpFoundation\Request;
 
 // The one place of the bundle importing Stripe\*, which is what makes a second provider a matter of adding a class next to this one. Which pair of keys it uses is decided here and nowhere else: nothing outside reads a key to guess whether the site charges for real (see PaymentTestMode)
-class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, SubscriptionGatewayInterface, VerifiableGatewayInterface
+class StripeGateway implements ChangeableSubscriptionGatewayInterface, ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, VerifiableGatewayInterface
 {
     public const string SLUG = 'stripe';
 
@@ -176,6 +178,60 @@ class StripeGateway implements ExpirableGatewayInterface, PaymentGatewayInterfac
             : StripeSubscription::retrieve($subscriptionId)->cancel();
 
         return $this->subscriptionReader->state($subscription);
+    }
+
+    // What the change would charge now, read from the invoice Stripe would write: a period of another length starts a new one, billed whole, where the same length only charges the difference
+    public function previewSubscriptionChange(string $subscriptionId, SubscriptionChangeRequest $request): int
+    {
+        Stripe::setApiKey($this->getSecret());
+        $subscription = StripeSubscription::retrieve($subscriptionId);
+        $item = $this->subscriptionReader->item($subscription);
+
+        // Priced on the product already subscribed to, a preview creating nothing at Stripe
+        $invoice = StripeInvoice::createPreview([
+            'customer' => $this->subscriptionReader->state($subscription)->customerId,
+            'subscription' => $subscriptionId,
+            'subscription_details' => [
+                'items' => [$this->changedItem($item->id, $item->product, $request)],
+                'proration_behavior' => 'always_invoice',
+            ],
+        ]);
+
+        return $this->subscriptionReader->changeAmount($invoice, $item->interval !== $request->interval->value);
+    }
+
+    // Moves the subscription's item to the new price, the difference invoiced at once and the change refused by Stripe when its charge fails
+    public function changeSubscription(string $subscriptionId, SubscriptionChangeRequest $request): SubscriptionState
+    {
+        Stripe::setApiKey($this->getSecret());
+        $item = $this->subscriptionReader->item(StripeSubscription::retrieve($subscriptionId));
+
+        // A product of its own, an update taking no inline one: renaming the current one would rename what was credited too
+        $product = StripeProduct::create(['name' => $request->name]);
+
+        return $this->subscriptionReader->state(StripeSubscription::update($subscriptionId, [
+            'items' => [$this->changedItem($item->id, $product->id, $request)],
+            'proration_behavior' => 'always_invoice',
+            'payment_behavior' => 'error_if_incomplete',
+            'cancel_at_period_end' => false,
+            'metadata' => $request->metadata,
+        ]));
+    }
+
+    // The subscription's item at its new price, named by its id so Stripe replaces it rather than adding a second one
+    /** @return array<string, mixed> */
+    private function changedItem(string $itemId, string $productId, SubscriptionChangeRequest $request): array
+    {
+        return [
+            'id' => $itemId,
+            'price_data' => [
+                'currency' => $request->currency,
+                'product' => $productId,
+                'unit_amount' => $request->amount,
+                'recurring' => ['interval' => $request->interval->value],
+            ],
+            'quantity' => 1,
+        ];
     }
 
     // Stripe's customer portal, configured in its dashboard: the card, the past charges, the cancellation

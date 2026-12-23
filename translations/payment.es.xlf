@@ -622,6 +622,14 @@
                 <source>flash.subscription_canceled</source>
                 <target>La renovación está detenida: su suscripción sigue abierta hasta el final del periodo pagado.</target>
             </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>No se ha podido hacer el cambio y su suscripción sigue igual. Si su banco ha rechazado el pago, cambie de tarjeta e inténtelo de nuevo.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Su suscripción ha cambiado desde ahora.</target>
+            </trans-unit>
             <trans-unit id="TS_GxnT">
                 <source>flash.subscription_expired</source>
                 <target>El formulario ha caducado, vuelva a intentarlo.</target>
@@ -2234,6 +2242,18 @@
                 <source>label.subscription_canceled_subject</source>
                 <target>%site% - Fin de su suscripción</target>
             </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Cambiar de suscripción</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Confirmar el cambio</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Cambiar y pagar %amount%</target>
+            </trans-unit>
             <trans-unit id="dqmM7jK">
                 <source>label.subscription_interval</source>
                 <target>Periodo</target>
@@ -2525,6 +2545,26 @@
             <trans-unit id="rmYUj9r">
                 <source>text.ship_items_confirm</source>
                 <target>¿Marcar los artículos de este pedido como enviados e informar al cliente por correo electrónico?</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Hoy no se cobra nada: %amount% se descuentan de sus próximos pagos.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>Hoy se cobran %amount%, descontado el tiempo ya pagado y no utilizado.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Hoy: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>La renovación, que usted había detenido, se reanuda con este cambio.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>A partir de ahora: %offer%, %price% / %period%.</target>
             </trans-unit>
             <trans-unit id="nZ56hoU">
                 <source>text.subscription_ends_on</source>
