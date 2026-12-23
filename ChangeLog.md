@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.39.5
+
+Subscription prices without their zeros
+
+- Added the Twig filter `payment_short_price`, writing an amount in cents without its decimals when they are zeros (23/12/2026)
+- Used it for the prices of the subscriptions: offers, change of offer, member's list (23/12/2026)
+
 ## v6.39.4
 
 Buttons of the subscription offers as wide as the cards

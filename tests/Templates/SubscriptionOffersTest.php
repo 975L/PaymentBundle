@@ -218,7 +218,7 @@ class SubscriptionOffersTest extends TestCase
         $loader->addPath(\dirname(__DIR__, 2) . '/vendor/c975l/core-bundle/UiBundle/templates', 'c975LUi');
         $twig = new Environment($loader, ['strict_variables' => true]);
         $twig->addFilter(new TwigFilter('trans', static fn (string $key): string => $key));
-        $twig->addFilter(new TwigFilter('format_currency', static fn (float $amount): string => (string) $amount));
+        $twig->addFilter(new TwigFilter('payment_short_price', static fn (int $cents): string => (string) ($cents / 100)));
         $twig->addFunction(new TwigFunction('config', static fn (): string => 'EUR'));
         $twig->addFunction(new TwigFunction('payment_subscription_current', static fn (): ?array => $current));
         $twig->addFunction(new TwigFunction('payment_subscription_store_url', static fn (): ?string => $storeUrl));

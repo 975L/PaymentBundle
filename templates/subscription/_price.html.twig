@@ -2,8 +2,8 @@
 {% trans_default_domain 'payment' %}
 {% set currency = currency|default(config('shop-currency') ?: 'EUR') %}
 {% set period = price.interval.value %}
-<p class="price price--standalone">{{ (price.perMonth / 100)|format_currency(currency) }} <small>/ {{ 'label.subscription_per_month'|trans }}</small></p>
-<p class="text-muted">{{ ('text.subscription_billed_' ~ period)|trans({'%price%': (price.amount / 100)|format_currency(currency)}) }}</p>
+<p class="price price--standalone">{{ price.perMonth|payment_short_price(currency) }} <small>/ {{ 'label.subscription_per_month'|trans }}</small></p>
+<p class="text-muted">{{ ('text.subscription_billed_' ~ period)|trans({'%price%': price.amount|payment_short_price(currency)}) }}</p>
 {% if price.saving > 0 %}
-    <p class="subscription-saving{{ 'month' == period ? ' subscription-saving--hint' }}">{{ ('text.subscription_saving_' ~ period)|trans({'%amount%': (price.saving / 100)|format_currency(currency), '%percent%': price.percent}) }}</p>
+    <p class="subscription-saving{{ 'month' == period ? ' subscription-saving--hint' }}">{{ ('text.subscription_saving_' ~ period)|trans({'%amount%': price.saving|payment_short_price(currency), '%percent%': price.percent}) }}</p>
 {% endif %}

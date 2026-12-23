@@ -16,6 +16,7 @@ use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Service\StoreSubscriptionService;
 use c975L\PaymentBundle\Service\SubscriptionCardsInterface;
 use c975L\PaymentBundle\Service\SubscriptionService;
+use Twig\Attribute\AsTwigFilter;
 use Twig\Attribute\AsTwigFunction;
 
 // What a page may say about subscriptions: a legal text announces them only once an offer is on sale and a provider can charge it, a member's page sends to the store one taken out there
@@ -26,6 +27,18 @@ class SubscriptionExtension
         private readonly StoreSubscriptionService $storeSubscriptionService,
         private readonly SubscriptionCardsInterface $cards,
     ) {
+    }
+
+    // An amount in cents without its decimals when they are zeros: "36 €", yet "7,50 €"
+    #[AsTwigFilter('payment_short_price')]
+    public function shortPrice(int $cents, string $currency): string
+    {
+        $formatter = new \NumberFormatter(\Locale::getDefault(), \NumberFormatter::CURRENCY);
+        if (0 === $cents % 100) {
+            $formatter->setAttribute(\NumberFormatter::FRACTION_DIGITS, 0);
+        }
+
+        return (string) $formatter->formatCurrency($cents / 100, $currency);
     }
 
     // The store's page where a subscription taken out in the app is stopped or changed, null for one of the site

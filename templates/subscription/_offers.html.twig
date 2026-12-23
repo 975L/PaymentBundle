@@ -39,7 +39,7 @@
                 <div class="card-body">
                     {% if card.pitch %}<p class="text-muted">{{ card.pitch }}</p>{% endif %}
                     {% if not card.offer %}
-                        <p class="price price--standalone">{{ 0|format_currency(currency, {fraction_digit: 0}) }}</p>
+                        <p class="price price--standalone">{{ 0|payment_short_price(currency) }}</p>
                         <p class="text-muted">{{ 'text.subscription_free'|trans }}</p>
                     {% endif %}
                     {% for period, price in card.prices %}

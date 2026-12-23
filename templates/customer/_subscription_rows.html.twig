@@ -5,7 +5,7 @@
     <div class="subscription-row">
         <h3>{{ offer ? offer.name(app.request.locale) : subscription.offer }}{% if subscription.referenceLabel %} - {{ subscription.referenceLabel }}{% endif %}</h3>
         <p>
-            {{ (subscription.amount / 100)|format_currency(subscription.currency) }} / {{ ('label.subscription_per_' ~ subscription.interval.value)|trans }}
+            {{ subscription.amount|payment_short_price(subscription.currency) }} / {{ ('label.subscription_per_' ~ subscription.interval.value)|trans }}
             - {{ ('label.subscription_status_' ~ subscription.status.value)|trans }}
             {% if subscription.testMode %}<span class="badge bg-warning">{{ 'label.test_mode'|trans }}</span>{% endif %}
         </p>

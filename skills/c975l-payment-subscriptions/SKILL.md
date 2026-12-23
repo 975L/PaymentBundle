@@ -30,6 +30,7 @@ description: "Use this skill when a site sells a subscription — declaring what
 | `SubscriptionCardProviderInterface::getSubscriptionCards()` | optional: yields `SubscriptionCard` objects, lowest offer first (id, name, offer or `null` for a free card, pitch, features, `includes`, `featured`), texts already in the reader's language |
 | `@c975LPayment/subscription/_offers.html.twig` | the same cards on a page of the site: `cards` (`payment_subscription_cards()`), `subscribe`, `link` (without a form, a button per card leading there, the free one included and whoever reads, `__card__` and `__interval__` in it replaced by the card's id and the period picked; the buttons come last, lined up at the bottom of the cards; a phone shows one card at a time, picked by name, without JavaScript), optional `reference` and `reference_label` |
 | `_periods.html.twig`, `_price.html.twig`, `SubscriptionOffer::prices()` | the switch, one price and the figures alone, for a page drawing its own cards |
+| `cents\|payment_short_price(currency)` | an amount in cents without its zeros: "138 €", yet "7,50 €" |
 | `templates/bundles/c975LPaymentBundle/blocks/SubscriptionOffers.html.twig` | the site's override, extending `@!c975LPayment/blocks/SubscriptionOffers.html.twig`: hooks `subscription_offers_cards`, `subscription_offers_note`, `subscription_offers_cta` |
 
 Autoconfigured: no tag, no YAML. A site implementing no provider sees nothing of subscriptions (menu, account section, e-mail templates, terms of sale section, routes in 404).

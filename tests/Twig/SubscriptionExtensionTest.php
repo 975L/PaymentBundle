@@ -56,4 +56,20 @@ class SubscriptionExtensionTest extends TestCase
         $this->assertSame($subscription, $extension->current(null, 'item-uuid'));
         $this->assertNull($extension->current(null));
     }
+
+    // Zeros after the comma are left out, cents that count are not
+    public function testAShortPriceDropsItsZeros(): void
+    {
+        $locale = \Locale::getDefault();
+        \Locale::setDefault('fr');
+        $extension = new SubscriptionExtension($this->createStub(SubscriptionService::class), $this->createStub(StoreSubscriptionService::class), $this->createStub(SubscriptionCardsInterface::class));
+
+        try {
+            $prices = array_map(static fn (int $cents): string => (string) preg_replace('/\s/u', ' ', $extension->shortPrice($cents, 'EUR')), [0, 300, 750, 13800, 1158]);
+        } finally {
+            \Locale::setDefault($locale);
+        }
+
+        $this->assertSame(['0 €', '3 €', '7,50 €', '138 €', '11,58 €'], $prices);
+    }
 }

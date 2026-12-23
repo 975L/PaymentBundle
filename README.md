@@ -1045,7 +1045,9 @@ included and whoever reads. `__card__` and `__interval__` in that address are re
 period picked (`/spaces?plan=__card__&interval=__interval__`), for a site asking something more before the checkout. A
 page drawing its own cards takes only the pieces it needs:
 `_periods.html.twig` (the switch; `model` names the property of a live component) and `_price.html.twig` (one price), fed
-by `SubscriptionOffer::prices()`, where the price per month and the saving are worked out.
+by `SubscriptionOffer::prices()`, where the price per month and the saving are worked out. The filter `payment_short_price` writes an amount in cents
+without its zeros (`{{ 13800|payment_short_price('EUR') }}` gives "138 €", 750 gives "7,50 €"): a yearly price of twelve
+round months keeps the price per month short too.
 
 The block has three hooks, filled by a template of the site at
 `templates/bundles/c975LPaymentBundle/blocks/SubscriptionOffers.html.twig` that extends

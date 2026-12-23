@@ -54,7 +54,7 @@ class SubscriptionRowsTest extends TestCase
         $subscription->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false);
         $twig = new Environment(new FilesystemLoader(\dirname(__DIR__, 2) . '/templates'), ['strict_variables' => true]);
         $twig->addFilter(new TwigFilter('trans', static fn (string $key): string => $key));
-        $twig->addFilter(new TwigFilter('format_currency', static fn (float $amount): string => (string) $amount));
+        $twig->addFilter(new TwigFilter('payment_short_price', static fn (int $cents): string => (string) ($cents / 100)));
         $twig->addFunction(new TwigFunction('payment_subscription_store_url', static fn (): ?string => $storeUrl));
         $twig->addFunction(new TwigFunction('path', static fn (string $route): string => '/' . $route));
         $twig->addFunction(new TwigFunction('csrf_token', static fn (): string => 'token'));
