@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.39.6
+
+Delivery and gift card amounts without their zeros
+
+- `Basket:Shipping`: amounts written without their decimals when they are zeros, a free shipping threshold with cents no longer rounded (23/12/2026)
+- `GiftCard:Card`, the gift card page and its PDF: amount and balance written the same way (23/12/2026)
+
 ## v6.39.5
 
 Subscription prices without their zeros

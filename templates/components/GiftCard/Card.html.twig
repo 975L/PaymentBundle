@@ -31,10 +31,10 @@
                 {% if text %}<p class="gift-card-text">{{ text }}</p>{% endif %}
                 {% if amount is not null and amount is not empty %}
                     <p class="gift-card-amounts">
-                        <span class="gift-card-amount">{{ (amount / 100)|format_currency(currency) }}</span>
+                        <span class="gift-card-amount">{{ amount|payment_short_price(currency) }}</span>
                         {# Said only once it differs from what the card was born with: a card never spent has one figure, not the same one printed twice #}
                         {% if balance is defined and balance is not null and balance != amount %}
-                            <span class="gift-card-balance">{{ 'label.gift_card_balance'|trans({}, 'payment') }} {{ (balance / 100)|format_currency(currency) }}</span>
+                            <span class="gift-card-balance">{{ 'label.gift_card_balance'|trans({}, 'payment') }} {{ balance|payment_short_price(currency) }}</span>
                         {% endif %}
                     </p>
                 {% else %}

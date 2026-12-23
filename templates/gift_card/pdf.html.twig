@@ -34,9 +34,9 @@
         {% if giftCard.designImage %}<img src="{{ giftCard.designImage }}" class="visual" alt=""><div class="veil"></div>{% else %}<div class="plain"></div>{% endif %}
         {% if site_media('logo') is not null %}<img src="{{ site_media('logo').filename }}" class="logo" alt="">{% endif %}
         {% if giftCard.designText %}<div class="text">{{ giftCard.designText }}</div>{% endif %}
-        <div class="amount">{{ (giftCard.initialAmount / 100)|format_currency(giftCard.currency) }}</div>
+        <div class="amount">{{ giftCard.initialAmount|payment_short_price(giftCard.currency) }}</div>
         {% if giftCard.balance != giftCard.initialAmount %}
-            <div class="balance">{{ 'label.gift_card_balance'|trans }} {{ (giftCard.balance / 100)|format_currency(giftCard.currency) }}</div>
+            <div class="balance">{{ 'label.gift_card_balance'|trans }} {{ giftCard.balance|payment_short_price(giftCard.currency) }}</div>
         {% endif %}
     </div>
 

@@ -11,6 +11,11 @@
                 "en": "Subscriptions: a new \"Subscription offers\" block sets the offers side by side on a page, with the switch between the month and the year and what a year saves. Each offer has its own button at the bottom of its card, a phone shows one offer at a time, and prices follow the offers by themselves, written without their zeros.",
                 "fr": "Abonnements : un nouveau block « Offres d'abonnement » présente les offres côte à côte sur une page, avec le choix entre le mois et l'année et ce que l'année fait économiser. Chaque offre a son bouton en bas de sa carte, un téléphone montre une offre à la fois, et les prix suivent d'eux-mêmes ceux des offres, écrits sans leurs zéros.",
                 "es": "Suscripciones: un nuevo bloque «Ofertas de suscripción» presenta las ofertas una junto a otra en una página, con la elección entre el mes y el año y lo que ahorra el año. Cada oferta tiene su botón al pie de su tarjeta, un teléfono muestra una oferta a la vez, y los precios siguen por sí solos los de las ofertas, escritos sin sus ceros."
+            },
+            {
+                "en": "Delivery and gift cards: amounts are shown without their zeros, and a free delivery threshold with cents is no longer rounded.",
+                "fr": "Livraison et cartes cadeaux : les montants s'affichent sans leurs zéros, et un seuil de livraison offerte avec des centimes n'est plus arrondi.",
+                "es": "Envío y tarjetas regalo: los importes se muestran sin sus ceros, y un umbral de envío gratuito con céntimos ya no se redondea."
             }
         ]
     },

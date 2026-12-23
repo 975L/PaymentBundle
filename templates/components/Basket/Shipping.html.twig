@@ -6,10 +6,10 @@
 {% set free = free is defined ? free : config('shop-shipping-free') %}
 {% set currency = currency is defined ? currency : config('shop-currency') %}
 {% if free > 0 %}
-    <p class="lead text-center">{{ 'label.shipping_free_from'|trans({'%amount%': (free / 100)|format_currency(currency, {fraction_digit: 0})}) }}</p>
+    <p class="lead text-center">{{ 'label.shipping_free_from'|trans({'%amount%': free|payment_short_price(currency)}) }}</p>
 {# The grid holds one price per zone and per weight, so the page states what it starts at rather than a single rate #}
 {% elseif shipping > 0 %}
-    <p class="lead text-center">{{ 'label.shipping_from'|trans({'%amount%': (shipping / 100)|format_currency(currency)}) }}</p>
+    <p class="lead text-center">{{ 'label.shipping_from'|trans({'%amount%': shipping|payment_short_price(currency)}) }}</p>
 {# Nothing said when the shop has written no tier: an empty grid is not the same promise as a tier set to zero #}
 {% elseif shipping is not null %}
     <p class="lead text-center">{{ 'label.shipping_free'|trans }}</p>
