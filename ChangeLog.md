@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.39.7
+
+An account still paying kept from the inactivity cleanup
+
+- `AccountDeletionSubscriber` keeps an unused account paying a running subscription on ConfigBundle's `UserInactivityEvent` (23/12/2026)
+- `SubscriptionService::hasRunning()` says whether a member pays a running subscription, for themselves or for a reference (23/12/2026)
+- Requires `c975l/core-bundle` ^1.127 (23/12/2026)
+
 ## v6.39.6
 
 Delivery and gift card amounts without their zeros

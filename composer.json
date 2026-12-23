@@ -24,7 +24,7 @@
     ],
     "require": {
         "php": ">=8.4",
-        "c975l/core-bundle": "^1.123",
+        "c975l/core-bundle": "^1.127",
         "doctrine/orm": "^3.7",
         "easycorp/easyadmin-bundle": "^5.11",
         "stripe/stripe-php": "^21.0",

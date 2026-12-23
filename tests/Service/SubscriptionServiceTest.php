@@ -146,6 +146,23 @@ class SubscriptionServiceTest extends TestCase
         $this->assertSame([], $service->activeOffers(null));
     }
 
+    // A member paying a running subscription, even for a reference, has one; a canceled, ended or test one doesn't count
+    public function testWhetherAMemberPaysARunningSubscription(): void
+    {
+        $user = $this->createStub(UserInterface::class);
+        $ended = [
+            new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Canceled, new \DateTimeImmutable('-1 day'), false),
+            new Subscription('stripe', 'sub_2', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR', true)->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+        ];
+        $running = new Subscription('stripe', 'sub_3', 'cus_1', 'item-4', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false)->setReference('catalog-1');
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findByUser')->willReturn($ended, [...$ended, $running]);
+        $service = $this->service(repository: $repository);
+
+        $this->assertFalse($service->hasRunning($user));
+        $this->assertTrue($service->hasRunning($user));
+    }
+
     // A period not sold, or an offer already held, opens no checkout
     public function testSubscribingRefusesWhatIsNotSold(): void
     {

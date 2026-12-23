@@ -16,6 +16,11 @@
                 "en": "Delivery and gift cards: amounts are shown without their zeros, and a free delivery threshold with cents is no longer rounded.",
                 "fr": "Livraison et cartes cadeaux : les montants s'affichent sans leurs zéros, et un seuil de livraison offerte avec des centimes n'est plus arrondi.",
                 "es": "Envío y tarjetas regalo: los importes se muestran sin sus ceros, y un umbral de envío gratuito con céntimos ya no se redondea."
+            },
+            {
+                "en": "Subscriptions: the account of a member still paying a subscription is no longer anonymized for inactivity, even without a sign-in.",
+                "fr": "Abonnements : le compte d'un membre qui paie encore un abonnement n'est plus anonymisé pour inactivité, même sans connexion.",
+                "es": "Suscripciones: la cuenta de un miembro que sigue pagando una suscripción ya no se anonimiza por inactividad, incluso sin conexión."
             }
         ]
     },

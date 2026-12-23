@@ -61,3 +61,4 @@ The same offers are sold by the stores with nothing more to declare: one auto-re
 - One click to stop the renewal from `/account/subscriptions` (L 215-1-1), the period paid staying open.
 - A notice about six weeks (`SubscriptionService::RENEWAL_NOTICE_DAYS`, 45 days) before a yearly renewal (L 215-1): `c975l:payment:subscriptions:renewal-notice`, scheduled by `PaymentMaintenanceTaskProvider`.
 - An account deleted ends its subscriptions at once (`AccountDeletionSubscriber`).
+- An unused account still paying a running subscription is never anonymized by ConfigBundle's inactivity cleanup (`AccountDeletionSubscriber` keeps it on `UserInactivityEvent`, `SubscriptionService::hasRunning()`).

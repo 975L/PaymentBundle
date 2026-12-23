@@ -189,6 +189,12 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
+    // Whether the member pays a running subscription, for themselves or for a reference, a test one never counting
+    public function hasRunning(UserInterface $user): bool
+    {
+        return array_any($this->subscriptionRepository->findByUser($user), static fn (Subscription $subscription): bool => $subscription->grantsAccess());
+    }
+
     // Reminds the yearly members their subscription renews soon and how to stop it, once per period: the number of reminders sent
     public function notifyRenewals(\DateTimeImmutable $now): int
     {

@@ -670,6 +670,8 @@ to any more.
 An account deleted or anonymized (ConfigBundle's `UserAnonymizedEvent`) takes its never-validated baskets with
 it at once, through `EventSubscriber\AccountDeletionSubscriber`. A validated one waits for its thirty days, a
 payment possibly still on its way, and its paid orders stay, nominative, for the ten years: an invoice names its buyer.
+The same subscriber keeps an unused account from ConfigBundle's inactivity cleanup (`UserInactivityEvent`) while
+it pays a running subscription (`SubscriptionService::hasRunning()`), a test one never counting.
 
 ---
 
