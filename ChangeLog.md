@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.39.1
+
+Button on each card of the subscription offers
+
+- Added a button on each card of the `payment_subscription_offers` block for a visitor, and the `link` of `_offers` placing it, shown in the showcase too (23/12/2026)
+
 ## v6.39.0
 
 Block comparing the subscription offers

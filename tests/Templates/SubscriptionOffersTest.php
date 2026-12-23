@@ -34,6 +34,36 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('<form', $html);
     }
 
+    // A button per card, the same place for all, and none where a form is placed
+    public function testEachCardLeadsAVisitorOn(): void
+    {
+        $html = $this->render(null, null, link: '/sign-up');
+
+        $this->assertSame(3, substr_count($html, 'subscription-offers__pick'));
+        $this->assertSame(3, substr_count($html, 'href="/sign-up"'));
+        $this->assertStringNotContainsString('subscription-offers__pick', $this->render(null, null));
+        $this->assertStringNotContainsString('subscription-offers__pick', $this->render('member', null, link: '/sign-up'));
+    }
+
+    // Signed in where the offers are only compared: nothing to pick on the free card
+    public function testAMemberIsLedToThePaidOffersOnly(): void
+    {
+        $html = $this->twig('member', null)->render('@c975LPayment/subscription/_offers.html.twig', ['subscribe' => false, 'link' => '/offers', 'cards' => $this->cards()]);
+
+        $this->assertSame(2, substr_count($html, 'href="/offers"'));
+    }
+
+    // The block leads its buttons where it is written, else to the sign-in, and gives a member the forms instead
+    public function testTheBlockLeadsEveryButtonToTheSamePlace(): void
+    {
+        $template = '@c975LPayment/blocks/SubscriptionOffers.html.twig';
+        $visitor = $this->twig(null, null);
+
+        $this->assertSame(4, substr_count($visitor->render($template, ['ctaLabel' => 'Start', 'ctaUrl' => '/sign-up']), 'href="/sign-up"'));
+        $this->assertSame(4, substr_count($visitor->render($template), 'href="/app_login"'));
+        $this->assertStringNotContainsString('/app_login', $this->twig('member', null)->render($template));
+    }
+
     // Two paid offers, each for the month and the year
     public function testAMemberWithoutASubscriptionPicksOne(): void
     {
@@ -107,9 +137,9 @@ class SubscriptionOffersTest extends TestCase
      * @param array<string, mixed>|null   $current
      * @param list<SubscriptionCard>|null $cards
      */
-    private function render(?string $user, ?array $current, ?string $storeUrl = null, ?array $cards = null): string
+    private function render(?string $user, ?array $current, ?string $storeUrl = null, ?array $cards = null, ?string $link = null): string
     {
-        return $this->twig($user, $current, $storeUrl)->render('@c975LPayment/subscription/_offers.html.twig', ['subscribe' => true, 'cards' => $cards ?? $this->cards()]);
+        return $this->twig($user, $current, $storeUrl)->render('@c975LPayment/subscription/_offers.html.twig', ['subscribe' => true, 'link' => $link, 'cards' => $cards ?? $this->cards()]);
     }
 
     // The three cards most tests compare: a free one and two paid for the month or the year

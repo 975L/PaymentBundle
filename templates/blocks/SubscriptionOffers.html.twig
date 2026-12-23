@@ -9,15 +9,16 @@
         <div class="section-wrap">
             {{ include('@c975LUi/components/Section/_head.html.twig') }}
             {% if text|default('') %}<div class="text-hook">{{ text|sanitize_html('c975l.rich') }}</div>{% endif %}
+            {# Where a visitor's buttons lead, those of the cards and the one under them #}
+            {% set written = ctaLabel|default('') and ctaUrl|default('') %}
+            {% set link = app.user ? null : (written ? ctaUrl : path('app_login')) %}
             {% block subscription_offers_cards %}
-                {{ include('@c975LPayment/subscription/_offers.html.twig', {cards, subscribe: payment_sells_subscriptions(), name: 'subscription-period-' ~ block.id|default('')}, with_context = false) }}
+                {{ include('@c975LPayment/subscription/_offers.html.twig', {cards, link, subscribe: payment_sells_subscriptions(), name: 'subscription-period-' ~ block.id|default('')}, with_context = false) }}
             {% endblock %}
             {% block subscription_offers_note %}{% endblock %}
-            {# One button under the cards rather than one per card and period, a visitor having to sign in whichever they pick #}
             {% block subscription_offers_cta %}
-                {% if not app.user %}
-                    {% set written = ctaLabel|default('') and ctaUrl|default('') %}
-                    <p class="subscription-offers__cta"><a class="btn btn-primary" href="{{ written ? ctaUrl : path('app_login') }}">{{ written ? ctaLabel : 'label.subscription_sign_in'|trans }}</a></p>
+                {% if link %}
+                    <p class="subscription-offers__cta"><a class="btn btn-primary" href="{{ link }}">{{ written ? ctaLabel : 'label.subscription_sign_in'|trans }}</a></p>
                 {% endif %}
             {% endblock %}
         </div>

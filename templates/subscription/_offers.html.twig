@@ -1,8 +1,9 @@
-{# The offers side by side, one period shown at a time: "cards" (see SubscriptionCard), "subscribe" to place the forms, "reference" and "reference_label" for a subscription sold per thing of the site. With one of them running, its payer moves it to another instead of paying twice, and nobody else does. Depends on the visitor, so never placed in a cached fragment #}
+{# The offers side by side, one period shown at a time: "cards" (see SubscriptionCard), "subscribe" to place the forms, "link" for a button per card leading there when no form is placed (the free card's for visitors alone), "reference" and "reference_label" for a subscription sold per thing of the site. With one of them running, its payer moves it to another instead of paying twice, and nobody else does. Depends on the visitor, so never placed in a cached fragment #}
 {% trans_default_domain 'payment' %}
 {% set currency = currency|default(config('shop-currency') ?: 'EUR') %}
 {% set reference = reference|default(null) %}
 {% set subscribe = subscribe|default(false) and app.user %}
+{% set link = subscribe ? null : link|default(null) %}
 {% set current = subscribe ? payment_subscription_current(app.user, reference) : null %}
 {% set payer = current and current.user == app.user %}
 {% set store_url = payer ? payment_subscription_store_url(current) : null %}
@@ -41,6 +42,9 @@
                             {% endif %}
                         </div>
                     {% endfor %}
+                    {% if link and (card.offer or not app.user) %}
+                        <p class="subscription-offers__pick"><a class="btn {{ card.featured ? 'btn-primary' : 'btn-secondary' }}" href="{{ link }}">{{ 'label.subscription_choose'|trans({'%offer%': card.name}) }}</a></p>
+                    {% endif %}
                     {% if card.includes %}<p class="subscription-offers__includes">{{ 'text.subscription_includes'|trans({'%offer%': card.includes}) }}</p>{% endif %}
                     {% if card.features is not empty %}
                         <ul class="card-features">

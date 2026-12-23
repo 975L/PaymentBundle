@@ -24,7 +24,7 @@ class GalleryShowcaseProviderTest extends TestCase
     {
         $twig = new Environment(new ArrayLoader([
             '@c975LPayment/components/Basket/Shipping.html.twig' => '{{ shipping|default("none") }}|{{ free|default("none") }}|{{ currency }}',
-            '@c975LPayment/subscription/_offers.html.twig' => '{{ cards|map(card => card.id)|join(",") }}|{{ subscribe ? "forms" : "none" }}|{{ currency }}|{{ name }}',
+            '@c975LPayment/subscription/_offers.html.twig' => '{{ cards|map(card => card.id)|join(",") }}|{{ subscribe ? "forms" : "none" }}|{{ link }}|{{ currency }}|{{ name }}',
         ]));
 
         $translator = $this->createStub(TranslatorInterface::class);
@@ -54,13 +54,13 @@ class GalleryShowcaseProviderTest extends TestCase
         $this->assertSame('0|0|EUR', $variants['Livraison offerte']);
     }
 
-    // Sample offers, without a form, each variant with a switch of its own
+    // Sample offers, without a form, their buttons leading nowhere, each variant with a switch of its own
     public function testTheOffersAreSamplesNobodyCanSubscribeTo(): void
     {
         $showcase = $this->createProvider()->getShowcases()['label.block_subscription_offers'];
 
         $this->assertSame('payment_subscription_offers', $showcase['kind']);
-        $this->assertSame('free,item-1,item-2|none|EUR|showcase-free', $showcase['variants']['Avec une offre gratuite']);
-        $this->assertSame('item-1,item-2|none|EUR|showcase-paid', $showcase['variants']['Offres payantes seules']);
+        $this->assertSame('free,item-1,item-2|none|#|EUR|showcase-free', $showcase['variants']['Avec une offre gratuite']);
+        $this->assertSame('item-1,item-2|none|#|EUR|showcase-paid', $showcase['variants']['Offres payantes seules']);
     }
 }

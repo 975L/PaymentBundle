@@ -920,7 +920,7 @@
             </trans-unit>
             <trans-unit id="FZBxsZX">
                 <source>label.block_subscription_offers_cta_help</source>
-                <target>Montré aux visiteurs seulement, sous les offres. Sans texte ou sans adresse, le bouton mène à la connexion.</target>
+                <target>Montré aux visiteurs seulement, sous les offres, et l'adresse mène aussi le bouton de chaque offre. Sans texte ou sans adresse, les boutons mènent à la connexion.</target>
             </trans-unit>
             <trans-unit id="aYBHmtn">
                 <source>label.block_subscription_offers_cta_label</source>

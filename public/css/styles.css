@@ -545,7 +545,8 @@ body.has-basket-navbar {
 .subscription-offers .card-body {
   display: block;
 }
-.subscription-offers .subscription-form {
+.subscription-offers .subscription-form,
+.subscription-offers .subscription-offers__pick {
   margin-top: 1rem;
 }
 .subscription-offers:has(.subscription-periods [value=month]:checked) .subscription-offers__period--year, .subscription-offers:has(.subscription-periods [value=year]:checked) .subscription-offers__period--month {

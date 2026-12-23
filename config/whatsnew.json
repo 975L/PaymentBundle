@@ -8,9 +8,9 @@
                 "es": "Suscripciones: un miembro puede pasar ahora a otra oferta, o del mes al año, sin contratar una segunda suscripción. La página muestra lo que se cobra ahora, descontando el tiempo restante del periodo en curso."
             },
             {
-                "en": "Subscriptions: a new \"Subscription offers\" block sets the offers side by side on a page, with the switch between the month and the year and what a year saves. Prices follow the offers by themselves.",
-                "fr": "Abonnements : un nouveau block « Offres d'abonnement » présente les offres côte à côte sur une page, avec le choix entre le mois et l'année et ce que l'année fait économiser. Les prix suivent d'eux-mêmes ceux des offres.",
-                "es": "Suscripciones: un nuevo bloque «Ofertas de suscripción» presenta las ofertas una junto a otra en una página, con la elección entre el mes y el año y lo que ahorra el año. Los precios siguen por sí solos los de las ofertas."
+                "en": "Subscriptions: a new \"Subscription offers\" block sets the offers side by side on a page, with the switch between the month and the year and what a year saves. Each offer has its own button, and prices follow the offers by themselves.",
+                "fr": "Abonnements : un nouveau block « Offres d'abonnement » présente les offres côte à côte sur une page, avec le choix entre le mois et l'année et ce que l'année fait économiser. Chaque offre a son bouton, et les prix suivent d'eux-mêmes ceux des offres.",
+                "es": "Suscripciones: un nuevo bloque «Ofertas de suscripción» presenta las ofertas una junto a otra en una página, con la elección entre el mes y el año y lo que ahorra el año. Cada oferta tiene su botón, y los precios siguen por sí solos los de las ofertas."
             }
         ]
     },

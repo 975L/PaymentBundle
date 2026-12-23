@@ -920,7 +920,7 @@
             </trans-unit>
             <trans-unit id="FZBxsZX">
                 <source>label.block_subscription_offers_cta_help</source>
-                <target>Se muestra solo a los visitantes, bajo las ofertas. Sin texto o sin dirección, el botón lleva al inicio de sesión.</target>
+                <target>Se muestra solo a los visitantes, bajo las ofertas, y la dirección lleva también el botón de cada oferta. Sin texto o sin dirección, los botones llevan al inicio de sesión.</target>
             </trans-unit>
             <trans-unit id="aYBHmtn">
                 <source>label.block_subscription_offers_cta_label</source>

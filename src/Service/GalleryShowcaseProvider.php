@@ -71,11 +71,11 @@ class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
         return $cards;
     }
 
-    // Without the forms, nothing being sold there; the name keeps the switch of one variant apart from the other's
+    // Without the forms, nothing being sold there, and the buttons leading nowhere; the name keeps the switch of one variant apart from the other's
     /** @param list<SubscriptionCard> $cards */
     private function renderOffers(string $name, array $cards): string
     {
-        return $this->twig->render(self::OFFERS_TEMPLATE, ['cards' => $cards, 'subscribe' => false, 'currency' => 'EUR', 'name' => $name]);
+        return $this->twig->render(self::OFFERS_TEMPLATE, ['cards' => $cards, 'subscribe' => false, 'link' => '#', 'currency' => 'EUR', 'name' => $name]);
     }
 
     // The currency goes with the amounts, being read from the same unset configuration

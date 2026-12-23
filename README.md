@@ -1004,10 +1004,10 @@ overriding it keeps that attribute.
 ### Comparing the offers
 
 Place the **Subscription offers** block on a page: one card per offer that is not `repeatable`, the switch between the
-month and the year, what a year saves, and the subscribe form for a member signed in. A visitor gets one button under
-the cards, written in the block, else leading to the sign-in. Whoever already pays for one of them sees it marked and
-moves to another instead of paying twice: **offers set side by side replace one another**, so one sold on top of the
-others stays out of the cards.
+month and the year, what a year saves, and the subscribe form for a member signed in. A visitor gets a button on each
+card and one under them, all leading where the block says, else to the sign-in. Whoever already pays for one of them
+sees it marked and moves to another instead of paying twice: **offers set side by side replace one another**, so one sold
+on top of the others stays out of the cards.
 
 To say what each offer holds, add a free one or put one forward, declare the cards, lowest offer first:
 
@@ -1037,7 +1037,8 @@ The same cards go on a page of the site's own, outside any cached fragment, here
 {{ include('@c975LPayment/subscription/_offers.html.twig', {cards: payment_subscription_cards(), subscribe: true, reference: catalog.uuid, reference_label: catalog.name}) }}
 ```
 
-`subscribe: false` compares without a form. A page drawing its own cards takes only the pieces it needs:
+`subscribe: false` compares without a form, `link` then giving each card a button leading there (the free one's for
+visitors alone). A page drawing its own cards takes only the pieces it needs:
 `_periods.html.twig` (the switch; `model` names the property of a live component) and `_price.html.twig` (one price), fed
 by `SubscriptionOffer::prices()`, where the price per month and the saving are worked out.
 
