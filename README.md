@@ -123,6 +123,8 @@ Add PaymentBundle on top of the shared [UiBundle](https://github.com/975L/UiBund
 - A `payment_shipping` block kind stating what delivery costs, its threshold read from the configuration and its
   starting price off the grid, drawn as its own silhouette in the back-office block picker through UiBundle's
   `BundleStylesheetManagementProviderInterface`
+- A `payment_subscription_offers` block kind setting the subscriptions on sale side by side, by the month or the
+  year, with what a year saves and what each one holds - see [comparing the offers](#comparing-the-offers)
 - Promotional codes and gift cards through one basket field, an EasyAdmin CRUD for each, a card being minted
   either by a purchase or by hand from the back-office
 - A gift card is drawn as a card: a flip card in the ID-1 format, its visual copied onto it at issuance, and a
@@ -386,16 +388,21 @@ and a 403 would confirm which ones exist.
 
 One tile per kind, captured on the showcase at [bundles.975l.com](https://bundles.975l.com/pages/blocks/Payment) - a kind with several variants shows only its first one, and a kind with no example there has no tile. Colors are the showcase's own theme, not what a site with its own theme renders.
 
-The bundle registers one kind with UiBundle's `BlockRegistry`, in the **Shop** category, beside the ones
+The bundle registers two kinds with UiBundle's `BlockRegistry`, in the **Shop** category, beside the ones
 ShopBundle offers.
 
 | Kind | What it shows | Form type | Template |
 | --- | --- | --- | --- |
 | `payment_shipping` | What delivery costs and from which amount it is free | `ShippingBlockType` | `blocks/Shipping.html.twig` |
+| `payment_subscription_offers` | The subscriptions on sale side by side, by the month or the year | `SubscriptionOffersBlockType` | `blocks/SubscriptionOffers.html.twig` |
 
 > **Maintenance note:** update this table whenever a kind is added, renamed, or removed in `config/services.yaml`.
 
-The block stores a heading and a free line only: the shipping grid, `shop-shipping-free` and `shop-currency` are
+`payment_subscription_offers` stores a heading, an introduction and the visitors' button; the offers are read when the
+page renders, and it is never cached, what it shows depending on who reads it (see
+[comparing the offers](#comparing-the-offers)). It renders nothing on a site selling no subscription.
+
+`payment_shipping` stores a heading and a free line only: the shipping grid, `shop-shipping-free` and `shop-currency` are
 read at render time, so the announced amounts follow the configuration. The kind is nonetheless registered
 `cacheable: true`: `Service\PaymentBlockCacheTagProvider` puts a tag of its own on its cache entry through
 UiBundle's `BlockCacheTagProviderInterface`, and `Listener\PaymentCacheInvalidationListener` drops that tag
@@ -993,6 +1000,52 @@ signed in is sent to sign in first. Back from Stripe, the member lands on `/acco
 
 The form is posted outside Turbo (`data-turbo="false"`), whose fetch cannot follow the redirect to Stripe: a site
 overriding it keeps that attribute.
+
+### Comparing the offers
+
+Place the **Subscription offers** block on a page: one card per offer that is not `repeatable`, the switch between the
+month and the year, what a year saves, and the subscribe form for a member signed in. A visitor gets one button under
+the cards, written in the block, else leading to the sign-in. Whoever already pays for one of them sees it marked and
+moves to another instead of paying twice: **offers set side by side replace one another**, so one sold on top of the
+others stays out of the cards.
+
+To say what each offer holds, add a free one or put one forward, declare the cards, lowest offer first:
+
+```php
+use c975L\PaymentBundle\Contract\SubscriptionCard;
+use c975L\PaymentBundle\Contract\SubscriptionCardProviderInterface;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
+
+// Autoconfigured, no tag to write; the texts are given in the reader's language
+final class CatalogSubscriptionCards implements SubscriptionCardProviderInterface
+{
+    public function __construct(private readonly SubscriptionOfferRegistry $offers)
+    {
+    }
+
+    public function getSubscriptionCards(): iterable
+    {
+        yield new SubscriptionCard('free', 'Free', features: ['The first item']);
+        yield new SubscriptionCard('catalog', 'Catalogue', $this->offers->get('catalog'), pitch: 'Everything', features: ['Every item'], includes: 'Free', featured: true);
+    }
+}
+```
+
+The same cards go on a page of the site's own, outside any cached fragment, here for a subscription sold per thing:
+
+```twig
+{{ include('@c975LPayment/subscription/_offers.html.twig', {cards: payment_subscription_cards(), subscribe: true, reference: catalog.uuid, reference_label: catalog.name}) }}
+```
+
+`subscribe: false` compares without a form. A page drawing its own cards takes only the pieces it needs:
+`_periods.html.twig` (the switch; `model` names the property of a live component) and `_price.html.twig` (one price), fed
+by `SubscriptionOffer::prices()`, where the price per month and the saving are worked out.
+
+The block has three hooks, filled by a template of the site at
+`templates/bundles/c975LPaymentBundle/blocks/SubscriptionOffers.html.twig` that extends
+`@!c975LPayment/blocks/SubscriptionOffers.html.twig`: `subscription_offers_cards`, `subscription_offers_note` (empty,
+under the cards) and `subscription_offers_cta`. Colors: `--subscription-accent` (the theme's `--primary` by default),
+`--subscription-saving-background` and `--subscription-saving-color`.
 
 ### Opening what it sells
 

@@ -56,4 +56,27 @@ class SubscriptionOfferTest extends TestCase
             }
         }
     }
+
+    // The year told by the month and what it saves, the same on both periods
+    public function testThePricesOfEachPeriodSold(): void
+    {
+        $prices = new SubscriptionOffer('item-1', ['fr' => 'Item'], 350, 3500)->prices();
+
+        $this->assertSame(['month', 'year'], array_keys($prices));
+        $this->assertSame([350, 350, 700, 17], [$prices['month']->amount, $prices['month']->perMonth, $prices['month']->saving, $prices['month']->percent]);
+        $this->assertSame([3500, 292, 700, 17], [$prices['year']->amount, $prices['year']->perMonth, $prices['year']->saving, $prices['year']->percent]);
+        $this->assertSame(SubscriptionInterval::Year, $prices['year']->interval);
+    }
+
+    // A single period has nothing to be compared with, and a year dearer than twelve months saves nothing
+    public function testNothingIsSavedWithoutACheaperYear(): void
+    {
+        $this->assertSame(['month'], array_keys(new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, null)->prices()));
+
+        foreach ([[null, 9000], [900, null], [500, 9000]] as [$monthly, $yearly]) {
+            foreach (new SubscriptionOffer('item-1', ['fr' => 'Item'], $monthly, $yearly)->prices() as $price) {
+                $this->assertSame([0, 0], [$price->saving, $price->percent]);
+            }
+        }
+    }
 }

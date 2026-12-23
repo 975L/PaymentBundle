@@ -16,7 +16,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// What the showcase says of "payment_shipping" on a site that sells nothing. The amounts handed to the component are the whole point: read from the configuration instead, they would all be unset there and the block would show three empty frames - the very hole this provider fills
+// What the showcase says of this bundle's kinds on a site that sells nothing. The amounts handed to the component are the whole point: read from the configuration instead, they would all be unset there and the block would show empty frames - the very hole this provider fills
 class GalleryShowcaseProviderTest extends TestCase
 {
     // The real component is not rendered here: it reads config() and formats a currency, neither of which a bare Environment offers. What it receives is what this provider is responsible for, so the stub prints it back
@@ -24,6 +24,7 @@ class GalleryShowcaseProviderTest extends TestCase
     {
         $twig = new Environment(new ArrayLoader([
             '@c975LPayment/components/Basket/Shipping.html.twig' => '{{ shipping|default("none") }}|{{ free|default("none") }}|{{ currency }}',
+            '@c975LPayment/subscription/_offers.html.twig' => '{{ cards|map(card => card.id)|join(",") }}|{{ subscribe ? "forms" : "none" }}|{{ currency }}|{{ name }}',
         ]));
 
         $translator = $this->createStub(TranslatorInterface::class);
@@ -37,7 +38,7 @@ class GalleryShowcaseProviderTest extends TestCase
     {
         $showcases = $this->createProvider()->getShowcases();
 
-        $this->assertSame(['label.block_shipping'], array_keys($showcases));
+        $this->assertSame(['label.block_shipping', 'label.block_subscription_offers'], array_keys($showcases));
         $this->assertSame('payment_shipping', $showcases['label.block_shipping']['kind']);
         $this->assertSame('label.block_shipping_description', $showcases['label.block_shipping']['description']);
     }
@@ -51,5 +52,15 @@ class GalleryShowcaseProviderTest extends TestCase
         $this->assertSame('none|5000|EUR', $variants['Seuil de gratuité']);
         $this->assertSame('490|0|EUR', $variants['Forfait']);
         $this->assertSame('0|0|EUR', $variants['Livraison offerte']);
+    }
+
+    // Sample offers, without a form, each variant with a switch of its own
+    public function testTheOffersAreSamplesNobodyCanSubscribeTo(): void
+    {
+        $showcase = $this->createProvider()->getShowcases()['label.block_subscription_offers'];
+
+        $this->assertSame('payment_subscription_offers', $showcase['kind']);
+        $this->assertSame('free,item-1,item-2|none|EUR|showcase-free', $showcase['variants']['Avec une offre gratuite']);
+        $this->assertSame('item-1,item-2|none|EUR|showcase-paid', $showcase['variants']['Offres payantes seules']);
     }
 }

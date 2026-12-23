@@ -1,0 +1,10 @@
+{# The month or the year picked by a pill, for a page showing the prices of one period at a time: "periods" the values sold, "shown" the one checked, "percent" the most a year saves, "name" the field's, "model" a live component's property when one draws the prices. Nothing with a single period, there being nothing to pick #}
+{% trans_default_domain 'payment' %}
+{% if periods|length > 1 %}
+    <fieldset class="subscription-periods">
+        <legend class="sr-only">{{ 'label.subscription_interval'|trans }}</legend>
+        {% for period in periods %}
+            <label class="subscription-periods__choice"><input type="radio" name="{{ name|default('subscription-period') }}" value="{{ period }}"{% if model|default %} data-model="{{ model }}"{% endif %}{% if shown == period %} checked{% endif %}><span>{{ ('label.subscription_period_' ~ period)|trans }}{% if 'year' == period and percent|default(0) > 0 %} <strong>{{ 'label.subscription_period_saving'|trans({'%percent%': percent}) }}</strong>{% endif %}</span></label>
+        {% endfor %}
+    </fieldset>
+{% endif %}

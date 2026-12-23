@@ -10,8 +10,11 @@
 
 namespace c975L\PaymentBundle\Twig;
 
+use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\PaymentBundle\Contract\SubscriptionCard;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Service\StoreSubscriptionService;
+use c975L\PaymentBundle\Service\SubscriptionCardsInterface;
 use c975L\PaymentBundle\Service\SubscriptionService;
 use Twig\Attribute\AsTwigFunction;
 
@@ -21,6 +24,7 @@ class SubscriptionExtension
     public function __construct(
         private readonly SubscriptionService $subscriptionService,
         private readonly StoreSubscriptionService $storeSubscriptionService,
+        private readonly SubscriptionCardsInterface $cards,
     ) {
     }
 
@@ -36,5 +40,20 @@ class SubscriptionExtension
     public function sells(): bool
     {
         return $this->subscriptionService->isAvailable();
+    }
+
+    // The offers side by side, as the site tells them
+    /** @return list<SubscriptionCard> */
+    #[AsTwigFunction('payment_subscription_cards')]
+    public function cards(): array
+    {
+        return $this->cards->all();
+    }
+
+    // The one of them running for a reference, or for the member without one
+    #[AsTwigFunction('payment_subscription_current')]
+    public function current(?UserInterface $user, ?string $reference = null): ?Subscription
+    {
+        return $this->cards->current($user, $reference);
     }
 }

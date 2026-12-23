@@ -17,3 +17,95 @@
         text-align: left;
     }
 }
+
+// The month or the year picked by a pill, filled on the one shown
+.subscription-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    width: fit-content;
+    margin: 0 auto 1.5rem;
+    padding: 0.25rem;
+    border: 2px solid var(--subscription-accent, var(--primary));
+    border-radius: 1.75rem;
+}
+
+.subscription-periods__choice {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+
+    // Kept for the keyboard and the screen readers, the pill standing for it
+    input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    &:has(input:checked) {
+        background-color: var(--subscription-accent, var(--primary));
+        color: var(--button-color, #fff);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 3px solid var(--subscription-accent, var(--primary));
+        outline-offset: 2px;
+    }
+}
+
+// What a year saves, as a tag under the price
+.subscription-saving {
+    width: fit-content;
+    margin: 0.25rem auto;
+    padding: 0.125rem 0.625rem;
+    border-radius: 0.5rem;
+    background-color: var(--subscription-saving-background, color-mix(in srgb, var(--background) 88%, var(--primary)));
+    color: var(--subscription-saving-color, inherit);
+    font-weight: 700;
+}
+
+// The offers, set apart from the words written above them
+.subscription-offers {
+    margin-top: 2rem;
+
+    // One under the other on a phone, sharing the row as soon as it holds them
+    .subscription-offers__card {
+        flex: 1 1 17rem;
+        min-width: 0;
+        max-width: 24rem;
+    }
+
+    // In plain flow: UiBundle lays out as a reversed row any div of a form holding a checkbox, meant for a choice's own row
+    .card-body {
+        display: block;
+    }
+
+    // Set apart from the price above it
+    .subscription-form {
+        margin-top: 1rem;
+    }
+
+    // One period at a time, both staying shown to a browser without :has()
+    &:has(.subscription-periods [value="month"]:checked) .subscription-offers__period--year,
+    &:has(.subscription-periods [value="year"]:checked) .subscription-offers__period--month {
+        display: none;
+    }
+}
+
+// The offer each one adds to, above its list
+.subscription-offers__includes {
+    margin-top: 1rem;
+    text-align: start;
+    font-weight: 600;
+}
+
+// What is said and pressed under the offers
+.subscription-offers__note,
+.subscription-offers__cta {
+    margin-top: 1.5rem;
+    text-align: center;
+}

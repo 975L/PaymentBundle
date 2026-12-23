@@ -1,0 +1,25 @@
+{# Adapter for the dynamic Block system - the offers are read live (see SubscriptionCards), the block only storing the words around them. "subscription_offers_cards", "subscription_offers_note" (empty) and "subscription_offers_cta" are the hooks a site fills by extending this template, to sell per thing, say its trial or send its members elsewhere #}
+{% trans_default_domain 'payment' %}
+{% set cards = payment_subscription_cards() %}
+{% if cards is not empty %}
+    {# Matched, not interpolated: the value comes from stored block data and must not write any class name #}
+    {% set flat = background|default('') in ['muted', 'primary', 'dark'] ? ' section--bg-' ~ background : '' %}
+    {% set tag = title|default('') ? 'section' : 'div' %}
+    <{{ tag }} class="block-section subscription-offers-block{{ flat }}"{% if anchor_id|default('') %} id="{{ anchor_id }}"{% endif %}>
+        <div class="section-wrap">
+            {{ include('@c975LUi/components/Section/_head.html.twig') }}
+            {% if text|default('') %}<div class="text-hook">{{ text|sanitize_html('c975l.rich') }}</div>{% endif %}
+            {% block subscription_offers_cards %}
+                {{ include('@c975LPayment/subscription/_offers.html.twig', {cards, subscribe: payment_sells_subscriptions(), name: 'subscription-period-' ~ block.id|default('')}, with_context = false) }}
+            {% endblock %}
+            {% block subscription_offers_note %}{% endblock %}
+            {# One button under the cards rather than one per card and period, a visitor having to sign in whichever they pick #}
+            {% block subscription_offers_cta %}
+                {% if not app.user %}
+                    {% set written = ctaLabel|default('') and ctaUrl|default('') %}
+                    <p class="subscription-offers__cta"><a class="btn btn-primary" href="{{ written ? ctaUrl : path('app_login') }}">{{ written ? ctaLabel : 'label.subscription_sign_in'|trans }}</a></p>
+                {% endif %}
+            {% endblock %}
+        </div>
+    </{{ tag }}>
+{% endif %}

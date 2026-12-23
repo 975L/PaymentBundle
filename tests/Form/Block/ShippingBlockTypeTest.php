@@ -16,7 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-// The one kind this bundle registers, checked on what a block editor depends on: which field is required, and in which domain the labels are looked up
+// The delivery kind, checked on what a block editor depends on: which field is required, and in which domain the labels are looked up
 class ShippingBlockTypeTest extends TestCase
 {
     /** @return array<string, array{type: ?string, options: array<string, mixed>}> */

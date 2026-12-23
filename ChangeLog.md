@@ -1,5 +1,15 @@
 # Changelog
 
+## v6.39.0
+
+Block comparing the subscription offers
+
+- Added the `payment_subscription_offers` block, the offers side by side by the month or the year (23/12/2026)
+- Added `SubscriptionCardProviderInterface`, the cards a site writes itself, a free one included (23/12/2026)
+- Added `SubscriptionOffer::prices()`, the price per month and what a year saves (23/12/2026)
+- Added the `_offers`, `_periods` and `_price` templates, for a page of the site's own (23/12/2026)
+- Added the offers block to the showcase (23/12/2026)
+
 ## v6.38.0
 
 Running subscriptions moved to another offer or period

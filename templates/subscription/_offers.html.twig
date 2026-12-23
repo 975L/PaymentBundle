@@ -1,0 +1,54 @@
+{# The offers side by side, one period shown at a time: "cards" (see SubscriptionCard), "subscribe" to place the forms, "reference" and "reference_label" for a subscription sold per thing of the site. With one of them running, its payer moves it to another instead of paying twice, and nobody else does. Depends on the visitor, so never placed in a cached fragment #}
+{% trans_default_domain 'payment' %}
+{% set currency = currency|default(config('shop-currency') ?: 'EUR') %}
+{% set reference = reference|default(null) %}
+{% set subscribe = subscribe|default(false) and app.user %}
+{% set current = subscribe ? payment_subscription_current(app.user, reference) : null %}
+{% set payer = current and current.user == app.user %}
+{% set store_url = payer ? payment_subscription_store_url(current) : null %}
+{% set percent = 0 %}
+{% for card in cards %}
+    {% for price in card.prices %}
+        {% set percent = max(percent, price.percent) %}
+    {% endfor %}
+{% endfor %}
+{# A switch hiding nothing would be one too many: each offer sold for a single period, whichever it is, always shows it #}
+{% set switched = cards|filter(card => card.prices|length > 1)|length > 0 %}
+<div class="subscription-offers">
+    {% if switched %}
+        {{ include('@c975LPayment/subscription/_periods.html.twig', {periods: ['month', 'year'], shown: current ? current.interval.value : 'year', percent, name: name|default('subscription-period')}, with_context = false) }}
+    {% endif %}
+    <div class="cards">
+        {% for card in cards %}
+            <section class="card box-shadow card--pricing subscription-offers__card subscription-offers__card--{{ card.id }}{{ card.featured ? ' card--featured' }}">
+                <h3 class="card-header">{% if card.featured %}<span class="card-header__title">{{ card.name }}</span><span class="card-header__aside">{{ 'label.subscription_recommended'|trans }}</span>{% else %}{{ card.name }}{% endif %}</h3>
+                <div class="card-body">
+                    {% if card.pitch %}<p class="text-muted">{{ card.pitch }}</p>{% endif %}
+                    {% if not card.offer %}
+                        <p class="price price--standalone">{{ 0|format_currency(currency, {fraction_digit: 0}) }}</p>
+                        <p class="text-muted">{{ 'text.subscription_free'|trans }}</p>
+                    {% endif %}
+                    {% for period, price in card.prices %}
+                        <div class="subscription-offers__period{{ card.prices|length > 1 ? ' subscription-offers__period--' ~ period }}">
+                            {{ include('@c975LPayment/subscription/_price.html.twig', {price, currency}, with_context = false) }}
+                            {% if payer and current.offer == card.offer.id and current.interval.value == period %}
+                                <p class="subscription-offers__current"><strong>{{ 'label.subscription_current'|trans }}</strong></p>
+                                {% if store_url %}<p><a class="btn btn-secondary" href="{{ store_url }}" target="_blank" rel="noopener">{{ ('label.subscription_manage_' ~ current.gateway)|trans }}</a></p>{% endif %}
+                            {% elseif payer and not store_url %}
+                                <p><a class="btn btn-secondary" href="{{ path('customer_subscription_change', {id: current.id, offer: card.offer.id, interval: period}) }}" rel="nofollow">{{ (current.offer == card.offer.id ? 'label.subscription_change_to_' ~ period : 'label.subscription_change_to')|trans({'%offer%': card.name}) }}</a></p>
+                            {% elseif subscribe and not current %}
+                                {{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: card.offer.id, interval: period, label: 'label.subscription_choose'|trans({'%offer%': card.name}), reference, reference_label: reference_label|default}) }}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    {% if card.includes %}<p class="subscription-offers__includes">{{ 'text.subscription_includes'|trans({'%offer%': card.includes}) }}</p>{% endif %}
+                    {% if card.features is not empty %}
+                        <ul class="card-features">
+                            {% for feature in card.features %}<li>{{ feature }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+</div>

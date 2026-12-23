@@ -56,6 +56,26 @@ final readonly class SubscriptionOffer
         return SubscriptionInterval::Month === $interval ? $this->monthlyAmount : $this->yearlyAmount;
     }
 
+    // Each period sold by its value ("month", "year"), with what it comes to a month and what the year saves: the one place this is worked out, whatever draws it
+    /** @return array<string, SubscriptionPrice> */
+    public function prices(): array
+    {
+        $twelveMonths = 12 * (int) $this->monthlyAmount;
+        $saving = null !== $this->yearlyAmount ? max(0, $twelveMonths - $this->yearlyAmount) : 0;
+        $percent = $saving > 0 ? (int) round(100 * $saving / $twelveMonths) : 0;
+
+        $prices = [];
+        foreach (SubscriptionInterval::cases() as $interval) {
+            $amount = $this->amountFor($interval);
+            if (null !== $amount) {
+                $perMonth = SubscriptionInterval::Year === $interval ? (int) round($amount / 12) : $amount;
+                $prices[$interval->value] = new SubscriptionPrice($interval, $amount, $perMonth, $saving, $percent);
+            }
+        }
+
+        return $prices;
+    }
+
     // Its name in a language, the first one written when that language has none
     public function name(?string $locale): string
     {

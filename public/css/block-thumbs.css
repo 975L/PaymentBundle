@@ -27,4 +27,26 @@
   display: none;
 }
 
+/* The subscriptions side by side: the period switch as a pill, then a row of cards, each with its price above what it holds */
+.ui-block-thumb--payment_subscription_offers .ui-block-thumb__title {
+  order: -1;
+  align-self: center;
+  width: 35%;
+  border-radius: 999px;
+}
+.ui-block-thumb--payment_subscription_offers .ui-block-thumb__media {
+  display: block;
+  background-image: linear-gradient(to right, currentcolor 0 80%, transparent 80%);
+  background-size: 33.33% 100%;
+  background-color: transparent;
+}
+.ui-block-thumb--payment_subscription_offers .ui-block-thumb__line {
+  background-image: linear-gradient(to right, currentcolor 0 65%, transparent 65%);
+  background-size: 33.33% 100%;
+  background-color: transparent;
+}
+.ui-block-thumb--payment_subscription_offers .ui-block-thumb__line + .ui-block-thumb__line {
+  display: none;
+}
+
 /*# sourceMappingURL=block-thumbs.css.map */

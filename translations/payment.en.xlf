@@ -914,6 +914,22 @@
                 <source>label.block_shipping_note</source>
                 <target>Note (optional)</target>
             </trans-unit>
+            <trans-unit id="yB865Qi">
+                <source>label.block_subscription_offers</source>
+                <target>Subscription offers</target>
+            </trans-unit>
+            <trans-unit id="FZBxsZX">
+                <source>label.block_subscription_offers_cta_help</source>
+                <target>Shown to visitors only, under the offers. Without a text or an address, the button leads to the sign-in.</target>
+            </trans-unit>
+            <trans-unit id="aYBHmtn">
+                <source>label.block_subscription_offers_cta_label</source>
+                <target>Button text</target>
+            </trans-unit>
+            <trans-unit id="wPSpRvj">
+                <source>label.block_subscription_offers_description</source>
+                <target>The subscriptions on sale side by side, by the month or the year, with what a year saves and what each one holds</target>
+            </trans-unit>
             <trans-unit id="t9d9.Qz">
                 <source>label.block_title</source>
                 <target>Title (optional)</target>
@@ -2254,6 +2270,26 @@
                 <source>label.subscription_change_pay</source>
                 <target>Change and pay %amount%</target>
             </trans-unit>
+            <trans-unit id="DACgcNb">
+                <source>label.subscription_change_to</source>
+                <target>Move to %offer%</target>
+            </trans-unit>
+            <trans-unit id="sLz1OSF">
+                <source>label.subscription_change_to_month</source>
+                <target>Pay by the month</target>
+            </trans-unit>
+            <trans-unit id="n5IFirS">
+                <source>label.subscription_change_to_year</source>
+                <target>Pay by the year</target>
+            </trans-unit>
+            <trans-unit id="yuQEQQy">
+                <source>label.subscription_choose</source>
+                <target>Choose %offer%</target>
+            </trans-unit>
+            <trans-unit id="mrsPm9b">
+                <source>label.subscription_current</source>
+                <target>Your plan</target>
+            </trans-unit>
             <trans-unit id="dqmM7jK">
                 <source>label.subscription_interval</source>
                 <target>Period</target>
@@ -2293,6 +2329,22 @@
             <trans-unit id="QlRL4tN">
                 <source>label.subscription_period_end</source>
                 <target>End of the period paid</target>
+            </trans-unit>
+            <trans-unit id="RbP67X9">
+                <source>label.subscription_period_month</source>
+                <target>Monthly</target>
+            </trans-unit>
+            <trans-unit id="_uGQkWh">
+                <source>label.subscription_period_saving</source>
+                <target>up to −%percent%%</target>
+            </trans-unit>
+            <trans-unit id="7AXC8fI">
+                <source>label.subscription_period_year</source>
+                <target>Yearly</target>
+            </trans-unit>
+            <trans-unit id="wOrw5vW">
+                <source>label.subscription_recommended</source>
+                <target>Recommended</target>
             </trans-unit>
             <trans-unit id="NzMXC5c">
                 <source>label.subscription_reference</source>
@@ -2546,6 +2598,14 @@
                 <source>text.ship_items_confirm</source>
                 <target>Mark this order's items as shipped and tell the customer by email?</target>
             </trans-unit>
+            <trans-unit id="BaFIzGP">
+                <source>text.subscription_billed_month</source>
+                <target>Charged every month</target>
+            </trans-unit>
+            <trans-unit id="UiY1xQl">
+                <source>text.subscription_billed_year</source>
+                <target>%price% a year, paid in one go</target>
+            </trans-unit>
             <trans-unit id="rDf2MFI">
                 <source>text.subscription_change_credit</source>
                 <target>Nothing is charged today: %amount% are deducted from your next payments.</target>
@@ -2570,6 +2630,14 @@
                 <source>text.subscription_ends_on</source>
                 <target>Open until %date%, not renewing.</target>
             </trans-unit>
+            <trans-unit id="83OR56p">
+                <source>text.subscription_free</source>
+                <target>Forever, no bank card needed</target>
+            </trans-unit>
+            <trans-unit id="nhx3ITn">
+                <source>text.subscription_includes</source>
+                <target>Everything in %offer%, plus:</target>
+            </trans-unit>
             <trans-unit id="Ch2t0.8">
                 <source>text.subscription_on_its_way</source>
                 <target>Thank you! Your subscription opens as soon as the payment is confirmed, usually within seconds.</target>
@@ -2577,6 +2645,14 @@
             <trans-unit id="LgBoEBd">
                 <source>text.subscription_renews_on</source>
                 <target>Renews on %date%.</target>
+            </trans-unit>
+            <trans-unit id="xUtdc7L">
+                <source>text.subscription_saving_month</source>
+                <target>%amount% less over a year when paid yearly</target>
+            </trans-unit>
+            <trans-unit id="QAbb056">
+                <source>text.subscription_saving_year</source>
+                <target>You save %amount% (−%percent%%)</target>
             </trans-unit>
             <trans-unit id="F_L9_hM">
                 <source>text.vat_number_invalid</source>

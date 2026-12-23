@@ -45,6 +45,10 @@ services:
         arguments:
             $providers: !tagged_iterator payment.subscription_offer_provider
 
+    c975L\PaymentBundle\Service\SubscriptionCards:
+        arguments:
+            $providers: !tagged_iterator payment.subscription_card_provider
+
     c975L\PaymentBundle\Registry\AuthorStatementProviderRegistry:
         arguments:
             $providers: !tagged_iterator payment.author_statement_provider
@@ -72,3 +76,19 @@ services:
               template: '@c975LPayment/blocks/Shipping.html.twig'
               pickable: true
               cacheable: true
+
+    # The subscriptions on sale side by side. Never cached: the cards of a signed-in member carry their CSRF token and the offer they hold
+    payment.block.subscription_offers:
+        class: stdClass
+        tags:
+            - name: ui.block
+              kind: payment_subscription_offers
+              label: 'label.block_subscription_offers'
+              description: 'label.block_subscription_offers_description'
+              translation_domain: 'payment'
+              category: 'label.category_shop'
+              form: 'c975L\PaymentBundle\Form\Block\SubscriptionOffersBlockType'
+              translatable: 'title, text, ctaLabel'
+              template: '@c975LPayment/blocks/SubscriptionOffers.html.twig'
+              pickable: true
+              cacheable: false
