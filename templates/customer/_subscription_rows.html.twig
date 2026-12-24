@@ -2,14 +2,19 @@
 {% trans_default_domain 'payment' %}
 {% for subscription in subscriptions %}
     {% set offer = offers[subscription.offer] ?? null %}
+    {% set waiting = subscription.isWaiting %}
     <div class="subscription-row">
         <h3>{{ offer ? offer.name(app.request.locale) : subscription.offer }}{% if subscription.referenceLabel %} - {{ subscription.referenceLabel }}{% endif %}</h3>
         <p>
             {{ subscription.amount|payment_short_price(subscription.currency) }} / {{ ('label.subscription_per_' ~ subscription.interval.value)|trans }}
-            - {{ ('label.subscription_status_' ~ subscription.status.value)|trans }}
+            - {{ ('label.subscription_status_' ~ (waiting ? 'waiting' : subscription.status.value))|trans }}
             {% if subscription.testMode %}<span class="badge bg-warning">{{ 'label.test_mode'|trans }}</span>{% endif %}
         </p>
-        {% if subscription.periodEnd %}
+        {% if subscription.startsAt and (waiting ? subscription.cancelAtPeriodEnd : subscription.status.value == 'canceled' and subscription.periodEnd <= subscription.startsAt) %}
+            <p>{{ 'text.subscription_stopped_before_start'|trans }}</p>
+        {% elseif waiting %}
+            <p>{{ 'text.subscription_starts_on'|trans({'%date%': subscription.startsAt|date('d/m/Y')}) }}</p>
+        {% elseif subscription.periodEnd %}
             <p>{{ (subscription.cancelAtPeriodEnd or subscription.status.value == 'canceled' ? 'text.subscription_ends_on' : 'text.subscription_renews_on')|trans({'%date%': subscription.periodEnd|date('d/m/Y')}) }}</p>
         {% endif %}
         {% set store_url = payment_subscription_store_url(subscription) %}
@@ -22,7 +27,7 @@
                 {% if not subscription.cancelAtPeriodEnd %}
                     <form method="post" action="{{ path('customer_subscription_cancel', {'id': subscription.id}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('customer_subscription_cancel_' ~ subscription.id) }}">
-                        <button type="submit" class="btn btn-outline-danger">{{ 'label.subscription_cancel'|trans }}</button>
+                        <button type="submit" class="btn btn-outline-danger">{{ (waiting ? 'label.subscription_withdraw' : 'label.subscription_cancel')|trans }}</button>
                     </form>
                 {% endif %}
                 <form method="post" action="{{ path('customer_subscription_manage', {'id': subscription.id}) }}" data-turbo="false">

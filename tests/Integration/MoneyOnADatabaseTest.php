@@ -20,6 +20,11 @@ use c975L\PaymentBundle\Contract\InAppTransaction;
 use c975L\PaymentBundle\Contract\PaymentGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Contract\ReturnAwareGatewayInterface;
+use c975L\PaymentBundle\Contract\SubscriptionNotification;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
+use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\SubscriptionEmailSender;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Entity\Discount;
 use c975L\PaymentBundle\Entity\GiftCard;
@@ -42,6 +47,7 @@ use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use c975L\PaymentBundle\Registry\InAppProductProviderRegistry;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
+use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\GiftCardRepository;
@@ -57,6 +63,7 @@ use c975L\PaymentBundle\Service\InAppPurchaseService;
 use c975L\PaymentBundle\Service\InvoiceService;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use c975L\PaymentBundle\Service\ShippingRateResolverInterface;
+use c975L\PaymentBundle\Service\SubscriptionService;
 use c975L\PaymentBundle\Service\VatCalculator;
 use c975L\PaymentBundle\Tests\Integration\Fixture\DatabaseTestUser;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
@@ -83,11 +90,14 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\Store\InMemoryStore;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -753,7 +763,9 @@ class MoneyOnADatabaseTest extends TestCase
         $monthly = new Subscription('stripe', 'sub_2', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+20 days'), false);
         $stopped = new Subscription('stripe', 'sub_3', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+20 days'), true);
         $later = new Subscription('stripe', 'sub_4', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+60 days'), false);
-        foreach ([$soon, $monthly, $stopped, $later] as $subscription) {
+        // Not started yet: its period ends on its first charge, which renews nothing
+        $waiting = new Subscription('stripe', 'sub_5', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, $now->modify('+14 days'), false)->setStartsAt($now->modify('+14 days'));
+        foreach ([$soon, $monthly, $stopped, $later, $waiting] as $subscription) {
             $this->entityManager->persist($subscription);
         }
         $this->entityManager->flush();
@@ -765,6 +777,48 @@ class MoneyOnADatabaseTest extends TestCase
         $this->entityManager->flush();
         $this->assertSame([], $repository->findToNotifyRenewal($now, 30));
         $this->assertSame($soon, $repository->findOneByGatewayId('stripe', 'sub_1'));
+    }
+
+    // What the site creates and the subscription's row are written together: a failure keeps neither, and the provider's next try writes both, told once
+    public function testAConfirmedSubscriptionAndWhatItCreatesAreWrittenTogether(): void
+    {
+        $fails = true;
+        $created = 0;
+        $dispatcher = $this->createStub(EventDispatcherInterface::class);
+        $dispatcher->method('dispatch')->willReturnCallback(function (object $event) use (&$fails, &$created): object {
+            $this->entityManager->persist(new DatabaseTestUser());
+            $this->entityManager->flush();
+            if ($fails) {
+                throw new \RuntimeException('down');
+            }
+            ++$created;
+
+            return $event;
+        });
+        $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
+        $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)]);
+        $config = $this->createStub(ConfigServiceInterface::class);
+        $config->method('get')->willReturn('EUR');
+        $service = new SubscriptionService(new SubscriptionRepository($this->registry), new SubscriptionOfferRegistry([$offers]), new PaymentGatewayRegistry([], $config), $this->createStub(PaymentTestModeInterface::class), $this->createStub(BasketService::class), $this->createStub(SubscriptionEmailSender::class), $this->entityManager, new LockFactory(new InMemoryStore()), $this->logger(), $config, new InAppStoreRegistry([]), $dispatcher);
+        $notification = new SubscriptionNotification(new SubscriptionState('stripe', 'sub_1', 'cus_1', 'active', time() + 86400, false, ['offer' => 'item-1', 'interval' => 'year', 'starts_at' => (string) (time() + 86400)]));
+
+        try {
+            $service->apply($notification);
+            $this->fail('The site could not create what was paid');
+        } catch (\RuntimeException) {
+            $this->entityManager->clear();
+        }
+        $this->assertSame(0, $this->entityManager->getRepository(Subscription::class)->count([]));
+        $this->assertSame(0, $this->entityManager->getRepository(DatabaseTestUser::class)->count([]));
+
+        $fails = false;
+        for ($try = 1; $try <= 2; ++$try) {
+            $service->apply($notification);
+            $this->entityManager->clear();
+        }
+        $this->assertSame(1, $created);
+        $this->assertSame(1, $this->entityManager->getRepository(DatabaseTestUser::class)->count([]));
+        $this->assertTrue($this->entityManager->getRepository(Subscription::class)->findOneBy([])?->isWaiting());
     }
 
     // Bought, delivered once whatever the replays, retried when the delivery failed, delivered again only after a refund reversed

@@ -47,13 +47,13 @@ class SubscriptionCards implements SubscriptionCardsInterface
         return $cards ?: $this->offersOnSale();
     }
 
-    // An offer withdrawn from sale still runs for whoever holds it, so it counts, where one sold beside the cards does not
+    // An offer withdrawn from sale still runs for whoever holds it, so it counts, where one sold beside the cards does not. One waiting for its start counts too, not to be sold twice
     public function current(?UserInterface $user, ?string $reference = null): ?Subscription
     {
         $ranks = array_flip(array_map(static fn (SubscriptionCard $card): string => $card->offer->id ?? '', $this->all()));
         $running = array_filter(
             $this->held($user, $reference),
-            fn (Subscription $subscription): bool => $subscription->grantsAccess() && (isset($ranks[$subscription->getOffer()]) || null === $this->offerRegistry->get($subscription->getOffer())),
+            fn (Subscription $subscription): bool => $subscription->isHeld() && (isset($ranks[$subscription->getOffer()]) || null === $this->offerRegistry->get($subscription->getOffer())),
         );
         usort($running, static fn (Subscription $one, Subscription $other): int => ($ranks[$other->getOffer()] ?? -1) <=> ($ranks[$one->getOffer()] ?? -1));
 

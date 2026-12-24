@@ -420,7 +420,7 @@
             </trans-unit>
             <trans-unit id="M87C7i9">
                 <source>description.guided_step_payment_subscription_review_detail</source>
-                <target>The offer, the period, the price, the end of the period paid, the renewal stopped and the date the withdrawal was waived.</target>
+                <target>The offer, the period, the price, the end of the period paid, the renewal stopped, and either the date the withdrawal was waived or the start put off until after the 14 days.</target>
             </trans-unit>
             <trans-unit id="OAU50fq">
                 <source>description.guided_step_payment_subscription_review_open</source>
@@ -644,7 +644,11 @@
             </trans-unit>
             <trans-unit id="KqrR67J">
                 <source>flash.subscription_waiver_required</source>
-                <target>Tick the request for immediate access and the waiver of the right of withdrawal to subscribe.</target>
+                <target>Tick the request for immediate access and the waiver of the right of withdrawal to change your subscription.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>Your subscription is canceled before it started: nothing is charged.</target>
             </trans-unit>
             <trans-unit id="HeErg7y">
                 <source>flash.withdrawal_waiver_required</source>
@@ -2290,6 +2294,18 @@
                 <source>label.subscription_current</source>
                 <target>Your plan</target>
             </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>Your subscription "%offer%" is registered. You kept your right of withdrawal: it will start on %date%, and %amount% will be charged from that date. Nothing is charged before.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>If you change your mind, cancel it in one click before that date from the "My subscriptions" page of your account: you will have nothing to pay.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% - Your subscription is registered</target>
+            </trans-unit>
             <trans-unit id="dqmM7jK">
                 <source>label.subscription_interval</source>
                 <target>Period</target>
@@ -2366,6 +2382,14 @@
                 <source>label.subscription_sign_in</source>
                 <target>Sign in to subscribe</target>
             </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>When does your subscription start?</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Start of the subscription</target>
+            </trans-unit>
             <trans-unit id="IGcVW9y">
                 <source>label.subscription_status_active</source>
                 <target>active</target>
@@ -2394,6 +2418,10 @@
                 <source>label.subscription_status_unpaid</source>
                 <target>unpaid</target>
             </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>not started yet</target>
+            </trans-unit>
             <trans-unit id="RDn9OEp">
                 <source>label.subscription_terms</source>
                 <target>By subscribing, you accept the terms of sale, subscriptions included.</target>
@@ -2401,6 +2429,10 @@
             <trans-unit id="jbRSn7Z">
                 <source>label.subscription_terms_link</source>
                 <target>Read the terms of sale</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Cancel the subscription</target>
             </trans-unit>
             <trans-unit id="QVi79Oe">
                 <source>label.subscription_withdrawal_waiver</source>
@@ -2640,7 +2672,7 @@
             </trans-unit>
             <trans-unit id="Ch2t0.8">
                 <source>text.subscription_on_its_way</source>
-                <target>Thank you! Your subscription opens as soon as the payment is confirmed, usually within seconds.</target>
+                <target>Thank you! Your subscription appears here as soon as the payment provider confirms it, usually within seconds.</target>
             </trans-unit>
             <trans-unit id="LgBoEBd">
                 <source>text.subscription_renews_on</source>
@@ -2653,6 +2685,22 @@
             <trans-unit id="QAbb056">
                 <source>text.subscription_saving_year</source>
                 <target>You save %amount% (−%percent%%)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Box left unticked: it starts after the 14 days of your right of withdrawal. Nothing is charged before, and you can cancel it free of charge until then.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Box ticked: it starts and is charged today, and you waive your right of withdrawal.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Starts on %date%: nothing is charged before.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>Canceled before it started: nothing will be charged.</target>
             </trans-unit>
             <trans-unit id="F_L9_hM">
                 <source>text.vat_number_invalid</source>

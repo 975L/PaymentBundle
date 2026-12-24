@@ -748,7 +748,7 @@ class BasketService implements BasketServiceInterface
             ->setEmail($subscription->getEmail())
             ->setLocale($subscription->getLocale())
             ->setUser($subscription->getUser())
-            // The waiver given at subscription covers every period, and the confirmation of each says so on a durable medium
+            // The waiver given at subscription covers every period, and the confirmation of each says so on a durable medium; none for a member who kept their right of withdrawal, run out before the first charge
             ->setWithdrawalWaived($subscription->getWithdrawalWaived())
             ->setCreation(new \DateTimeImmutable())
             ->setModification(new \DateTimeImmutable())

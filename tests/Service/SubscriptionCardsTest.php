@@ -62,6 +62,8 @@ class SubscriptionCardsTest extends TestCase
     public function testWhatCountsAsRunning(): void
     {
         $this->assertSame('withdrawn', $this->cards(held: [$this->subscription('withdrawn')])->current(null, 'thing-1')?->getOffer());
+        // Not started yet, it is held all the same: never sold a second time
+        $this->assertSame('item-1', $this->cards(held: [$this->subscription('item-1')->setStartsAt(new \DateTimeImmutable('+14 days'))])->current(null, 'thing-1')?->getOffer());
         $this->assertNull($this->cards(held: [$this->subscription('unit')])->current(null, 'thing-1'));
         $this->assertNull($this->cards(held: [$this->subscription('item-1', SubscriptionStatus::Canceled)])->current(null, 'thing-1'));
     }

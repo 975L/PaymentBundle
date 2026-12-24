@@ -40,6 +40,28 @@ class SubscriptionRowsTest extends TestCase
         $this->assertStringContainsString('customer_subscription_manage', $html);
     }
 
+    // Not started yet: its start told instead of a renewal, and given up rather than stopped
+    public function testAWaitingSubscriptionTellsItsStart(): void
+    {
+        $html = $this->render(new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->setStartsAt(new \DateTimeImmutable('+14 days')), null);
+
+        $this->assertStringContainsString('text.subscription_starts_on', $html);
+        $this->assertStringContainsString('label.subscription_status_waiting', $html);
+        $this->assertStringContainsString('label.subscription_withdraw', $html);
+        $this->assertStringNotContainsString('text.subscription_renews_on', $html);
+    }
+
+    // Given up before its start, it never opened: no date is said
+    public function testASubscriptionGivenUpBeforeItsStartSaysSo(): void
+    {
+        $start = new \DateTimeImmutable('+14 days');
+        $subscription = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->setStartsAt($start);
+        $html = $this->render($subscription, null, SubscriptionStatus::Canceled, $start);
+
+        $this->assertStringContainsString('text.subscription_stopped_before_start', $html);
+        $this->assertStringNotContainsString('text.subscription_ends_on', $html);
+    }
+
     // Turbo's fetch cannot follow a redirect to the provider's own site: both forms leading there are plain posts
     public function testTheFormsLeadingToTheProviderArePostedOutsideTurbo(): void
     {
@@ -49,9 +71,9 @@ class SubscriptionRowsTest extends TestCase
         $this->assertMatchesRegularExpression('/payment_subscribe\'[^>]*data-turbo="false"/', (string) file_get_contents($templates . 'subscription/_subscribe_form.html.twig'));
     }
 
-    private function render(Subscription $subscription, ?string $storeUrl): string
+    private function render(Subscription $subscription, ?string $storeUrl, SubscriptionStatus $status = SubscriptionStatus::Active, \DateTimeImmutable $periodEnd = new \DateTimeImmutable('+1 month')): string
     {
-        $subscription->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false);
+        $subscription->sync($status, $periodEnd, false);
         $twig = new Environment(new FilesystemLoader(\dirname(__DIR__, 2) . '/templates'), ['strict_variables' => true]);
         $twig->addFilter(new TwigFilter('trans', static fn (string $key): string => $key));
         $twig->addFilter(new TwigFilter('payment_short_price', static fn (int $cents): string => (string) ($cents / 100)));

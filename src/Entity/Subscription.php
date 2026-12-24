@@ -58,6 +58,10 @@ class Subscription implements \Stringable
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $withdrawalWaived = null;
 
+    // When it opens and is first charged, for a member who kept their right of withdrawal; null when it started at once
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $startsAt = null;
+
     // The period end the renewal notice was sent for, so a nightly pass sends it once per period
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $renewalNotified = null;
@@ -233,14 +237,44 @@ class Subscription implements \Stringable
         return $this;
     }
 
-    // Whether it opens what it sells now: running, and a test one never
+    // Whether it opens what it sells now: held, started, and its first charge not refused
     public function grantsAccess(?\DateTimeImmutable $now = null): bool
+    {
+        return $this->isHeld($now) && !$this->isWaiting($now) && !$this->isFirstChargeRefused();
+    }
+
+    // Whether the bank refused the first charge of a start put off: past due without a period ever paid, where a renewal retried keeps its access. Counted in UTC as Stripe does, a change of time not moving the period end past it
+    private function isFirstChargeRefused(): bool
+    {
+        return SubscriptionStatus::PastDue === $this->status && null !== $this->startsAt && $this->periodEnd <= $this->startsAt->setTimezone(new \DateTimeZone('UTC'))->modify('+1 ' . $this->interval->value);
+    }
+
+    // Whether it stands for its offer, open or waiting for its start, so the same one is not taken out twice; a test one never
+    public function isHeld(?\DateTimeImmutable $now = null): bool
     {
         if ($this->testMode || !$this->status->grantsAccess()) {
             return false;
         }
 
         return null === $this->periodEnd || $this->periodEnd > ($now ?? new \DateTimeImmutable());
+    }
+
+    // Whether it is confirmed but not started, nothing being charged nor opened until then
+    public function isWaiting(?\DateTimeImmutable $now = null): bool
+    {
+        return $this->status->grantsAccess() && null !== $this->startsAt && $this->startsAt > ($now ?? new \DateTimeImmutable());
+    }
+
+    public function getStartsAt(): ?\DateTimeImmutable
+    {
+        return $this->startsAt;
+    }
+
+    public function setStartsAt(?\DateTimeImmutable $startsAt): static
+    {
+        $this->startsAt = $startsAt;
+
+        return $this;
     }
 
     public function getWithdrawalWaived(): ?\DateTimeImmutable

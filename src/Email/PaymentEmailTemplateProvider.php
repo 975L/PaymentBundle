@@ -105,7 +105,7 @@ class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
         ] + $this->subscriptions($locale);
     }
 
-    // The three e-mails a subscription sends of its own, declared only on a site selling one: the others are neither seeded with them nor told by the health check they are missing
+    // The e-mails a subscription sends of its own, declared only on a site selling one: the others are neither seeded with them nor told by the health check they are missing
     /**
      * @return array<string, list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>>
      */
@@ -118,6 +118,11 @@ class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
         $button = ['button', null, null, null, $this->trans('label.my_subscriptions', $locale), '{{ subscriptions_url }}'];
 
         return [
+            'subscription_deferred' => [
+                $this->text('label.subscription_deferred', $locale, ['%offer%' => '{{ offer }}', '%date%' => '{{ starts_at }}', '%amount%' => '{{ amount }}']),
+                $this->text('label.subscription_deferred_how_to_stop', $locale),
+                $button,
+            ],
             'subscription_renewal_notice' => [
                 $this->text('label.subscription_renewal_notice', $locale, ['%offer%' => '{{ offer }}', '%date%' => '{{ period_end }}', '%amount%' => '{{ amount }}']),
                 $this->text('label.subscription_renewal_how_to_stop', $locale),

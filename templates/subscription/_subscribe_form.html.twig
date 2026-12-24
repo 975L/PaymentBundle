@@ -8,9 +8,17 @@
             <input type="hidden" name="reference_label" value="{{ reference_label|default }}">
         {% endif %}
         {% set waiver_id = 'withdrawal_waiver_' ~ offer ~ '_' ~ interval ~ (reference|default ? '_' ~ reference : '') %}
-        <div class="form-check">
-            <input type="checkbox" class="form-check-input" name="withdrawal_waiver" id="{{ waiver_id }}" value="1" required>
-            <label class="form-check-label" for="{{ waiver_id }}">{{ 'label.subscription_withdrawal_waiver'|trans }}</label>
+        {# Never required: left unticked, the subscription starts and is charged once the right of withdrawal has run out #}
+        <div class="subscription-start">
+            <p class="subscription-start__title">{{ 'label.subscription_start'|trans }}</p>
+            <ul id="{{ waiver_id }}_help">
+                <li>{{ 'text.subscription_start_now'|trans }}</li>
+                <li>{{ 'text.subscription_start_deferred'|trans }}</li>
+            </ul>
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" name="withdrawal_waiver" id="{{ waiver_id }}" value="1" aria-describedby="{{ waiver_id }}_help">
+                <label class="form-check-label" for="{{ waiver_id }}">{{ 'label.subscription_withdrawal_waiver'|trans }}</label>
+            </div>
         </div>
         {% if config('url-terms-of-sales') %}
             <p class="small">{{ 'label.subscription_terms'|trans }} <a href="{{ config('url-terms-of-sales') }}">{{ 'label.subscription_terms_link'|trans }}</a></p>

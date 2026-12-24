@@ -49,6 +49,7 @@ class AccountDataProvider implements AccountDataProviderInterface
             'currency' => $subscription->getCurrency(),
             'status' => $subscription->getStatus()->value,
             'date' => $subscription->getCreation(),
+            'startsAt' => $subscription->getStartsAt(),
             'periodEnd' => $subscription->getPeriodEnd(),
             'renewalStopped' => $subscription->isCancelAtPeriodEnd(),
             'withdrawalWaived' => $subscription->getWithdrawalWaived(),

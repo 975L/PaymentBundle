@@ -25,6 +25,8 @@ final readonly class SubscriptionCheckoutRequest
         public string $cancelUrl,
         public string $email,
         public array $metadata,
+        // When the first period starts and is charged, null for at once
+        public ?\DateTimeImmutable $startsAt = null,
     ) {
     }
 }

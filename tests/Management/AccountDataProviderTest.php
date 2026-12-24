@@ -12,7 +12,9 @@ namespace c975L\PaymentBundle\Tests\Management;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Entity\Basket;
+use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\BasketStatus;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Management\AccountDataProvider;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
@@ -39,12 +41,28 @@ class AccountDataProviderTest extends TestCase
         $this->assertSame([], $this->provider([])->getAccountData($this->createStub(UserInterface::class)));
     }
 
-    /** @param list<Basket> $baskets */
-    private function provider(array $baskets): AccountDataProvider
+    // A subscription not started yet is exported with its start
+    public function testTheStartOfASubscriptionIsExported(): void
+    {
+        $start = new \DateTimeImmutable('+14 days');
+        $subscription = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->setStartsAt($start);
+        $data = $this->provider([], [$subscription])->getAccountData($this->createStub(UserInterface::class));
+
+        $this->assertSame($start, $data['subscriptions'][0]['startsAt']);
+    }
+
+    /**
+     * @param list<Basket>       $baskets
+     * @param list<Subscription> $subscriptions
+     */
+    private function provider(array $baskets, array $subscriptions = []): AccountDataProvider
     {
         $repository = $this->createStub(BasketRepository::class);
         $repository->method('findBy')->willReturn($baskets);
 
-        return new AccountDataProvider($repository, $this->createStub(SubscriptionRepository::class));
+        $subscriptionRepository = $this->createStub(SubscriptionRepository::class);
+        $subscriptionRepository->method('findByUser')->willReturn($subscriptions);
+
+        return new AccountDataProvider($repository, $subscriptionRepository);
     }
 }

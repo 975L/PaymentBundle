@@ -39,6 +39,52 @@ class SubscriptionTest extends TestCase
         $this->assertFalse($rehearsal->grantsAccess($now));
     }
 
+    // A start put off: held but closed until its day, then open
+    public function testAStartPutOffOpensOnItsDay(): void
+    {
+        $start = new \DateTimeImmutable('2027-01-15');
+        $subscription = $this->subscription()->sync(SubscriptionStatus::Active, new \DateTimeImmutable('2027-02-15'), false)->setStartsAt($start);
+
+        $this->assertTrue($subscription->isWaiting($start->modify('-1 second')));
+        $this->assertTrue($subscription->isHeld($start->modify('-1 second')));
+        $this->assertFalse($subscription->grantsAccess($start->modify('-1 second')));
+
+        $this->assertFalse($subscription->isWaiting($start));
+        $this->assertTrue($subscription->grantsAccess($start));
+
+        // Given up before, it waits for nothing any more
+        $subscription->sync(SubscriptionStatus::Canceled, $start, false);
+        $this->assertFalse($subscription->isWaiting($start->modify('-1 second')));
+        $this->assertFalse($subscription->isHeld($start->modify('-1 second')));
+    }
+
+    // The first charge refused opens nothing while the bank is asked again, a renewal refused keeping its access
+    public function testAFirstChargeRefusedOpensNothing(): void
+    {
+        $start = new \DateTimeImmutable('2027-01-15');
+        $now = $start->modify('+1 day');
+        $subscription = $this->subscription()->setStartsAt($start)->sync(SubscriptionStatus::PastDue, $start->modify('+1 month'), false);
+
+        $this->assertFalse($subscription->grantsAccess($now));
+        $this->assertTrue($subscription->isHeld($now));
+
+        $subscription->sync(SubscriptionStatus::Active, $start->modify('+1 month'), false);
+        $this->assertTrue($subscription->grantsAccess($now));
+
+        $subscription->sync(SubscriptionStatus::PastDue, $start->modify('+2 months'), false);
+        $this->assertTrue($subscription->grantsAccess($start->modify('+32 days')));
+    }
+
+    // A first period spanning the change to summer time ends an hour later in Paris, Stripe counting the month in UTC
+    public function testAFirstChargeRefusedAcrossAChangeOfTime(): void
+    {
+        $start = new \DateTimeImmutable('2027-03-15 00:00', new \DateTimeZone('Europe/Paris'));
+        $periodEnd = $start->setTimezone(new \DateTimeZone('UTC'))->modify('+1 month');
+        $subscription = $this->subscription()->setStartsAt($start)->sync(SubscriptionStatus::PastDue, $periodEnd, false);
+
+        $this->assertFalse($subscription->grantsAccess($start->modify('+1 day')));
+    }
+
     private function subscription(bool $testMode = false): Subscription
     {
         return new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR', $testMode);

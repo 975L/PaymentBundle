@@ -45,7 +45,7 @@ class SubscriptionController extends AbstractController
     ) {
     }
 
-    // SUBSCRIBE - the waiver of the right of withdrawal ticked, the member is sent to the provider's checkout
+    // SUBSCRIBE - the member is sent to the provider's checkout, starting at once with the waiver of the right of withdrawal ticked, once that right has run out without it
     #[Route('/payment/subscription/{offer}/{interval}', name: 'payment_subscribe', requirements: ['offer' => '[a-z0-9][a-z0-9_-]{0,63}', 'interval' => 'month|year'], methods: ['POST'])]
     public function subscribe(string $offer, string $interval, Request $request): Response
     {
@@ -54,11 +54,6 @@ class SubscriptionController extends AbstractController
 
         if (!$this->isCsrfTokenValid('payment_subscribe', (string) $request->request->get('_token'))) {
             return $this->refuse($back, 'flash.subscription_expired');
-        }
-
-        // Checked here and not only by the HTML attribute: a replayed post would go through without it
-        if (!$request->request->getBoolean('withdrawal_waiver')) {
-            return $this->refuse($back, 'flash.subscription_waiver_required');
         }
 
         // A subscription for one of the site's things is taken out only by whom its voter lets
@@ -78,6 +73,7 @@ class SubscriptionController extends AbstractController
                 $back,
                 $reference,
                 null !== $reference ? trim($request->request->getString('reference_label')) : null,
+                $request->request->getBoolean('withdrawal_waiver'),
             ));
         } catch (\InvalidArgumentException) {
             return $this->refuse($back, 'flash.subscription_not_available');
@@ -114,9 +110,12 @@ class SubscriptionController extends AbstractController
     {
         $subscription = $this->owned($id, $request, 'customer_subscription_cancel');
 
+        // Read before it ends: nothing was charged of one not started
+        $message = $subscription->isWaiting() ? 'flash.subscription_withdrawn' : 'flash.subscription_canceled';
+
         try {
             $this->subscriptionService->cancel($subscription);
-            $this->flash('success', 'flash.subscription_canceled');
+            $this->flash('success', $message);
         } catch (\Throwable $exception) {
             $this->logger->error('Subscription could not be canceled', ['id' => $subscription->getGatewaySubscriptionId(), 'error' => $exception->getMessage()]);
             $this->flash('danger', 'flash.subscription_cancel_failed');

@@ -11,6 +11,11 @@
                 "en": "Mobile app: a subscription paying for something of the site (a family, a workspace...) can now be bought in the App Store and Google Play, and a member moves from one offer to another there without paying both.",
                 "fr": "Appli mobile : un abonnement qui paie pour quelque chose du site (une famille, un espace de travail...) peut maintenant s'acheter dans l'App Store et Google Play, et un membre y passe d'une offre à l'autre sans payer les deux.",
                 "es": "App móvil: una suscripción que paga por algo del sitio (una familia, un espacio de trabajo...) puede comprarse ahora en el App Store y Google Play, y un miembro pasa allí de una oferta a otra sin pagar las dos."
+            },
+            {
+                "en": "Subscriptions: the box waiving the right of withdrawal is no longer compulsory. Ticked, the subscription starts and is charged at once; left unticked, it starts and is charged after the 14 days, and the member can cancel it before for nothing. The start is shown on the subscription's page, and the terms of sale say so.",
+                "fr": "Abonnements : la case de renonciation au droit de rétractation n'est plus obligatoire. Cochée, l'abonnement commence et est prélevé tout de suite ; non cochée, il commence et est prélevé après les 14 jours, et le membre peut l'annuler avant sans rien payer. Le début se lit sur la fiche de l'abonnement, et les conditions de vente le disent.",
+                "es": "Suscripciones: la casilla de renuncia al derecho de desistimiento ya no es obligatoria. Marcada, la suscripción empieza y se cobra de inmediato; sin marcar, empieza y se cobra después de los 14 días, y el miembro puede cancelarla antes sin pagar nada. El inicio se lee en la ficha de la suscripción, y las condiciones de venta lo indican."
             }
         ]
     },

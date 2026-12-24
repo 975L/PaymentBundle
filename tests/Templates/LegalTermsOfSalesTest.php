@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Tests\Templates;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
@@ -49,6 +50,18 @@ class LegalTermsOfSalesTest extends TestCase
     {
         $this->assertStringContainsString('Apple', $this->render($locale, ['apple'], true, 'subscriptions'));
         $this->assertStringNotContainsString('Apple', $this->render($locale, [], true, 'subscriptions'));
+    }
+
+    // Both starts of a subscription are told: at once with the waiver, after the right of withdrawal without it
+    #[TestWith(['fr', 'quatorze jours'])]
+    #[TestWith(['en', 'fourteen-day'])]
+    #[TestWith(['es', 'catorce días'])]
+    public function testTheTwoStartsAreTold(string $locale, string $period): void
+    {
+        $html = $this->render($locale, [], true, 'subscriptions');
+
+        $this->assertStringContainsString('L 221-28', $html);
+        $this->assertStringContainsString($period, $html);
     }
 
     // The template alone, from a section on when asked, the stores and legal_var() stubbed, an unknown legal var failing rather than rendering empty

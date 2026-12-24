@@ -42,6 +42,9 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
 {
     public const string SLUG = 'stripe';
 
+    // How long the checkout of a subscription starting later stays payable, Stripe's default of a day eating into the member's 14 days
+    private const int DEFERRED_CHECKOUT_SECONDS = 3600;
+
     public function __construct(
         private readonly ConfigServiceInterface $configService,
         private readonly PaymentTestModeInterface $testMode,
@@ -124,6 +127,8 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
     public function createSubscriptionCheckout(SubscriptionCheckoutRequest $request): CheckoutSession
     {
         Stripe::setApiKey($this->getSecret());
+        // Anchored on its start with nothing prorated, so Stripe announces the date and charges nothing before; a trial would be announced as free days
+        $deferral = null !== $request->startsAt ? ['billing_cycle_anchor' => $request->startsAt->getTimestamp(), 'proration_behavior' => 'none'] : [];
         $checkoutSession = StripeSession::create([
             'mode' => 'subscription',
             'line_items' => [[
@@ -138,9 +143,10 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
             'success_url' => $request->successUrl,
             'cancel_url' => $request->cancelUrl,
             'customer_email' => $request->email,
-            'subscription_data' => ['metadata' => $request->metadata],
+            'subscription_data' => ['metadata' => $request->metadata] + $deferral,
             'metadata' => $request->metadata,
-        ]);
+            // The start was worked out for a contract signed now, not for a page paid the next day
+        ] + ([] !== $deferral ? ['expires_at' => time() + self::DEFERRED_CHECKOUT_SECONDS] : []));
 
         return new CheckoutSession($checkoutSession->url, $checkoutSession->id);
     }

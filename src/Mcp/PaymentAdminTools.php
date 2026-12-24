@@ -59,7 +59,7 @@ class PaymentAdminTools
         yield new McpTool('payment_store_purchases', 'App purchases', 'The purchases made in the mobile app, the latest first: store, product, buyer key, environment, whether delivered and refunded.', $this->storePurchases(...));
         // Only on a site selling subscriptions, the others' agents told nothing of them
         if (!$this->offerRegistry->isEmpty()) {
-            yield new McpTool('payment_subscriptions', 'Subscriptions', 'The members\' subscriptions, the latest first, without who holds them: offer, monthly or yearly, amount in cents, status, end of the period paid, whether the renewal is stopped and whether it is a test one. Each period paid is an order of its own, read with the orders\' tools.', $this->subscriptions(...));
+            yield new McpTool('payment_subscriptions', 'Subscriptions', 'The members\' subscriptions, the latest first, without who holds them: offer, monthly or yearly, amount in cents, status, start when the member kept their right of withdrawal (nothing charged nor opened before it), end of the period paid, whether the renewal is stopped and whether it is a test one. Each period paid is an order of its own, read with the orders\' tools.', $this->subscriptions(...));
         }
     }
 
@@ -257,6 +257,7 @@ class PaymentAdminTools
             'amount' => $subscription->getAmount(),
             'currency' => $subscription->getCurrency(),
             'status' => $subscription->getStatus()->value,
+            'startsAt' => $subscription->getStartsAt()?->format('Y-m-d H:i'),
             'periodEnd' => $subscription->getPeriodEnd()?->format('Y-m-d H:i'),
             'renewalStopped' => $subscription->isCancelAtPeriodEnd(),
             'test' => $subscription->isTestMode(),

@@ -118,6 +118,26 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('<form', $html);
     }
 
+    // Not started yet: said on its card with its date, neither taken out twice nor moved
+    public function testAWaitingSubscriptionIsOnlyTold(): void
+    {
+        $html = $this->render('member', ['isWaiting' => true, 'startsAt' => new \DateTimeImmutable('+14 days')] + $this->subscription('stripe', 'member'));
+
+        $this->assertSame(1, substr_count($html, 'text.subscription_starts_on'));
+        $this->assertStringNotContainsString('customer_subscription_change', $html);
+        $this->assertStringNotContainsString('<form', $html);
+    }
+
+    // Both starts explained above a box nobody is made to tick
+    public function testTheWaiverIsNeverRequired(): void
+    {
+        $html = $this->render('member', null);
+
+        $this->assertSame(4, substr_count($html, 'text.subscription_start_deferred'));
+        $this->assertStringContainsString('name="withdrawal_waiver"', $html);
+        $this->assertStringNotContainsString('required', $html);
+    }
+
     // Paid by someone else: neither a second subscription nor a hand on theirs
     public function testAnotherMemberCanDoNothing(): void
     {
@@ -186,7 +206,7 @@ class SubscriptionOffersTest extends TestCase
     /** @return array<string, mixed> */
     private function subscription(string $gateway, string $payer): array
     {
-        return ['id' => 1, 'user' => $payer, 'offer' => 'item-1', 'interval' => SubscriptionInterval::Month, 'gateway' => $gateway];
+        return ['id' => 1, 'user' => $payer, 'offer' => 'item-1', 'interval' => SubscriptionInterval::Month, 'gateway' => $gateway, 'isWaiting' => false, 'cancelAtPeriodEnd' => false];
     }
 
     /**

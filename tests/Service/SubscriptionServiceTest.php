@@ -28,6 +28,7 @@ use c975L\PaymentBundle\Email\SubscriptionEmailSender;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
+use c975L\PaymentBundle\Event\SubscriptionConfirmedEvent;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
@@ -42,6 +43,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 // A subscription's row kept in step with the provider, each period paid recorded as an order, and what a site reads of it
 class SubscriptionServiceTest extends TestCase
@@ -212,7 +214,7 @@ class SubscriptionServiceTest extends TestCase
     {
         $repository = $this->createStub(SubscriptionRepository::class);
         $repository->method('findByReference')->willReturn([
-            new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false),
+            new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false)->setReference('catalog-1'),
         ]);
 
         $this->expectException(\InvalidArgumentException::class);
@@ -452,6 +454,128 @@ class SubscriptionServiceTest extends TestCase
         $this->assertSame(1500, $subscription->getAmount());
     }
 
+    // The waiver ticked charges at once; left unticked, the start is put off past the 14 days. The site's own metadata travels along, never over the bundle's
+    public function testTheStartIsPutOffWithoutTheWaiver(): void
+    {
+        $requests = [];
+        $service = $this->service(gateway: $this->checkoutGateway($requests));
+        foreach ([true, false] as $startNow) {
+            $service->subscribe($this->member(), 'item-1@example.test', 'item-1', SubscriptionInterval::Year, 'fr', 'https://example.test/ok', 'https://example.test/back', startNow: $startNow, metadata: ['catalog' => 'one', 'offer' => 'item-9']);
+        }
+        [$now, $later] = $requests;
+
+        $this->assertNull($now->startsAt);
+        $this->assertSame('', $now->metadata['starts_at']);
+        $this->assertNotSame('', $now->metadata['withdrawal_waived']);
+
+        $this->assertNotNull($later->startsAt);
+        $this->assertGreaterThan(new \DateTimeImmutable('+14 days'), $later->startsAt);
+        $this->assertSame((string) $later->startsAt->getTimestamp(), $later->metadata['starts_at']);
+        $this->assertSame('', $later->metadata['withdrawal_waived']);
+        $this->assertSame('one', $later->metadata['catalog']);
+        $this->assertSame('item-1', $later->metadata['offer']);
+    }
+
+    // One waiting for its start is not taken out a second time, though it opens nothing yet
+    public function testAWaitingSubscriptionIsNotTakenOutTwice(): void
+    {
+        $waiting = $this->waiting();
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findByUser')->willReturn([$waiting]);
+        $service = $this->service(repository: $repository, gateway: $this->checkoutGateway());
+
+        $this->assertFalse($service->isSubscribed($this->member(), 'item-1'));
+        $this->assertSame([], $service->activeOffers($this->member()));
+        $this->assertTrue($service->hasRunning($this->member()));
+
+        $this->expectException(\InvalidArgumentException::class);
+        $service->subscribe($this->member(), 'item-1@example.test', 'item-1', SubscriptionInterval::Year, 'fr', 'https://example.test/ok', 'https://example.test/back');
+    }
+
+    // A change is charged at once, which one waiting for its start has not agreed to
+    public function testAWaitingSubscriptionIsNotMoved(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->service(gateway: $this->changingGateway())->change($this->waiting(), 'item-5', SubscriptionInterval::Month);
+    }
+
+    // Given up before its start, it ends at once and its member is told, a double click asking nothing more
+    public function testAWaitingSubscriptionIsCanceledAtOnce(): void
+    {
+        $gateway = $this->createMock(SubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->expects($this->once())->method('cancelSubscription')->with('sub_1', false)->willReturn($this->state('canceled'));
+        $emailSender = $this->createMock(SubscriptionEmailSender::class);
+        $emailSender->expects($this->once())->method('canceled');
+        $subscription = $this->waiting();
+
+        $service = $this->service(emailSender: $emailSender, gateway: $gateway);
+        $service->cancel($subscription);
+        $service->cancel($subscription);
+
+        $this->assertSame(SubscriptionStatus::Canceled, $subscription->getStatus());
+    }
+
+    // A running one keeps the period paid, its end told when it comes
+    public function testARunningSubscriptionStopsAtTheEndOfItsPeriod(): void
+    {
+        $gateway = $this->createMock(SubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->expects($this->once())->method('cancelSubscription')->with('sub_1', true)->willReturn($this->state('active'));
+        $emailSender = $this->createMock(SubscriptionEmailSender::class);
+        $emailSender->expects($this->never())->method('canceled');
+
+        $this->service(emailSender: $emailSender, gateway: $gateway)->cancel($this->running());
+    }
+
+    // The site is told once of a subscription confirmed, with what it gave at checkout, and the member of a start put off
+    public function testAConfirmationIsToldOnce(): void
+    {
+        $persisted = null;
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('persist')->willReturnCallback(static function (object $entity) use (&$persisted): void {
+            $persisted = $entity;
+        });
+        $repository = $this->createStub(SubscriptionRepository::class);
+        $repository->method('findOneByGatewayId')->willReturnCallback(static function () use (&$persisted): ?Subscription {
+            return $persisted;
+        });
+        $emailSender = $this->createMock(SubscriptionEmailSender::class);
+        $emailSender->expects($this->once())->method('deferred');
+        $dispatcher = $this->createMock(EventDispatcherInterface::class);
+        $dispatcher->expects($this->once())->method('dispatch')
+            ->with($this->callback(static fn (object $event): bool => $event instanceof SubscriptionConfirmedEvent && 'one' === $event->metadata['catalog'] && $event->subscription->isWaiting()))
+            ->willReturnArgument(0);
+
+        $service = $this->service(repository: $repository, emailSender: $emailSender, entityManager: $entityManager, eventDispatcher: $dispatcher);
+        $notification = new SubscriptionNotification($this->state('active', ['catalog' => 'one', 'withdrawal_waived' => '', 'starts_at' => (string) (time() + 86400)]));
+        $service->apply(new SubscriptionNotification($this->state('incomplete', ['withdrawal_waived' => '', 'starts_at' => (string) (time() + 86400)])));
+        $service->apply($notification);
+        $service->apply($notification);
+    }
+
+    // What the site creates failing, nothing is kept and the provider is left to send it again
+    public function testAFailingListenerRollsTheConfirmationBack(): void
+    {
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->once())->method('beginTransaction');
+        $entityManager->expects($this->once())->method('rollback');
+        $entityManager->expects($this->never())->method('commit');
+        $dispatcher = $this->createStub(EventDispatcherInterface::class);
+        $dispatcher->method('dispatch')->willThrowException(new \RuntimeException('down'));
+
+        $this->expectException(\RuntimeException::class);
+        $this->service(entityManager: $entityManager, eventDispatcher: $dispatcher)->apply(new SubscriptionNotification($this->state('active')));
+    }
+
+    // A yearly subscription to "item-1" whose member kept their right of withdrawal
+    private function waiting(): Subscription
+    {
+        $start = new \DateTimeImmutable('+14 days');
+
+        return $this->running()->sync(SubscriptionStatus::Active, $start, false)->setStartsAt($start);
+    }
+
     // A running yearly subscription to "item-1"
     private function running(): Subscription
     {
@@ -497,6 +621,7 @@ class SubscriptionServiceTest extends TestCase
         ?EntityManagerInterface $entityManager = null,
         ?SubscriptionGatewayInterface $gateway = null,
         array $stores = [],
+        ?EventDispatcherInterface $eventDispatcher = null,
     ): SubscriptionService {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
         $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0), new SubscriptionOffer('item-5', ['fr' => 'Item 5'], 1500, null, 20.0), new SubscriptionOffer('item-3', ['fr' => 'Item'], 200, null, 20.0, [], true)]);
@@ -516,6 +641,7 @@ class SubscriptionServiceTest extends TestCase
             new NullLogger(),
             $config,
             new InAppStoreRegistry($stores),
+            $eventDispatcher ?? $this->createStub(EventDispatcherInterface::class),
         );
     }
 }

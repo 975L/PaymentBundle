@@ -66,7 +66,7 @@ class SubscriptionRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // The yearly subscriptions renewing within $days and not yet told so for that period
+    // The yearly subscriptions renewing within $days and not yet told so for that period, one waiting for its start renewing nothing
     /** @return list<Subscription> */
     public function findToNotifyRenewal(\DateTimeImmutable $now, int $days): array
     {
@@ -76,6 +76,7 @@ class SubscriptionRepository extends ServiceEntityRepository
             ->andWhere('s.cancelAtPeriodEnd = false')
             ->andWhere('s.testMode = false')
             ->andWhere('s.periodEnd > :now AND s.periodEnd <= :limit')
+            ->andWhere('s.startsAt IS NULL OR s.startsAt <= :now')
             ->andWhere('s.renewalNotified IS NULL OR s.renewalNotified != s.periodEnd')
             ->setParameter('year', SubscriptionInterval::Year)
             ->setParameter('running', [SubscriptionStatus::Active, SubscriptionStatus::Trialing])

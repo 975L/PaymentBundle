@@ -19,7 +19,7 @@ use c975L\UiBundle\Service\EmailTemplateRenderer;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The e-mails a subscription sends of its own, apart from the confirmation each period's order sends: the reminder before a yearly renewal, a renewal refused by the bank, the end of the subscription. Each an EmailTemplate an admin composes (see PaymentEmailTemplateProvider), written in the language the subscription was taken out in
+// The e-mails a subscription sends of its own, apart from the confirmation each period's order sends: the confirmation of one starting later, the reminder before a yearly renewal, a renewal refused by the bank, the end of the subscription. Each an EmailTemplate an admin composes (see PaymentEmailTemplateProvider), written in the language the subscription was taken out in
 class SubscriptionEmailSender
 {
     use SwitchesTranslatorLocaleTrait;
@@ -31,6 +31,12 @@ class SubscriptionEmailSender
         private readonly TranslatorInterface $translator,
         private readonly UrlGeneratorInterface $urlGenerator,
     ) {
+    }
+
+    // Tells a member who kept their right of withdrawal when their subscription starts, at what price, and how to give it up before
+    public function deferred(Subscription $subscription, ?SubscriptionOffer $offer): bool
+    {
+        return $this->send($subscription, $offer, 'subscription_deferred', 'label.subscription_deferred_subject');
     }
 
     // Tells a yearly member when their subscription renews, at what price, and where to stop it (art. L 215-1 of the French consumer code)
@@ -91,6 +97,7 @@ class SubscriptionEmailSender
             // Formatted without ext-intl, which this bundle does not require
             'amount' => number_format($subscription->getAmount() / 100, 2, ',', ' ') . ' ' . $subscription->getCurrency(),
             'period_end' => $subscription->getPeriodEnd()?->format('d/m/Y') ?? '',
+            'starts_at' => $subscription->getStartsAt()?->format('d/m/Y') ?? '',
             'subscriptions_url' => $this->urlGenerator->generate('customer_subscriptions', [], UrlGeneratorInterface::ABSOLUTE_URL),
         ];
     }

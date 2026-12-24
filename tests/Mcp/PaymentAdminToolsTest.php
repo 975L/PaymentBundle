@@ -17,7 +17,9 @@ use c975L\PaymentBundle\Entity\Discount;
 use c975L\PaymentBundle\Entity\GiftCard;
 use c975L\PaymentBundle\Entity\Payment;
 use c975L\PaymentBundle\Entity\ShippingZone;
+use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\BasketStatus;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Mcp\PaymentAdminTools;
 use c975L\PaymentBundle\Mcp\PaymentMcpAccess;
 use c975L\PaymentBundle\Mcp\PaymentOrderActions;
@@ -180,6 +182,14 @@ class PaymentAdminToolsTest extends TestCase
         $this->assertStringContainsString('valid email', $this->refusal(static fn (): array => $actions->link(' ', 500, 'item@example.com')));
     }
 
+    // A subscription not started yet is read with its start
+    public function testASubscriptionTellsItsStart(): void
+    {
+        $subscription = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->setStartsAt(new \DateTimeImmutable('2027-01-15'));
+
+        $this->assertSame('2027-01-15 00:00', $this->tools(subscriptions: [$subscription])->subscriptions()[0]['startsAt']);
+    }
+
     // The orders given, found by their number
     /** @param array<string, Basket> $baskets */
     private function baskets(array $baskets): BasketRepository
@@ -191,11 +201,15 @@ class PaymentAdminToolsTest extends TestCase
     }
 
     // The tools over the rows given, a code already holding the one typed, or constraints refusing every row, when asked
-    /** @param array<class-string, object> $rows */
-    private function tools(bool $testMode = false, ?Discount $taken = null, array $rows = [], ?GiftCardService $giftCardService = null, bool $invalid = false): PaymentAdminTools
+    /**
+     * @param array<class-string, object> $rows
+     * @param list<Subscription>          $subscriptions
+     */
+    private function tools(bool $testMode = false, ?Discount $taken = null, array $rows = [], ?GiftCardService $giftCardService = null, bool $invalid = false, array $subscriptions = []): PaymentAdminTools
     {
         $repository = $this->createStub(EntityRepository::class);
         $repository->method('findOneBy')->willReturn($taken);
+        $repository->method('findBy')->willReturn($subscriptions);
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('getRepository')->willReturn($repository);
         $entityManager->method('find')->willReturnCallback(static fn (string $class): ?object => $rows[$class] ?? null);

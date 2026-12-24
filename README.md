@@ -345,10 +345,10 @@ counterparts or prints.
 | `customer_orders` | `/account/orders` | A signed-in buyer's own orders, newest first |
 | `customer_order` | `/account/orders/{number}` | One order: its tracking, its lines and the files it bought |
 | `customer_subscriptions` | `/account/subscriptions` | A signed-in member's subscriptions, with the buttons stopping the renewal and opening Stripe's page for the card - 404 on a site selling none |
-| `customer_subscription_cancel` | `/account/subscriptions/{id}/cancel` (POST) | Stops the renewal of one of the member's own subscriptions, the period paid staying open |
+| `customer_subscription_cancel` | `/account/subscriptions/{id}/cancel` (POST) | Stops the renewal of one of the member's own subscriptions, the period paid staying open; ends at once one not started yet |
 | `customer_subscription_change` | `/account/subscriptions/{id}/change/{offer}/{interval}` | Moves one of the member's own subscriptions to another offer or period: GET shows what it charges now, POST makes it |
 | `customer_subscription_manage` | `/account/subscriptions/{id}/manage` (POST) | Sends the member to Stripe's customer portal: card and past charges |
-| `payment_subscribe` | `/payment/subscription/{offer}/{interval}` (POST) | Opens Stripe Checkout for an offer, `month` or `year`, once the waiver of the right of withdrawal is ticked - see [selling subscriptions](#selling-subscriptions) |
+| `payment_subscribe` | `/payment/subscription/{offer}/{interval}` (POST) | Opens Stripe Checkout for an offer, `month` or `year`, starting at once when the waiver of the right of withdrawal is ticked, after the 14 days otherwise - see [selling subscriptions](#selling-subscriptions) |
 | `basket_invoice_pdf` | `/shop/basket/invoice/{number}/{securityToken}` | The order's invoice, linked from the customer's own order page |
 | `items_shipped` | `/shop/basket/items-shipped/{number}/{type}` | Asks for confirmation, then on its POST with a CSRF token marks a kind of item as shipped and emails the customer |
 | `payment_store_notification` | `/payment/store/{store}` (POST) | Where Apple and Google announce a refund of an in-app purchase - see [selling in a mobile app](#selling-in-a-mobile-app) |
@@ -997,10 +997,20 @@ Place the form beside an offer, outside any cached fragment (it carries the memb
 {{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: 'catalog', interval: 'year'}) }}
 ```
 
-It asks the member to tick the request for immediate access and the waiver of the right of withdrawal (art.
-L 221-28 of the French consumer code), checked again on the server, then `POST /payment/subscription/{offer}/{interval}`
-opens Stripe Checkout in `subscription` mode, priced inline: nothing is created at Stripe beforehand. A visitor not
-signed in is sent to sign in first. Back from Stripe, the member lands on `/account/subscriptions`.
+`POST /payment/subscription/{offer}/{interval}` opens Stripe Checkout in `subscription` mode, priced inline: nothing is
+created at Stripe beforehand. A visitor not signed in is sent to sign in first. Back from Stripe, the member lands on
+`/account/subscriptions`.
+
+The form carries a box, never required, by which the member asks for immediate access and waives their right of
+withdrawal (art. L 221-28 of the French consumer code):
+
+- **ticked**, the subscription opens and is charged at once;
+- **left unticked**, it opens and is charged once the 14 days have run out (`Subscription::getStartsAt()`), a last day
+  falling on a weekend or a French public holiday moving to the next one worked. The card is
+  registered at Stripe and nothing is charged meanwhile, so giving it up costs neither a refund nor its fees. Until then
+  `isWaiting()` is true: it opens nothing (`isSubscribed()`, `activeOffers()` and `countFor()` leave it out), it is
+  not taken out twice nor moved to another offer, and the member cancels it in one click. A first charge the bank refuses
+  opens nothing either while Stripe tries again.
 
 The form is posted outside Turbo (`data-turbo="false"`), whose fetch cannot follow the redirect to Stripe: a site
 overriding it keeps that attribute.
@@ -1069,8 +1079,27 @@ $checker->activeOffers($user);              // ['catalog']
 ```
 
 Read from the rows alone, never from Stripe while a page renders: a subscription opens what it sells while it is
-`active`, `trialing` or `past_due` (Stripe still retrying a renewal) and its period paid has not ended. A test one
-never opens anything.
+`active`, `trialing` or `past_due` (Stripe still retrying a renewal), its start has come and its period paid has not
+ended. A test one never opens anything.
+
+A site creating something only once it is paid for (a space, a workspace...) listens to `SubscriptionConfirmedEvent`,
+dispatched when Stripe confirms a subscription, started or waiting for its start. It opens the checkout itself, with
+what it needs back in `metadata` (Stripe's limits: strings of 500 characters, 50 entries, 11 of them the bundle's own):
+
+```php
+$url = $subscriptionService->subscribe($user, $email, 'catalog', SubscriptionInterval::Year, $locale, $successUrl, $cancelUrl,
+    reference: $uuid, referenceLabel: $name, startNow: $waiverTicked, metadata: ['catalog_name' => $name]);
+
+#[AsEventListener]
+public function create(SubscriptionConfirmedEvent $event): void
+{
+    // $event->subscription->getReference(), $event->metadata['catalog_name']
+}
+```
+
+The listener runs in the transaction writing the subscription: when it throws, nothing is kept and Stripe sends its
+notification again. It is told again of a subscription coming back from unpaid, and of test ones, so it checks first
+what exists already. A subscription bought in a store dispatches nothing.
 
 ### Sold per thing rather than per member
 
@@ -1103,7 +1132,7 @@ the change page, which shows what Stripe would charge now, the time left deducte
 ```
 
 The change is made at once: the difference is charged or credited, and a card refused leaves the subscription as it
-was. A subscription that ended, one taken out in a store, a `repeatable` offer and an offer already running for the
+was. A subscription that ended, one not started yet, one taken out in a store, a `repeatable` offer and an offer already running for the
 same reference are refused. The site picks which of its offers replace one another, and links only those. In PHP:
 `SubscriptionService::previewChange()` and `change()`. A provider able to do it implements
 `ChangeableSubscriptionGatewayInterface`, as Stripe does.
@@ -1121,6 +1150,8 @@ change of offer, read access to **Invoices** being enough without it), and write
 
 ### What the member is owed
 
+- **Their right of withdrawal**, kept by default: without the box ticked, the subscription starts and is charged only
+  after the 14 days, an e-mail (`subscription_deferred`) giving the date and how to give it up for nothing.
 - **One click to stop the renewal**, on `/account/subscriptions` and in the account section (art. L 215-1-1): the
   period paid stays open to its end, nothing more is charged.
 - **A notice before a yearly renewal**, about six weeks ahead, with the date, the price and how to stop it (art. L 215-1),
@@ -1182,7 +1213,7 @@ The store is the merchant of record: such a row makes **no order, no invoice, no
 account deleted leaves it to the store. It is stopped in the store alone: the member's page shows "Manage in the App
 Store" or "Manage in Google Play" instead of the two buttons (Twig `payment_subscription_store_url(subscription)`).
 
-The three e-mails are EmailTemplates an admin composes (`subscription_renewal_notice`, `subscription_payment_failed`,
+The four e-mails are EmailTemplates an admin composes (`subscription_deferred`, `subscription_renewal_notice`, `subscription_payment_failed`,
 `subscription_canceled`), seeded only on a site selling subscriptions. The terms of sale model gains a
 "Subscriptions" section (`data-legal-id="subscriptions"`) on such a site.
 

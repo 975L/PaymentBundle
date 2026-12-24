@@ -10,6 +10,8 @@
 
 namespace c975L\PaymentBundle\Tests\Email;
 
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Email\PaymentEmailTemplateProvider;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use PHPUnit\Framework\TestCase;
@@ -101,8 +103,25 @@ class PaymentEmailTemplateProviderTest extends TestCase
         }
     }
 
+    // The e-mails of a subscription, declared on a site selling one alone, the start put off told with its date in each language
+    public function testASiteSellingSubscriptionsDeclaresTheirEmails(): void
+    {
+        $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
+        $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)]);
+        $templates = $this->provider([$offers])->getEmailTemplates();
+
+        $this->assertArrayNotHasKey('subscription_deferred', $this->provider()->getEmailTemplates());
+        foreach (['fr', 'en', 'es'] as $locale) {
+            $wording = implode(' ', array_map(strval(...), array_merge(...$templates['subscription_deferred'][$locale])));
+
+            $this->assertStringContainsString('{{ starts_at }}', $wording);
+            $this->assertDoesNotMatchRegularExpression('/\b(label|text)\./', $wording);
+        }
+    }
+
     // Read from translations/, so a catalogue and a declaration cannot drift the way this bundle's Twig bodies had
-    private function provider(): PaymentEmailTemplateProvider
+    /** @param list<SubscriptionOfferProviderInterface> $offers */
+    private function provider(array $offers = []): PaymentEmailTemplateProvider
     {
         $translator = new Translator('fr');
         $translator->addLoader('xlf', new XliffFileLoader());
@@ -110,7 +129,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
             $translator->addResource('xlf', __DIR__ . '/../../translations/payment.' . $locale . '.xlf', $locale, 'payment');
         }
 
-        return new PaymentEmailTemplateProvider($translator, new SubscriptionOfferRegistry([]));
+        return new PaymentEmailTemplateProvider($translator, new SubscriptionOfferRegistry($offers));
     }
 
     /** @return string[] */

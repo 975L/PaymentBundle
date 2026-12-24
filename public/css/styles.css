@@ -490,6 +490,27 @@ body.has-basket-navbar {
   text-align: left;
 }
 
+.subscription-start {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--subscription-accent, var(--primary));
+  border-radius: 0.5rem;
+  text-align: start;
+}
+.subscription-start ul {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.25rem;
+}
+.subscription-start li + li {
+  margin-top: 0.5rem;
+}
+
+.subscription-start__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
 .subscription-periods {
   display: flex;
   flex-wrap: wrap;

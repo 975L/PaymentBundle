@@ -241,6 +241,16 @@ class StripeGatewayTest extends TestCase
         $this->assertSame('month', $params['line_items'][0]['price_data']['recurring']['interval']);
         $this->assertSame(900, $params['line_items'][0]['price_data']['unit_amount']);
         $this->assertSame(['offer' => 'item-1'], $params['subscription_data']['metadata']);
+        $this->assertArrayNotHasKey('billing_cycle_anchor', $params['subscription_data']);
+
+        // A start put off is the cycle's anchor, nothing being charged for the days before it, and the page closes before eating into them
+        $startsAt = new \DateTimeImmutable('+15 days');
+        $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->createSubscriptionCheckout(new SubscriptionCheckoutRequest('EUR', 'Item', 900, SubscriptionInterval::Month, 'https://example.test/ok', 'https://example.test/back', 'item-1@example.test', ['offer' => 'item-1'], $startsAt));
+
+        $this->assertSame($startsAt->getTimestamp(), $params['subscription_data']['billing_cycle_anchor']);
+        $this->assertSame('none', $params['subscription_data']['proration_behavior']);
+        $this->assertSame(['offer' => 'item-1'], $params['subscription_data']['metadata']);
+        $this->assertLessThanOrEqual(time() + 3600, $params['expires_at']);
     }
 
     // A preview prices the new offer on the product subscribed to, nothing being created or moved at Stripe

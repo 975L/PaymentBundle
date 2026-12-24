@@ -6,8 +6,8 @@ services:
 
     c975L\PaymentBundle\:
         resource: '../src/'
-        # Contract and Exception hold the gateway's value objects (CheckoutRequest, PaymentNotification) and its exception, built by hand from their scalars - registering them would ask the container to autowire a currency and an amount
-        exclude: '../src/{Contract,DependencyInjection,Entity,Exception,Message}'
+        # Contract, Event and Exception hold the gateway's value objects (CheckoutRequest, PaymentNotification), what is dispatched and its exception, built by hand from their scalars - registering them would ask the container to autowire a currency and an amount
+        exclude: '../src/{Contract,DependencyInjection,Entity,Event,Exception,Message}'
 
     # Before ShopBundle's own sheet (priority 10), which builds on the table and quantity rules declared here
     c975L\PaymentBundle\Service\StylesheetProvider:

@@ -6,6 +6,8 @@
 {% set link = subscribe ? null : link|default(null) %}
 {% set current = subscribe ? payment_subscription_current(app.user, reference) : null %}
 {% set payer = current and current.user == app.user %}
+{# Not started, it is canceled from the account rather than moved to another offer, which would be charged at once #}
+{% set waiting = current and current.isWaiting %}
 {% set store_url = payer ? payment_subscription_store_url(current) : null %}
 {% set percent = 0 %}
 {% for card in cards %}
@@ -61,8 +63,9 @@
                                     <div{% if card.prices|length > 1 %} class="subscription-offers__period--{{ period }}"{% endif %}>
                                         {% if payer and current.offer == card.offer.id and current.interval.value == period %}
                                             <p class="subscription-offers__current"><strong>{{ 'label.subscription_current'|trans }}</strong></p>
+                                            {% if waiting and not current.cancelAtPeriodEnd %}<p>{{ 'text.subscription_starts_on'|trans({'%date%': current.startsAt|date('d/m/Y')}) }}</p>{% endif %}
                                             {% if store_url %}<p><a class="btn btn-secondary" href="{{ store_url }}" target="_blank" rel="noopener">{{ ('label.subscription_manage_' ~ current.gateway)|trans }}</a></p>{% endif %}
-                                        {% elseif payer and not store_url %}
+                                        {% elseif payer and not store_url and not waiting %}
                                             <p><a class="btn btn-secondary" href="{{ path('customer_subscription_change', {id: current.id, offer: card.offer.id, interval: period}) }}" rel="nofollow">{{ (current.offer == card.offer.id ? 'label.subscription_change_to_' ~ period : 'label.subscription_change_to')|trans({'%offer%': card.name}) }}</a></p>
                                         {% elseif not current %}
                                             {{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: card.offer.id, interval: period, label: 'label.subscription_choose'|trans({'%offer%': card.name}), reference, reference_label: reference_label|default}) }}

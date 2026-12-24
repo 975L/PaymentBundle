@@ -420,7 +420,7 @@
             </trans-unit>
             <trans-unit id="M87C7i9">
                 <source>description.guided_step_payment_subscription_review_detail</source>
-                <target>La oferta, el periodo, el precio, el fin del periodo pagado, la renovación detenida y la fecha de renuncia al desistimiento.</target>
+                <target>La oferta, el periodo, el precio, el fin del periodo pagado, la renovación detenida, y la fecha de renuncia al desistimiento o bien el inicio aplazado hasta después de los 14 días.</target>
             </trans-unit>
             <trans-unit id="OAU50fq">
                 <source>description.guided_step_payment_subscription_review_open</source>
@@ -644,7 +644,11 @@
             </trans-unit>
             <trans-unit id="KqrR67J">
                 <source>flash.subscription_waiver_required</source>
-                <target>Marque la solicitud de acceso inmediato y la renuncia al derecho de desistimiento para suscribirse.</target>
+                <target>Marque la solicitud de acceso inmediato y la renuncia al derecho de desistimiento para cambiar de suscripción.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>Su suscripción queda cancelada antes de empezar: no se le cobra nada.</target>
             </trans-unit>
             <trans-unit id="HeErg7y">
                 <source>flash.withdrawal_waiver_required</source>
@@ -2290,6 +2294,18 @@
                 <source>label.subscription_current</source>
                 <target>Su oferta</target>
             </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>Su suscripción «%offer%» está registrada. Ha conservado su derecho de desistimiento: empezará el %date% y se cobrarán %amount% a partir de esa fecha. No se le cobra nada antes.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>Si cambia de opinión, cancélela con un clic antes de esa fecha desde la página «Mis suscripciones» de su cuenta: no tendrá que pagar nada.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% - Su suscripción está registrada</target>
+            </trans-unit>
             <trans-unit id="dqmM7jK">
                 <source>label.subscription_interval</source>
                 <target>Periodo</target>
@@ -2366,6 +2382,14 @@
                 <source>label.subscription_sign_in</source>
                 <target>Iniciar sesión para suscribirse</target>
             </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>¿Cuándo empieza su suscripción?</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Inicio de la suscripción</target>
+            </trans-unit>
             <trans-unit id="IGcVW9y">
                 <source>label.subscription_status_active</source>
                 <target>activa</target>
@@ -2394,6 +2418,10 @@
                 <source>label.subscription_status_unpaid</source>
                 <target>impagada</target>
             </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>aún no iniciada</target>
+            </trans-unit>
             <trans-unit id="RDn9OEp">
                 <source>label.subscription_terms</source>
                 <target>Al suscribirse, acepta las condiciones generales de venta, suscripciones incluidas.</target>
@@ -2401,6 +2429,10 @@
             <trans-unit id="jbRSn7Z">
                 <source>label.subscription_terms_link</source>
                 <target>Leer las condiciones generales de venta</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Cancelar la suscripción</target>
             </trans-unit>
             <trans-unit id="QVi79Oe">
                 <source>label.subscription_withdrawal_waiver</source>
@@ -2640,7 +2672,7 @@
             </trans-unit>
             <trans-unit id="Ch2t0.8">
                 <source>text.subscription_on_its_way</source>
-                <target>¡Gracias! Su suscripción se abre en cuanto se confirma el pago, normalmente en unos segundos.</target>
+                <target>¡Gracias! Su suscripción aparece aquí en cuanto la confirma el proveedor de pago, normalmente en unos segundos.</target>
             </trans-unit>
             <trans-unit id="LgBoEBd">
                 <source>text.subscription_renews_on</source>
@@ -2653,6 +2685,22 @@
             <trans-unit id="QAbb056">
                 <source>text.subscription_saving_year</source>
                 <target>Ahorra %amount% (−%percent% %)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Casilla sin marcar: empieza después de los 14 días de su derecho de desistimiento. No se cobra nada antes y puede cancelarla sin gastos hasta entonces.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Casilla marcada: empieza y se cobra hoy mismo, y usted renuncia a su derecho de desistimiento.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Empieza el %date%: no se cobra nada antes.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>Cancelada antes de empezar: no se cobrará nada.</target>
             </trans-unit>
             <trans-unit id="F_L9_hM">
                 <source>text.vat_number_invalid</source>

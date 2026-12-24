@@ -45,6 +45,19 @@ class SubscriptionEmailSenderTest extends TestCase
         $this->assertSame('fr', $translator->getLocale());
     }
 
+    // A start put off is confirmed with its date, no order doing it before the first charge
+    public function testAStartPutOffIsConfirmedWithItsDate(): void
+    {
+        $renderer = $this->createMock(EmailTemplateRenderer::class);
+        $renderer->expects($this->once())->method('renderNamed')
+            ->with('subscription_deferred', $this->callback(static fn (array $variables): bool => '15/01/2027' === $variables['starts_at']), 'en')
+            ->willReturn('<p>item-1</p>');
+        $emailService = $this->createStub(EmailService::class);
+        $emailService->method('send')->willReturn(true);
+
+        $this->assertTrue($this->sender($renderer, $emailService, new Translator('fr'))->deferred($this->subscription('item-1@example.test')->setStartsAt(new \DateTimeImmutable('2027-01-15')), null));
+    }
+
     // A subscription whose address went with its account sends nothing
     public function testNothingIsSentWithoutAnAddress(): void
     {

@@ -1,5 +1,17 @@
 # Changelog
 
+## v6.41.0
+
+Subscriptions starting after the right of withdrawal, event once confirmed
+
+- The waiver of the right of withdrawal is optional to subscribe: without it, the subscription opens and is charged after the 14 days (24/12/2026)
+- A subscription not started yet is canceled at once from the account, nothing being charged (24/12/2026)
+- Added the `subscription_deferred` e-mail, giving the start and how to cancel before it (24/12/2026)
+- Added `SubscriptionConfirmedEvent` and the `metadata` of `SubscriptionService::subscribe()`, for a site creating something only once paid (24/12/2026)
+- The subscribe form explains both starts in a panel of its own (24/12/2026)
+- Terms of sale: both starts of a subscription (24/12/2026)
+- Added the `starts_at` column to `payment_subscription`, a migration being needed (24/12/2026)
+
 ## v6.40.0
 
 Store subscriptions paying for a reference, offers sharing an Apple group

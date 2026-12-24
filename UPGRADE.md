@@ -1,5 +1,15 @@
 # UPGRADE
 
+## v6.40 > v6.41
+
+**Subscriptions.** `payment_subscription` gains a nullable `starts_at` column: generate the migration with
+`doctrine:migrations:diff` and run it. The waiver of the right of withdrawal is no longer required to subscribe: a site
+overriding `_subscribe_form.html.twig` drops the `required` attribute and says that a subscription taken out without
+it starts after the 14 days. Run `c975l:ui:email-templates:ensure`: it seeds the new `subscription_deferred` e-mail,
+sent from its default wording until then. A site storing its own terms of sale updates its subscriptions section.
+
+`SubscriptionService` takes an `EventDispatcherInterface`: nothing to do with autowiring.
+
 ## v6.34 > v6.35
 
 **Payment basket** (same SQL columns, no migration): the inverse side of the link is now the lazy collection `Payment::$baskets`, read only when asked for. `getBasket()` and `setBasket()` keep their signature. A DQL query joining `p.basket` joins `p.baskets` instead.

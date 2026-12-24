@@ -18,10 +18,12 @@ use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Controller\SubscriptionController;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
 use c975L\PaymentBundle\Security\SubscriptionReference;
 use c975L\PaymentBundle\Service\SubscriptionService;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
@@ -42,6 +44,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // Taking a subscription out: the waiver of the right of withdrawal checked on the server, and nothing at all on a site selling none
 class SubscriptionControllerTest extends TestCase
 {
+    private Session $session;
+
     // A site selling no subscription has no such page
     public function testNothingOnASiteSellingNone(): void
     {
@@ -50,25 +54,18 @@ class SubscriptionControllerTest extends TestCase
         $this->controller($this->createStub(SubscriptionService::class), false)->subscribe('item-1', 'year', $this->post([]));
     }
 
-    // A replayed post without the waiver opens no checkout, the member being sent back
-    public function testTheWaiverIsCheckedOnTheServer(): void
+    // Ticked or not, the member is sent to the provider's checkout, the waiver deciding whether it starts now
+    /** @param array<string, string> $waiver */
+    #[TestWith([['withdrawal_waiver' => '1'], true])]
+    #[TestWith([[], false])]
+    public function testTheWaiverDecidesTheStart(array $waiver, bool $startNow): void
     {
         $service = $this->createMock(SubscriptionService::class);
-        $service->expects($this->never())->method('subscribe');
+        $service->expects($this->once())->method('subscribe')
+            ->with($this->anything(), $this->anything(), 'item-1', SubscriptionInterval::Year, $this->anything(), $this->anything(), $this->anything(), null, null, $startNow)
+            ->willReturn('https://checkout.stripe.com/c/pay/cs_1');
 
-        $response = $this->controller($service)->subscribe('item-1', 'year', $this->post(['_token' => 'item-1']));
-
-        $this->assertInstanceOf(RedirectResponse::class, $response);
-        $this->assertSame('/customer_subscriptions', $response->getTargetUrl());
-    }
-
-    // The waiver ticked, the member is sent to the provider's checkout
-    public function testTheWaiverTickedOpensTheCheckout(): void
-    {
-        $service = $this->createMock(SubscriptionService::class);
-        $service->expects($this->once())->method('subscribe')->willReturn('https://checkout.stripe.com/c/pay/cs_1');
-
-        $response = $this->controller($service)->subscribe('item-1', 'year', $this->post(['_token' => 'item-1', 'withdrawal_waiver' => '1']));
+        $response = $this->controller($service)->subscribe('item-1', 'year', $this->post(['_token' => 'item-1'] + $waiver));
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertSame('https://checkout.stripe.com/c/pay/cs_1', $response->getTargetUrl());
@@ -98,6 +95,20 @@ class SubscriptionControllerTest extends TestCase
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertSame('https://checkout.stripe.com/c/pay/cs_1', $response->getTargetUrl());
+    }
+
+    // Given up before its start, the member is told nothing was charged; once started, that the period paid stays open
+    #[TestWith([14, 'flash.subscription_withdrawn'])]
+    #[TestWith([-1, 'flash.subscription_canceled'])]
+    public function testTheStopSaysWhatWasCharged(int $days, string $message): void
+    {
+        $subscription = new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Month, 900, 'EUR')
+            ->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false)
+            ->setStartsAt(new \DateTimeImmutable($days . ' days'));
+
+        $this->controller($this->createStub(SubscriptionService::class), subscription: $subscription)->cancel(1, $this->post(['_token' => 'item-1']));
+
+        $this->assertSame([$message], $this->session->getFlashBag()->get('success'));
     }
 
     // A subscription taken out in a store is stopped there alone: its cancel and portal answer as missing, nothing asked of a provider
@@ -208,7 +219,8 @@ class SubscriptionControllerTest extends TestCase
         $csrf = $this->createStub(CsrfTokenManagerInterface::class);
         $csrf->method('isTokenValid')->willReturn(true);
         $request = new Request();
-        $request->setSession(new Session(new MockArraySessionStorage()));
+        $this->session = new Session(new MockArraySessionStorage());
+        $request->setSession($this->session);
         $requestStack = new RequestStack([$request]);
 
         $authorization = $this->createStub(AuthorizationCheckerInterface::class);
@@ -223,6 +235,9 @@ class SubscriptionControllerTest extends TestCase
         $repository = $this->createStub(SubscriptionRepository::class);
         $repository->method('find')->willReturn($subscription);
 
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+
         $controller = new SubscriptionController(
             $service,
             $repository,
@@ -230,7 +245,7 @@ class SubscriptionControllerTest extends TestCase
             new LocalizedRouteNegotiator($siteLocales, new LocaleSwitcher('fr', []), $router),
             $siteLocales,
             new NullLogger(),
-            $this->createStub(TranslatorInterface::class),
+            $translator,
         );
         $controller->setContainer($container);
 
