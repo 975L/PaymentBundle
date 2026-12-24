@@ -18,7 +18,9 @@ use c975L\PaymentBundle\Contract\ExpirableGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Contract\ReturnAwareGatewayInterface;
+use c975L\PaymentBundle\Contract\ReturnAwareSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
+use c975L\PaymentBundle\Contract\SubscriptionCharge;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
 use c975L\PaymentBundle\Contract\SubscriptionNotification;
 use c975L\PaymentBundle\Contract\SubscriptionState;
@@ -38,7 +40,7 @@ use Stripe\Webhook;
 use Symfony\Component\HttpFoundation\Request;
 
 // The one place of the bundle importing Stripe\*, which is what makes a second provider a matter of adding a class next to this one. Which pair of keys it uses is decided here and nowhere else: nothing outside reads a key to guess whether the site charges for real (see PaymentTestMode)
-class StripeGateway implements ChangeableSubscriptionGatewayInterface, ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, VerifiableGatewayInterface
+class StripeGateway implements ChangeableSubscriptionGatewayInterface, ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, ReturnAwareSubscriptionGatewayInterface, VerifiableGatewayInterface
 {
     public const string SLUG = 'stripe';
 
@@ -82,8 +84,7 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
         $checkoutSession = StripeSession::create([
             'line_items' => $lineItems,
             'mode' => 'payment',
-            // Stripe swaps {CHECKOUT_SESSION_ID} for the real id when it sends the customer back, which is what readReturn() looks the payment up with - the url alone says nothing about whether it was paid
-            'success_url' => $request->successUrl . (str_contains($request->successUrl, '?') ? '&' : '?') . 'session_id={CHECKOUT_SESSION_ID}',
+            'success_url' => $this->returnUrl($request->successUrl),
             'cancel_url' => $request->cancelUrl,
             'customer_email' => $request->email,
             'metadata' => $request->metadata,
@@ -140,7 +141,7 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
                 ],
                 'quantity' => 1,
             ]],
-            'success_url' => $request->successUrl,
+            'success_url' => $this->returnUrl($request->successUrl),
             'cancel_url' => $request->cancelUrl,
             'customer_email' => $request->email,
             'subscription_data' => ['metadata' => $request->metadata] + $deferral,
@@ -166,13 +167,44 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
 
         Stripe::setApiKey($this->getSecret());
         $state = $this->subscriptionReader->state(StripeSubscription::retrieve($subscriptionId));
-
-        // The invoice read again with its payments, which carry the payment intent a refund will name
-        $charge = 'invoice.paid' === $event->type
-            ? $this->subscriptionReader->charge(StripeInvoice::retrieve(['id' => (string) $event->data->object['id'], 'expand' => ['payments']]))
-            : null;
+        $charge = 'invoice.paid' === $event->type ? $this->invoiceCharge((string) $event->data->object['id']) : null;
 
         return new SubscriptionNotification($state, $charge, 'invoice.payment_failed' === $event->type);
+    }
+
+    // The member coming back from Checkout, whose session is asked to Stripe. A completed session is enough, one whose first charge is put off being paid nothing yet: the subscription's own status says what it opens
+    public function readSubscriptionReturn(Request $request): ?SubscriptionNotification
+    {
+        $sessionId = $request->query->all()['session_id'] ?? null;
+        if (!\is_string($sessionId) || 1 !== preg_match('/^cs_\w+$/D', $sessionId)) {
+            return null;
+        }
+
+        Stripe::setApiKey($this->getSecret());
+        $session = StripeSession::retrieve($sessionId);
+        $subscriptionId = $this->subscriptionReader->subscriptionIdOf('checkout.session.completed', $session);
+        if (null === $subscriptionId || 'complete' !== $session->status) {
+            return null;
+        }
+
+        $invoice = $session->invoice;
+
+        return new SubscriptionNotification(
+            $this->subscriptionReader->state(StripeSubscription::retrieve($subscriptionId)),
+            \is_string($invoice) ? $this->invoiceCharge($invoice) : null,
+        );
+    }
+
+    // The period an invoice paid, read with its payments, which carry the payment intent a refund will name
+    private function invoiceCharge(string $invoiceId): ?SubscriptionCharge
+    {
+        return $this->subscriptionReader->charge(StripeInvoice::retrieve(['id' => $invoiceId, 'expand' => ['payments']]));
+    }
+
+    // Stripe swaps {CHECKOUT_SESSION_ID} for the real id when it sends the customer back, which is what a return is looked up with - the url alone says nothing about whether it was paid
+    private function returnUrl(string $successUrl): string
+    {
+        return $successUrl . (str_contains($successUrl, '?') ? '&' : '?') . 'session_id={CHECKOUT_SESSION_ID}';
     }
 
     // Stops the renewal at the end of the period paid, or ends the subscription at once - what an account deleted asks for

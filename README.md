@@ -613,6 +613,12 @@ them - and left empty it says nothing, the e-mail simply leaving without it. The
 is empty, linking to the payment group of the configuration, where the six keys sit: they are the shop's own
 senders and not the site's, and the *E-mail* group holds the site's.
 
+**The shop is told of each sale by a message of its own.** `ShopNotifierInterface` writes to the site's `email-to`, in
+the site's default language, when an order is paid, each period of a subscription charged on the
+site being one, when a subscription is taken in a store or with a start put off (a store's renewals are left out), and
+when an app purchase is delivered. `shop-sale-notification`, on by default, turns it off. The subject of a
+test sale starts with `[TEST]`. A notice that cannot leave is logged and never stops the sale.
+
 ### Documents attached to the e-mails
 
 An order e-mail can travel with files: its **invoice** (`payment:invoice`, this bundle's own
@@ -1101,6 +1107,20 @@ The listener runs in the transaction writing the subscription: when it throws, n
 notification again. It is told again of a subscription coming back from unpaid, and of test ones, so it checks first
 what exists already. A subscription bought in a store dispatches nothing.
 
+Stripe adds `session_id` to `$successUrl`. The page there confirms the subscription at once rather than waiting for the
+webhook, which stays needed for a member closing the tab, then redirects to its own url without `session_id`, so that
+reloading it asks Stripe nothing more. `/account/subscriptions` does the same:
+
+```php
+if ($request->query->has('session_id')) {
+    $subscriptionService->confirmReturn($request, $user);
+
+    return $this->redirectToRoute('catalog_paid', ['uuid' => $uuid]);
+}
+```
+
+Only a subscription taken out by that member is confirmed, and a provider out of reach is logged, never thrown.
+
 ### Sold per thing rather than per member
 
 A site selling a subscription per thing of its own (a family, a workspace...) rather than per member passes that
@@ -1209,8 +1229,8 @@ member, Apple keeps the same original transaction: `verify()` then moves the row
 (the same urls as the refunds) reads the subscription back from the store and writes it over the row; a Google token
 replacing another ends the replaced row, and one bought again from Google Play once expired goes to the replaced row's member.
 
-The store is the merchant of record: such a row makes **no order, no invoice, no renewal notice, no e-mail**, and an
-account deleted leaves it to the store. It is stopped in the store alone: the member's page shows "Manage in the App
+The store is the merchant of record: such a row makes **no order, no invoice, no renewal notice, no e-mail to the member**
+(the shop alone is told, by `shop-sale-notification`), and an account deleted leaves it to the store. It is stopped in the store alone: the member's page shows "Manage in the App
 Store" or "Manage in Google Play" instead of the two buttons (Twig `payment_subscription_store_url(subscription)`).
 
 The four e-mails are EmailTemplates an admin composes (`subscription_deferred`, `subscription_renewal_notice`, `subscription_payment_failed`,
@@ -1282,13 +1302,14 @@ a transaction.
 Then add the slug to the `choices` of the `payment-gateway` config entry, and the site owner picks it from the
 back-office. The webhook url follows the slug: `/payment/webhook/<slug>`.
 
-Three further interfaces are optional, and a gateway implementing none of them stays perfectly valid — each is
+Four further interfaces are optional, and a gateway implementing none of them stays perfectly valid — each is
 kept apart precisely so that adding one never breaks a provider that already exists:
 
 | Interface | What it buys | Without it |
 | --- | --- | --- |
 | `VerifiableGatewayInterface` | tells a revoked or mistyped key from a working one | the health check reports the gateway as skipped |
 | `ReturnAwareGatewayInterface` | confirms the payment when the customer returns, rather than waiting on the webhook | the webhook alone confirms it, a moment later |
+| `ReturnAwareSubscriptionGatewayInterface` | the same for a subscription, on top of `SubscriptionGatewayInterface` | the webhook alone confirms it, a moment later |
 | `ExpirableGatewayInterface` | calls off a checkout whose basket has been edited | the stale checkout stays payable and is refused on its amount at delivery |
 
 Nothing else of the bundle knows a provider exists: `BasketService` prices the basket, hands it over as a
@@ -1619,7 +1640,7 @@ vendor/c975l/payment-bundle/skills/
   confirm a payment, and the rule that nothing is ever delivered on the strength of the url the customer
   came back on
 - `c975l-payment-gateway` — adding, configuring or debugging a payment provider: the contract, the Stripe
-  implementation, the webhook signature, the three optional interfaces and the test keys
+  implementation, the webhook signature, the four optional interfaces and the test keys
 - `c975l-payment-in-app` — selling in a mobile app through Apple and Google: the site's provider, the account
   token the app buys under, verifying and restoring, refunds and writing the store products
 - `c975l-payment-items` — plugging a new kind of sellable item in from a satellite bundle: the provider

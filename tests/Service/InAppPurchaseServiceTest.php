@@ -15,6 +15,7 @@ use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\InAppProductProviderInterface;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Entity\StorePurchase;
 use c975L\PaymentBundle\Enum\PaymentEvent;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
@@ -34,6 +35,9 @@ class InAppPurchaseServiceTest extends TestCase
 {
     /** @var list<string> */
     private array $log = [];
+
+    /** @var list<string> */
+    private array $told = [];
     private ?StorePurchase $recorded = null;
     private ?InAppTransaction $answer = null;
     private bool $acknowledgeFails = false;
@@ -58,6 +62,20 @@ class InAppPurchaseServiceTest extends TestCase
         $this->assertTrue($service->verify('apple', 'u1', ['transactionId' => '1']));
         $this->assertSame(['deliver u1 back.a apple', 'acknowledge 1'], $this->log);
         $this->assertSame(['u1', 'back.a', 'production'], [$this->recorded?->getHolder(), $this->recorded->getProductId(), $this->recorded->getEnvironment()]);
+    }
+
+    // Told once it is delivered, a restore or a request that lost the delivery telling nothing
+    public function testTheShopIsToldOnceOfAPurchase(): void
+    {
+        $service = $this->service();
+        $this->answer = $this->transaction($service->accountToken('u1'));
+        $service->verify('apple', 'u1', ['transactionId' => '1']);
+        $this->assertSame(['back.a'], $this->told);
+
+        $this->service($this->recorded)->verify('apple', 'u1', ['transactionId' => '1']);
+        $this->claimLost = true;
+        $this->service(new StorePurchase('apple', '1', 'back.a', 'u1'))->verify('apple', 'u1', ['transactionId' => '1']);
+        $this->assertSame(['back.a'], $this->told);
     }
 
     // A proof copied from someone else's phone carries their token, not the caller's
@@ -326,7 +344,12 @@ class InAppPurchaseServiceTest extends TestCase
             $entityManager->method('flush')->willThrowException($this->createStub(UniqueConstraintViolationException::class));
         }
 
-        return new InAppPurchaseService(new InAppStoreRegistry([$this->store('apple'), $this->store('google')]), new InAppProductProviderRegistry([$this->provider()]), $repository, $entityManager, $configService, 'secret');
+        $shopNotifier = $this->createStub(ShopNotifierInterface::class);
+        $shopNotifier->method('storePurchase')->willReturnCallback(function (StorePurchase $purchase): void {
+            $this->told[] = $purchase->getProductId();
+        });
+
+        return new InAppPurchaseService(new InAppStoreRegistry([$this->store('apple'), $this->store('google')]), new InAppProductProviderRegistry([$this->provider()]), $repository, $entityManager, $configService, 'secret', $shopNotifier);
     }
 
     private function store(string $slug): InAppStoreInterface

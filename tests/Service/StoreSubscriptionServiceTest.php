@@ -17,6 +17,7 @@ use c975L\PaymentBundle\Contract\StoreSubscriptionInterface;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
@@ -41,6 +42,9 @@ class StoreSubscriptionServiceTest extends TestCase
     private array $rows = [];
     private int $acknowledged = 0;
 
+    /** @var list<string> */
+    private array $told = [];
+
     public function testAVerifiedSubscriptionIsKeptForTheMemberAndAcknowledged(): void
     {
         $service = $this->service($this->state('u1'));
@@ -49,6 +53,37 @@ class StoreSubscriptionServiceTest extends TestCase
         $row = $this->rows['token.1'];
         $this->assertSame(['google', 'item-1', SubscriptionInterval::Month, 900, 'EUR', SubscriptionStatus::Active, 1], [$row->getGateway(), $row->getOffer(), $row->getInterval(), $row->getAmount(), $row->getCurrency(), $row->getStatus(), $row->getUser()?->getId()]);
         $this->assertSame(1, $this->acknowledged);
+    }
+
+    // Told once, a restore and a renewal notified after the end of the period being no new subscription
+    public function testTheShopIsToldOnceOfASubscription(): void
+    {
+        $state = $this->state('u1');
+        $service = $this->service($state);
+        $service->verify('google', $this->user(1), 'u1', ['purchaseToken' => 'tok']);
+        $service->verify('google', $this->user(1), 'u1', ['purchaseToken' => 'tok']);
+        $this->rows['token.1']->sync(SubscriptionStatus::Active, new \DateTimeImmutable('-1 hour'), false);
+        $service->applyNotification($state);
+
+        $this->assertSame(['token.1'], $this->told);
+    }
+
+    // One still pending opens nothing: the shop is told once it is paid
+    public function testTheShopIsToldOfAPendingSubscriptionOncePaid(): void
+    {
+        $this->service($this->state('u1', status: 'incomplete'))->verify('google', $this->user(1), 'u1', ['purchaseToken' => 'tok']);
+        $this->assertSame([], $this->told);
+
+        $this->service()->applyNotification($this->state('u1'));
+        $this->assertSame(['token.1'], $this->told);
+    }
+
+    // The store's test space is said to the shop, nothing being charged there
+    public function testTheShopIsToldATestSubscriptionIsOne(): void
+    {
+        $this->service($this->state('u1', environment: 'sandbox'), 'u1')->verify('google', $this->user(1), 'u1', ['purchaseToken' => 'tok']);
+
+        $this->assertSame(['token.1 test'], $this->told);
     }
 
     public function testASubscriptionTakenOutUnderAnotherAccountIsRefused(): void
@@ -243,7 +278,7 @@ class StoreSubscriptionServiceTest extends TestCase
         $config = $this->createStub(ConfigServiceInterface::class);
         $config->method('get')->willReturn($sandboxHolders);
 
-        return new InAppPurchaseService(new InAppStoreRegistry([]), new InAppProductProviderRegistry([]), $this->createStub(StorePurchaseRepository::class), $this->createStub(EntityManagerInterface::class), $config, 'secret');
+        return new InAppPurchaseService(new InAppStoreRegistry([]), new InAppProductProviderRegistry([]), $this->createStub(StorePurchaseRepository::class), $this->createStub(EntityManagerInterface::class), $config, 'secret', $this->createStub(ShopNotifierInterface::class));
     }
 
     private function service(?SubscriptionState $answer = null, string $sandboxHolders = ''): StoreSubscriptionService
@@ -268,6 +303,11 @@ class StoreSubscriptionServiceTest extends TestCase
             }
         });
 
-        return new StoreSubscriptionService(new InAppStoreRegistry([$store]), new SubscriptionOfferRegistry([$offers]), $repository, $this->purchaseService($sandboxHolders), $entityManager, new LockFactory(new InMemoryStore()));
+        $shopNotifier = $this->createStub(ShopNotifierInterface::class);
+        $shopNotifier->method('subscriptionTaken')->willReturnCallback(function (Subscription $subscription, bool $test): void {
+            $this->told[] = $subscription->getGatewaySubscriptionId() . ($test ? ' test' : '');
+        });
+
+        return new StoreSubscriptionService(new InAppStoreRegistry([$store]), new SubscriptionOfferRegistry([$offers]), $repository, $this->purchaseService($sandboxHolders), $entityManager, new LockFactory(new InMemoryStore()), $shopNotifier);
     }
 }

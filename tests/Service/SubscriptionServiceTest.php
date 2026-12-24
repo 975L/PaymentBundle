@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\ChangeableSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\CheckoutSession;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
+use c975L\PaymentBundle\Contract\ReturnAwareSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCharge;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
@@ -24,6 +25,7 @@ use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Contract\SubscriptionPeriod;
 use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Email\SubscriptionEmailSender;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
@@ -39,8 +41,10 @@ use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use c975L\PaymentBundle\Service\SubscriptionService;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
@@ -542,12 +546,14 @@ class SubscriptionServiceTest extends TestCase
         });
         $emailSender = $this->createMock(SubscriptionEmailSender::class);
         $emailSender->expects($this->once())->method('deferred');
+        $shopNotifier = $this->createMock(ShopNotifierInterface::class);
+        $shopNotifier->expects($this->once())->method('subscriptionTaken');
         $dispatcher = $this->createMock(EventDispatcherInterface::class);
         $dispatcher->expects($this->once())->method('dispatch')
             ->with($this->callback(static fn (object $event): bool => $event instanceof SubscriptionConfirmedEvent && 'one' === $event->metadata['catalog'] && $event->subscription->isWaiting()))
             ->willReturnArgument(0);
 
-        $service = $this->service(repository: $repository, emailSender: $emailSender, entityManager: $entityManager, eventDispatcher: $dispatcher);
+        $service = $this->service(repository: $repository, emailSender: $emailSender, entityManager: $entityManager, eventDispatcher: $dispatcher, shopNotifier: $shopNotifier);
         $notification = new SubscriptionNotification($this->state('active', ['catalog' => 'one', 'withdrawal_waived' => '', 'starts_at' => (string) (time() + 86400)]));
         $service->apply(new SubscriptionNotification($this->state('incomplete', ['withdrawal_waived' => '', 'starts_at' => (string) (time() + 86400)])));
         $service->apply($notification);
@@ -566,6 +572,35 @@ class SubscriptionServiceTest extends TestCase
 
         $this->expectException(\RuntimeException::class);
         $this->service(entityManager: $entityManager, eventDispatcher: $dispatcher)->apply(new SubscriptionNotification($this->state('active')));
+    }
+
+    // Back from the checkout, a member's own subscription is written at once, another's never
+    #[TestWith(['1', 1])]
+    #[TestWith(['2', 0])]
+    #[TestWith(['', 0])]
+    public function testAReturnConfirmsTheMembersOwnSubscription(string $holder, int $written): void
+    {
+        $gateway = $this->createStub(ReturnAwareSubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->method('isConfigured')->willReturn(true);
+        $gateway->method('readSubscriptionReturn')->willReturn(new SubscriptionNotification($this->state('active', ['user' => $holder])));
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->exactly($written))->method('persist');
+
+        $this->service(entityManager: $entityManager, gateway: $gateway)->confirmReturn(new Request(), $this->member());
+    }
+
+    // The provider out of reach, the member still gets their page and the webhook confirms
+    public function testAReturnTheProviderFailsIsLeftToTheWebhook(): void
+    {
+        $gateway = $this->createStub(ReturnAwareSubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->method('isConfigured')->willReturn(true);
+        $gateway->method('readSubscriptionReturn')->willThrowException(new \RuntimeException('down'));
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->never())->method('persist');
+
+        $this->service(entityManager: $entityManager, gateway: $gateway)->confirmReturn(new Request(), $this->member());
     }
 
     // A yearly subscription to "item-1" whose member kept their right of withdrawal
@@ -622,6 +657,7 @@ class SubscriptionServiceTest extends TestCase
         ?SubscriptionGatewayInterface $gateway = null,
         array $stores = [],
         ?EventDispatcherInterface $eventDispatcher = null,
+        ?ShopNotifierInterface $shopNotifier = null,
     ): SubscriptionService {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
         $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, 20.0), new SubscriptionOffer('item-5', ['fr' => 'Item 5'], 1500, null, 20.0), new SubscriptionOffer('item-3', ['fr' => 'Item'], 200, null, 20.0, [], true)]);
@@ -642,6 +678,7 @@ class SubscriptionServiceTest extends TestCase
             $config,
             new InAppStoreRegistry($stores),
             $eventDispatcher ?? $this->createStub(EventDispatcherInterface::class),
+            $shopNotifier ?? $this->createStub(ShopNotifierInterface::class),
         );
     }
 }

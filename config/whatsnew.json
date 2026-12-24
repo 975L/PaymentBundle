@@ -3,6 +3,16 @@
         "date": "2026-12-24",
         "description": [
             {
+                "en": "Sales: the shop now receives its own e-mail for each order, subscription and app purchase, at the site's e-mail address. The \"Payment\" group of the configuration turns it off.",
+                "fr": "Ventes : la boutique reçoit maintenant son propre e-mail pour chaque commande, abonnement et achat dans l'appli, à l'adresse e-mail du site. Le groupe « Paiement » de la configuration permet de le désactiver.",
+                "es": "Ventas: la tienda recibe ahora su propio correo por cada pedido, suscripción y compra en la app, en la dirección de correo del sitio. El grupo «Pago» de la configuración permite desactivarlo."
+            },
+            {
+                "en": "Subscriptions: a subscription just paid shows as soon as the member comes back from Stripe, instead of a minute later.",
+                "fr": "Abonnements : un abonnement qui vient d'être payé s'affiche dès que le membre revient de Stripe, au lieu d'une minute plus tard.",
+                "es": "Suscripciones: una suscripción recién pagada aparece en cuanto el miembro vuelve de Stripe, en lugar de un minuto después."
+            },
+            {
                 "en": "Mobile app: a price Apple does not offer is now sold a cent below in the App Store (138 € becomes 137.99 €), instead of being refused. The site and Google Play keep the exact price.",
                 "fr": "Appli mobile : un prix qu'Apple ne propose pas est maintenant vendu un centime de moins dans l'App Store (138 € devient 137,99 €), au lieu d'être refusé. Le site et Google Play gardent le prix exact.",
                 "es": "App móvil: un precio que Apple no ofrece se vende ahora un céntimo menos en el App Store (138 € pasa a 137,99 €), en lugar de ser rechazado. El sitio y Google Play mantienen el precio exacto."

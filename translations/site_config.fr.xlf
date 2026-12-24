@@ -138,6 +138,10 @@
                 <source>description.shop_return_days</source>
                 <target>Nombre de jours dont le client dispose pour retourner un article envoyé par la poste (14 = délai légal de rétractation en France et dans l'UE). Publié à Google avec le pays de la boutique ; laissé vide, rien n'est publié, et les fichiers téléchargeables sont toujours déclarés non retournables.</target>
             </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Envoyer un e-mail à l'adresse du site (email-to) pour chaque commande payée, abonnement pris et achat dans l'app</target>
+            </trans-unit>
             <trans-unit id="RTd7nAT">
                 <source>description.shop_shipping_country</source>
                 <target>Le code du pays sur lequel la page panier estime les frais de port, avant que le client ait donné son adresse (ex. FR). Le montant définitif est recalculé au moment du paiement.</target>
@@ -309,6 +313,10 @@
             <trans-unit id="7vtIBDd">
                 <source>label.shop_return_days</source>
                 <target>Délai de retour de la boutique</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Prévenir la boutique de chaque vente</target>
             </trans-unit>
             <trans-unit id="c95RrYu">
                 <source>label.shop_shipping_country</source>

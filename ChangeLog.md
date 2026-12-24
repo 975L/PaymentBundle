@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.42.0
+
+Subscriptions confirmed on return, shop told of each sale by e-mail
+
+- Added `SubscriptionService::confirmReturn()`: a subscription is confirmed on the return page, without waiting for the webhook (24/12/2026)
+- Added the optional `ReturnAwareSubscriptionGatewayInterface`, implemented by `StripeGateway` (24/12/2026)
+- The success url of a subscription checkout carries `session_id` (24/12/2026)
+- The shop receives an e-mail of its own for each order, subscription and app purchase, at `email-to` (24/12/2026)
+- Added the `shop-sale-notification` setting, on by default (24/12/2026)
+- Added `ShopNotifierInterface`, a new last argument of `SubscriptionService`, `StoreSubscriptionService` and `InAppPurchaseService` (24/12/2026)
+
 ## v6.41.0
 
 Subscriptions starting after the right of withdrawal, event once confirmed

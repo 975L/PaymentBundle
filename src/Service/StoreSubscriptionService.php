@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Contract\StoreSubscriptionInterface;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
 use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
@@ -25,7 +26,7 @@ use c975L\PaymentBundle\Security\SubscriptionReference;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Lock\LockFactory;
 
-// The site's subscription offers sold in its app: each period a product of the stores (see StoreSubscriptionProduct), the subscription bought kept as a Subscription row of the store's slug, which SubscriptionCheckerInterface reads like any other. The store being the merchant of record, no order, invoice nor e-mail comes from here, and stopping one happens in the store alone
+// The site's subscription offers sold in its app: each period a product of the stores (see StoreSubscriptionProduct), the subscription bought kept as a Subscription row of the store's slug, which SubscriptionCheckerInterface reads like any other. The store being the merchant of record, no order, invoice nor e-mail to the member comes from here, the shop alone being told of a new one, and stopping one happens in the store alone
 class StoreSubscriptionService
 {
     // The currency a product's price is set in, the stores deriving the others
@@ -38,6 +39,7 @@ class StoreSubscriptionService
         private readonly InAppPurchaseService $purchaseService,
         private readonly EntityManagerInterface $entityManager,
         private readonly LockFactory $lockFactory,
+        private readonly ShopNotifierInterface $shopNotifier,
     ) {
     }
 
@@ -117,7 +119,7 @@ class StoreSubscriptionService
         return $store instanceof StoreSubscriptionInterface ? $store->manageUrl(StoreSubscriptionProduct::idFor($subscription->getOffer(), $subscription->getInterval())) : null;
     }
 
-    // The row of the subscription, created for the member on its first verification, its period and state written as the store holds them; null when it is not theirs (see claim()) or, from a notification, is unknown. A row whose offer is no longer on sale keeps following the store, which still charges it. Held under the lock SubscriptionService takes, so a notification and a verification never write at once
+    // The row of the subscription, created for the member on its first verification, its period and state written as the store holds them; null when it is not theirs (see claim()) or, from a notification, is unknown. A row whose offer is no longer on sale keeps following the store, which still charges it. Held under the lock SubscriptionService takes, so a notification and a verification never write at once, the shop being told once it is released
     private function write(SubscriptionState $state, ?UserInterface $user, ?string $reference = null, ?string $referenceLabel = null): ?Subscription
     {
         $product = $this->product($state->metadata['product'] ?? '');
@@ -136,17 +138,23 @@ class StoreSubscriptionService
                 }
             }
 
+            // Read off the status and not the access: a renewal notified once the period is over is no new subscription
+            $wasRunning = $subscription->getStatus()->grantsAccess();
             if (null !== $product) {
                 $subscription->changePlan($product->offer, $product->interval, $product->price);
             }
             $subscription->sync(SubscriptionStatus::fromGateway($state->status), null !== $state->periodEnd ? new \DateTimeImmutable('@' . $state->periodEnd)->setTimezone(new \DateTimeZone(date_default_timezone_get())) : $subscription->getPeriodEnd(), $state->cancelAtPeriodEnd);
             $this->endReplaced($state, $subscription);
             $this->entityManager->flush();
-
-            return $subscription;
         } finally {
             $lock->release();
         }
+
+        if (!$wasRunning && $subscription->grantsAccess()) {
+            $this->shopNotifier->subscriptionTaken($subscription, 'production' !== ($state->metadata['environment'] ?? 'production'));
+        }
+
+        return $subscription;
     }
 
     // Whether the row is for who verifies it. Apple keeps the same subscription when it is bought again for another member or reference: the token it now runs under, already checked against theirs, hands them the row, a notification of it being left for that verification

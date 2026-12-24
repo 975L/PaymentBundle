@@ -23,6 +23,7 @@ use c975L\PaymentBundle\Exception\BasketNotOrderableException;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Form\PaymentFormFactoryInterface;
 use c975L\PaymentBundle\Message\ConfirmOrderMessage;
+use c975L\PaymentBundle\Message\ShopOrderMessage;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
@@ -67,6 +68,9 @@ class BasketPaymentJourneyTest extends TestCase
 
     private ?Envelope $dispatched = null;
 
+    /** @var list<class-string> */
+    private array $dispatchedTypes = [];
+
     /** @var list<string> */
     private array $delivered = [];
 
@@ -108,6 +112,14 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertSame(['product'], $this->delivered);
         $this->assertSame(BasketStatus::Paid, $basket->getStatus());
         $this->assertInstanceOf(ConfirmOrderMessage::class, $this->dispatched?->getMessage());
+    }
+
+    // The shop is told of every order paid, one naming no customer to write to included
+    public function testTheShopIsToldOfAnOrderNamingNobody(): void
+    {
+        $this->service()->paid($this->basket(2500, $this->payment(2500, finished: true))->setEmail(null));
+
+        $this->assertSame([ShopOrderMessage::class], $this->dispatchedTypes);
     }
 
     // A basket with nothing to pay has no payment to confirm, and is the one case that goes through on its own
@@ -1327,7 +1339,11 @@ class BasketPaymentJourneyTest extends TestCase
     private function messageBus(): MessageBusInterface
     {
         $messageBus = $this->createStub(MessageBusInterface::class);
-        $messageBus->method('dispatch')->willReturnCallback(fn (object $message): Envelope => $this->dispatched = new Envelope($message));
+        $messageBus->method('dispatch')->willReturnCallback(function (object $message): Envelope {
+            $this->dispatchedTypes[] = $message::class;
+
+            return $this->dispatched = new Envelope($message);
+        });
 
         return $messageBus;
     }

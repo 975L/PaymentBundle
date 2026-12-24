@@ -1,6 +1,6 @@
 ---
 name: c975l-payment-gateway
-description: "Use this skill when adding, configuring or debugging a payment provider in a c975L site — the gateway contract, the Stripe and Revolut implementations, webhook signatures, the three optional interfaces, the test keys and the gateway health check. Covers what belongs behind the contract and what must never leak out of it. Triggers on: PaymentGatewayInterface, PaymentGatewayRegistry, getOffered, payment_gateways, StripeGateway, StripeSessionReader, StripeChargeReader, RevolutGateway, RevolutOrderReader, CheckoutRequest, CheckoutSession, PaymentNotification, PaymentEvent, refund, chargeback, ReturnAwareGatewayInterface, ExpirableGatewayInterface, VerifiableGatewayInterface, getCheckoutDomains, CheckoutCspSubscriber, GatewayHealthCheckProvider, PaymentAlertProvider, payment-gateway, stripe-secret, stripe-webhook-secret, revolut-secret, revolut-webhook-secret, RevolutWebhookCommand, REFUND_REPLAY_WINDOW, payment_request, related_order_id, GatewayExtension, checkout.session.completed, charge.refunded, charge.dispute.closed, payment_status, ORDER_COMPLETED, DISPUTE_LOST, Revolut-Signature, restricted key."
+description: "Use this skill when adding, configuring or debugging a payment provider in a c975L site — the gateway contract, the Stripe and Revolut implementations, webhook signatures, the four optional interfaces, the test keys and the gateway health check. Covers what belongs behind the contract and what must never leak out of it. Triggers on: PaymentGatewayInterface, PaymentGatewayRegistry, getOffered, payment_gateways, StripeGateway, StripeSessionReader, StripeChargeReader, RevolutGateway, RevolutOrderReader, CheckoutRequest, CheckoutSession, PaymentNotification, PaymentEvent, refund, chargeback, ReturnAwareGatewayInterface, ReturnAwareSubscriptionGatewayInterface, ExpirableGatewayInterface, VerifiableGatewayInterface, getCheckoutDomains, CheckoutCspSubscriber, GatewayHealthCheckProvider, PaymentAlertProvider, payment-gateway, stripe-secret, stripe-webhook-secret, revolut-secret, revolut-webhook-secret, RevolutWebhookCommand, REFUND_REPLAY_WINDOW, payment_request, related_order_id, GatewayExtension, checkout.session.completed, charge.refunded, charge.dispute.closed, payment_status, ORDER_COMPLETED, DISPUTE_LOST, Revolut-Signature, restricted key."
 ---
 
 # c975L PaymentBundle — payment providers
@@ -10,7 +10,7 @@ description: "Use this skill when adding, configuring or debugging a payment pro
 **Package:** `c975l/payment-bundle` · **Bundle:** `c975L\PaymentBundle\`
 
 **Key source paths** (relative to the package root):
-`src/Contract/PaymentGatewayInterface.php`, `src/Contract/CheckoutRequest.php`, `src/Contract/CheckoutSession.php`, `src/Contract/PaymentNotification.php`, `src/Contract/ReturnAwareGatewayInterface.php`, `src/Contract/ExpirableGatewayInterface.php`, `src/Contract/VerifiableGatewayInterface.php`, `src/Gateway/StripeGateway.php`, `src/Gateway/StripeSessionReader.php`, `src/Gateway/StripeChargeReader.php`, `src/Service/BasketRefundService.php`, `src/Enum/PaymentEvent.php`, `src/Gateway/RevolutGateway.php`, `src/Gateway/RevolutOrderReader.php`, `src/Registry/PaymentGatewayRegistry.php`, `src/Twig/GatewayExtension.php`, `src/Command/RevolutWebhookCommand.php`, `src/Management/GatewayHealthCheckProvider.php`, `src/Management/PaymentAlertProvider.php`
+`src/Contract/PaymentGatewayInterface.php`, `src/Contract/CheckoutRequest.php`, `src/Contract/CheckoutSession.php`, `src/Contract/PaymentNotification.php`, `src/Contract/ReturnAwareGatewayInterface.php`, `src/Contract/ReturnAwareSubscriptionGatewayInterface.php`, `src/Contract/ExpirableGatewayInterface.php`, `src/Contract/VerifiableGatewayInterface.php`, `src/Gateway/StripeGateway.php`, `src/Gateway/StripeSessionReader.php`, `src/Gateway/StripeChargeReader.php`, `src/Service/BasketRefundService.php`, `src/Enum/PaymentEvent.php`, `src/Gateway/RevolutGateway.php`, `src/Gateway/RevolutOrderReader.php`, `src/Registry/PaymentGatewayRegistry.php`, `src/Twig/GatewayExtension.php`, `src/Command/RevolutWebhookCommand.php`, `src/Management/GatewayHealthCheckProvider.php`, `src/Management/PaymentAlertProvider.php`
 
 **Related skills:** `c975l-payment-checkout` and `c975l-payment-items` in this same bundle; `c975l-config` and `c975l-operations` in `c975l/core-bundle`.
 
@@ -51,7 +51,7 @@ new PaymentNotification($basketId, $gateway, $transactionId = null, $paymentMeth
 
 **`PaymentNotification::$amount` is the amount the provider actually charged**, and the checkout verifies it against the basket. A gateway that cannot report it leaves it null — but report it if the provider gives it to you.
 
-## The three optional interfaces
+## The four optional interfaces
 
 Each is kept apart precisely so adding one never breaks a provider that already exists. A gateway implementing none of them stays perfectly valid.
 
@@ -59,11 +59,14 @@ Each is kept apart precisely so adding one never breaks a provider that already 
 | --- | --- | --- |
 | `VerifiableGatewayInterface` | `verifyCredentials(): ?string` | the health check reports the gateway as skipped |
 | `ReturnAwareGatewayInterface` | `readReturn(Request, ?string $reference): ?PaymentNotification` | the webhook alone confirms, a moment later |
+| `ReturnAwareSubscriptionGatewayInterface` | `readSubscriptionReturn(Request): ?SubscriptionNotification` | the webhook alone confirms the subscription, a moment later |
 | `ExpirableGatewayInterface` | `expireCheckout(string $reference): void` | a stale checkout stays payable and is refused on its amount |
 
 `verifyCredentials()` returns null when the keys authenticate, the provider's own reason when they do not. **It asks for nothing the bundle does not already need**: `StripeGateway` lists a single Checkout Session rather than reading the account, so a restricted key scoped to Checkout alone passes — reading the account would be refused for lack of a permission no payment ever uses, and a site charging perfectly well would be reported as broken. It is called from `c975l:health-check:run` **only** — never from a controller, it reaches a third party and no dashboard page may block on that. `PaymentAlertProvider` reads the config and can only tell a *missing* key from a present one; a revoked or mistyped key reads exactly like a working one, which is what the health check exists for.
 
 `readReturn()` confirms the customer's return **with the provider itself** rather than believing the url they arrived on. Its `$reference` is what the provider called the checkout, kept on the payment since — a provider writing nothing of its own into the return url has that and nothing else to look the payment up by.
+
+`readSubscriptionReturn()` looks the subscription up by the `session_id` of the url, no payment being kept before it is confirmed: whose it is stays the caller's to check, which `SubscriptionService::confirmReturn()` does on the `user` of its metadata. A session `complete` is enough, one put off being paid nothing yet.
 
 ## Stripe, as the reference
 

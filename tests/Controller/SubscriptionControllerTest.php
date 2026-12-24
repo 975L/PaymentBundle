@@ -185,6 +185,18 @@ class SubscriptionControllerTest extends TestCase
         $controller->change(1, 'item-1', 'year', new Request());
     }
 
+    // Back from the checkout, the subscription is confirmed once, on a url then left for one that asks nothing more
+    public function testAReturnIsConfirmedThenLeavesTheSessionOut(): void
+    {
+        $service = $this->createMock(SubscriptionService::class);
+        $service->expects($this->once())->method('confirmReturn');
+
+        $response = $this->controller($service)->subscriptions(new Request(['subscribed' => '1', 'session_id' => 'cs_1']));
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('/customer_subscriptions', $response->getTargetUrl());
+    }
+
     // A monthly subscription to "item-1"
     private function subscription(): Subscription
     {

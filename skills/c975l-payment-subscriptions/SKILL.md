@@ -47,6 +47,7 @@ Autoconfigured: no tag, no YAML. A site implementing no provider sees nothing of
 - **Setting offers that add up side by side.** The cards replace one another, whoever pays for one being sent to the change page: an offer sold on top of the others stays out of the cards.
 - **Making the waiver box required.** Left unticked, the subscription waits for the end of the 14 days (`Subscription::isWaiting()`), opened and charged only then: it is held (`isHeld()`), opens nothing (`grantsAccess()`), and is neither taken out twice nor moved. The change page alone still requires the box, a change being charged at once.
 - **Creating before the payment, or twice.** What a subscription pays for is created in a listener of `SubscriptionConfirmedEvent`, idempotent since it may be told again; it runs in the row's transaction, so throwing has Stripe retry. No store purchase dispatches it.
+- **Waiting for the webhook on the success page.** The url comes back with `session_id`: call `SubscriptionService::confirmReturn($request, $user)`, then redirect to the same page without it, or every reload asks Stripe again. The webhook stays needed for whoever closes the tab.
 - **Granting a test subscription.** A row in test mode never opens anything, whatever its status.
 - **Writing a second invoice series.** Each period paid is a paid order (`BasketService::recordSubscriptionCharge()`), invoiced in the shop's series: the site reads its revenue from the orders, as for everything else.
 - **Forgetting the events.** The webhook needs `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed` on top of the basket's.
@@ -60,7 +61,7 @@ The same offers are sold by the stores with nothing more to declare: one auto-re
 - **Refusing a proof already paid.** Those checks belong to the token, never to `verify()`: a restore sends the same proof again while the subscription runs.
 - **Adding `storeGroup` after a publication.** Apple never moves a subscription to another group.
 - **Sending a subscription to `InAppPurchaseService::verify()`.** That path records a `StorePurchase`, open for good; it refuses a `sub.*` product, the subscription going through `StoreSubscriptionService::verify()`.
-- **Recording an order or sending an e-mail for a store subscription.** The store is the merchant of record and reminds its own subscribers; such a row is stopped in the store alone (`payment_subscription_store_url()`), never by `SubscriptionService::cancel()`.
+- **Recording an order or writing to the member for a store subscription.** The shop alone is told, by `ShopNotifierInterface::subscriptionTaken()`. The store is the merchant of record and reminds its own subscribers; such a row is stopped in the store alone (`payment_subscription_store_url()`), never by `SubscriptionService::cancel()`.
 
 ## What the member is owed (French consumer code)
 

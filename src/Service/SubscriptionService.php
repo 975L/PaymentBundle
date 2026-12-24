@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Service;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\ChangeableSubscriptionGatewayInterface;
+use c975L\PaymentBundle\Contract\ReturnAwareSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
 use c975L\PaymentBundle\Contract\SubscriptionGatewayInterface;
@@ -20,6 +21,7 @@ use c975L\PaymentBundle\Contract\SubscriptionNotification;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionPeriod;
 use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Email\SubscriptionEmailSender;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
@@ -33,6 +35,7 @@ use c975L\PaymentBundle\Repository\SubscriptionRepository;
 use c975L\PaymentBundle\Security\SubscriptionReference;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\SharedLockInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
@@ -62,6 +65,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         private readonly ConfigServiceInterface $configService,
         private readonly InAppStoreRegistry $storeRegistry,
         private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly ShopNotifierInterface $shopNotifier,
     ) {
     }
 
@@ -136,6 +140,24 @@ class SubscriptionService implements SubscriptionCheckerInterface
             $this->tell($subscription, $notification, $wasRunning);
         } finally {
             $lock->release();
+        }
+    }
+
+    // Confirms a subscription as its member comes back from the checkout, without waiting for the webhook, which brings the same thing. The provider answers, not the url, and only about the member's own; a failure is logged, the webhook confirming on its own. The caller redirects to its url without "session_id", so a page reloaded asks nothing again
+    public function confirmReturn(Request $request, UserInterface $user): void
+    {
+        $gateway = $this->findGateway();
+        if (!$gateway instanceof ReturnAwareSubscriptionGatewayInterface) {
+            return;
+        }
+
+        try {
+            $notification = $gateway->readSubscriptionReturn($request);
+            if (null !== $notification && (string) $user->getId() === ($notification->state->metadata['user'] ?? '')) {
+                $this->apply($notification);
+            }
+        } catch (\Throwable $exception) {
+            $this->logger->error('Subscription return could not be confirmed', ['error' => $exception->getMessage()]);
         }
     }
 
@@ -372,12 +394,13 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
-    // What the member is told of a change: a start put off, a renewal that failed, a subscription that ended
+    // What the member is told of a change: a start put off, which the shop is told too, a renewal that failed, a subscription that ended
     private function tell(Subscription $subscription, SubscriptionNotification $notification, bool $wasRunning): void
     {
         $offer = $this->offerRegistry->get($subscription->getOffer());
         // No order confirms it before its first charge
         if (!$wasRunning && $subscription->isWaiting()) {
+            $this->shopNotifier->subscriptionTaken($subscription);
             $this->emailSender->deferred($subscription, $offer);
         }
 

@@ -91,6 +91,13 @@ class SubscriptionController extends AbstractController
     {
         $this->guardAvailable();
 
+        // Back from the checkout: confirmed with the provider now, then shown on a url that asks it nothing more when reloaded
+        if ($request->query->has('session_id')) {
+            $this->subscriptionService->confirmReturn($request, $this->member());
+
+            return $this->redirectToRoute('customer_subscriptions', ['subscribed' => 1]);
+        }
+
         $askedLanguage = $this->negotiator->redirectToAskedLanguage($request, $this->siteLocales->all(), 'customer_subscriptions');
         if (null !== $askedLanguage) {
             return $this->negotiator->vary($request, $askedLanguage);

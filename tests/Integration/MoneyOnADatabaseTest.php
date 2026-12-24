@@ -24,6 +24,7 @@ use c975L\PaymentBundle\Contract\SubscriptionNotification;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Contract\SubscriptionState;
+use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Email\SubscriptionEmailSender;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Entity\Discount;
@@ -799,7 +800,7 @@ class MoneyOnADatabaseTest extends TestCase
         $offers->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)]);
         $config = $this->createStub(ConfigServiceInterface::class);
         $config->method('get')->willReturn('EUR');
-        $service = new SubscriptionService(new SubscriptionRepository($this->registry), new SubscriptionOfferRegistry([$offers]), new PaymentGatewayRegistry([], $config), $this->createStub(PaymentTestModeInterface::class), $this->createStub(BasketService::class), $this->createStub(SubscriptionEmailSender::class), $this->entityManager, new LockFactory(new InMemoryStore()), $this->logger(), $config, new InAppStoreRegistry([]), $dispatcher);
+        $service = new SubscriptionService(new SubscriptionRepository($this->registry), new SubscriptionOfferRegistry([$offers]), new PaymentGatewayRegistry([], $config), $this->createStub(PaymentTestModeInterface::class), $this->createStub(BasketService::class), $this->createStub(SubscriptionEmailSender::class), $this->entityManager, new LockFactory(new InMemoryStore()), $this->logger(), $config, new InAppStoreRegistry([]), $dispatcher, $this->createStub(ShopNotifierInterface::class));
         $notification = new SubscriptionNotification(new SubscriptionState('stripe', 'sub_1', 'cus_1', 'active', time() + 86400, false, ['offer' => 'item-1', 'interval' => 'year', 'starts_at' => (string) (time() + 86400)]));
 
         try {
@@ -947,7 +948,7 @@ class MoneyOnADatabaseTest extends TestCase
             return new InAppTransaction('apple', 'product', 'transaction', $service->accountToken($proof['holder']), $environment);
         });
 
-        $service = new InAppPurchaseService(new InAppStoreRegistry([$store]), $providers, new StorePurchaseRepository($this->registry), $this->entityManager, $configService, 'secret');
+        $service = new InAppPurchaseService(new InAppStoreRegistry([$store]), $providers, new StorePurchaseRepository($this->registry), $this->entityManager, $configService, 'secret', $this->createStub(ShopNotifierInterface::class));
 
         return $service;
     }

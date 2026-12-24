@@ -81,6 +81,17 @@
         "description": "description.payment_test_mode"
     },
     {
+        "label": "label.shop_sale_notification",
+        "slug": "shop-sale-notification",
+        "sensitive": false,
+        "restricted": false,
+        "value": "true",
+        "kind": "bool",
+        "group": "payment",
+        "severity": null,
+        "description": "description.shop_sale_notification"
+    },
+    {
         "label": "label.stripe_secret",
         "slug": "stripe-secret",
         "sensitive": true,

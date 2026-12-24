@@ -278,6 +278,8 @@ The four transactional emails (`confirm_order`, `download_information`, `items_s
 
 The handlers **throw** when a send fails, so Messenger retries rather than dropping the email silently.
 
+**The shop is told of each sale by its own message**, `Email\ShopNotifierInterface` (`orderPaid()`, `subscriptionTaken()`, `storePurchase()`): plain text to the site's `email-to`, while `shop-sale-notification` is on (the default). It logs a failure and never throws, unlike the customer's emails. Do not write another notice in the site, nor use `shop-email-bcc` for it: that one archives what the customer received.
+
 ## Customer area
 
 `/account/orders` lists a logged-in buyer's paid orders, `/account/orders/{number}` shows one with its tracking, its lines and its downloads. **Only baskets carrying a `user` are listed** — matching on the email address would hand someone the orders of whoever used that address before them. An order that is not the asking user's own answers **404, not 403**: order numbers run in sequence.

@@ -138,6 +138,10 @@
                 <source>description.shop_return_days</source>
                 <target>Number of days a customer has to return a posted article (14 = legal withdrawal period in France and the EU). Published to Google with the shop country; left empty, nothing is published, and downloadable files are always declared non-returnable.</target>
             </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Send an email to the site's address (email-to) for each order paid, subscription taken out and purchase in the app</target>
+            </trans-unit>
             <trans-unit id="RTd7nAT">
                 <source>description.shop_shipping_country</source>
                 <target>The country code the basket page estimates delivery on, before the customer has given their address (e.g. FR). The final amount is recomputed at checkout.</target>
@@ -309,6 +313,10 @@
             <trans-unit id="7vtIBDd">
                 <source>label.shop_return_days</source>
                 <target>Shop return window</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Tell the shop of each sale</target>
             </trans-unit>
             <trans-unit id="c95RrYu">
                 <source>label.shop_shipping_country</source>

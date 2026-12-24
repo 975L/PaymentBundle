@@ -20,6 +20,7 @@ use c975L\PaymentBundle\Gateway\StripeGateway;
 use c975L\PaymentBundle\Gateway\StripeSessionReader;
 use c975L\PaymentBundle\Gateway\StripeSubscriptionReader;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Stripe\ApiRequestor;
 use Stripe\HttpClient\ClientInterface;
@@ -222,6 +223,60 @@ class StripeGatewayTest extends TestCase
         $this->assertFalse($notification->paymentFailed);
     }
 
+    // A member back from a completed checkout has the subscription and its first charge read from Stripe, a start put off charging nothing yet
+    #[TestWith([9000])]
+    #[TestWith([0])]
+    public function testACompletedCheckoutIsReadOnReturn(int $paid): void
+    {
+        ApiRequestor::setHttpClient($this->returnClient('complete', $paid));
+
+        $notification = $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->readSubscriptionReturn(new Request(['session_id' => 'cs_live_1']));
+
+        $this->assertNotNull($notification);
+        $this->assertSame('sub_1', $notification->state->subscriptionId);
+        $this->assertSame(['user' => '1'], $notification->state->metadata);
+        $this->assertSame($paid > 0 ? 'pi_1' : null, $notification->charge?->transactionId);
+    }
+
+    // A checkout still open confirms nothing
+    public function testAnOpenCheckoutConfirmsNothingOnReturn(): void
+    {
+        ApiRequestor::setHttpClient($this->returnClient('open', 0));
+
+        $this->assertNull($this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->readSubscriptionReturn(new Request(['session_id' => 'cs_live_1'])));
+    }
+
+    // Stripe is asked nothing about what is no session id
+    /** @param array<string, mixed> $query */
+    #[TestWith([[]])]
+    #[TestWith([['session_id' => '../customers/cus_1']])]
+    #[TestWith([['session_id' => ['cs_live_1']]])]
+    public function testAUrlNamingNoSessionIsNotLookedUp(array $query): void
+    {
+        $httpClient = $this->createMock(ClientInterface::class);
+        $httpClient->expects($this->never())->method('request');
+        ApiRequestor::setHttpClient($httpClient);
+
+        $this->assertNull($this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->readSubscriptionReturn(new Request($query)));
+    }
+
+    // Stripe holding the session of a subscription, in that status and with that first invoice
+    private function returnClient(string $status, int $paid): ClientInterface
+    {
+        $client = $this->createStub(ClientInterface::class);
+        $client->method('request')->willReturnCallback(static function (string $method, string $url) use ($status, $paid): array {
+            $answer = match (true) {
+                str_contains($url, '/checkout/sessions/') => ['id' => 'cs_live_1', 'object' => 'checkout.session', 'mode' => 'subscription', 'status' => $status, 'subscription' => 'sub_1', 'invoice' => 'in_1'],
+                str_contains($url, '/invoices/') => ['id' => 'in_1', 'object' => 'invoice', 'amount_paid' => $paid, 'currency' => 'eur', 'payments' => ['object' => 'list', 'data' => $paid > 0 ? [['object' => 'invoice_payment', 'status' => 'paid', 'payment' => ['payment_intent' => 'pi_1']]] : []]],
+                default => ['id' => 'sub_1', 'object' => 'subscription', 'customer' => 'cus_1', 'status' => 'active', 'metadata' => ['user' => '1']],
+            };
+
+            return [json_encode($answer), 200, []];
+        });
+
+        return $client;
+    }
+
     // A subscription's checkout is priced inline on the offer's cadence, its metadata set on the subscription every later event is read from
     public function testASubscriptionsCheckoutIsOpenedOnTheOffersCadence(): void
     {
@@ -238,6 +293,7 @@ class StripeGatewayTest extends TestCase
 
         $this->assertSame('https://checkout.stripe.com/c/cs_1', $checkout->url);
         $this->assertSame('subscription', $params['mode']);
+        $this->assertSame('https://example.test/ok?session_id={CHECKOUT_SESSION_ID}', $params['success_url']);
         $this->assertSame('month', $params['line_items'][0]['price_data']['recurring']['interval']);
         $this->assertSame(900, $params['line_items'][0]['price_data']['unit_amount']);
         $this->assertSame(['offer' => 'item-1'], $params['subscription_data']['metadata']);

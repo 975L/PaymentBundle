@@ -2226,6 +2226,18 @@
                 <source>label.shop_email_bcc_missing</source>
                 <target>Correos de pedido sin archivar</target>
             </trans-unit>
+            <trans-unit id="Q41GLOL">
+                <source>label.shop_order_paid</source>
+                <target>Pedido pagado</target>
+            </trans-unit>
+            <trans-unit id="c_AZF8Q">
+                <source>label.shop_store_purchase</source>
+                <target>Compra en la app</target>
+            </trans-unit>
+            <trans-unit id="ugdWaGC">
+                <source>label.shop_subscription_taken</source>
+                <target>Nueva suscripción</target>
+            </trans-unit>
             <trans-unit id="iRN1Pg4">
                 <source>label.signature</source>
                 <target>Firma</target>
@@ -2629,6 +2641,30 @@
             <trans-unit id="rmYUj9r">
                 <source>text.ship_items_confirm</source>
                 <target>¿Marcar los artículos de este pedido como enviados e informar al cliente por correo electrónico?</target>
+            </trans-unit>
+            <trans-unit id="mXilR.K">
+                <source>text.shop_order_paid</source>
+                <target>El pedido %number% de %amount% acaba de ser pagado por %customer%.</target>
+            </trans-unit>
+            <trans-unit id="xx4BuWw">
+                <source>text.shop_sale_test</source>
+                <target>Venta de prueba: no se ha cobrado nada.</target>
+            </trans-unit>
+            <trans-unit id="oj9.jde">
+                <source>text.shop_store_purchase</source>
+                <target>%holder% acaba de comprar «%product%» en la app (%origin%).</target>
+            </trans-unit>
+            <trans-unit id=".WsjY5I">
+                <source>text.shop_subscription_reference</source>
+                <target>Paga por: %reference%.</target>
+            </trans-unit>
+            <trans-unit id="VGnowcW">
+                <source>text.shop_subscription_starts</source>
+                <target>Empieza, y se cobra, el %date%.</target>
+            </trans-unit>
+            <trans-unit id="f5Qi3VC">
+                <source>text.shop_subscription_taken</source>
+                <target>%customer% acaba de contratar la suscripción «%offer%» a %amount% (%origin%).</target>
             </trans-unit>
             <trans-unit id="BaFIzGP">
                 <source>text.subscription_billed_month</source>

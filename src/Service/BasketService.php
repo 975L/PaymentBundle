@@ -31,6 +31,7 @@ use c975L\PaymentBundle\Form\PaymentFormFactoryInterface;
 use c975L\PaymentBundle\Message\ConfirmOrderMessage;
 use c975L\PaymentBundle\Message\GiftCardRecipientMessage;
 use c975L\PaymentBundle\Message\ItemsShippedMessage;
+use c975L\PaymentBundle\Message\ShopOrderMessage;
 use c975L\PaymentBundle\Provider\PaymentLinkItemProvider;
 use c975L\PaymentBundle\Provider\SubscriptionItemProvider;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
@@ -922,6 +923,9 @@ class BasketService implements BasketServiceInterface
     // Sends emails after payment
     public function sendEmails(Basket $basket)
     {
+        // Tell the shop, whether or not the order names somebody to confirm it to
+        $this->messageBus->dispatch(new ShopOrderMessage($basket->getId()));
+
         // Confirm order, when the order names somebody to confirm it to. An order taken from the front always does, CoordinatesType asking for the address - one written in the back-office may not, and EmailService falling back on the site's own address would send the customer's confirmation to the shop, or fail outright on a site having none and leave Messenger retrying for ever
         if (null !== $basket->getEmail() && '' !== $basket->getEmail()) {
             $this->messageBus->dispatch(new ConfirmOrderMessage($basket->getId()));

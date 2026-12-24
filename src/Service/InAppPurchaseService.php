@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Service;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProductProviderInterface;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Entity\StorePurchase;
 use c975L\PaymentBundle\Enum\PaymentEvent;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
@@ -35,6 +36,7 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
         private readonly ConfigServiceInterface $configService,
         #[Autowire(param: 'kernel.secret')]
         private readonly string $secret,
+        private readonly ShopNotifierInterface $shopNotifier,
     ) {
     }
 
@@ -87,18 +89,20 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
         }
 
         // Delivered once per transaction, the date on the row telling a retry from a replay: a restore asks for nothing more than the acknowledgement that may still be missing
-        $this->deliverOnce($purchase, $provider);
+        if ($this->deliverOnce($purchase, $provider)) {
+            $this->shopNotifier->storePurchase($purchase);
+        }
 
         $this->storeRegistry->get($store)->acknowledge($transaction);
 
         return true;
     }
 
-    // Delivers a purchase once: the row dated and the product given in one transaction, so a concurrent request waits on the row and finds it delivered, and a delivery that fails or a process that dies leaves it undated for the retry
-    private function deliverOnce(StorePurchase $purchase, InAppProductProviderInterface $provider): void
+    // Delivers a purchase once: the row dated and the product given in one transaction, so a concurrent request waits on the row and finds it delivered, and a delivery that fails or a process that dies leaves it undated for the retry. Whether this call delivered it
+    private function deliverOnce(StorePurchase $purchase, InAppProductProviderInterface $provider): bool
     {
         if ($purchase->isDelivered()) {
-            return;
+            return false;
         }
         $connection = $this->entityManager->getConnection();
         $connection->beginTransaction();
@@ -106,7 +110,7 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
             if (!$this->purchaseRepository->claimDelivery($purchase)) {
                 $connection->rollBack();
 
-                return;
+                return false;
             }
             $provider->deliver($purchase->getHolder(), $purchase->getProductId(), $purchase->getStore());
             $connection->commit();
@@ -120,6 +124,8 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
 
         // The entity told what the row now says
         $purchase->markDelivered();
+
+        return true;
     }
 
     // Whether the shop named this holder as one who may buy in a store's test space: the review account it hands Apple, its own testers. Nobody by default (see the "payment-store-sandbox-holders" setting)

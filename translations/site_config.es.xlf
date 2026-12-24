@@ -138,6 +138,10 @@
                 <source>description.shop_return_days</source>
                 <target>Número de días de los que dispone el cliente para devolver un artículo enviado por correo (14 = plazo legal de desistimiento en Francia y la UE). Publicado en Google con el país de la tienda; si se deja vacío, no se publica nada, y los archivos descargables siempre se declaran no retornables.</target>
             </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Enviar un correo a la dirección del sitio (email-to) por cada pedido pagado, suscripción contratada y compra en la app</target>
+            </trans-unit>
             <trans-unit id="RTd7nAT">
                 <source>description.shop_shipping_country</source>
                 <target>El código del país sobre el que la página del carrito estima los gastos de envío, antes de que el cliente haya dado su dirección (p. ej. FR). El importe definitivo se recalcula en el pago.</target>
@@ -309,6 +313,10 @@
             <trans-unit id="7vtIBDd">
                 <source>label.shop_return_days</source>
                 <target>Plazo de devolución de la tienda</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Avisar a la tienda de cada venta</target>
             </trans-unit>
             <trans-unit id="c95RrYu">
                 <source>label.shop_shipping_country</source>
