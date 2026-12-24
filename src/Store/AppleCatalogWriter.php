@@ -13,7 +13,6 @@ namespace c975L\PaymentBundle\Store;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
-use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Exception\StoreReviewPendingException;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -69,7 +68,7 @@ class AppleCatalogWriter
         $this->writeSubscriptionPrice($id, $product->price);
 
         try {
-            $this->writeLocalized('/v1/subscriptionGroups/' . $group . '/subscriptionGroupLocalizations', 'subscriptionGroupLocalizations', ['subscriptionGroup' => ['type' => 'subscriptionGroups', 'id' => $group]], $product->names);
+            $this->writeLocalized('/v1/subscriptionGroups/' . $group . '/subscriptionGroupLocalizations', 'subscriptionGroupLocalizations', ['subscriptionGroup' => ['type' => 'subscriptionGroups', 'id' => $group]], $product->groupNames());
             $this->writeLocalized('/v1/subscriptions/' . $id . '/subscriptionLocalizations', 'subscriptionLocalizations', ['subscription' => ['type' => 'subscriptions', 'id' => $id]], $product->names, $product->descriptions);
         } catch (ClientExceptionInterface $e) {
             throw 409 === $e->getResponse()->getStatusCode() && self::isInReview($found) ? self::reviewPending() : $e;
@@ -89,7 +88,7 @@ class AppleCatalogWriter
         return new StoreReviewPendingException('In review at Apple, brought up to date once it is over');
     }
 
-    // Apple's id of the group an offer's periods share, created when missing: a member holds one subscription of a group at a time and switches period inside it
+    // Apple's id of the group an offer's periods share, with other offers or not, created when missing: a member holds one subscription of a group at a time and switches period inside it
     private function group(StoreSubscriptionProduct $product): string
     {
         $found = $this->call('GET', '/v1/apps/' . $this->config('apple-app-id') . '/subscriptionGroups', query: ['filter[referenceName]' => $product->group(), 'limit' => 1]);
@@ -106,7 +105,7 @@ class AppleCatalogWriter
     {
         $id = $this->call('POST', '/v1/subscriptions', ['data' => [
             'type' => 'subscriptions',
-            'attributes' => ['name' => mb_substr(($product->names['fr'] ?? $product->offer) . ' ' . $product->interval->value, 0, 64), 'productId' => $product->productId, 'subscriptionPeriod' => self::PERIODS[$product->interval->value], 'familySharable' => false, 'groupLevel' => SubscriptionInterval::Year === $product->interval ? 1 : 2],
+            'attributes' => ['name' => mb_substr(($product->names['fr'] ?? $product->offer) . ' ' . $product->interval->value, 0, 64), 'productId' => $product->productId, 'subscriptionPeriod' => self::PERIODS[$product->interval->value], 'familySharable' => false, 'groupLevel' => $product->groupLevel()],
             'relationships' => ['group' => ['data' => ['type' => 'subscriptionGroups', 'id' => $group]]],
         ]])['data']['id'];
 
@@ -127,8 +126,12 @@ class AppleCatalogWriter
         }
 
         $points = $this->call('GET', '/v1/subscriptions/' . $id . '/pricePoints', query: ['filter[territory]' => 'FRA', 'limit' => 8000])['data'];
-        $point = array_find($points, static fn (array $candidate): bool => self::cents($candidate) === $price) ?? throw new \RuntimeException(sprintf('Apple has no subscription price point at %.2f € for France', $price / 100));
+        $point = self::pointAt($points, $price);
+        $price = self::cents($point);
         $current = $this->currentPrices($id);
+        if (\in_array($price, $current['FRA'] ?? [], true)) {
+            return;
+        }
 
         $targets = array_map(static fn (array $other): array => ['id' => $other['id'], 'territory' => $other['relationships']['territory']['data']['id'], 'cents' => self::cents($other)], $this->call('GET', '/v1/subscriptionPricePoints/' . $point['id'] . '/equalizations', query: ['include' => 'territory', 'limit' => 8000])['data']);
         $targets[] = ['id' => $point['id'], 'territory' => 'FRA', 'cents' => $price];
@@ -177,6 +180,19 @@ class AppleCatalogWriter
     private static function cents(array $point): int
     {
         return (int) round((float) ($point['attributes']['customerPrice'] ?? 0) * 100);
+    }
+
+    // The price point of the asked price, else the one a cent below: Apple sells at 137,99 € and not at 138,00 €
+    /**
+     * @param list<array<string, mixed>> $points
+     *
+     * @return array<string, mixed>
+     */
+    private static function pointAt(array $points, int $price): array
+    {
+        return array_find($points, static fn (array $point): bool => self::cents($point) === $price)
+            ?? array_find($points, static fn (array $point): bool => self::cents($point) === $price - 1)
+            ?? throw new \RuntimeException(sprintf('Apple has no price point at %.2f € for France, nor a cent below', $price / 100));
     }
 
     // Every territory Apple sells in
@@ -243,17 +259,18 @@ class AppleCatalogWriter
         return $id;
     }
 
-    // The price is one of Apple's price points for France, the one whose customer price is exactly the asked one - 1,00 € is one of them - Apple deriving every other territory from it; one already set is not sent again
+    // The price is one of Apple's price points for France (see pointAt()), Apple deriving every other territory from it; one already set is not sent again
     private function writePrice(string $id, int $price): void
     {
-        if ($price === $this->currentPrice($id)) {
+        $current = $this->currentPrice($id);
+        if ($price === $current) {
             return;
         }
 
         $points = $this->call('GET', '/v2/inAppPurchases/' . $id . '/pricePoints', query: ['filter[territory]' => 'FRA', 'limit' => 8000])['data'];
-        $point = array_find($points, static fn (array $candidate): bool => self::cents($candidate) === $price);
-        if (null === $point) {
-            throw new \RuntimeException(sprintf('Apple has no price point at %.2f € for France', $price / 100));
+        $point = self::pointAt($points, $price);
+        if (self::cents($point) === $current) {
+            return;
         }
 
         $this->call('POST', '/v1/inAppPurchasePriceSchedules', [

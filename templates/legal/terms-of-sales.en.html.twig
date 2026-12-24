@@ -25,6 +25,10 @@
 		The user may stop the renewal at any time, in one click, from the "My subscriptions" page of their account: access stays open until the end of the period paid, with no further charge. For a yearly subscription, an e-mail reminds them, no earlier than three months and no later than one month before it falls due, of the renewal date and of their right not to renew, under article L 215-1 of the French consumer code.
 		<br>
 		If a charge fails, access stays open while the payment provider tries again, then closes if none succeeds. Deleting the account ends the subscription at once.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		A subscription taken out in the mobile app is renewed, invoiced and reminded before its renewal by Apple or Google: it is changed and stopped from the subscription settings of the Apple or Google account, and deleting the account on the site does not end it.
+		{% endif %}
 	</div>
 </section>
 {% endif %}

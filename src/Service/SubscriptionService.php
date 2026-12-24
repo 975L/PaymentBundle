@@ -29,6 +29,7 @@ use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use c975L\PaymentBundle\Security\SubscriptionReference;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Lock\LockFactory;
@@ -295,7 +296,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
             return;
         }
 
-        if (1 !== preg_match('/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/', $reference)) {
+        if (!SubscriptionReference::isValid($reference)) {
             throw new \InvalidArgumentException(sprintf('"%s" is not a subscription reference', $reference));
         }
 

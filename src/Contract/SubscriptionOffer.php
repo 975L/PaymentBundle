@@ -15,6 +15,9 @@ use c975L\PaymentBundle\Enum\SubscriptionInterval;
 // One subscription a site sells, as its SubscriptionOfferProviderInterface declares it: what it opens is the site's own business, this bundle only charges for it and says whether it is running (see SubscriptionCheckerInterface). Amounts are in cents, VAT included, null for a period not sold; $names and $descriptions are keyed by locale ("fr", "en", "es")
 final readonly class SubscriptionOffer
 {
+    // What an id may be, carried in the provider's metadata and in a url, so kept to what both take as it is
+    public const string ID_PATTERN = '/^[a-z0-9][a-z0-9_-]{0,63}$/';
+
     /**
      * @param array<string, string> $names
      * @param array<string, string> $descriptions
@@ -28,9 +31,10 @@ final readonly class SubscriptionOffer
         public array $descriptions = [],
         // Taken out several times for the same reference, each one adding a unit (an extra storage tranche...) rather than opening a door once
         public bool $repeatable = false,
+        // The Apple group it shares with the offers replacing it, null for a group of its own
+        public ?StoreSubscriptionGroup $storeGroup = null,
     ) {
-        // Carried in the provider's metadata and in a url, so kept to what both take as it is
-        if (1 !== preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $id)) {
+        if (1 !== preg_match(self::ID_PATTERN, $id)) {
             throw new \InvalidArgumentException(sprintf('"%s" is not a subscription offer id', $id));
         }
 

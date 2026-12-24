@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 
-// One period of a subscription offer as the stores sell it: an auto-renewable product of its own per offer and period, both periods of an offer in one Apple group so a member switches between them without holding both. $price is in cents of euros VAT included, the French price the stores derive the others from, $vatRate the French VAT the site sells it at, the stores applying their own
+// One period of a subscription offer as the stores sell it: an auto-renewable product of its own per offer and period, both periods of an offer in one Apple group, or in the one its offer shares with others (see StoreSubscriptionGroup), so a member switches between them without holding both. $price is in cents of euros VAT included, the French price the stores derive the others from, $vatRate the French VAT the site sells it at, the stores applying their own
 final readonly class StoreSubscriptionProduct
 {
     // What every subscription product id starts with, never a one-off product's (see InAppProduct::idFor())
@@ -30,6 +30,7 @@ final readonly class StoreSubscriptionProduct
         public array $names,
         public array $descriptions = [],
         public float $vatRate = 0.0,
+        public ?StoreSubscriptionGroup $storeGroup = null,
     ) {
     }
 
@@ -41,7 +42,7 @@ final readonly class StoreSubscriptionProduct
         foreach (SubscriptionInterval::cases() as $interval) {
             $price = $offer->amountFor($interval);
             if (null !== $price) {
-                $products[] = new self(self::idFor($offer->id, $interval), $offer->id, $interval, $price, $offer->names, $offer->descriptions, $offer->vatRate);
+                $products[] = new self(self::idFor($offer->id, $interval), $offer->id, $interval, $price, $offer->names, $offer->descriptions, $offer->vatRate, $offer->storeGroup);
             }
         }
 
@@ -54,9 +55,22 @@ final readonly class StoreSubscriptionProduct
         return InAppProduct::idFor(self::PREFIX, $offer) . '.' . $interval->value;
     }
 
-    // The Apple group an offer's products share, named after the offer
+    // The reference name of the Apple group it belongs to, after the group its offer shares, else after the offer
     public function group(): string
     {
-        return InAppProduct::idFor(self::PREFIX, $this->offer);
+        return InAppProduct::idFor(self::PREFIX, $this->storeGroup->id ?? $this->offer);
+    }
+
+    // What Apple shows above the subscriptions of that group, by locale
+    /** @return array<string, string> */
+    public function groupNames(): array
+    {
+        return $this->storeGroup->names ?? $this->names;
+    }
+
+    // Its level inside the group, 1 the highest: by its offer's rank, then the year above the month
+    public function groupLevel(): int
+    {
+        return 2 * ($this->storeGroup->rank ?? 1) - (SubscriptionInterval::Year === $this->interval ? 1 : 0);
     }
 }

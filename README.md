@@ -931,7 +931,8 @@ In-app purchases*, and the guided project `payment-in-app-setup` walks through t
 
 **The legal texts** follow on their own: once a store is fully set up, UiBundle's `france/terms-of-sales` model
 gains an "In-app purchases" section after "Payment" (`templates/legal/terms-of-sales.{fr,en,es}.html.twig`: the
-platform refunds the payment, the site owes the legal guarantees, the right of withdrawal waived by confirming the purchase), and
+platform refunds the payment, the site owes the legal guarantees, the right of withdrawal waived by confirming the purchase),
+its "Subscriptions" section tells that one taken out in the app is changed and stopped at Apple or Google, and
 its `france/privacy-policy` names Apple and Google among the third parties. Both ask the Twig function
 `payment_in_app_stores()`, the slugs of the stores whose `isConfigured()` holds - an app identifier alone shows
 nothing.
@@ -950,7 +951,8 @@ product put on sale on the site, or given a new name or price, reaches the store
 written, the prices of the other countries being converted when the French one changes and never with the exchange rate.
 
 - At **Apple** the product is created with its availability everywhere, then named in each language, priced on the French
-  price point matching the price (1,00 € is one) and given its review screenshot, without which Apple reviews nothing. The
+  price point matching the price (1,00 € is one), else the one a cent below (138,00 € is sold at 137,99 €), any other price
+  being refused, and given its review screenshot, without which Apple reviews nothing. The
   products ready are then sent to review together (`AppleReviewSubmitter`). Apple takes the first one of an app with a
   version of the app only: its submission is left prepared, for the next version to be added to it. A product in review is
   left alone until it is over, which the command tells without failing, as it does for a store down, tried again the next day.
@@ -1133,10 +1135,21 @@ The same offers are sold in the site's mobile app through the stores, nothing to
 period of each offer is an auto-renewable product of its own, `StoreSubscriptionProduct::idFor('catalog', SubscriptionInterval::Year)`
 giving `sub.catalog.year`, and both periods of an offer share one Apple subscription group (`sub.catalog`), so a member
 switches period inside it without holding both. `c975l:payment:store:publish` writes them with the one-off products:
-at Apple the group, the subscription, its names, its French price point and its equivalent in every territory
+at Apple the group, the subscription, its names, its French price point (a cent below when Apple has none at the price) and its equivalent in every territory
 (written when the French one changes, only the territories not at their price yet, France last, so a run cut short is finished by the next; members already subscribed keep theirs); at Google a subscription
 of one base plan named after the period (`month`, `year`), priced exactly in France, converted by Google elsewhere,
 then activated.
+
+Offers replacing one another share one Apple group, so a member moves between them without paying both. Each names it,
+with what Apple shows above them all and its rank, 1 for the offer opening the most:
+
+```php
+yield new SubscriptionOffer('catalog', $names, 900, 9000, storeGroup: new StoreSubscriptionGroup('catalogs', ['fr' => 'Catalogues'], 2));
+yield new SubscriptionOffer('catalog-premium', $premium, 1900, 19000, storeGroup: new StoreSubscriptionGroup('catalogs', ['fr' => 'Catalogues'], 1));
+```
+
+Decide it before the first publication: Apple never moves a subscription from one group to another, and its rank is
+written when it is created.
 
 From the site's app endpoints, the app buying under the same `accountToken($holder)` as a one-off purchase:
 
@@ -1149,7 +1162,18 @@ $storeSubscriptions->verify($store, $user, $holder, $proof);     // true while i
 
 `verify()` asks the store, checks the account token, keeps a `Subscription` row of gateway `apple` or `google` for
 the member (key: the original transaction at Apple, the purchase token at Google, both surviving renewals) and
-acknowledges it at Google. A sandbox subscription is kept only for a holder named in `payment-store-sandbox-holders`.
+acknowledges it at Google. For a subscription paying for a thing of the site (see the `reference` above), the app buys
+under `accountToken($holder, $reference)` and the reference and its name are given last:
+
+```php
+$storeSubscriptions->accountToken($holder, $catalog->uuid);       // ties the member and the thing: the proof opens no other
+$storeSubscriptions->verify($store, $user, $holder, $proof, $catalog->uuid, $catalog->name);
+```
+
+No voter runs here: the site checks who may pay for that reference, and that nobody already does, **before** giving the
+token. Refuse it too to a member whose store account already pays for another reference: Apple runs one subscription of a
+group at a time, and would change that one. Once that one has ended, bought again for another reference or by another
+member, Apple keeps the same original transaction: `verify()` then moves the row to them, on the token it now runs under. A sandbox subscription is kept only for a holder named in `payment-store-sandbox-holders`.
 `SubscriptionCheckerInterface` then reads it like any other. Every change the stores notify on `POST /payment/store/{store}`
 (the same urls as the refunds) reads the subscription back from the store and writes it over the row; a Google token
 replacing another ends the replaced row, and one bought again from Google Play once expired goes to the replaced row's member.

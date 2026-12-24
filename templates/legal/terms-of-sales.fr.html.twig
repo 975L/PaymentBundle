@@ -25,6 +25,10 @@
 		L'utilisateur/trice peut mettre fin au renouvellement à tout moment, en un clic, depuis la page « Mes abonnements » de son compte : l'accès reste ouvert jusqu'à la fin de la période payée, sans autre prélèvement. Pour un abonnement annuel, un e-mail rappelle, au plus tôt trois mois et au plus tard un mois avant son échéance, la date du renouvellement et la faculté de ne pas le reconduire, en application de l'article L 215-1 du code de la consommation.
 		<br>
 		En cas d'échec d'un prélèvement, l'accès reste ouvert pendant les nouvelles tentatives du prestataire de paiement, puis se ferme si aucune n'aboutit. La suppression du compte met fin à l'abonnement immédiatement.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Un abonnement souscrit dans l'application mobile est renouvelé, facturé et rappelé avant son échéance par Apple ou Google : il se modifie et s'arrête depuis les réglages d'abonnement du compte Apple ou Google, et la suppression du compte sur le site n'y met pas fin.
+		{% endif %}
 	</div>
 </section>
 {% endif %}

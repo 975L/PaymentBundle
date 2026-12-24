@@ -43,15 +43,25 @@ class LegalTermsOfSalesTest extends TestCase
         $this->assertStringContainsString('Example site', $html);
     }
 
-    // The template alone, the stores and legal_var() stubbed, an unknown legal var failing rather than rendering empty
+    // A subscription taken out in the app is told apart only on a site selling some in an app
+    #[DataProvider('locales')]
+    public function testTheStoreSubscriptionsAreToldApart(string $locale, string $title): void
+    {
+        $this->assertStringContainsString('Apple', $this->render($locale, ['apple'], true, 'subscriptions'));
+        $this->assertStringNotContainsString('Apple', $this->render($locale, [], true, 'subscriptions'));
+    }
+
+    // The template alone, from a section on when asked, the stores and legal_var() stubbed, an unknown legal var failing rather than rendering empty
     /** @param list<string> $stores */
-    private function render(string $locale, array $stores): string
+    private function render(string $locale, array $stores, bool $subscriptions = false, string $from = ''): string
     {
         $twig = new Environment(new FilesystemLoader(\dirname(__DIR__, 2) . '/templates/legal'));
         $twig->addFunction(new TwigFunction('payment_in_app_stores', static fn (): array => $stores));
-        $twig->addFunction(new TwigFunction('payment_sells_subscriptions', static fn (): bool => false));
+        $twig->addFunction(new TwigFunction('payment_sells_subscriptions', static fn (): bool => $subscriptions));
         $twig->addFunction(new TwigFunction('legal_var', static fn (string $slug): string => 'site-name' === $slug ? 'Example site' : throw new \LogicException('Unknown legal var ' . $slug)));
 
-        return $twig->render('terms-of-sales.' . $locale . '.html.twig');
+        $html = $twig->render('terms-of-sales.' . $locale . '.html.twig');
+
+        return '' === $from ? $html : (string) strstr($html, 'data-legal-id="' . $from . '"');
     }
 }

@@ -21,6 +21,7 @@ use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
+use c975L\PaymentBundle\Security\SubscriptionReference;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Lock\LockFactory;
 
@@ -53,18 +54,34 @@ class StoreSubscriptionService
         return array_find($this->products(), static fn (StoreSubscriptionProduct $product): bool => $product->productId === $productId);
     }
 
-    // Verifies a subscription the app reports with its store and keeps its row for the member - again on a restore, harmlessly. Whether it opens what it sells now
+    // The token the app buys under: the holder's own or, for a subscription paying for a reference (a family, a workspace...), one tying both, so a proof never opens another reference than the one it was bought for
+    /** @throws \InvalidArgumentException when the reference is malformed */
+    public function accountToken(string $holder, ?string $reference = null): string
+    {
+        if (null === $reference) {
+            return $this->purchaseService->accountToken($holder);
+        }
+        if (!SubscriptionReference::isValid($reference)) {
+            throw new \InvalidArgumentException(sprintf('"%s" is not a subscription reference', $reference));
+        }
+
+        return $this->purchaseService->accountToken($holder . '|' . $reference);
+    }
+
+    // Verifies a subscription the app reports with its store and keeps its row for the member, paying for the reference it was bought for if any - again on a restore, harmlessly. Whether it opens what it sells now
     /**
      * @param array<string, mixed> $proof what the app sends (see StoreSubscriptionInterface::verifySubscription())
      *
      * @throws PaymentUnavailableException  when the store is unknown, sells no subscription, holds no key or cannot be reached
-     * @throws InvalidNotificationException when the proof does not check out, was bought under another account or sells nothing here
+     * @throws InvalidNotificationException when the proof does not check out, was bought under another account or for another reference, or sells nothing here
+     * @throws \InvalidArgumentException    when the reference is malformed
      */
-    public function verify(string $store, UserInterface $user, string $holder, array $proof): bool
+    public function verify(string $store, UserInterface $user, string $holder, array $proof, ?string $reference = null, ?string $referenceLabel = null): bool
     {
+        $accountToken = $this->accountToken($holder, $reference);
         $subscriptionStore = $this->store($store);
         $state = $subscriptionStore->verifySubscription($proof);
-        if (($state->metadata['account_token'] ?? '') !== $this->purchaseService->accountToken($holder)) {
+        if (($state->metadata['account_token'] ?? '') !== $accountToken) {
             throw new InvalidNotificationException('The subscription was taken out under another account');
         }
         // A test subscription costs nothing: kept only for a holder the shop named, its review account above all
@@ -72,7 +89,7 @@ class StoreSubscriptionService
             return false;
         }
 
-        $subscription = $this->write($state, $user);
+        $subscription = $this->write($state, $user, $reference, $referenceLabel);
         if (null === $subscription || !$subscription->grantsAccess()) {
             return false;
         }
@@ -100,8 +117,8 @@ class StoreSubscriptionService
         return $store instanceof StoreSubscriptionInterface ? $store->manageUrl(StoreSubscriptionProduct::idFor($subscription->getOffer(), $subscription->getInterval())) : null;
     }
 
-    // The row of the subscription, created for the member on its first verification, its period and state written as the store holds them; null when it is another member's or, from a notification, unknown. A row whose offer is no longer on sale keeps following the store, which still charges it. Held under the lock SubscriptionService takes, so a notification and a verification never write at once
-    private function write(SubscriptionState $state, ?UserInterface $user): ?Subscription
+    // The row of the subscription, created for the member on its first verification, its period and state written as the store holds them; null when it is not theirs (see claim()) or, from a notification, is unknown. A row whose offer is no longer on sale keeps following the store, which still charges it. Held under the lock SubscriptionService takes, so a notification and a verification never write at once
+    private function write(SubscriptionState $state, ?UserInterface $user, ?string $reference = null, ?string $referenceLabel = null): ?Subscription
     {
         $product = $this->product($state->metadata['product'] ?? '');
         $lock = $this->lockFactory->createLock('payment-subscription-' . $state->gateway . '-' . $state->subscriptionId);
@@ -109,11 +126,11 @@ class StoreSubscriptionService
 
         try {
             $subscription = $this->subscriptionRepository->findOneByGatewayId($state->gateway, $state->subscriptionId);
-            if (null !== $subscription && null !== $user && $subscription->getUser()?->getId() !== $user->getId()) {
+            if (null !== $subscription && !$this->claim($subscription, $state, $user, $reference, $referenceLabel)) {
                 return null;
             }
             if (null === $subscription) {
-                $subscription = $this->create($state, $user, $product);
+                $subscription = $this->create($state, $user, $product, $reference, $referenceLabel);
                 if (null === $subscription) {
                     return null;
                 }
@@ -132,10 +149,39 @@ class StoreSubscriptionService
         }
     }
 
-    // A new row for the member verifying it or, from a notification, the member of the row it replaces, of a product an offer sells; null for nobody known, the verification reading it from the store
-    private function create(SubscriptionState $state, ?UserInterface $user, ?StoreSubscriptionProduct $product): ?Subscription
+    // Whether the row is for who verifies it. Apple keeps the same subscription when it is bought again for another member or reference: the token it now runs under, already checked against theirs, hands them the row, a notification of it being left for that verification
+    private function claim(Subscription $subscription, SubscriptionState $state, ?UserInterface $user, ?string $reference, ?string $referenceLabel): bool
     {
-        $user ??= $this->replaced($state)?->getUser();
+        $known = $subscription->getGatewayCustomerId();
+        $isSameToken = $known === $state->customerId;
+        if (null === $user) {
+            return $isSameToken || '' === $known || '' === $state->customerId;
+        }
+        if ($subscription->getUser()?->getId() === $user->getId() && $subscription->getReference() === $reference) {
+            return true;
+        }
+        if ($isSameToken) {
+            return false;
+        }
+
+        $subscription->reassign($state->customerId, $user, $reference, self::label($referenceLabel));
+
+        return true;
+    }
+
+    // The name of a reference, cut to its column
+    private static function label(?string $referenceLabel): ?string
+    {
+        return null !== $referenceLabel ? mb_substr($referenceLabel, 0, 120) : null;
+    }
+
+    // A new row for the member verifying it or, from a notification, the member and the reference of the row it replaces, of a product an offer sells; null for nobody known, the verification reading it from the store
+    private function create(SubscriptionState $state, ?UserInterface $user, ?StoreSubscriptionProduct $product, ?string $reference, ?string $referenceLabel): ?Subscription
+    {
+        if (null === $user) {
+            $replaced = $this->replaced($state);
+            [$user, $reference, $referenceLabel] = [$replaced?->getUser(), $replaced?->getReference(), $replaced?->getReferenceLabel()];
+        }
         if (null === $user) {
             return null;
         }
@@ -143,7 +189,10 @@ class StoreSubscriptionService
             throw new InvalidNotificationException(sprintf('Nothing here sells "%s"', $state->metadata['product'] ?? ''));
         }
 
-        $subscription = new Subscription($state->gateway, $state->subscriptionId, $state->customerId, $product->offer, $product->interval, $product->price, self::CURRENCY)->setUser($user);
+        $subscription = new Subscription($state->gateway, $state->subscriptionId, $state->customerId, $product->offer, $product->interval, $product->price, self::CURRENCY)
+            ->setUser($user)
+            ->setReference($reference)
+            ->setReferenceLabel(self::label($referenceLabel));
         $this->entityManager->persist($subscription);
 
         return $subscription;

@@ -10,6 +10,7 @@
 
 namespace c975L\PaymentBundle\Entity;
 
+use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Repository\SubscriptionRepository;
@@ -209,6 +210,16 @@ class Subscription implements \Stringable
         }
 
         return $this;
+    }
+
+    // Handed to who bought it again under another token, Apple keeping one subscription per group and store account for life
+    public function reassign(string $gatewayCustomerId, UserInterface $user, ?string $reference, ?string $referenceLabel): static
+    {
+        $this->gatewayCustomerId = $gatewayCustomerId;
+        $this->reference = $reference;
+        $this->referenceLabel = $referenceLabel;
+
+        return $this->setUser($user);
     }
 
     // The state the provider holds, written over the row: whatever event brought it, the latest read is the truth

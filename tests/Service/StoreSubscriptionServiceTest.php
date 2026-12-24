@@ -148,6 +148,67 @@ class StoreSubscriptionServiceTest extends TestCase
         $this->assertSame(0, $this->acknowledged);
     }
 
+    // Paid for a reference: the row carries it, and the same proof sent again on a restore finds it
+    public function testASubscriptionIsKeptForTheReferenceItWasBoughtFor(): void
+    {
+        $service = $this->service($this->state('u1', reference: 'catalog-1'));
+
+        $this->assertTrue($service->verify('google', $this->user(1), 'u1', ['purchaseToken' => 'tok'], 'catalog-1', str_repeat('a', 130)));
+        $this->assertTrue($service->verify('google', $this->user(1), 'u1', ['purchaseToken' => 'tok'], 'catalog-1', 'Renamed'));
+        $this->assertCount(1, $this->rows);
+        $this->assertSame(['catalog-1', str_repeat('a', 120)], [$this->rows['token.1']->getReference(), $this->rows['token.1']->getReferenceLabel()]);
+    }
+
+    // The token ties the reference: the proof opens no other one, nor the member's own access
+    public function testAProofOpensNoOtherReference(): void
+    {
+        $service = $this->service($this->state('u1', reference: 'catalog-1'));
+
+        foreach (['catalog-2', null] as $reference) {
+            try {
+                $service->verify('google', $this->user(1), 'u1', ['purchaseToken' => 'tok'], $reference);
+                $this->fail('A proof opened another reference');
+            } catch (InvalidNotificationException) {
+                $this->assertSame([], $this->rows);
+            }
+        }
+    }
+
+    // Apple keeps the same subscription when it is bought again for another reference or by another member: a notification of it waits, the verification moves the row
+    public function testASubscriptionBoughtAgainFollowsItsToken(): void
+    {
+        $this->rows['token.1'] = new Subscription('google', 'token.1', 'uuid', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->setUser($this->user(1))->setReference('catalog-1')->setReferenceLabel('Catalog');
+        $row = $this->rows['token.1'];
+        $service = $this->service($this->state('u2', reference: 'catalog-2', customerId: 'uuid-2'));
+
+        $service->applyNotification($this->state('u2', reference: 'catalog-2', customerId: 'uuid-2'));
+        $this->assertSame(['catalog-1', false], [$row->getReference(), $row->grantsAccess()]);
+
+        $this->assertTrue($service->verify('google', $this->user(2), 'u2', ['purchaseToken' => 'tok'], 'catalog-2', 'Second'));
+        $this->assertSame([2, 'catalog-2', 'Second', 'uuid-2'], [$row->getUser()?->getId(), $row->getReference(), $row->getReferenceLabel(), $row->getGatewayCustomerId()]);
+        $this->assertCount(1, $this->rows);
+    }
+
+    public function testAMalformedReferenceIsRefused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->service()->accountToken('u1', 'catalog 1|2');
+    }
+
+    // A notification names no reference: it still writes the row paying for one, and a subscription bought again in the store keeps paying for the same
+    public function testANotificationKeepsTheReference(): void
+    {
+        $this->rows['token.0'] = new Subscription('google', 'token.0', 'uuid', 'item-1', SubscriptionInterval::Month, 900, 'EUR')->setUser($this->user(1))->setReference('catalog-1')->setReferenceLabel('Catalog');
+        $service = $this->service();
+
+        $service->applyNotification($this->state('u1', replaces: 'token.0'));
+        $service->applyNotification($this->state('u1', status: 'canceled'));
+
+        $row = $this->rows['token.1'];
+        $this->assertSame(['catalog-1', 'Catalog', SubscriptionStatus::Canceled], [$row->getReference(), $row->getReferenceLabel(), $row->getStatus()]);
+    }
+
     // The products are every period of every offer, a store id read back to its period
     public function testTheProductsAreEveryPeriodOfEveryOffer(): void
     {
@@ -167,11 +228,11 @@ class StoreSubscriptionServiceTest extends TestCase
         return $user;
     }
 
-    private function state(string $holder, string $product = 'sub.item_1.month', string $status = 'active', string $environment = 'production', string $replaces = ''): SubscriptionState
+    private function state(string $holder, string $product = 'sub.item_1.month', string $status = 'active', string $environment = 'production', string $replaces = '', ?string $reference = null, string $customerId = 'uuid'): SubscriptionState
     {
-        return new SubscriptionState('google', 'token.1', 'uuid', $status, time() + 86400, false, [
+        return new SubscriptionState('google', 'token.1', $customerId, $status, time() + 86400, false, [
             'product' => $product,
-            'account_token' => $this->purchaseService('')->accountToken($holder),
+            'account_token' => $this->service()->accountToken($holder, $reference),
             'environment' => $environment,
             'replaces' => $replaces,
         ]);

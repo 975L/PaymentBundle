@@ -13,6 +13,8 @@ namespace c975L\PaymentBundle\Tests\Command;
 use c975L\PaymentBundle\Command\StorePublishCommand;
 use c975L\PaymentBundle\Service\InAppCatalogPublisher;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -27,9 +29,12 @@ class StorePublishCommandTest extends TestCase
         $this->assertStringContainsString('2 publication(s) done', $tester->getDisplay());
     }
 
+    // The reason is logged too, a scheduled run showing its output to nobody
     public function testAFailedPublicationFailsTheRun(): void
     {
-        $tester = $this->tester([['product' => 'back.a', 'store' => 'apple', 'error' => 'No price point', 'note' => null]]);
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->once())->method('warning')->with($this->anything(), ['count' => 1, 'failed' => ['back.a (apple): No price point']]);
+        $tester = $this->tester([['product' => 'back.a', 'store' => 'apple', 'error' => 'No price point', 'note' => null]], $logger);
 
         $this->assertSame(Command::FAILURE, $tester->execute([]));
         $this->assertStringContainsString('No price point', $tester->getDisplay());
@@ -54,11 +59,11 @@ class StorePublishCommandTest extends TestCase
     }
 
     /** @param list<array{product: string, store: string, error: ?string, note: ?string}> $report */
-    private function tester(array $report): CommandTester
+    private function tester(array $report, LoggerInterface $logger = new NullLogger()): CommandTester
     {
         $publisher = $this->createStub(InAppCatalogPublisher::class);
         $publisher->method('publish')->willReturn($report);
 
-        return new CommandTester(new StorePublishCommand($publisher));
+        return new CommandTester(new StorePublishCommand($publisher, $logger));
     }
 }

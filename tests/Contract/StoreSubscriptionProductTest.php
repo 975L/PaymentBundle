@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Tests\Contract;
 
 use c975L\PaymentBundle\Contract\InAppProduct;
+use c975L\PaymentBundle\Contract\StoreSubscriptionGroup;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
@@ -28,6 +29,38 @@ class StoreSubscriptionProductTest extends TestCase
         $this->assertSame('sub.family_item_1', $products[0]->group());
         // Both stores take it as it is
         $this->assertSame($products[1]->productId, new InAppProduct($products[1]->productId, 9000, ['fr' => 'Famille'])->productId);
+    }
+
+    // On its own an offer is its whole group, the year above the month
+    public function testAnOfferIsItsOwnGroupByDefault(): void
+    {
+        [$month, $year] = StoreSubscriptionProduct::of(new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000));
+
+        $this->assertSame([['fr' => 'Item'], 2, 1], [$month->groupNames(), $month->groupLevel(), $year->groupLevel()]);
+    }
+
+    // Offers replacing one another share a group and its name, each ranked by what it opens before its period
+    public function testOffersShareAGroupByRank(): void
+    {
+        $names = ['fr' => 'Catalogue'];
+        [$month, $year] = StoreSubscriptionProduct::of(new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000, storeGroup: new StoreSubscriptionGroup('catalog', $names, 2)));
+        [$topMonth, $topYear] = StoreSubscriptionProduct::of(new SubscriptionOffer('item-2', ['fr' => 'Item 2'], 1900, 19000, storeGroup: new StoreSubscriptionGroup('catalog', $names)));
+
+        $this->assertSame(['sub.catalog', 'sub.catalog', $names], [$month->group(), $topYear->group(), $month->groupNames()]);
+        $this->assertSame([1, 2, 3, 4], [$topYear->groupLevel(), $topMonth->groupLevel(), $year->groupLevel(), $month->groupLevel()]);
+    }
+
+    // A group id Apple's reference name cannot be made of, or a rank above the first
+    public function testAMalformedGroupIsRefused(): void
+    {
+        foreach ([['Catalog 1', 1], ['catalog', 0]] as [$id, $rank]) {
+            try {
+                new StoreSubscriptionGroup($id, ['fr' => 'Catalogue'], $rank);
+                $this->fail('A malformed group was accepted');
+            } catch (\InvalidArgumentException) {
+                $this->addToAssertionCount(1);
+            }
+        }
     }
 
     public function testAPeriodNotSoldIsNoProduct(): void

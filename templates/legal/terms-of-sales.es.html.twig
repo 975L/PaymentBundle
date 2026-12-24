@@ -25,6 +25,10 @@
 		El usuario o la usuaria puede detener la renovación en cualquier momento, con un clic, desde la página «Mis suscripciones» de su cuenta: el acceso sigue abierto hasta el final del periodo pagado, sin ningún otro cargo. Para una suscripción anual, un correo electrónico recuerda, no antes de tres meses ni después de un mes antes de su vencimiento, la fecha de renovación y la posibilidad de no renovarla, en aplicación del artículo L 215-1 del código de consumo francés.
 		<br>
 		Si un cargo falla, el acceso sigue abierto mientras el proveedor de pago lo reintenta y se cierra si ninguno prospera. La eliminación de la cuenta pone fin a la suscripción de inmediato.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Una suscripción contratada en la aplicación móvil la renueva, la factura y la recuerda antes de su vencimiento Apple o Google: se modifica y se detiene desde los ajustes de suscripciones de la cuenta de Apple o de Google, y la eliminación de la cuenta en el sitio no le pone fin.
+		{% endif %}
 	</div>
 </section>
 {% endif %}

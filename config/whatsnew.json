@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-24",
+        "description": [
+            {
+                "en": "Mobile app: a price Apple does not offer is now sold a cent below in the App Store (138 € becomes 137.99 €), instead of being refused. The site and Google Play keep the exact price.",
+                "fr": "Appli mobile : un prix qu'Apple ne propose pas est maintenant vendu un centime de moins dans l'App Store (138 € devient 137,99 €), au lieu d'être refusé. Le site et Google Play gardent le prix exact.",
+                "es": "App móvil: un precio que Apple no ofrece se vende ahora un céntimo menos en el App Store (138 € pasa a 137,99 €), en lugar de ser rechazado. El sitio y Google Play mantienen el precio exacto."
+            },
+            {
+                "en": "Mobile app: a subscription paying for something of the site (a family, a workspace...) can now be bought in the App Store and Google Play, and a member moves from one offer to another there without paying both.",
+                "fr": "Appli mobile : un abonnement qui paie pour quelque chose du site (une famille, un espace de travail...) peut maintenant s'acheter dans l'App Store et Google Play, et un membre y passe d'une offre à l'autre sans payer les deux.",
+                "es": "App móvil: una suscripción que paga por algo del sitio (una familia, un espacio de trabajo...) puede comprarse ahora en el App Store y Google Play, y un miembro pasa allí de una oferta a otra sin pagar las dos."
+            }
+        ]
+    },
+    {
         "date": "2026-12-23",
         "description": [
             {

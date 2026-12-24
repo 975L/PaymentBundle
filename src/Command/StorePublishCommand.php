@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Command;
 
 use c975L\PaymentBundle\Service\InAppCatalogPublisher;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -26,6 +27,7 @@ class StorePublishCommand extends Command
 {
     public function __construct(
         private readonly InAppCatalogPublisher $publisher,
+        private readonly LoggerInterface $logger,
     ) {
         parent::__construct();
     }
@@ -49,6 +51,8 @@ class StorePublishCommand extends Command
         $io->table(['Product', 'Store', 'Result'], array_map(static fn (array $line): array => [$line['product'], $line['store'], $line['error'] ?? $line['note'] ?? 'OK'], $report));
         $failed = array_filter($report, static fn (array $line): bool => null !== $line['error']);
         if ([] !== $failed) {
+            // Scheduled, its output is read by nobody: a warning, for the reasons to go with the alert the failure raises
+            $this->logger->warning('The stores refused {count} publication(s)', ['count' => \count($failed), 'failed' => array_values(array_map(static fn (array $line): string => $line['product'] . ' (' . $line['store'] . '): ' . $line['error'], $failed))]);
             $io->error(\count($failed) . ' publication(s) failed.');
 
             return Command::FAILURE;

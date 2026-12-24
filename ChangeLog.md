@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.40.0
+
+Store subscriptions paying for a reference, offers sharing an Apple group
+
+- `StoreSubscriptionService::accountToken()` and `verify()` take a reference, so a subscription bought in an app pays for a thing of the site (24/12/2026)
+- Added `StoreSubscriptionGroup` and `SubscriptionOffer::$storeGroup`: offers replacing one another share one Apple group, ranked (24/12/2026)
+- An Apple subscription bought again for another reference or by another member moves to them instead of being refused (24/12/2026)
+- Terms of sale: how a subscription taken out in the app renews and is stopped (24/12/2026)
+- `c975l:payment:store:publish` takes Apple's price point a cent below when the exact price has none, for a product as for a subscription (24/12/2026)
+- `StorePublishCommand` logs the reason of each refused publication (24/12/2026)
+
 ## v6.39.7
 
 An account still paying kept from the inactivity cleanup

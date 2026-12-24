@@ -12,6 +12,7 @@ namespace c975L\PaymentBundle\Tests\Store;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
+use c975L\PaymentBundle\Contract\StoreSubscriptionGroup;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Exception\StoreReviewPendingException;
@@ -101,9 +102,52 @@ class AppleCatalogWriterTest extends TestCase
 
     public function testAPriceWithoutAPricePointIsReported(): void
     {
-        $this->expectExceptionMessage('no price point at 1.50');
+        $this->expectExceptionMessageIsOrContains('no price point at 1.50');
 
         $this->writer(self::KNOWN_PRODUCT)->write(new InAppProduct('back.a', 150, ['fr' => 'A']));
+    }
+
+    // A price Apple does not sell at takes the price point a cent below, sent once and not every day
+    public function testAPriceIsRoundedDownByACentAtMost(): void
+    {
+        $answers = ['GET /v2/inAppPurchases/iap1/pricePoints' => ['data' => [['id' => 'pp13799', 'attributes' => ['customerPrice' => '137.99']], ['id' => 'pp13899', 'attributes' => ['customerPrice' => '138.99']]]]] + self::KNOWN_PRODUCT;
+        $this->writer($answers)->write(new InAppProduct('back.a', 13800, ['fr' => 'A']));
+        $this->assertSame('pp13799', $this->body('POST', '/v1/inAppPurchasePriceSchedules')[0]['included'][0]['relationships']['inAppPurchasePricePoint']['data']['id']);
+
+        $this->calls = [];
+        $this->writer([
+            'GET /v2/inAppPurchases/iap1' => ['data' => ['id' => 'iap1', 'relationships' => ['iapPriceSchedule' => ['data' => ['id' => 'iap1']]]]],
+            'GET /v1/inAppPurchasePriceSchedules/iap1/manualPrices' => [
+                'data' => [['id' => 'now', 'attributes' => ['endDate' => null], 'relationships' => ['inAppPurchasePricePoint' => ['data' => ['id' => 'pp13799']]]]],
+                'included' => [['id' => 'pp13799', 'attributes' => ['customerPrice' => '137.99']]],
+            ],
+        ] + $answers)->write(new InAppProduct('back.a', 13800, ['fr' => 'A']));
+        $this->assertSame([], $this->body('POST', '/v1/inAppPurchasePriceSchedules'));
+    }
+
+    // The same for a subscription, its other territories following the price point taken, and nothing written once France is at it
+    public function testASubscriptionPriceIsRoundedDownByACentAtMost(): void
+    {
+        $answers = [
+            'GET /v1/apps/123/subscriptionGroups' => ['data' => [['id' => 'G1']]],
+            'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => [['id' => 'GL1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item']]]],
+            'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => [['id' => 'S1']]],
+            'GET /v1/subscriptions/S1/subscriptionLocalizations' => ['data' => [['id' => 'L1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item', 'description' => 'Item']]]],
+            'GET /v1/subscriptions/S1/prices' => ['data' => []],
+            'GET /v1/subscriptions/S1/pricePoints' => ['data' => [['id' => 'P13799', 'attributes' => ['customerPrice' => '137.99']], ['id' => 'P13899', 'attributes' => ['customerPrice' => '138.99']]]],
+            'GET /v1/subscriptionPricePoints/P13799/equalizations' => ['data' => [['id' => 'U', 'attributes' => ['customerPrice' => '149.99'], 'relationships' => ['territory' => ['data' => ['type' => 'territories', 'id' => 'USA']]]]]],
+            'POST /v1/subscriptionPrices' => ['data' => ['id' => 'SP']],
+        ];
+        $product = new StoreSubscriptionProduct('sub.item_1.year', 'item-1', SubscriptionInterval::Year, 13800, ['fr' => 'Item']);
+        $this->writer($answers)->writeSubscription($product);
+        $this->assertSame(['U', 'P13799'], array_map(static fn (array $body): string => $body['data']['relationships']['subscriptionPricePoint']['data']['id'], $this->body('POST', '/v1/subscriptionPrices')));
+
+        $this->calls = [];
+        $this->writer(['GET /v1/subscriptions/S1/prices' => [
+            'data' => [['id' => 'SP1', 'relationships' => ['territory' => ['data' => ['id' => 'FRA']], 'subscriptionPricePoint' => ['data' => ['id' => 'P13799']]]]],
+            'included' => [['type' => 'subscriptionPricePoints', 'id' => 'P13799', 'attributes' => ['customerPrice' => '137.99']]],
+        ]] + $answers)->writeSubscription($product);
+        $this->assertNotContains('POST', array_column($this->calls, 'method'));
     }
 
     // A screenshot whose upload was interrupted is deleted and sent again, so the next run repairs what the last one left half done
@@ -137,7 +181,7 @@ class AppleCatalogWriterTest extends TestCase
     // A wrong path is reported rather than sent to Apple as an empty file
     public function testAnUnreadableScreenshotIsReported(): void
     {
-        $this->expectExceptionMessage('cannot be read');
+        $this->expectExceptionMessageIsOrContains('cannot be read');
 
         $this->writer(self::KNOWN_PRODUCT + [
             'GET /v2/inAppPurchases/iap1/appStoreReviewScreenshot' => ['data' => null],
@@ -172,6 +216,28 @@ class AppleCatalogWriterTest extends TestCase
         $prices = array_map(static fn (array $body): array => [$body['data']['relationships']['subscriptionPricePoint']['data']['id'], $body['data']['relationships']['territory']['data']['id'], $body['data']['attributes']['preserveCurrentPrice']], $this->body('POST', '/v1/subscriptionPrices'));
         // France last, a run cut short leaving it unwritten for the next to finish the others
         $this->assertSame([['U9', 'USA', true], ['P9', 'FRA', true]], $prices);
+    }
+
+    // Offers sharing a group are told by the group's own name, never by theirs, which would rewrite one another at every run, and created at the level of their rank
+    public function testASharedGroupKeepsItsOwnName(): void
+    {
+        $this->writer([
+            'GET /v1/apps/123/subscriptionGroups' => ['data' => [['id' => 'G1']]],
+            'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => [['id' => 'GL1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Catalogue']]]],
+            'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => []],
+            'POST /v1/subscriptions' => ['data' => ['id' => 'S1']],
+            'GET /v1/territories' => ['data' => [['id' => 'FRA']]],
+            'POST /v1/subscriptionAvailabilities' => ['data' => ['id' => 'A1']],
+            'GET /v1/subscriptions/S1/subscriptionLocalizations' => ['data' => []],
+            'POST /v1/subscriptionLocalizations' => ['data' => ['id' => 'L1']],
+            'GET /v1/subscriptions/S1/prices' => [
+                'data' => [['id' => 'SP1', 'relationships' => ['territory' => ['data' => ['id' => 'FRA']], 'subscriptionPricePoint' => ['data' => ['id' => 'P9']]]]],
+                'included' => [['type' => 'subscriptionPricePoints', 'id' => 'P9', 'attributes' => ['customerPrice' => '9.99']]],
+            ],
+        ])->writeSubscription(new StoreSubscriptionProduct('sub.item_1.month', 'item-1', SubscriptionInterval::Month, 999, ['fr' => 'Item'], storeGroup: new StoreSubscriptionGroup('catalog', ['fr' => 'Catalogue'], 2)));
+
+        $this->assertNotContains('PATCH', array_column($this->calls, 'method'));
+        $this->assertSame([4, 'Item'], [$this->body('POST', '/v1/subscriptions')[0]['data']['attributes']['groupLevel'], $this->body('POST', '/v1/subscriptionLocalizations')[0]['data']['attributes']['name']]);
     }
 
     // Only the territories not at their price yet are written: a run cut short is finished by the next, one already done writes nothing
