@@ -312,6 +312,31 @@ class AppleCatalogWriterTest extends TestCase
         $this->assertCount(1, $this->body('POST', '/v1/subscriptionPrices'));
     }
 
+    // Once approved, a price is scheduled, earlier members keeping theirs only when it goes up, and one already scheduled, even on a second page, is not sent again
+    public function testAnApprovedSubscriptionHasItsPriceScheduled(): void
+    {
+        $price = static fn (string $territory, string $point, ?string $start = null): array => ['id' => $territory . $point, 'attributes' => ['startDate' => $start, 'preserved' => false], 'relationships' => ['territory' => ['data' => ['id' => $territory]], 'subscriptionPricePoint' => ['data' => ['id' => $point]]]];
+        $point = static fn (string $id, string $amount): array => ['type' => 'subscriptionPricePoints', 'id' => $id, 'attributes' => ['customerPrice' => $amount]];
+        $target = static fn (string $id, string $amount, string $territory): array => $point($id, $amount) + ['relationships' => ['territory' => ['data' => ['id' => $territory]]]];
+        $pages = [
+            ['data' => [$price('JPN', 'J2', '2026-01-03'), $price('JPN', 'J1'), $price('USA', 'U1')], 'included' => [$point('J1', '1400'), $point('J2', '1500'), $point('U1', '9.99')], 'links' => ['next' => 'https://api.appstoreconnect.apple.com/v1/subscriptions/S1/prices?cursor=two&limit=200']],
+            ['data' => [$price('CAN', 'C1'), $price('CAN', 'C2', '2026-01-03'), $price('FRA', 'P12')], 'included' => [$point('C1', '13.99'), $point('C2', '11.99'), $point('P12', '12.99')]],
+        ];
+        $this->writer([
+            'GET /v1/apps/123/subscriptionGroups' => ['data' => [['id' => 'G1']]],
+            'GET /v1/subscriptionGroups/G1/subscriptionGroupLocalizations' => ['data' => [['id' => 'GL1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item']]]],
+            'GET /v1/subscriptionGroups/G1/subscriptions' => ['data' => [['id' => 'S1', 'attributes' => ['state' => 'APPROVED']]]],
+            'GET /v1/subscriptions/S1/subscriptionLocalizations' => ['data' => [['id' => 'L1', 'attributes' => ['locale' => 'fr-FR', 'name' => 'Item', 'description' => 'Item']]]],
+            'GET /v1/subscriptions/S1/prices' => static fn (string $url): array => str_contains($url, 'cursor=two') ? $pages[1] : (str_contains($url, 'FRA') ? ['data' => [$price('FRA', 'P12')], 'included' => [$point('P12', '12.99')]] : $pages[0]),
+            'GET /v1/subscriptions/S1/pricePoints' => ['data' => [$point('P9', '9.99')]],
+            'GET /v1/subscriptionPricePoints/P9/equalizations' => ['data' => [$target('U2', '10.99', 'USA'), $target('J2', '1500', 'JPN'), $target('C2', '11.99', 'CAN')]],
+            'POST /v1/subscriptionPrices' => ['data' => ['id' => 'SP']],
+        ])->writeSubscription(new StoreSubscriptionProduct('sub.item_1.year', 'item-1', SubscriptionInterval::Year, 999, ['fr' => 'Item']));
+
+        $start = new \DateTimeImmutable('+2 days', new \DateTimeZone('UTC'))->format('Y-m-d');
+        $this->assertSame([['U2', $start, true], ['P9', $start, false]], array_map(static fn (array $body): array => [$body['data']['relationships']['subscriptionPricePoint']['data']['id'], $body['data']['attributes']['startDate'], $body['data']['attributes']['preserveCurrentPrice']], $this->body('POST', '/v1/subscriptionPrices')));
+    }
+
     // A name changed during a review waits for its end, the same refusal outside a review being an error
     public function testANameRefusedByAReviewWaits(): void
     {
@@ -350,6 +375,7 @@ class AppleCatalogWriterTest extends TestCase
             }
 
             $answer = $answers[$method . ' ' . $path];
+            $answer = $answer instanceof \Closure ? $answer($url) : $answer;
 
             return $answer instanceof MockResponse ? $answer : new MockResponse((string) json_encode($answer));
         });

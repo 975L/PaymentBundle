@@ -962,6 +962,8 @@ written, the prices of the other countries being converted when the French one c
   products ready are then sent to review together (`AppleReviewSubmitter`). Apple takes the first one of an app with a
   version of the app only: its submission is left prepared, for the next version to be added to it. A product in review is
   left alone until it is over, which the command tells without failing, as it does for a store down, tried again the next day.
+- A **subscription** Apple has approved changes price two days later, Apple asking for a date ahead. A member
+  already subscribed keeps their price when it goes up, and moves to the new one when it goes down, which Apple imposes.
 - At **Google** it is a one-time product (`monetization.onetimeproducts`) with one option to buy it, priced exactly in
   France, converted by Google elsewhere, then activated. Google reviews no product.
 

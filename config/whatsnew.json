@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-25",
+        "description": [
+            {
+                "en": "Mobile app: a new subscription price now reaches the App Store, two days after it is sent. Members keep their price when it goes up, and get the new one when it goes down.",
+                "fr": "Appli mobile : un nouveau prix d'abonnement passe maintenant dans l'App Store, deux jours après son envoi. Les abonnés gardent leur prix s'il augmente, et profitent du nouveau s'il baisse.",
+                "es": "App móvil: un nuevo precio de suscripción llega ahora al App Store, dos días después de su envío. Los suscriptores conservan su precio si sube y obtienen el nuevo si baja."
+            }
+        ]
+    },
+    {
         "date": "2026-12-24",
         "description": [
             {

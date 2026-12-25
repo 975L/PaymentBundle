@@ -28,6 +28,12 @@ class AppleCatalogWriter
     // The states of a product Apple is reviewing, refusing any write on it
     private const array IN_REVIEW = ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_BINARY_APPROVAL'];
 
+    // The states of a subscription Apple approved once, on sale or taken off since
+    private const array APPROVED = ['APPROVED', 'DEVELOPER_REMOVED_FROM_SALE', 'REMOVED_FROM_SALE'];
+
+    // How far ahead a price change is scheduled, Apple asking for one to two days by time zone
+    private const string PRICE_NOTICE = '+2 days';
+
     // Apple's name of each period a subscription is sold by
     private const array PERIODS = ['month' => 'ONE_MONTH', 'year' => 'ONE_YEAR'];
 
@@ -65,7 +71,7 @@ class AppleCatalogWriter
         $group = $this->group($product);
         $found = $this->call('GET', '/v1/subscriptionGroups/' . $group . '/subscriptions', query: ['filter[productId]' => $product->productId, 'limit' => 1])['data'][0] ?? null;
         $id = $found['id'] ?? $this->createSubscription($group, $product);
-        $this->writeSubscriptionPrice($id, $product->price);
+        $this->writeSubscriptionPrice($id, $product->price, \in_array($found['attributes']['state'] ?? null, self::APPROVED, true));
 
         try {
             $this->writeLocalized('/v1/subscriptionGroups/' . $group . '/subscriptionGroupLocalizations', 'subscriptionGroupLocalizations', ['subscriptionGroup' => ['type' => 'subscriptionGroups', 'id' => $group]], $product->groupNames());
@@ -118,10 +124,10 @@ class AppleCatalogWriter
         return $id;
     }
 
-    // The French price as one of Apple's price points, and its equivalent in every other territory, Apple deriving none by itself for a subscription. Nothing is written once France is at its price, Apple's equivalents moving with the exchange rates; else only a territory not at its price yet is, France last, so a run cut short is finished by the next; members already subscribed keep the price they took out
-    private function writeSubscriptionPrice(string $id, int $price): void
+    // The French price as one of Apple's price points, and its equivalent in every other territory, Apple deriving none by itself for a subscription. Nothing is written once France is at its price, Apple's equivalents moving with the exchange rates; else only a territory not at its price yet is, France last, so a run cut short is finished by the next
+    private function writeSubscriptionPrice(string $id, int $price, bool $approved): void
     {
-        if (\in_array($price, $this->currentPrices($id, 'FRA')['FRA'] ?? [], true)) {
+        if ($price === ($this->currentPrices($id, 'FRA')['FRA'] ?? null)) {
             return;
         }
 
@@ -129,19 +135,23 @@ class AppleCatalogWriter
         $point = self::pointAt($points, $price);
         $price = self::cents($point);
         $current = $this->currentPrices($id);
-        if (\in_array($price, $current['FRA'] ?? [], true)) {
+        if ($price === ($current['FRA'] ?? null)) {
             return;
         }
 
+        // Without a date a price is the initial one, which Apple refuses to write again once the subscription is approved
+        $startDate = $approved ? new \DateTimeImmutable(self::PRICE_NOTICE, new \DateTimeZone('UTC'))->format('Y-m-d') : null;
         $targets = array_map(static fn (array $other): array => ['id' => $other['id'], 'territory' => $other['relationships']['territory']['data']['id'], 'cents' => self::cents($other)], $this->call('GET', '/v1/subscriptionPricePoints/' . $point['id'] . '/equalizations', query: ['include' => 'territory', 'limit' => 8000])['data']);
         $targets[] = ['id' => $point['id'], 'territory' => 'FRA', 'cents' => $price];
         foreach ($targets as $target) {
-            if (\in_array($target['cents'], $current[$target['territory']] ?? [], true)) {
+            $held = $current[$target['territory']] ?? null;
+            if ($target['cents'] === $held) {
                 continue;
             }
             $this->call('POST', '/v1/subscriptionPrices', ['data' => [
                 'type' => 'subscriptionPrices',
-                'attributes' => ['startDate' => null, 'preserveCurrentPrice' => true],
+                // Members already subscribed keep a price that goes up, Apple moving them to one that goes down
+                'attributes' => ['startDate' => $startDate, 'preserveCurrentPrice' => null === $held || $target['cents'] > $held],
                 'relationships' => [
                     'subscription' => ['data' => ['type' => 'subscriptions', 'id' => $id]],
                     'subscriptionPricePoint' => ['data' => ['type' => 'subscriptionPricePoints', 'id' => $target['id']]],
@@ -151,28 +161,47 @@ class AppleCatalogWriter
         }
     }
 
-    // The prices a new member pays for a subscription, in cents, by territory, those only kept for earlier members left out
-    /** @return array<string, list<int>> */
+    // The price a new member pays for a subscription, in cents, by territory, the one scheduled last where there is one, those only kept for earlier members left out
+    /** @return array<string, int> */
     private function currentPrices(string $id, ?string $only = null): array
     {
-        $answer = $this->call('GET', '/v1/subscriptions/' . $id . '/prices', query: ['include' => 'subscriptionPricePoint,territory', 'limit' => 200] + (null === $only ? [] : ['filter[territory]' => $only]));
+        ['data' => $sets, 'included' => $points] = $this->pricePages($id, $only);
         $cents = [];
-        foreach ($answer['included'] ?? [] as $included) {
+        foreach ($points as $included) {
             if ('subscriptionPricePoints' === ($included['type'] ?? null)) {
                 $cents[$included['id']] = self::cents($included);
             }
         }
 
+        // The latest start last, so it is the one kept, a price without a date being the first
+        usort($sets, static fn (array $a, array $b): int => ($a['attributes']['startDate'] ?? '') <=> ($b['attributes']['startDate'] ?? ''));
         $current = [];
-        foreach ($answer['data'] ?? [] as $set) {
+        foreach ($sets as $set) {
             $territory = $set['relationships']['territory']['data']['id'] ?? null;
             $pointId = $set['relationships']['subscriptionPricePoint']['data']['id'] ?? null;
             if (null !== $territory && isset($cents[$pointId]) && true !== ($set['attributes']['preserved'] ?? false)) {
-                $current[$territory][] = $cents[$pointId];
+                $current[$territory] = $cents[$pointId];
             }
         }
 
         return $current;
+    }
+
+    // Every price Apple holds for a subscription, page after page: a change adds one by territory, which a single page does not hold
+    /** @return array{data: list<array<string, mixed>>, included: list<array<string, mixed>>} */
+    private function pricePages(string $id, ?string $only): array
+    {
+        $query = ['include' => 'subscriptionPricePoint,territory', 'limit' => 200] + (null === $only ? [] : ['filter[territory]' => $only]);
+        $pages = ['data' => [], 'included' => []];
+        do {
+            $answer = $this->call('GET', '/v1/subscriptions/' . $id . '/prices', query: $query);
+            $pages['data'] = [...$pages['data'], ...$answer['data'] ?? []];
+            $pages['included'] = [...$pages['included'], ...$answer['included'] ?? []];
+            $next = $answer['links']['next'] ?? null;
+            parse_str((string) parse_url((string) $next, \PHP_URL_QUERY), $query);
+        } while (null !== $next);
+
+        return $pages;
     }
 
     // A price point's customer price, in cents

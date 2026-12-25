@@ -16,6 +16,7 @@ use c975L\PaymentBundle\Contract\StoreSubscriptionInterface;
 use c975L\PaymentBundle\Exception\StoreReviewPendingException;
 use c975L\PaymentBundle\Registry\InAppProductProviderRegistry;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
+use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
@@ -104,10 +105,21 @@ class InAppCatalogPublisher
             $note = $e->getMessage();
         } catch (TransportExceptionInterface | ServerExceptionInterface $e) {
             $note = 'Not reached, tried again at the next run: ' . $e->getMessage();
+        } catch (ClientExceptionInterface $e) {
+            $error = self::refusal($e);
         } catch (\Throwable $e) {
             $error = $e->getMessage();
         }
 
         return ['product' => $productId, 'store' => $slug, 'error' => $error, 'note' => $note];
+    }
+
+    // A refusal with the store's own reasons, Apple's under "errors" and Google's under "error", which the exception leaves out
+    private static function refusal(ClientExceptionInterface $e): string
+    {
+        $answer = json_decode($e->getResponse()->getContent(false), true);
+        $reasons = array_filter([...array_column($answer['errors'] ?? [], 'detail'), $answer['error']['message'] ?? null]);
+
+        return implode(' ', [$e->getMessage(), ...array_unique($reasons)]);
     }
 }

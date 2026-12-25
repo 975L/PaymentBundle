@@ -24,6 +24,8 @@ use c975L\PaymentBundle\Service\InAppCatalogPublisher;
 use c975L\PaymentBundle\Service\StoreSubscriptionService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\Exception\TransportException;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 // Every product into every store able to write it, one failure reported without stopping the rest
 class InAppCatalogPublisherTest extends TestCase
@@ -92,6 +94,25 @@ class InAppCatalogPublisherTest extends TestCase
 
         $this->assertNull($report[0]['error']);
         $this->assertStringContainsString('tried again', (string) $report[0]['note']);
+    }
+
+    // A refusal carries the store's own reason, Apple's or Google's, and stands alone when the answer gives none
+    public function testARefusalTellsTheReasonOfTheStore(): void
+    {
+        foreach (['{"errors":[{"detail":"Price refused."}]}' => ' Price refused.', '{"error":{"message":"Price refused."}}' => ' Price refused.', 'Conflict' => '"https://example.com/".'] as $answer => $expected) {
+            $client = new MockHttpClient(new MockResponse($answer, ['http_code' => 409]));
+            $store = $this->createStub(InAppStoreInterface::class);
+            $store->method('getSlug')->willReturn('apple');
+            $store->method('canPublish')->willReturn(true);
+            $store->method('publishProduct')->willReturnCallback(static function () use ($client): void {
+                $client->request('POST', 'https://example.com/')->getContent();
+            });
+
+            $report = new InAppCatalogPublisher(new InAppStoreRegistry([$store]), new InAppProductProviderRegistry([$this->provider()]), $this->subscriptions())->publish('back.a');
+
+            $this->assertStringContainsString('409', (string) $report[0]['error']);
+            $this->assertStringEndsWith($expected, (string) $report[0]['error']);
+        }
     }
 
     private function subscriptions(): StoreSubscriptionService

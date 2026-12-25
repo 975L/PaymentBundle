@@ -1,5 +1,14 @@
 # Changelog
 
+## v6.42.1
+
+Price changes of approved Apple subscriptions scheduled
+
+- A new price of a subscription Apple has approved is scheduled two days ahead, Apple refusing it without a date (25/12/2026)
+- A lower price is sent without keeping the former one for earlier members, Apple leaving no choice (25/12/2026)
+- A price scheduled at Apple counts as the current one, and every page of prices is read (25/12/2026)
+- `c975l:payment:store:publish` reports the store's own reason of a refused publication, not only its HTTP code (25/12/2026)
+
 ## v6.42.0
 
 Subscriptions confirmed on return, shop told of each sale by e-mail
