@@ -611,8 +611,43 @@ body.has-basket-navbar {
   .subscription-offers .card-data:has(.subscription-offers__pick) {
     position: static;
   }
+  .subscription-offers .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    max-width: calc(48rem + var(--cards-gap));
+    margin-inline: auto;
+  }
+  .subscription-offers .cards:has(> :nth-child(3)) {
+    max-width: calc(72rem + 2 * var(--cards-gap));
+  }
+  .subscription-offers .cards:has(> :nth-child(4)) {
+    max-width: none;
+  }
+  .subscription-offers .subscription-offers__card,
+  .subscription-offers .card-body {
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
   .subscription-offers .subscription-offers__card {
-    display: flex;
+    grid-row: span 5;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .subscription-offers .card-body {
+    grid-row: 2 / -1;
+  }
+  .subscription-offers .subscription-offers__pitch {
+    grid-row: 1;
+  }
+  .subscription-offers .subscription-offers__period {
+    grid-row: 2;
+  }
+  .subscription-offers .subscription-offers__content {
+    grid-row: 3;
+  }
+  .subscription-offers .card-data {
+    grid-row: 4;
   }
 }
 

@@ -39,21 +39,27 @@
             <section class="card box-shadow card--pricing subscription-offers__card subscription-offers__card--{{ card.id }}{{ card.featured ? ' card--featured' }}">
                 <h3 class="card-header">{% if card.featured %}<span class="card-header__title">{{ card.name }}</span><span class="card-header__aside">{{ 'label.subscription_recommended'|trans }}</span>{% else %}{{ card.name }}{% endif %}</h3>
                 <div class="card-body">
-                    {% if card.pitch %}<p class="text-muted">{{ card.pitch }}</p>{% endif %}
+                    {% if card.pitch %}<p class="text-muted subscription-offers__pitch">{{ card.pitch }}</p>{% endif %}
                     {% if not card.offer %}
-                        <p class="price price--standalone">{{ 0|payment_short_price(currency) }}</p>
-                        <p class="text-muted">{{ 'text.subscription_free'|trans }}</p>
+                        <div class="subscription-offers__period">
+                            <p class="price price--standalone">{{ 0|payment_short_price(currency) }}</p>
+                            <p class="text-muted">{{ 'text.subscription_free'|trans }}</p>
+                        </div>
                     {% endif %}
                     {% for period, price in card.prices %}
                         <div class="subscription-offers__period{{ card.prices|length > 1 ? ' subscription-offers__period--' ~ period }}">
                             {{ include('@c975LPayment/subscription/_price.html.twig', {price, currency}, with_context = false) }}
                         </div>
                     {% endfor %}
-                    {% if card.includes %}<p class="subscription-offers__includes">{{ 'text.subscription_includes'|trans({'%offer%': card.includes}) }}</p>{% endif %}
-                    {% if card.features is not empty %}
-                        <ul class="card-features">
-                            {% for feature in card.features %}<li>{{ feature }}</li>{% endfor %}
-                        </ul>
+                    {% if card.includes or card.features is not empty %}
+                        <div class="subscription-offers__content">
+                            {% if card.includes %}<p class="subscription-offers__includes">{{ 'text.subscription_includes'|trans({'%offer%': card.includes}) }}</p>{% endif %}
+                            {% if card.features is not empty %}
+                                <ul class="card-features">
+                                    {% for feature in card.features %}<li>{{ feature }}</li>{% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
                     {% endif %}
                     {# The buttons last, UiBundle pinning ".card-data" to the bottom so they line up whatever each card lists #}
                     {% if (subscribe and card.offer) or link %}

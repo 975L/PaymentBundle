@@ -11,7 +11,11 @@
 namespace c975L\PaymentBundle\Tests\Management;
 
 use c975L\ConfigBundle\Contract\UserInterface;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
+use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Entity\Basket;
+use c975L\PaymentBundle\Entity\Subscription;
+use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Management\AccountSectionProvider;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
@@ -36,5 +40,24 @@ class AccountSectionProviderTest extends TestCase
         $this->assertSame('payment', $sections[0]['translation_domain']);
         $this->assertSame('@c975LPayment/customer/_account_section.html.twig', $sections[0]['template']);
         $this->assertSame(['baskets' => $baskets], $sections[0]['context']);
+    }
+
+    // On a site selling subscriptions, the section shows once the member has one, never empty
+    public function testListsTheSubscriptionsOfAMemberWithSome(): void
+    {
+        $user = $this->createStub(UserInterface::class);
+        $provider = $this->createStub(SubscriptionOfferProviderInterface::class);
+        $provider->method('getSubscriptionOffers')->willReturn([new SubscriptionOffer('item-1', ['fr' => 'Item'], 500, null)]);
+        $offers = new SubscriptionOfferRegistry([$provider]);
+        $subscriptions = [new Subscription('stripe', 'sub_1', 'cus_1', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')];
+        $titles = function (array $found) use ($user, $offers): array {
+            $repository = $this->createStub(SubscriptionRepository::class);
+            $repository->method('findByUser')->willReturn($found);
+
+            return array_column(new AccountSectionProvider($this->createStub(BasketRepository::class), $repository, $offers)->getAccountSections($user), 'title');
+        };
+
+        $this->assertSame(['label.my_orders'], $titles([]));
+        $this->assertSame(['label.my_orders', 'label.my_subscriptions'], $titles($subscriptions));
     }
 }

@@ -145,8 +145,53 @@
             position: static;
         }
 
+        // The cards share their rows - name, pitch, price, list, button - so that each price stands level with the others, however long the words above it
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+            max-width: calc(48rem + var(--cards-gap));
+            margin-inline: auto;
+
+            &:has(> :nth-child(3)) {
+                max-width: calc(72rem + 2 * var(--cards-gap));
+            }
+
+            &:has(> :nth-child(4)) {
+                max-width: none;
+            }
+        }
+
+        .subscription-offers__card,
+        .card-body {
+            display: grid;
+            grid-template-rows: subgrid;
+            row-gap: 0;
+        }
+
         .subscription-offers__card {
-            display: flex;
+            grid-row: span 5;
+            width: 100%;
+            margin-inline: auto;
+        }
+
+        .card-body {
+            grid-row: 2 / -1;
+        }
+
+        .subscription-offers__pitch {
+            grid-row: 1;
+        }
+
+        .subscription-offers__period {
+            grid-row: 2;
+        }
+
+        .subscription-offers__content {
+            grid-row: 3;
+        }
+
+        .card-data {
+            grid-row: 4;
         }
     }
 }

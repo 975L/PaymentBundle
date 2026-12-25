@@ -34,6 +34,17 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('<form', $html);
     }
 
+    // Every card holds the same rows, what lets the grid line their prices up
+    public function testTheCardsShareTheirRows(): void
+    {
+        $cards = [new SubscriptionCard('free', 'Item', pitch: 'Pitch', features: ['Feature']), new SubscriptionCard('item-1', 'Item', new SubscriptionOffer('item-1', ['fr' => 'Item'], 500, null), pitch: 'Pitch', features: ['Feature'])];
+        $html = $this->render(null, null, cards: $cards);
+
+        foreach (['pitch', 'period', 'content'] as $row) {
+            $this->assertSame(2, substr_count($html, 'subscription-offers__' . $row . '"'), $row);
+        }
+    }
+
     // A button per card, the same place for all, and none where a form is placed
     public function testEachCardLeadsAVisitorOn(): void
     {

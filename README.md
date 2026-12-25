@@ -995,7 +995,8 @@ final class CatalogSubscriptionOffers implements SubscriptionOfferProviderInterf
 ```
 
 A site implementing none sees nothing of subscriptions: no menu entry, no account section, no e-mail templates, no
-section in the terms of sale, the routes answering 404.
+section in the terms of sale, the routes answering 404. On a site selling some, the account section shows only to a
+member having one.
 
 ### Taking one out
 

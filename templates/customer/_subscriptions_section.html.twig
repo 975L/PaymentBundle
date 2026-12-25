@@ -3,10 +3,6 @@
 <section class="block-section customer-subscriptions" id="{{ anchor_id }}">
     <div class="section-wrap">
         {{ include('@c975LUi/components/Section/_head.html.twig') }}
-        {% if subscriptions is empty %}
-            <p>{{ 'text.no_subscription_yet'|trans }}</p>
-        {% else %}
-            {{ include('@c975LPayment/customer/_subscription_rows.html.twig') }}
-        {% endif %}
+        {{ include('@c975LPayment/customer/_subscription_rows.html.twig') }}
     </div>
 </section>

@@ -66,6 +66,7 @@ The same offers are sold by the stores with nothing more to declare: one auto-re
 ## What the member is owed (French consumer code)
 
 - The right of withdrawal kept by default, the start put off after its 14 days (`WithdrawalPeriod`, moved past a weekend or a French public holiday) with an e-mail giving the date (`subscription_deferred`); or its waiver ticked before the checkout (L 221-28), stored on the row and repeated in each period's confirmation.
+- The member's own page (`/account`) lists their subscriptions through `Management\AccountSectionProvider`, a member without any seeing no section.
 - One click to stop the renewal from `/account/subscriptions` (L 215-1-1), the period paid staying open.
 - A notice about six weeks (`SubscriptionService::RENEWAL_NOTICE_DAYS`, 45 days) before a yearly renewal (L 215-1): `c975l:payment:subscriptions:renewal-notice`, scheduled by `PaymentMaintenanceTaskProvider`.
 - An account deleted ends its subscriptions at once (`AccountDeletionSubscriber`).

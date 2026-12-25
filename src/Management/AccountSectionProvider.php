@@ -41,11 +41,12 @@ class AccountSectionProvider implements AccountSectionProviderInterface
         ], ...$this->subscriptions($user)];
     }
 
-    // The member's subscriptions, on a site selling any: the others' account page stays as it was
+    // The member's subscriptions, nothing at all for one who never had any, on a site selling some or not
     /** @return list<array<string, mixed>> */
     private function subscriptions(UserInterface $user): array
     {
-        if ($this->offerRegistry->isEmpty()) {
+        $subscriptions = $this->offerRegistry->isEmpty() ? [] : $this->subscriptionRepository->findByUser($user);
+        if ([] === $subscriptions) {
             return [];
         }
 
@@ -53,7 +54,7 @@ class AccountSectionProvider implements AccountSectionProviderInterface
             'title' => 'label.my_subscriptions',
             'translation_domain' => 'payment',
             'template' => '@c975LPayment/customer/_subscriptions_section.html.twig',
-            'context' => ['subscriptions' => $this->subscriptionRepository->findByUser($user), 'offers' => $this->offerRegistry->all()],
+            'context' => ['subscriptions' => $subscriptions, 'offers' => $this->offerRegistry->all()],
             'position' => 11,
         ]];
     }

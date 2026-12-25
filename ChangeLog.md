@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.42.2
+
+Prices of the offers level, no empty subscriptions section
+
+- The prices of the offers side by side stand level, however long the words above them (25/12/2026)
+- The account page no longer shows a subscriptions section to a member without any (25/12/2026)
+- Contact address of the 975L Community author given in `composer.json` (25/12/2026)
+
 ## v6.42.1
 
 Price changes of approved Apple subscriptions scheduled

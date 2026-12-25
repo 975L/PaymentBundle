@@ -6,6 +6,11 @@
                 "en": "Mobile app: a new subscription price now reaches the App Store, two days after it is sent. Members keep their price when it goes up, and get the new one when it goes down.",
                 "fr": "Appli mobile : un nouveau prix d'abonnement passe maintenant dans l'App Store, deux jours après son envoi. Les abonnés gardent leur prix s'il augmente, et profitent du nouveau s'il baisse.",
                 "es": "App móvil: un nuevo precio de suscripción llega ahora al App Store, dos días después de su envío. Los suscriptores conservan su precio si sube y obtienen el nuevo si baja."
+            },
+            {
+                "en": "Subscriptions: the prices of the offers now stand level side by side, and a member without any subscription no longer sees an empty section on their account page.",
+                "fr": "Abonnements : les prix des formules sont maintenant alignés côte à côte, et un membre sans abonnement ne voit plus de rubrique vide sur sa page de compte.",
+                "es": "Suscripciones: los precios de las ofertas quedan ahora alineados, y un miembro sin suscripción ya no ve un apartado vacío en su página de cuenta."
             }
         ]
     },
