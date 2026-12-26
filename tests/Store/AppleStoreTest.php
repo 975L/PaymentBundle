@@ -102,6 +102,41 @@ class AppleStoreTest extends TestCase
         $this->store(new MockHttpClient(new MockResponse('{}', ['http_code' => 401])))->verifyPurchase(['transactionId' => '2000000001']);
     }
 
+    // An app never released: production refuses its key, the sandbox knows the purchase of its first review
+    public function testAKeyRefusedByProductionAloneIsAskedOfTheSandbox(): void
+    {
+        $client = new MockHttpClient(fn (string $method, string $url) => str_contains($url, 'sandbox')
+            ? new MockResponse((string) json_encode(['signedTransactionInfo' => $this->transaction(['environment' => 'Sandbox'])]))
+            : new MockResponse('', ['http_code' => 401]));
+
+        $transaction = $this->store($client)->verifyPurchase(['transactionId' => '2000000001']);
+
+        $this->assertSame(['2000000001', 'sandbox'], [$transaction->transactionId, $transaction->environment]);
+    }
+
+    // Production refused to answer and the sandbox knows nothing: the purchase may be a real one, it is not called false
+    public function testAKeyRefusedByProductionNeverMakesAPurchaseFalse(): void
+    {
+        $client = new MockHttpClient(static fn (string $method, string $url) => new MockResponse('{}', ['http_code' => str_contains($url, 'sandbox') ? 404 : 401]));
+
+        $this->expectException(PaymentUnavailableException::class);
+
+        $this->store($client)->verifyPurchase(['transactionId' => '2000000001']);
+    }
+
+    // Production down is no reason to look elsewhere: the sandbox is not asked
+    public function testProductionDownIsNotAskedOfTheSandbox(): void
+    {
+        $client = new MockHttpClient(new MockResponse('{}', ['http_code' => 500]));
+
+        try {
+            $this->store($client)->verifyPurchase(['transactionId' => '2000000001']);
+            $this->fail('Apple should be unavailable');
+        } catch (PaymentUnavailableException) {
+            $this->assertSame(1, $client->getRequestsCount());
+        }
+    }
+
     // A purchase, a consumption request, a test from App Store Connect: authentic, but nothing to take back
     public function testAnotherNotificationAsksNothing(): void
     {

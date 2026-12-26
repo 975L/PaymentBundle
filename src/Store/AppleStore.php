@@ -22,6 +22,7 @@ use c975L\PaymentBundle\Enum\PaymentEvent;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface as HttpClientException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -67,7 +68,7 @@ class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface, Sto
         return '' !== $this->config('apple-bundle-id') && '' !== $this->config('apple-issuer-id') && '' !== $this->config('apple-iap-key-id') && '' !== $this->config('apple-iap-private-key');
     }
 
-    // Asked of production first, then of the sandbox on a 404: Apple's own review buys in the sandbox from the production app, so the mode cannot be told in advance (see payment-test-mode, which plays no part here, and InAppPurchaseService, which delivers a sandbox purchase only to a holder the shop named)
+    // Asked of production first, then of the sandbox on a 404, or on the 401 production answers for an app never released yet: Apple's own review buys in the sandbox from the production app, so the mode cannot be told in advance (see payment-test-mode, which plays no part here, and InAppPurchaseService, which delivers a sandbox purchase only to a holder the shop named)
     public function verifyPurchase(array $proof): ?InAppTransaction
     {
         [$info] = $this->lookUp($proof);
@@ -169,8 +170,19 @@ class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface, Sto
             throw new InvalidNotificationException('No transaction id to look up');
         }
 
+        $refusal = null;
         foreach ([self::PRODUCTION, self::SANDBOX] as $host) {
-            $answer = $this->ask($host, '/inApps/v1/transactions/' . $transactionId);
+            try {
+                $answer = $this->ask($host, '/inApps/v1/transactions/' . $transactionId);
+            } catch (PaymentUnavailableException $e) {
+                // Production refuses the key of an app never released, whose purchases are all in the sandbox
+                if (self::PRODUCTION !== $host || Response::HTTP_UNAUTHORIZED !== $e->getPrevious()?->getCode()) {
+                    throw $e;
+                }
+                $refusal = $e;
+
+                continue;
+            }
             if (null !== $answer) {
                 $signed = $answer['signedTransactionInfo'] ?? null;
 
@@ -178,7 +190,8 @@ class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface, Sto
             }
         }
 
-        throw new InvalidNotificationException('Apple knows no such transaction');
+        // Unknown to the sandbox alone, the purchase may be one of the production that refused to answer
+        throw $refusal ?? new InvalidNotificationException('Apple knows no such transaction');
     }
 
     // The subscription of an original transaction as Apple holds it now: status, end of the period paid, whether it renews, the product it is on

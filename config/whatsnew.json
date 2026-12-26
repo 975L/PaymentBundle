@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-26",
+        "description": [
+            {
+                "en": "Mobile app: a test purchase made in an app not yet released on the App Store is now recognized, as Apple's first review needs.",
+                "fr": "Appli mobile : un achat de test fait dans une appli pas encore publiée sur l'App Store est maintenant reconnu, comme le demande la première validation d'Apple.",
+                "es": "App móvil: ahora se reconoce una compra de prueba hecha en una app aún no publicada en el App Store, como requiere la primera revisión de Apple."
+            }
+        ]
+    },
+    {
         "date": "2026-12-25",
         "description": [
             {

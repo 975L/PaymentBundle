@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.42.3
+
+Purchases of an app not yet on the App Store recognized
+
+- A purchase is also asked of Apple's sandbox when production refuses the key, as it does for an app never released (26/12/2026)
+
 ## v6.42.2
 
 Prices of the offers level, no empty subscriptions section

@@ -914,7 +914,9 @@ characters at most.
    reached throws `PaymentUnavailableException`.
 
 Apple is asked in production first, then in the sandbox: Apple's review buys in the sandbox from the production
-app, so `payment-test-mode` plays no part here. A sandbox purchase is delivered only to a holder named in
+app, so `payment-test-mode` plays no part here. The sandbox is asked too when production refuses the key (401), which
+it does for an app never released on the App Store; if the sandbox does not know the purchase either,
+`PaymentUnavailableException` is thrown. A sandbox purchase is delivered only to a holder named in
 `payment-store-sandbox-holders`, comma-separated: put the account you hand Apple's reviewer there before submitting,
 and your own testers; for anyone else `verify()` answers `false` and records nothing.
 
