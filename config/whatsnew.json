@@ -6,6 +6,16 @@
                 "en": "Mobile app: a test purchase made in an app not yet released on the App Store is now recognized, as Apple's first review needs.",
                 "fr": "Appli mobile : un achat de test fait dans une appli pas encore publiée sur l'App Store est maintenant reconnu, comme le demande la première validation d'Apple.",
                 "es": "App móvil: ahora se reconoce una compra de prueba hecha en una app aún no publicada en el App Store, como requiere la primera revisión de Apple."
+            },
+            {
+                "en": "Subscriptions: a member whose time is already paid, by a gift for instance, sees that nothing is charged when moving to a higher offer, and from which day a lower one is possible.",
+                "fr": "Abonnements : un membre dont le temps est déjà payé, par un cadeau par exemple, voit que rien n'est débité s'il passe à une offre supérieure, et à partir de quel jour une offre inférieure est possible.",
+                "es": "Suscripciones: un miembro cuyo tiempo ya está pagado, por un regalo por ejemplo, ve que no se le cobra nada al pasar a una oferta superior y a partir de qué día es posible una inferior."
+            },
+            {
+                "en": "Subscriptions: the e-mail announcing a later start no longer mentions the right of withdrawal, the start also being put off by time already paid. If you saved this e-mail in your templates, remove the sentence there.",
+                "fr": "Abonnements : l'e-mail annonçant un début différé ne parle plus du droit de rétractation, le début pouvant aussi être reporté par du temps déjà payé. Si vous avez enregistré cet e-mail dans vos modèles, retirez-y la phrase.",
+                "es": "Suscripciones: el correo que anuncia un inicio aplazado ya no menciona el derecho de desistimiento, pues el inicio también puede aplazarse por tiempo ya pagado. Si guardó este correo en sus plantillas, quite allí la frase."
             }
         ]
     },

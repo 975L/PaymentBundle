@@ -71,6 +71,8 @@
                                             <p class="subscription-offers__current"><strong>{{ 'label.subscription_current'|trans }}</strong></p>
                                             {% if waiting and not current.cancelAtPeriodEnd %}<p>{{ 'text.subscription_starts_on'|trans({'%date%': current.startsAt|date('d/m/Y')}) }}</p>{% endif %}
                                             {% if store_url %}<p><a class="btn btn-secondary" href="{{ store_url }}" target="_blank" rel="noopener">{{ ('label.subscription_manage_' ~ current.gateway)|trans }}</a></p>{% endif %}
+                                        {% elseif payer and not store_url and not waiting and payment_subscription_waits_for_paid_days(current, card.offer) %}
+                                            <p class="text-muted">{{ 'text.subscription_change_from_date'|trans({'%date%': current.periodEnd|date('d/m/Y')}) }}</p>
                                         {% elseif payer and not store_url and not waiting %}
                                             <p><a class="btn btn-secondary" href="{{ path('customer_subscription_change', {id: current.id, offer: card.offer.id, interval: period}) }}" rel="nofollow">{{ (current.offer == card.offer.id ? 'label.subscription_change_to_' ~ period : 'label.subscription_change_to')|trans({'%offer%': card.name}) }}</a></p>
                                         {% elseif not current %}

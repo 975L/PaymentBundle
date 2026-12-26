@@ -2308,7 +2308,7 @@
             </trans-unit>
             <trans-unit id="zOMn2jZ">
                 <source>label.subscription_deferred</source>
-                <target>Votre abonnement « %offer% » est enregistré. Vous avez gardé votre droit de rétractation : il commencera le %date%, et %amount% seront prélevés à partir de cette date. Rien ne vous est prélevé avant.</target>
+                <target>Votre abonnement « %offer% » est enregistré : il commencera le %date%, et %amount% seront prélevés à partir de cette date. Rien ne vous est prélevé avant.</target>
             </trans-unit>
             <trans-unit id="zxh.pQx">
                 <source>label.subscription_deferred_how_to_stop</source>
@@ -2685,6 +2685,14 @@
             <trans-unit id="MY9gLtQ">
                 <source>text.subscription_change_from</source>
                 <target>Aujourd'hui : %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Possible à partir du %date%, à la fin des jours déjà payés.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Rien n'est débité aujourd'hui : vos jours déjà payés sont repris au prix de la nouvelle offre, et le prochain débit a lieu le %date%.</target>
             </trans-unit>
             <trans-unit id="0aDfBPF">
                 <source>text.subscription_change_renews</source>

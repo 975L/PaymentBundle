@@ -2308,7 +2308,7 @@
             </trans-unit>
             <trans-unit id="zOMn2jZ">
                 <source>label.subscription_deferred</source>
-                <target>Su suscripción «%offer%» está registrada. Ha conservado su derecho de desistimiento: empezará el %date% y se cobrarán %amount% a partir de esa fecha. No se le cobra nada antes.</target>
+                <target>Su suscripción «%offer%» está registrada: empezará el %date% y se cobrarán %amount% a partir de esa fecha. No se le cobra nada antes.</target>
             </trans-unit>
             <trans-unit id="zxh.pQx">
                 <source>label.subscription_deferred_how_to_stop</source>
@@ -2685,6 +2685,14 @@
             <trans-unit id="MY9gLtQ">
                 <source>text.subscription_change_from</source>
                 <target>Hoy: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Posible a partir del %date%, al terminar los días ya pagados.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Hoy no se cobra nada: los días ya pagados se trasladan al precio de la nueva oferta y el próximo cobro será el %date%.</target>
             </trans-unit>
             <trans-unit id="0aDfBPF">
                 <source>text.subscription_change_renews</source>

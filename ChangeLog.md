@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.43.0
+
+Subscriptions paid ahead by several people, orders written by a page
+
+- The next charge of a subscription can be put off by days paid otherwise, a gift or a shared kitty (26/12/2026)
+- A subscription taken out while days sold by the site still run starts when they end (26/12/2026)
+- A subscription paid ahead moves to a dearer offer without a charge, a cheaper one waiting for the days to run out (26/12/2026)
+- A page of the site can write an order of its own and get its payer back (26/12/2026)
+- The subscribe form tells the day a subscription starts when given `starts_at` (26/12/2026)
+- The `subscription_deferred` e-mail no longer names the right of withdrawal as the reason of the start put off (26/12/2026)
+
 ## v6.42.3
 
 Purchases of an app not yet on the App Store recognized

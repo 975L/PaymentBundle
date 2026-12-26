@@ -146,6 +146,8 @@ class SubscriptionController extends AbstractController
                     'due' => $this->subscriptionService->previewChange($subscription, $offer, $period),
                     'offer' => $this->offerRegistry->get($offer),
                     'interval' => $period,
+                    // Time already paid is moved along, nothing being charged before that day
+                    'chargeAt' => $this->subscriptionService->changeDate($subscription, $offer, $period),
                 ]);
             }
 

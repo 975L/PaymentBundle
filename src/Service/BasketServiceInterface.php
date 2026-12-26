@@ -10,6 +10,7 @@
 
 namespace c975L\PaymentBundle\Service;
 
+use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Contract\CheckoutSession;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Entity\Basket;
@@ -157,6 +158,25 @@ interface BasketServiceInterface
      * @throws PaymentUnavailableException when the active gateway holds no usable key - nothing is written
      */
     public function createPaymentLink(string $label, int $amount, string $email, ?string $description = null): string;
+
+    /**
+     * Writes a frozen order of one line, sold by a page of the site rather than through the basket: a sum the member types, a day they pick.
+     *
+     * The visitor's own basket is left alone. The line is built by the provider of its kind, whose
+     * onBasketPaid() delivers it as any other. No delivery is charged nor any address asked: nothing to ship is sold this way.
+     *
+     * @param string             $kind      the kind of the BasketItemProviderInterface selling it
+     * @param object             $item      what that provider's toBasketData() reads
+     * @param string             $email     the address the confirmation goes to
+     * @param UserInterface|null $user      the member paying, whose order history lists it once paid
+     * @param string|null        $returnUrl absolute url of the site's own page the payer comes back to, paid or not
+     *
+     * @return string the absolute url of the page showing the order and its payment button
+     *
+     * @throws \InvalidArgumentException   when the line is worth nothing
+     * @throws PaymentUnavailableException when no gateway holds a usable key - nothing is written
+     */
+    public function createOrder(string $kind, object $item, string $email, ?UserInterface $user = null, ?string $returnUrl = null): string;
 
     /**
      * Delivers a validated basket whose payment is settled - every provider's own post-payment effects, then the

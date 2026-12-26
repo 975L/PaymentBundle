@@ -40,6 +40,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Twig\Environment;
 
 // Taking a subscription out: the waiver of the right of withdrawal checked on the server, and nothing at all on a site selling none
 class SubscriptionControllerTest extends TestCase
@@ -172,6 +173,20 @@ class SubscriptionControllerTest extends TestCase
         $this->assertSame('/customer_subscriptions', $response->getTargetUrl());
     }
 
+    // Moved while time is paid ahead, the page is given the day of the next charge
+    public function testAChangeOfPaidTimeSaysItsDay(): void
+    {
+        $chargeAt = new \DateTimeImmutable('+50 days');
+        $service = $this->createStub(SubscriptionService::class);
+        $service->method('changeDate')->willReturn($chargeAt);
+        $twig = $this->createMock(Environment::class);
+        $twig->expects($this->once())->method('render')
+            ->with('@c975LPayment/subscription/change.html.twig', $this->callback(static fn (array $context): bool => $chargeAt === $context['chargeAt'] && 0 === $context['due']))
+            ->willReturn('');
+
+        $this->controller($service, subscription: $this->subscription(), twig: $twig)->change(1, 'item-1', 'year', new Request());
+    }
+
     // Another member's subscription answers as missing, before anything is previewed
     public function testAnotherMembersSubscriptionIsNotChanged(): void
     {
@@ -212,7 +227,7 @@ class SubscriptionControllerTest extends TestCase
         return $request;
     }
 
-    private function controller(SubscriptionService $service, bool $sells = true, ?Subscription $subscription = null, bool $grants = false): SubscriptionController
+    private function controller(SubscriptionService $service, bool $sells = true, ?Subscription $subscription = null, bool $grants = false, ?Environment $twig = null): SubscriptionController
     {
         $offers = $this->createStub(SubscriptionOfferProviderInterface::class);
         $offers->method('getSubscriptionOffers')->willReturn($sells ? [new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)] : []);
@@ -238,7 +253,7 @@ class SubscriptionControllerTest extends TestCase
         $authorization = $this->createStub(AuthorizationCheckerInterface::class);
         $authorization->method('isGranted')->willReturnCallback(static fn (string $attribute, mixed $subject = null): bool => SubscriptionReference::SUBSCRIBE === $attribute && 'catalog-1' === $subject && $grants);
 
-        $services = ['router' => $router, 'security.token_storage' => $tokenStorage, 'security.csrf.token_manager' => $csrf, 'request_stack' => $requestStack, 'security.authorization_checker' => $authorization];
+        $services = ['router' => $router, 'security.token_storage' => $tokenStorage, 'security.csrf.token_manager' => $csrf, 'request_stack' => $requestStack, 'security.authorization_checker' => $authorization, 'twig' => $twig];
         $container = $this->createStub(ContainerInterface::class);
         $container->method('has')->willReturnCallback(static fn (string $id): bool => isset($services[$id]));
         $container->method('get')->willReturnCallback(static fn (string $id) => $services[$id] ?? null);

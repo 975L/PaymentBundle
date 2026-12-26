@@ -11,6 +11,7 @@
 namespace c975L\PaymentBundle\Tests\Twig;
 
 use c975L\PaymentBundle\Contract\SubscriptionCard;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Service\StoreSubscriptionService;
@@ -40,6 +41,16 @@ class SubscriptionExtensionTest extends TestCase
         $storeSubscriptionService->method('manageUrl')->willReturn('https://apps.apple.com/account/subscriptions');
 
         $this->assertSame('https://apps.apple.com/account/subscriptions', new SubscriptionExtension($this->createStub(SubscriptionService::class), $storeSubscriptionService, $this->createStub(SubscriptionCardsInterface::class))->storeUrl($subscription));
+    }
+
+    // The page asks the service which offers wait for the days already paid
+    public function testItSaysWhichOfferWaits(): void
+    {
+        $subscriptionService = $this->createStub(SubscriptionService::class);
+        $subscriptionService->method('waitsForPaidDays')->willReturn(true);
+        $subscription = new Subscription('stripe', '1000', 'token', 'item-1', SubscriptionInterval::Month, 900, 'EUR');
+
+        $this->assertTrue(new SubscriptionExtension($subscriptionService, $this->createStub(StoreSubscriptionService::class), $this->createStub(SubscriptionCardsInterface::class))->waitsForPaidDays($subscription, new SubscriptionOffer('item-2', ['fr' => 'Item'], 400, null)));
     }
 
     // The offers block reads its cards and the one running through the service, for the reference asked

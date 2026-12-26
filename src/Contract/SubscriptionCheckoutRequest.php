@@ -27,6 +27,8 @@ final readonly class SubscriptionCheckoutRequest
         public array $metadata,
         // When the first period starts and is charged, null for at once
         public ?\DateTimeImmutable $startsAt = null,
+        // Whether that start may be later than a whole period away, which a provider may ask for otherwise (time already paid, not the right of withdrawal)
+        public bool $prepaid = false,
     ) {
     }
 }

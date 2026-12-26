@@ -2308,7 +2308,7 @@
             </trans-unit>
             <trans-unit id="zOMn2jZ">
                 <source>label.subscription_deferred</source>
-                <target>Your subscription "%offer%" is registered. You kept your right of withdrawal: it will start on %date%, and %amount% will be charged from that date. Nothing is charged before.</target>
+                <target>Your subscription "%offer%" is registered: it will start on %date%, and %amount% will be charged from that date. Nothing is charged before.</target>
             </trans-unit>
             <trans-unit id="zxh.pQx">
                 <source>label.subscription_deferred_how_to_stop</source>
@@ -2685,6 +2685,14 @@
             <trans-unit id="MY9gLtQ">
                 <source>text.subscription_change_from</source>
                 <target>Today: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Possible from %date%, once the days already paid have run out.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Nothing is charged today: the days already paid are carried over at the price of the new offer, and the next charge is on %date%.</target>
             </trans-unit>
             <trans-unit id="0aDfBPF">
                 <source>text.subscription_change_renews</source>

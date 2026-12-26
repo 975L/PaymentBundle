@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Service;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\ChangeableSubscriptionGatewayInterface;
+use c975L\PaymentBundle\Contract\PostponableSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\ReturnAwareSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCheckoutRequest;
@@ -27,6 +28,7 @@ use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Event\SubscriptionConfirmedEvent;
+use c975L\PaymentBundle\Event\SubscriptionOpeningEvent;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
@@ -45,6 +47,18 @@ class SubscriptionService implements SubscriptionCheckerInterface
 {
     // How many days before a yearly renewal the member is reminded they may stop it, mid-way through the one to three months art. L 215-1 of the French consumer code asks, so a pass run late still lands inside
     public const int RENEWAL_NOTICE_DAYS = 45;
+
+    // How far a charge may be put off: Stripe refuses past 730 days, one kept for the time the call takes
+    public const int LONGEST_POSTPONEMENT_DAYS = 729;
+
+    // The nearest start of a checkout put off by time already paid: Stripe asks for 48 hours at least
+    private const string SHORTEST_DEFERRAL = '+49 hours';
+
+    // The metadata listing what already put a charge off, read back from the provider so a replay changes nothing
+    private const string POSTPONED = 'postponed';
+
+    // The longest value Stripe keeps in a metadata
+    private const int METADATA_LENGTH = 500;
 
     /** @var array<string, list<string>> */
     private array $activeOffers = [];
@@ -88,6 +102,16 @@ class SubscriptionService implements SubscriptionCheckerInterface
 
         // Counted from the last minute the checkout may be paid
         $startsAt = $startNow ? null : WithdrawalPeriod::endOf(new \DateTimeImmutable('+1 hour'));
+
+        // Time the site sold already runs first, whichever ends last putting the start off
+        $opening = new SubscriptionOpeningEvent($user, $offer, $interval, $reference);
+        $this->eventDispatcher->dispatch($opening);
+        $paidUntil = $opening->getStartsAt();
+        $prepaid = null !== $paidUntil && $paidUntil > ($startsAt ?? new \DateTimeImmutable());
+        if ($prepaid) {
+            $startsAt = max($paidUntil, new \DateTimeImmutable(self::SHORTEST_DEFERRAL));
+        }
+
         $checkout = $this->gateway()->createSubscriptionCheckout(new SubscriptionCheckoutRequest(
             $this->currency(),
             $offer->name($locale),
@@ -112,6 +136,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
                 'reference_label' => mb_substr((string) $referenceLabel, 0, 120),
             ] + $metadata,
             $startsAt,
+            $prepaid,
         ));
 
         return $checkout->url;
@@ -184,14 +209,83 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
-    // What moving a subscription to another offer or period would charge now, in cents, negative for a credit
+    // Whether its next charge can be put off: running and up to date, started, and charged by a provider able to, which no store is
+    public function isPostponable(Subscription $subscription): bool
+    {
+        return $subscription->isHeld()
+            && !$subscription->isWaiting()
+            && SubscriptionStatus::PastDue !== $subscription->getStatus()
+            && null !== $this->postponableGatewayOf($subscription);
+    }
+
+    // Puts its next charge off by that many days, paid otherwise or given; a negative number brings it back, to tomorrow at the earliest. $reference names what the days come from (an order's number), the same one never counting twice: days taken back go under one of their own. False when it cannot be put off, or not that far yet. Takes the lock of its notifications, so never called from a listener of SubscriptionConfirmedEvent, which holds it
+    /** @throws \InvalidArgumentException for a malformed reference; whatever the provider refuses goes up as it is, nothing being changed */
+    public function postpone(Subscription $subscription, int $days, string $reference): bool
+    {
+        if (!SubscriptionReference::isValid($reference)) {
+            throw new \InvalidArgumentException(sprintf('"%s" is not a reference', $reference));
+        }
+
+        $id = $subscription->getGatewaySubscriptionId();
+        $lock = $this->lock($subscription->getGateway(), $id);
+
+        try {
+            $this->entityManager->refresh($subscription);
+            $gateway = $this->isPostponable($subscription) ? $this->postponableGatewayOf($subscription) : null;
+            if (null === $gateway) {
+                return false;
+            }
+
+            // The date is counted from the provider's, the row being as old as its last notification
+            $state = $gateway->readSubscription($id);
+            $applied = array_values(array_filter(explode(',', $state->metadata[self::POSTPONED] ?? '')));
+            if (!\in_array($reference, $applied, true)) {
+                $chargeAt = $this->postponedTo($state, $days);
+                if (null === $chargeAt) {
+                    return false;
+                }
+
+                $state = $gateway->postponeSubscription($id, $chargeAt, [self::POSTPONED => self::latest([...$applied, $reference])]);
+            }
+
+            $this->writeState($state, $subscription);
+
+            return true;
+        } finally {
+            $lock->release();
+        }
+    }
+
+    // What moving a subscription to another offer or period would charge now, in cents, negative for a credit, nothing while time is paid ahead
     /**
      * @throws \InvalidArgumentException   for an offer or a period it cannot be moved to
      * @throws PaymentUnavailableException when its provider moves no subscription
      */
     public function previewChange(Subscription $subscription, string $offerId, SubscriptionInterval $interval): int
     {
-        return $this->changeableGatewayOf($subscription)->previewSubscriptionChange($subscription->getGatewaySubscriptionId(), $this->changeRequest($subscription, $offerId, $interval));
+        $gateway = $this->changeableGatewayOf($subscription);
+        $request = $this->changeRequest($subscription, $offerId, $interval);
+
+        return null === $request->chargeAt ? $gateway->previewSubscriptionChange($subscription->getGatewaySubscriptionId(), $request) : 0;
+    }
+
+    // The day of the next charge once moved to that offer or period, for time paid ahead, null when the change is charged at once
+    /** @throws \InvalidArgumentException for an offer or a period it cannot be moved to */
+    public function changeDate(Subscription $subscription, string $offerId, SubscriptionInterval $interval): ?\DateTimeImmutable
+    {
+        return self::date($this->changeRequest($subscription, $offerId, $interval)->chargeAt);
+    }
+
+    // Whether moving to that offer waits for the time paid ahead to run out: it costs less, and what is paid is not given back
+    public function waitsForPaidDays(Subscription $subscription, SubscriptionOffer $offer): bool
+    {
+        if ($offer->id === $subscription->getOffer() || !$this->isPaidAhead($subscription)) {
+            return false;
+        }
+
+        $current = $this->offerRegistry->get($subscription->getOffer());
+
+        return null === $current || $offer->yearlyValue() < $current->yearlyValue();
     }
 
     // Moves a running subscription to another offer or period at once, the member having waived their right of withdrawal again. Held under the lock of its notifications, those the change brings waiting for it
@@ -442,7 +536,58 @@ class SubscriptionService implements SubscriptionCheckerInterface
             $amount,
             $interval,
             ['offer' => $offer->id, 'interval' => $interval->value, 'amount' => (string) $amount],
+            $this->chargeAfterChange($subscription, $offer),
         );
+    }
+
+    // Whether its next charge was put off by time paid otherwise, an hour being kept for the change to reach the provider before it
+    private function isPaidAhead(Subscription $subscription): bool
+    {
+        return SubscriptionStatus::Trialing === $subscription->getStatus() && $subscription->getPeriodEnd() > new \DateTimeImmutable('+1 hour');
+    }
+
+    // The next charge of a subscription moved while time is paid ahead: the same day on the same offer, sooner on a dearer one, the days left being worth fewer of its own. Null when nothing is paid ahead
+    private function chargeAfterChange(Subscription $subscription, SubscriptionOffer $offer): ?int
+    {
+        $end = $subscription->getPeriodEnd()?->getTimestamp();
+        if (null === $end || !$this->isPaidAhead($subscription)) {
+            return null;
+        }
+
+        if ($this->waitsForPaidDays($subscription, $offer)) {
+            throw new \InvalidArgumentException(sprintf('The subscription can be moved to "%s" once the days paid have run out', $offer->id));
+        }
+
+        $current = $this->offerRegistry->get($subscription->getOffer());
+        if (null === $current || $offer->id === $current->id) {
+            return $end;
+        }
+
+        return time() + intdiv(($end - time()) * $current->yearlyValue(), max(1, $offer->yearlyValue()));
+    }
+
+    // The day a charge is put off to, null for a subscription the provider no longer runs or a day too far away
+    private function postponedTo(SubscriptionState $state, int $days): ?int
+    {
+        $running = \in_array(SubscriptionStatus::fromGateway($state->status), [SubscriptionStatus::Active, SubscriptionStatus::Trialing], true);
+        if (!$running || null === $state->periodEnd) {
+            return null;
+        }
+
+        $chargeAt = max($state->periodEnd + $days * 86400, time() + 86400);
+
+        return $chargeAt <= time() + self::LONGEST_POSTPONEMENT_DAYS * 86400 ? $chargeAt : null;
+    }
+
+    // The references kept in the metadata, the oldest leaving first once it is full
+    /** @param list<string> $references */
+    private static function latest(array $references): string
+    {
+        while (\strlen(implode(',', $references)) > self::METADATA_LENGTH) {
+            array_shift($references);
+        }
+
+        return implode(',', $references);
     }
 
     // Whether a subscription to that offer stands already, for the reference or else for the member, one waiting for its start included
@@ -529,6 +674,14 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
 
         return $gateway;
+    }
+
+    // The provider the subscription was taken out with, null when it puts no charge off
+    private function postponableGatewayOf(Subscription $subscription): ?PostponableSubscriptionGatewayInterface
+    {
+        $gateway = $this->gatewayRegistry->has($subscription->getGateway()) ? $this->gatewayRegistry->get($subscription->getGateway()) : null;
+
+        return $gateway instanceof PostponableSubscriptionGatewayInterface ? $gateway : null;
     }
 
     // The provider new subscriptions are taken out with: the first of those offered able to charge on a cadence

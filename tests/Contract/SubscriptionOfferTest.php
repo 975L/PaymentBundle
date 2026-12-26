@@ -26,6 +26,13 @@ class SubscriptionOfferTest extends TestCase
         $this->assertNull($offer->amountFor(SubscriptionInterval::Year));
     }
 
+    // Two offers are compared by their year, twelve months standing for one not sold
+    public function testAYearsWorth(): void
+    {
+        $this->assertSame(9000, new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000)->yearlyValue());
+        $this->assertSame(10800, new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, null)->yearlyValue());
+    }
+
     // The name in the language asked, else the first one written
     public function testTheNameFallsBackOnTheFirstLanguage(): void
     {

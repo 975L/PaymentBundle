@@ -198,6 +198,10 @@ payer, `sharedPay()` refuses a POST without it, and `payShared()` dates it. The 
 
 An order already settled, or taken back to a basket by its customer, says so and offers nothing to pay rather than opening a second checkout.
 
+## An order written by a page of the site
+
+`BasketServiceInterface::createOrder($kind, $item, $email, $user = null, $returnUrl = null)` writes a frozen order of one line for the provider of that kind, the visitor's own basket left alone, and answers the address to redirect them to. `createPaymentLink()` is the same with the shop's own kind and nobody's account. With a `$returnUrl` (absolute), the payer comes back there, paid or not (`Basket::getReturnUrl()`). The line is what `toBasketData()` answers and is delivered by `onBasketPaid()`: bound the amount in the provider, and keep `findItem()` null and `validateAddition()` refusing when the front must not add it. No delivery is charged nor any address asked, so nothing to ship goes this way.
+
 ## Payment links
 
 `BasketService::createPaymentLink($label, $amount, $email, $description = null)` writes the same frozen order for something the catalogue does not sell — a deposit, a repair, an invoice — and answers the short address to send (see below). Written from **Payment link** on the orders index (`BasketCrudController::paymentLink()`), and from nowhere else on the front.
@@ -327,7 +331,7 @@ a provider that throws, and no rows at all reads as "nothing to report".
 - **Do not stack a discount and a gift card** on one basket, nor spend a code before the payment is confirmed.
 - **Do not compute VAT as a rate times a quantity** — read it back off the line.
 - **Do not hand the `securityToken` to whoever is asked to pay**; `shareToken` is the payer's, and shows nothing of the address.
-- **Do not add a `payment_link` line from anywhere but `createPaymentLink()`**, nor build its basket entry by hand instead of through the provider.
+- **Do not add a `payment_link` line from anywhere but `createPaymentLink()`**, any other kind going through `createOrder()`, nor build its basket entry by hand instead of through the provider.
 - **Do not export, serialize or log the three tokens.**
 - **Do not take `#[ActivityLogUnnamed]` off `GiftCard`**: its `__toString()` is its code, which the activity log would then keep.
 - **Do not add a page to this bundle without its `robots`** — every page it serves a visitor is one visitor's own, and none belongs in an index.

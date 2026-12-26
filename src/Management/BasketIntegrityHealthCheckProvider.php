@@ -203,8 +203,9 @@ class BasketIntegrityHealthCheckProvider implements HealthCheckSiteWideInterface
 
             $provider = $this->itemProviderRegistry->get($kind);
 
-            foreach (array_keys($itemsOfThisKind) as $id) {
-                if (null === $provider->findItem($id)) {
+            foreach ($itemsOfThisKind as $id => $line) {
+                // A line written by BasketService::createOrder() has no article behind it either
+                if (!\array_key_exists('returnUrl', $line) && null === $provider->findItem($id)) {
                     $missing[] = $kind . ' #' . $id;
                 }
             }

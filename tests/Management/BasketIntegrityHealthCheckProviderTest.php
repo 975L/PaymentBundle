@@ -22,6 +22,7 @@ use c975L\PaymentBundle\Provider\PaymentLinkItemProvider;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -163,6 +164,19 @@ class BasketIntegrityHealthCheckProviderTest extends TestCase
     {
         $basket = $this->order('2026-000050', BasketStatus::Validated);
         $basket->setItems([PaymentLinkItemProvider::KIND => ['link' => ['total' => 100, 'quantity' => 1]]]);
+
+        $row = $this->row($this->provider(['findPayable' => [$basket]], false)->runChecks(), BasketIntegrityHealthCheckProvider::ROW_UNRESOLVABLE_ITEMS);
+
+        $this->assertSame(HealthCheckResult::STATUS_OK, $row['status']);
+    }
+
+    // An order written by a page of the site is a line of its own too, its provider finding no article for it, whether it leads back to a page or not
+    #[TestWith(['https://example.test/catalog'])]
+    #[TestWith([null])]
+    public function testAPendingOrderOfTheSiteIsNotAMissingItem(?string $returnUrl): void
+    {
+        $basket = $this->order('2026-000051', BasketStatus::Validated);
+        $basket->setItems(['product' => ['item-1' => ['total' => 100, 'quantity' => 1, 'returnUrl' => $returnUrl]]]);
 
         $row = $this->row($this->provider(['findPayable' => [$basket]], false)->runChecks(), BasketIntegrityHealthCheckProvider::ROW_UNRESOLVABLE_ITEMS);
 

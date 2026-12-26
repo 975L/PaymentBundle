@@ -798,6 +798,20 @@ they choose.
 
 ---
 
+### An order written by a page of the site
+
+A sum the member types, a share of a common purchase: what is sold from a page rather than through the basket.
+`createOrder()` writes the same frozen order for the provider of its kind, without touching the visitor's basket:
+
+```php
+// $item is what the provider's toBasketData() reads; its onBasketPaid() delivers the line
+$url = $basketService->createOrder('catalog', $item, $user->getEmail(), $user, $returnUrl);
+```
+
+Redirect the member to `$url`. The order is filed under their account, and they come back to `$returnUrl`, an absolute
+url, paid or not. The amount is the provider's: bound it on the server, never trust the one posted.
+No delivery is charged nor any address asked: nothing to ship is sold this way.
+
 ## Baskets and sessions
 
 The current basket is named by the session, which PHP recycles after 24 minutes of inactivity by default: a
@@ -1162,6 +1176,51 @@ same reference are refused. The site picks which of its offers replace one anoth
 `SubscriptionService::previewChange()` and `change()`. A provider able to do it implements
 `ChangeableSubscriptionGatewayInterface`, as Stripe does.
 
+### Time paid ahead: a gift, a shared kitty
+
+Several people may pay for what one member subscribed to. The site sells days its own way (see
+[An order written by a page of the site](#an-order-written-by-a-page-of-the-site)) and adds them to the subscription,
+whose next charge is put off by as many days:
+
+```php
+// The reference (an order's number) never counts twice; false when the charge cannot be put off, or not that far yet
+$added = $subscriptionService->postpone($subscription, 30, $basket->getNumber());
+```
+
+A negative number takes days back, the next charge staying tomorrow at the earliest: give it a reference of its own
+(`$basket->getNumber() . '-refund'`), the one that added the days being counted already. `isPostponable()` says beforehand
+whether it may work: a store, a late payment and a subscription not started yet refuse. Stripe accepts a charge up to
+two years away (`SubscriptionService::LONGEST_POSTPONEMENT_DAYS`): past it, try again later with the same reference.
+Never call it from a listener of `SubscriptionConfirmedEvent`, which already holds the subscription's lock.
+
+While time is paid ahead, a change to a dearer offer charges nothing: the days left are carried over at the price of
+the new one (`changeDate()`). A cheaper offer waits for them to run out (`waitsForPaidDays()`), the cards saying the day.
+
+Days sold **before** any subscription are the site's own to hold. A listener of `SubscriptionOpeningEvent`, dispatched
+before the checkout opens, has the subscription start when they end:
+
+```php
+#[AsEventListener]
+public function __invoke(SubscriptionOpeningEvent $event): void
+{
+    // The latest of this day and the end of the withdrawal period wins
+    $event->startAt($paidUntil);
+}
+```
+
+It starts 49 hours away at the earliest, Stripe asking for 48: keep the access open until then. Throwing an
+`\InvalidArgumentException` refuses the subscription. A provider able to put a charge off implements
+`PostponableSubscriptionGatewayInterface`, as Stripe does.
+
+Tell the member before they pay by giving the same day to the form, or to `_offers.html.twig` which hands it on:
+
+```twig
+{{ include('@c975LPayment/subscription/_subscribe_form.html.twig', {offer: 'catalog', interval: 'year', starts_at: paidUntil}) }}
+```
+
+It then reads "Starts on 01/03/2027: nothing is charged before" in place of the start at once. The start after the 14 days
+stays told beside it while they may end later than the days already paid.
+
 ### What Stripe sends, and what the bundle does with it
 
 Add `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`,
@@ -1176,7 +1235,8 @@ change of offer, read access to **Invoices** being enough without it), and write
 ### What the member is owed
 
 - **Their right of withdrawal**, kept by default: without the box ticked, the subscription starts and is charged only
-  after the 14 days, an e-mail (`subscription_deferred`) giving the date and how to give it up for nothing.
+  after the 14 days, an e-mail (`subscription_deferred`) giving the date and how to give it up for nothing. The same e-mail tells a start
+  put off by days already paid, so its wording names no reason; a template already stored keeps its own.
 - **One click to stop the renewal**, on `/account/subscriptions` and in the account section (art. L 215-1-1): the
   period paid stays open to its end, nothing more is charged.
 - **A notice before a yearly renewal**, about six weeks ahead, with the date, the price and how to stop it (art. L 215-1),

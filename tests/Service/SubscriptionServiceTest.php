@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\ChangeableSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\CheckoutSession;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
+use c975L\PaymentBundle\Contract\PostponableSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\ReturnAwareSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
 use c975L\PaymentBundle\Contract\SubscriptionCharge;
@@ -31,6 +32,7 @@ use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use c975L\PaymentBundle\Event\SubscriptionConfirmedEvent;
+use c975L\PaymentBundle\Event\SubscriptionOpeningEvent;
 use c975L\PaymentBundle\Exception\PaymentUnavailableException;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
@@ -601,6 +603,200 @@ class SubscriptionServiceTest extends TestCase
         $entityManager->expects($this->never())->method('persist');
 
         $this->service(entityManager: $entityManager, gateway: $gateway)->confirmReturn(new Request(), $this->member());
+    }
+
+    // Days given stack on the provider's own date, the row following and the reference kept beside those already counted
+    public function testDaysGivenPutTheNextChargeOff(): void
+    {
+        $calls = [];
+        $subscription = $this->running();
+        $end = time() + 30 * 86400;
+
+        $this->assertTrue($this->service(gateway: $this->postponingGateway($calls, $end, 'item-1'))->postpone($subscription, 30, 'item-2'));
+
+        $this->assertSame([[$end + 30 * 86400, ['postponed' => 'item-1,item-2']]], $calls);
+        $this->assertSame($end + 30 * 86400, $subscription->getPeriodEnd()?->getTimestamp());
+        $this->assertSame(SubscriptionStatus::Trialing, $subscription->getStatus());
+    }
+
+    // The same reference sent again counts once, and still answers that it is done
+    public function testTheSameReferenceCountsOnce(): void
+    {
+        $calls = [];
+
+        $this->assertTrue($this->service(gateway: $this->postponingGateway($calls, time() + 86400, 'item-1,item-2'))->postpone($this->running(), 30, 'item-2'));
+        $this->assertSame([], $calls);
+    }
+
+    // Days taken back never charge before tomorrow
+    public function testDaysTakenBackStopAtTomorrow(): void
+    {
+        $calls = [];
+
+        $this->service(gateway: $this->postponingGateway($calls, time() + 10 * 86400))->postpone($this->running(), -30, 'item-1');
+
+        $this->assertEqualsWithDelta(time() + 86400, $calls[0][0], 5);
+    }
+
+    // Further than the provider accepts, or no longer run by it, the days wait: false, and nothing is asked
+    #[TestWith(['active', 700])]
+    #[TestWith(['past_due', 30])]
+    #[TestWith(['canceled', 30])]
+    public function testWhatCannotBePutOffIsLeftAlone(string $status, int $days): void
+    {
+        $calls = [];
+
+        $this->assertFalse($this->service(gateway: $this->postponingGateway($calls, time() + 30 * 86400, status: $status))->postpone($this->running(), $days, 'item-1'));
+        $this->assertSame([], $calls);
+    }
+
+    // The metadata full, the oldest references leave first and the new one is kept
+    public function testTheOldestReferencesLeaveAFullMetadata(): void
+    {
+        $calls = [];
+        $references = array_map(static fn (int $number): string => sprintf('202612-AB-%05d', $number), range(1, 31));
+
+        $this->service(gateway: $this->postponingGateway($calls, time() + 86400, implode(',', $references)))->postpone($this->running(), 1, '202612-AB-99999');
+
+        $kept = $calls[0][1]['postponed'];
+        $this->assertLessThanOrEqual(500, \strlen($kept));
+        $this->assertStringEndsWith(',202612-AB-99999', $kept);
+        $this->assertStringNotContainsString('202612-AB-00001', $kept);
+    }
+
+    // A reference is written in a list the provider keeps: one breaking it is refused
+    public function testDaysOfAMalformedReferenceAreRefused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->service()->postpone($this->running(), 30, 'item-1,item-2');
+    }
+
+    // Neither a store nor a provider unable to, nor a subscription waiting, ended or behind on its payment
+    public function testOnlyARunningSubscriptionIsPostponable(): void
+    {
+        $calls = [];
+        $service = $this->service(gateway: $this->postponingGateway($calls, time()));
+        $store = new Subscription('apple', '1000', 'token', 'item-1', SubscriptionInterval::Year, 9000, 'EUR')->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false);
+
+        $this->assertTrue($service->isPostponable($this->running()));
+        $this->assertTrue($service->isPostponable($this->paidAhead()));
+        $this->assertFalse($service->isPostponable($store));
+        $this->assertFalse($service->isPostponable($this->waiting()));
+        $this->assertFalse($service->isPostponable($this->running()->sync(SubscriptionStatus::PastDue, new \DateTimeImmutable('+1 month'), false)));
+        $this->assertFalse($service->isPostponable($this->running()->sync(SubscriptionStatus::Canceled, new \DateTimeImmutable('+1 month'), false)));
+        $this->assertFalse($this->service(gateway: $this->changingGateway())->isPostponable($this->running()));
+    }
+
+    // Time paid ahead moves to a dearer offer at its worth, twice the price halving the days, and nothing is charged
+    public function testPaidDaysFollowToADearerOffer(): void
+    {
+        $requests = [];
+        $subscription = $this->paidAhead();
+        $service = $this->service(gateway: $this->changingGateway($requests));
+
+        $this->assertSame(0, $service->previewChange($subscription, 'item-5', SubscriptionInterval::Month));
+        $this->assertEqualsWithDelta(time() + 50 * 86400, $service->changeDate($subscription, 'item-5', SubscriptionInterval::Month)?->getTimestamp(), 5);
+
+        $service->change($subscription, 'item-5', SubscriptionInterval::Month);
+        $this->assertEqualsWithDelta(time() + 50 * 86400, $requests[0]->chargeAt, 5);
+    }
+
+    // Another period of the same offer keeps the day of the next charge
+    public function testAnotherPeriodKeepsThePaidDays(): void
+    {
+        $subscription = $this->paidAhead();
+
+        $this->assertEquals($subscription->getPeriodEnd()?->getTimestamp(), $this->service()->changeDate($subscription, 'item-1', SubscriptionInterval::Month)?->getTimestamp());
+    }
+
+    // A cheaper offer waits for the days paid to run out, and only for them
+    public function testACheaperOfferWaitsForThePaidDays(): void
+    {
+        $dearer = new Subscription('stripe', 'sub_1', 'cus_1', 'item-5', SubscriptionInterval::Month, 1500, 'EUR');
+        $item = new SubscriptionOffer('item-1', ['fr' => 'Item'], 900, 9000);
+        $service = $this->service();
+
+        $this->assertFalse($service->waitsForPaidDays($dearer->sync(SubscriptionStatus::Active, new \DateTimeImmutable('+1 month'), false), $item));
+        $this->assertNull($service->changeDate($dearer, 'item-1', SubscriptionInterval::Year));
+        $this->assertTrue($service->waitsForPaidDays($dearer->sync(SubscriptionStatus::Trialing, new \DateTimeImmutable('+1 month'), false), $item));
+
+        $this->expectException(\InvalidArgumentException::class);
+        $service->changeDate($dearer, 'item-1', SubscriptionInterval::Year);
+    }
+
+    // Time the site already sold puts the first charge off to its end, whether the waiver is ticked or not, the withdrawal period winning when it ends later and the provider's 48 hours being kept
+    #[TestWith([true, 100, 100])]
+    #[TestWith([false, 100, 100])]
+    #[TestWith([true, 1, 2])]
+    public function testTimeAlreadySoldPutsTheStartOff(bool $startNow, int $sold, int $expected): void
+    {
+        $request = $this->opened($startNow, static fn (SubscriptionOpeningEvent $event) => $event->startAt(new \DateTimeImmutable('+' . $sold . ' days')));
+
+        $this->assertTrue($request->prepaid);
+        $this->assertEqualsWithDelta(time() + $expected * 86400, $request->startsAt?->getTimestamp(), 2 * 3600);
+        $this->assertSame((string) $request->startsAt?->getTimestamp(), $request->metadata['starts_at']);
+    }
+
+    // Ending before the withdrawal period, or already over, it changes nothing
+    #[TestWith([false, 5])]
+    #[TestWith([true, -5])]
+    public function testTimeEndingSoonerChangesNothing(bool $startNow, int $days): void
+    {
+        $request = $this->opened($startNow, static fn (SubscriptionOpeningEvent $event) => $event->startAt(new \DateTimeImmutable($days . ' days')));
+
+        $this->assertFalse($request->prepaid);
+        $this->assertSame($startNow, null === $request->startsAt);
+    }
+
+    // The latest of the days asked for wins
+    public function testTheLatestStartWins(): void
+    {
+        $request = $this->opened(true, static function (SubscriptionOpeningEvent $event): void {
+            $event->startAt(new \DateTimeImmutable('+90 days'));
+            $event->startAt(new \DateTimeImmutable('+30 days'));
+        });
+
+        $this->assertGreaterThan(new \DateTimeImmutable('+89 days'), $request->startsAt);
+    }
+
+    // The checkout opened while a site listens to its opening
+    private function opened(bool $startNow, \Closure $listener): SubscriptionCheckoutRequest
+    {
+        $requests = [];
+        $dispatcher = $this->createStub(EventDispatcherInterface::class);
+        $dispatcher->method('dispatch')->willReturnCallback(static function (object $event) use ($listener): object {
+            if ($event instanceof SubscriptionOpeningEvent) {
+                $listener($event);
+            }
+
+            return $event;
+        });
+        $this->service(gateway: $this->checkoutGateway($requests), eventDispatcher: $dispatcher)->subscribe($this->member(), 'item-1@example.test', 'item-1', SubscriptionInterval::Year, 'fr', 'https://example.test/ok', 'https://example.test/back', startNow: $startNow);
+
+        return $requests[0];
+    }
+
+    // A subscription to "item-1" whose next charge was put off a hundred days away
+    private function paidAhead(): Subscription
+    {
+        return $this->running()->sync(SubscriptionStatus::Trialing, new \DateTimeImmutable('+100 days'), false);
+    }
+
+    // A provider putting charges off, its subscription ending on $end, each day asked for kept with its metadata
+    /** @param list<array{int, array<string, string>}> $calls */
+    private function postponingGateway(array &$calls, int $end, string $postponed = '', string $status = 'active'): PostponableSubscriptionGatewayInterface
+    {
+        $metadata = ['postponed' => $postponed] + $this->state($status)->metadata;
+        $gateway = $this->createStub(PostponableSubscriptionGatewayInterface::class);
+        $gateway->method('getSlug')->willReturn('stripe');
+        $gateway->method('readSubscription')->willReturn(new SubscriptionState('stripe', 'sub_1', 'cus_1', $status, $end, false, $metadata));
+        $gateway->method('postponeSubscription')->willReturnCallback(static function (string $id, int $chargeAt, array $sent) use (&$calls, $metadata): SubscriptionState {
+            $calls[] = [$chargeAt, $sent];
+
+            return new SubscriptionState('stripe', 'sub_1', 'cus_1', 'trialing', $chargeAt, false, $sent + $metadata);
+        });
+
+        return $gateway;
     }
 
     // A yearly subscription to "item-1" whose member kept their right of withdrawal

@@ -10,6 +10,7 @@
 
 namespace c975L\PaymentBundle\Tests\Service;
 
+use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\CheckoutRequest;
 use c975L\PaymentBundle\Contract\CheckoutSession;
@@ -175,6 +176,32 @@ class PaymentLinkTest extends TestCase
         } finally {
             $this->assertNull($this->persisted);
         }
+    }
+
+    // Written from a page of the site, the order is the member's own and leads back to that page, paid or given up
+    public function testAnOrderOfTheSiteLeadsBackToItsPage(): void
+    {
+        $user = $this->createStub(UserInterface::class);
+        $service = $this->service();
+
+        $url = $service->createOrder(PaymentLinkItemProvider::KIND, new PaymentLinkItem('Item', 500), 'item-1@example.test', $user, 'https://example.test/catalog');
+        $service->payShared($this->persisted);
+
+        $this->assertSame('https://example.org/pay', $url);
+        $this->assertSame($user, $this->persisted->getUser());
+        $this->assertSame(500, $this->persisted->getTotal());
+        $this->assertSame('https://example.test/catalog', $this->persisted->getReturnUrl());
+        $this->assertSame('https://example.test/catalog', $this->checkoutRequest?->cancelUrl);
+    }
+
+    // A payment link, and a basket still empty, lead back to no page of their own
+    public function testALinkLeadsBackToNoPage(): void
+    {
+        $this->service()->createPaymentLink('Item', 500, 'item-1@example.test');
+
+        $this->assertNull($this->persisted->getReturnUrl());
+        $this->assertArrayHasKey('returnUrl', $this->persisted->getItems()[PaymentLinkItemProvider::KIND][PaymentLinkItem::ID]);
+        $this->assertNull(new Basket()->getReturnUrl());
     }
 
     private function service(bool $withGateway = true, bool $testMode = false): BasketService

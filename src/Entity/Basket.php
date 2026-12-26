@@ -323,6 +323,18 @@ class Basket implements \Stringable
         );
     }
 
+    // The page of the site an order written by BasketService::createOrder() leads back to, null for any other
+    public function getReturnUrl(): ?string
+    {
+        foreach ($this->items as $itemsOfThisKind) {
+            foreach ($itemsOfThisKind as $line) {
+                return $line['returnUrl'] ?? null;
+            }
+        }
+
+        return null;
+    }
+
     public function setItems(array $items): static
     {
         $this->items = $items;

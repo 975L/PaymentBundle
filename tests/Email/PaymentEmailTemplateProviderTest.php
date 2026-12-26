@@ -115,6 +115,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
             $wording = implode(' ', array_map(strval(...), array_merge(...$templates['subscription_deferred'][$locale])));
 
             $this->assertStringContainsString('{{ starts_at }}', $wording);
+            $this->assertDoesNotMatchRegularExpression('/rétractation|withdrawal|desistimiento/', $wording);
             $this->assertDoesNotMatchRegularExpression('/\b(label|text)\./', $wording);
         }
     }

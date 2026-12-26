@@ -17,6 +17,7 @@ use c975L\PaymentBundle\Contract\CheckoutSession;
 use c975L\PaymentBundle\Contract\ExpirableGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentNotification;
+use c975L\PaymentBundle\Contract\PostponableSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\ReturnAwareGatewayInterface;
 use c975L\PaymentBundle\Contract\ReturnAwareSubscriptionGatewayInterface;
 use c975L\PaymentBundle\Contract\SubscriptionChangeRequest;
@@ -40,7 +41,7 @@ use Stripe\Webhook;
 use Symfony\Component\HttpFoundation\Request;
 
 // The one place of the bundle importing Stripe\*, which is what makes a second provider a matter of adding a class next to this one. Which pair of keys it uses is decided here and nowhere else: nothing outside reads a key to guess whether the site charges for real (see PaymentTestMode)
-class StripeGateway implements ChangeableSubscriptionGatewayInterface, ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, ReturnAwareSubscriptionGatewayInterface, VerifiableGatewayInterface
+class StripeGateway implements ChangeableSubscriptionGatewayInterface, ExpirableGatewayInterface, PaymentGatewayInterface, PostponableSubscriptionGatewayInterface, ReturnAwareGatewayInterface, ReturnAwareSubscriptionGatewayInterface, VerifiableGatewayInterface
 {
     public const string SLUG = 'stripe';
 
@@ -128,8 +129,12 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
     public function createSubscriptionCheckout(SubscriptionCheckoutRequest $request): CheckoutSession
     {
         Stripe::setApiKey($this->getSecret());
-        // Anchored on its start with nothing prorated, so Stripe announces the date and charges nothing before; a trial would be announced as free days
-        $deferral = null !== $request->startsAt ? ['billing_cycle_anchor' => $request->startsAt->getTimestamp(), 'proration_behavior' => 'none'] : [];
+        // Anchored on its start with nothing prorated, so Stripe announces the date and charges nothing before; a trial would be announced as free days, and is kept for time already paid, Stripe refusing an anchor past the first period
+        $deferral = match (true) {
+            null === $request->startsAt => [],
+            $request->prepaid => ['trial_end' => $request->startsAt->getTimestamp()],
+            default => ['billing_cycle_anchor' => $request->startsAt->getTimestamp(), 'proration_behavior' => 'none'],
+        };
         $checkoutSession = StripeSession::create([
             'mode' => 'subscription',
             'line_items' => [[
@@ -218,6 +223,26 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
         return $this->subscriptionReader->state($subscription);
     }
 
+    // The subscription read back from Stripe
+    public function readSubscription(string $subscriptionId): SubscriptionState
+    {
+        Stripe::setApiKey($this->getSecret());
+
+        return $this->subscriptionReader->state(StripeSubscription::retrieve($subscriptionId));
+    }
+
+    // Stripe puts a charge off by a trial, whose end is the next one: the period paid is neither billed again nor credited
+    public function postponeSubscription(string $subscriptionId, int $chargeAt, array $metadata): SubscriptionState
+    {
+        Stripe::setApiKey($this->getSecret());
+
+        return $this->subscriptionReader->state(StripeSubscription::update($subscriptionId, [
+            'trial_end' => $chargeAt,
+            'proration_behavior' => 'none',
+            'metadata' => $metadata,
+        ]));
+    }
+
     // What the change would charge now, read from the invoice Stripe would write: a period of another length starts a new one, billed whole, where the same length only charges the difference
     public function previewSubscriptionChange(string $subscriptionId, SubscriptionChangeRequest $request): int
     {
@@ -247,13 +272,15 @@ class StripeGateway implements ChangeableSubscriptionGatewayInterface, Expirable
         // A product of its own, an update taking no inline one: renaming the current one would rename what was credited too
         $product = StripeProduct::create(['name' => $request->name]);
 
+        // Time already paid is moved along with the price, Stripe charging nothing before its end
+        $billing = null === $request->chargeAt ? ['proration_behavior' => 'always_invoice'] : ['trial_end' => $request->chargeAt, 'proration_behavior' => 'none'];
+
         return $this->subscriptionReader->state(StripeSubscription::update($subscriptionId, [
             'items' => [$this->changedItem($item->id, $product->id, $request)],
-            'proration_behavior' => 'always_invoice',
             'payment_behavior' => 'error_if_incomplete',
             'cancel_at_period_end' => false,
             'metadata' => $request->metadata,
-        ]));
+        ] + $billing));
     }
 
     // The subscription's item at its new price, named by its id so Stripe replaces it rather than adding a second one

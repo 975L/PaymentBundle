@@ -492,6 +492,34 @@ class BasketControllerTest extends TestCase
         $this->assertSame(['flash.withdrawal_waiver_required'], $this->session->getFlashBag()->get('danger'));
     }
 
+    // An order written by a page of the site is the customer's own, and hands them back to that page once settled, the wait being told here
+    public function testAnOrderOfTheSiteHandsItsPayerBackToItsPage(): void
+    {
+        $basket = new Basket()->setNumber('202608-AB-12345')->setShareToken('aaaabbbbccccdddd')->setStatus(BasketStatus::Validated)
+            ->setItems(['catalog' => ['item-1' => ['quantity' => 1, 'returnUrl' => 'https://example.test/catalog']]]);
+        $basket->setTotal(500);
+        $basket->setShipping(0);
+        $rendered = [];
+        $twig = $this->createStub(Environment::class);
+        $twig->method('render')->willReturnCallback(static function (string $view, array $context) use (&$rendered): string {
+            $rendered[$view] = $context;
+
+            return '';
+        });
+        $controller = $this->controller($this->createStub(BasketServiceInterface::class), twig: $twig);
+
+        $controller->sharedPay($basket, new Request());
+        $this->assertTrue($rendered['@c975LPayment/basket/shared_pay.html.twig']['fromReminder']);
+
+        $this->assertNotInstanceOf(RedirectResponse::class, $controller->sharedPaid($basket, new Request()));
+
+        $basket->setStatus(BasketStatus::Paid);
+        $response = $controller->sharedPaid($basket, new Request());
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame('https://example.test/catalog', $response->getTargetUrl());
+        $this->assertSame(Response::HTTP_SEE_OTHER, $response->getStatusCode());
+    }
+
     // Ticked, the payer goes on to the provider
     public function testASharedOrderWaivedByItsPayerGoesToTheProvider(): void
     {

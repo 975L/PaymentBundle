@@ -15,7 +15,9 @@
             <h1>{{ 'label.subscription_change'|trans }}{% if subscription.referenceLabel %} - {{ subscription.referenceLabel }}{% endif %}</h1>
             <p>{{ 'text.subscription_change_from'|trans({'%offer%': current ? current.name(app.request.locale) : subscription.offer, '%price%': subscription.amount|payment_short_price(subscription.currency), '%period%': ('label.subscription_per_' ~ subscription.interval.value)|trans}) }}</p>
             <p class="lead">{{ 'text.subscription_change_to'|trans({'%offer%': offer.name(app.request.locale), '%price%': offer.amountFor(interval)|payment_short_price(subscription.currency), '%period%': ('label.subscription_per_' ~ interval.value)|trans}) }}</p>
-            {% if 0 != due %}
+            {% if chargeAt %}
+                <p>{{ 'text.subscription_change_prepaid'|trans({'%date%': chargeAt|date('d/m/Y')}) }}</p>
+            {% elseif 0 != due %}
                 <p>{{ (due > 0 ? 'text.subscription_change_due' : 'text.subscription_change_credit')|trans({'%amount%': (due > 0 ? due : -due)|payment_short_price(subscription.currency)}) }}</p>
             {% endif %}
             {% if subscription.cancelAtPeriodEnd %}

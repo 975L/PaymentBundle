@@ -12,6 +12,7 @@ namespace c975L\PaymentBundle\Twig;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Contract\SubscriptionCard;
+use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Entity\Subscription;
 use c975L\PaymentBundle\Service\StoreSubscriptionService;
 use c975L\PaymentBundle\Service\SubscriptionCardsInterface;
@@ -46,6 +47,13 @@ class SubscriptionExtension
     public function storeUrl(Subscription $subscription): ?string
     {
         return $this->storeSubscriptionService->manageUrl($subscription);
+    }
+
+    // Whether moving to that offer waits for the days already paid to run out, the page saying the day in place of the button
+    #[AsTwigFunction('payment_subscription_waits_for_paid_days')]
+    public function waitsForPaidDays(Subscription $subscription, SubscriptionOffer $offer): bool
+    {
+        return $this->subscriptionService->waitsForPaidDays($subscription, $offer);
     }
 
     // Whether the site sells a subscription it can charge

@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 
-// What a running subscription becomes, in terms no provider owns: $amount is what a period costs from now on, in cents, VAT included; $metadata is written over the subscription's, so every later event names the new offer
+// What a running subscription becomes, in terms no provider owns: $amount is what a period costs from now on, in cents, VAT included; $metadata is written over the subscription's, so every later event names the new offer; $chargeAt is the day of the next charge for one whose time is already paid, nothing being charged now, null to charge the difference at once
 final readonly class SubscriptionChangeRequest
 {
     /** @param array<string, string> $metadata */
@@ -22,6 +22,7 @@ final readonly class SubscriptionChangeRequest
         public int $amount,
         public SubscriptionInterval $interval,
         public array $metadata,
+        public ?int $chargeAt = null,
     ) {
     }
 }

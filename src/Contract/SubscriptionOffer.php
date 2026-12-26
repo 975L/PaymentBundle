@@ -80,6 +80,12 @@ final readonly class SubscriptionOffer
         return $prices;
     }
 
+    // What a year of it is worth, twelve months when none is sold: what two offers are compared by
+    public function yearlyValue(): int
+    {
+        return $this->yearlyAmount ?? 12 * (int) $this->monthlyAmount;
+    }
+
     // Its name in a language, the first one written when that language has none
     public function name(?string $locale): string
     {

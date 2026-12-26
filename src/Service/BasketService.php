@@ -7,6 +7,7 @@
 
 namespace c975L\PaymentBundle\Service;
 
+use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\BasketItemProviderInterface;
 use c975L\PaymentBundle\Contract\BasketLine;
@@ -670,8 +671,17 @@ class BasketService implements BasketServiceInterface
      */
     public function createPaymentLink(string $label, int $amount, string $email, ?string $description = null): string
     {
-        if ($amount <= 0) {
-            throw new \InvalidArgumentException('A payment link is worth more than nothing');
+        return $this->createOrder(PaymentLinkItemProvider::KIND, new PaymentLinkItem($label, $amount, $description), $email);
+    }
+
+    // Writes a frozen order of one line, of the kind a provider sells, and hands back the page it is settled on (see BasketServiceInterface)
+    public function createOrder(string $kind, object $item, string $email, ?UserInterface $user = null, ?string $returnUrl = null): string
+    {
+        // Built by the provider and not here, so the payer's page, the checkout and the confirmation email all read the shape they read for every other kind
+        $provider = $this->itemProviderRegistry->get($kind);
+        $line = $this->line($provider, $item, 1);
+        if ($line['total'] <= 0) {
+            throw new \InvalidArgumentException('An order to settle is worth more than nothing');
         }
 
         // Asked before anything is written, as validate() asks it: a link nobody can open a checkout from is a link nobody can settle. Nobody is standing in front of a basket page to pick a provider here, so the shop's default is what the payer will be sent to
@@ -680,21 +690,17 @@ class BasketService implements BasketServiceInterface
             throw new PaymentUnavailableException('No payment gateway holds a key');
         }
 
-        // Built by the provider and not here, so the payer's page, the checkout and the confirmation email all read the shape they read for every other kind
-        $line = $this->line(
-            $this->itemProviderRegistry->get(PaymentLinkItemProvider::KIND),
-            new PaymentLinkItem($label, $amount, $description),
-            1
-        );
+        // Written even when null: the key alone tells a line written here from one of the catalogue (see BasketIntegrityHealthCheckProvider)
+        $line['returnUrl'] = $returnUrl;
 
         $basket = new Basket()
-            ->setItems([PaymentLinkItemProvider::KIND => [PaymentLinkItem::ID => $line]])
-            ->setTotal($amount)
+            ->setItems([$kind => [$line['item']['id'] => $line]])
+            ->setTotal($line['total'])
             ->setQuantity(1)
-            // A service is carried by nothing, so no delivery is charged for it whatever the shop's own shipping costs
+            // Nothing to ship is sold this way, so no delivery is charged for it whatever the shop's own shipping costs
             ->setShipping(0)
             ->setCurrency((string) $this->configService->get('shop-currency'))
-            ->setContentFlags(Basket::CONTENT_FLAG_SERVICE)
+            ->setContentFlags($provider->getContentFlags($line))
             // Already validated: this order is never a basket somebody browses with, and no session names it
             ->setStatus(BasketStatus::Validated)
             ->setNumber($this->generateOrderNumber())
@@ -704,13 +710,14 @@ class BasketService implements BasketServiceInterface
             ->setTestMode($this->testMode->isEnabled())
             // Required, unlike on an order taken at the counter: the confirmation e-mail is what tells the customer their payment went through, and its blind copy is what tells the shop
             ->setEmail($email)
-            // Stamped from the back-office request, the e-mails that follow being sent from a webhook that knows no language
+            // Nobody for a payment link: the admin writing it is not the customer buying it, and an order filed under their account would show up in their own order history
+            ->setUser($user)
+            // Stamped from the request writing it, the e-mails that follow being sent from a webhook that knows no language
             ->setLocale($this->requestStack->getCurrentRequest()?->getLocale())
             ->setCreation(new \DateTimeImmutable())
             ->setModification(new \DateTimeImmutable())
         ;
 
-        // Attached to nobody: the admin writing the link is not the customer buying it, and an order filed under their account would show up in their own order history
         $this->entityManager->persist($basket);
         $this->entityManager->flush();
 
@@ -1424,7 +1431,7 @@ class BasketService implements BasketServiceInterface
             $this->basket->getCurrency(),
             $lines,
             $successUrl ?? $this->paidUrl($this->basket),
-            $this->urlGenerator->generate('basket_validate', [], $this->urlGenerator::ABSOLUTE_URL),
+            $this->basket->getReturnUrl() ?? $this->urlGenerator->generate('basket_validate', [], $this->urlGenerator::ABSOLUTE_URL),
             $this->basket->getEmail(),
             [
                 'basket_id' => (string) $this->basket->getId(),

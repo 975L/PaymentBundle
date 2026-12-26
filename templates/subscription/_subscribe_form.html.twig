@@ -1,4 +1,4 @@
-{# Posted outside Turbo, whose fetch cannot follow the redirect to Stripe. The form a site places beside an offer to take a subscription out: "offer" is its id, "interval" "month" or "year", "label" the button's text, "reference" and "reference_label" the thing of the site it pays for when sold per thing (see SubscriptionReference). Depends on the visitor (account, CSRF), so never placed in a cached fragment. A visitor not signed in is sent to sign in first, the subscription being an account's #}
+{# Posted outside Turbo, whose fetch cannot follow the redirect to Stripe. The form a site places beside an offer to take a subscription out: "offer" is its id, "interval" "month" or "year", "label" the button's text, "reference" and "reference_label" the thing of the site it pays for when sold per thing (see SubscriptionReference), "starts_at" the day the time already paid ends, told in place of both starts. Depends on the visitor (account, CSRF), so never placed in a cached fragment. A visitor not signed in is sent to sign in first, the subscription being an account's #}
 {% trans_default_domain 'payment' %}
 {% if app.user %}
     <form method="post" action="{{ path('payment_subscribe', {'offer': offer, 'interval': interval}) }}" class="subscription-form" data-turbo="false">
@@ -8,12 +8,20 @@
             <input type="hidden" name="reference_label" value="{{ reference_label|default }}">
         {% endif %}
         {% set waiver_id = 'withdrawal_waiver_' ~ offer ~ '_' ~ interval ~ (reference|default ? '_' ~ reference : '') %}
+        {% set prepaid = starts_at|default and date(starts_at) > date() %}
         {# Never required: left unticked, the subscription starts and is charged once the right of withdrawal has run out #}
         <div class="subscription-start">
             <p class="subscription-start__title">{{ 'label.subscription_start'|trans }}</p>
             <ul id="{{ waiver_id }}_help">
-                <li>{{ 'text.subscription_start_now'|trans }}</li>
-                <li>{{ 'text.subscription_start_deferred'|trans }}</li>
+                {% if prepaid %}
+                    <li>{{ 'text.subscription_starts_on'|trans({'%date%': starts_at|date('d/m/Y')}) }}</li>
+                {% else %}
+                    <li>{{ 'text.subscription_start_now'|trans }}</li>
+                {% endif %}
+                {# Kept while the right of withdrawal, 19 days at most with its days off, may end after the time already paid #}
+                {% if not prepaid or date(starts_at) < date('+19 days') %}
+                    <li>{{ 'text.subscription_start_deferred'|trans }}</li>
+                {% endif %}
             </ul>
             <div class="form-check">
                 <input type="checkbox" class="form-check-input" name="withdrawal_waiver" id="{{ waiver_id }}" value="1" aria-describedby="{{ waiver_id }}_help">

@@ -309,6 +309,48 @@ class StripeGatewayTest extends TestCase
         $this->assertLessThanOrEqual(time() + 3600, $params['expires_at']);
     }
 
+    // Time already paid may end past the first period, which an anchor cannot say: a trial does
+    public function testACheckoutOfTimeAlreadyPaidIsATrial(): void
+    {
+        $calls = [];
+        ApiRequestor::setHttpClient($this->subscriptionClient($calls));
+        $startsAt = new \DateTimeImmutable('+400 days');
+
+        $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->createSubscriptionCheckout(new SubscriptionCheckoutRequest('EUR', 'Item', 900, SubscriptionInterval::Month, 'https://example.test/ok', 'https://example.test/back', 'item-1@example.test', [], $startsAt, true));
+
+        $data = $calls[0]['params']['subscription_data'];
+        $this->assertSame($startsAt->getTimestamp(), $data['trial_end']);
+        $this->assertArrayNotHasKey('billing_cycle_anchor', $data);
+        $this->assertArrayNotHasKey('proration_behavior', $data);
+    }
+
+    // A charge is put off with nothing billed nor credited, the metadata in the same call
+    public function testAChargeIsPutOff(): void
+    {
+        $calls = [];
+        ApiRequestor::setHttpClient($this->subscriptionClient($calls));
+        $gateway = $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false);
+
+        $this->assertSame('item-1', $gateway->readSubscription('sub_1')->metadata['offer']);
+        $this->assertSame('active', $gateway->postponeSubscription('sub_1', 1731536000, ['postponed' => 'item-1'])->status);
+
+        $this->assertCount(2, $calls);
+        $this->assertStringEndsWith('/subscriptions/sub_1', $calls[1]['url']);
+        $this->assertSame(['trial_end' => 1731536000, 'proration_behavior' => 'none', 'metadata' => ['postponed' => 'item-1']], $calls[1]['params']);
+    }
+
+    // Moved while time is paid ahead, the new price waits for its day, nothing being invoiced
+    public function testAChangeOfPaidTimeChargesNothing(): void
+    {
+        $calls = [];
+        ApiRequestor::setHttpClient($this->subscriptionClient($calls));
+
+        $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->changeSubscription('sub_1', new SubscriptionChangeRequest('EUR', 'Item 2', 1500, SubscriptionInterval::Year, ['offer' => 'item-2'], 1731536000));
+
+        $this->assertSame(1731536000, $calls[2]['params']['trial_end']);
+        $this->assertSame('none', $calls[2]['params']['proration_behavior']);
+    }
+
     // A preview prices the new offer on the product subscribed to, nothing being created or moved at Stripe
     public function testAPreviewCreatesNothing(): void
     {
@@ -356,6 +398,7 @@ class StripeGatewayTest extends TestCase
         $client->method('request')->willReturnCallback(static function (string $method, string $url, array $headers, array $params) use (&$calls): array {
             $calls[] = ['url' => $url, 'params' => $params];
             $answer = match (true) {
+                str_ends_with($url, '/sessions') => ['id' => 'cs_1', 'object' => 'checkout.session', 'url' => 'https://checkout.stripe.com/c/cs_1'],
                 str_ends_with($url, '/products') => ['id' => 'prod_2', 'object' => 'product'],
                 str_ends_with($url, '/create_preview') => ['id' => 'upcoming_1', 'object' => 'invoice', 'lines' => ['object' => 'list', 'data' => [['object' => 'line_item', 'amount' => 250, 'parent' => ['subscription_item_details' => ['proration' => true]]], ['object' => 'line_item', 'amount' => 1500]]]],
                 default => ['id' => 'sub_1', 'object' => 'subscription', 'customer' => 'cus_1', 'status' => 'active', 'items' => ['object' => 'list', 'data' => [['id' => 'si_1', 'object' => 'subscription_item', 'current_period_end' => 1731536000, 'price' => ['object' => 'price', 'product' => 'prod_1', 'recurring' => ['interval' => 'month']]]]], 'metadata' => ['offer' => 'item-1']],

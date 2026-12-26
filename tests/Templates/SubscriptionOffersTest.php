@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Tests\Templates;
 use c975L\PaymentBundle\Contract\SubscriptionCard;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\TokenParser\TransDefaultDomainTokenParser;
 use Twig\Environment;
@@ -129,6 +130,15 @@ class SubscriptionOffersTest extends TestCase
         $this->assertStringNotContainsString('<form', $html);
     }
 
+    // Time paid ahead: a cheaper offer says the day it opens in place of its button, the others keep theirs
+    public function testACheaperOfferSaysTheDayItOpens(): void
+    {
+        $html = $this->render('member', ['waitsFor' => 'item-2', 'periodEnd' => new \DateTimeImmutable('+30 days')] + $this->subscription('stripe', 'member'));
+
+        $this->assertSame(2, substr_count($html, 'text.subscription_change_from_date'));
+        $this->assertSame(1, substr_count($html, 'customer_subscription_change'));
+    }
+
     // Not started yet: said on its card with its date, neither taken out twice nor moved
     public function testAWaitingSubscriptionIsOnlyTold(): void
     {
@@ -147,6 +157,20 @@ class SubscriptionOffersTest extends TestCase
         $this->assertSame(4, substr_count($html, 'text.subscription_start_deferred'));
         $this->assertStringContainsString('name="withdrawal_waiver"', $html);
         $this->assertStringNotContainsString('required', $html);
+    }
+
+    // Time already paid: its last day told in place of the start at once, the 14 days staying told while they may end later
+    #[TestWith(['+60 days', 4, 0, 0])]
+    #[TestWith(['+5 days', 4, 0, 4])]
+    #[TestWith(['-1 day', 0, 4, 4])]
+    public function testTheFormTellsTheStartPutOffByPaidTime(string $startsAt, int $startsOn, int $now, int $deferred): void
+    {
+        $html = $this->twig('member', null)->render('@c975LPayment/subscription/_offers.html.twig', ['subscribe' => true, 'cards' => $this->cards(), 'starts_at' => new \DateTimeImmutable($startsAt)]);
+
+        $this->assertSame($startsOn, substr_count($html, 'text.subscription_starts_on'));
+        $this->assertSame($now, substr_count($html, 'text.subscription_start_now'));
+        $this->assertSame($deferred, substr_count($html, 'text.subscription_start_deferred'));
+        $this->assertSame(4, substr_count($html, 'name="withdrawal_waiver"'));
     }
 
     // Paid by someone else: neither a second subscription nor a hand on theirs
@@ -252,6 +276,7 @@ class SubscriptionOffersTest extends TestCase
         $twig->addFilter(new TwigFilter('payment_short_price', static fn (int $cents): string => (string) ($cents / 100)));
         $twig->addFunction(new TwigFunction('config', static fn (): string => 'EUR'));
         $twig->addFunction(new TwigFunction('payment_subscription_current', static fn (): ?array => $current));
+        $twig->addFunction(new TwigFunction('payment_subscription_waits_for_paid_days', static fn (array $subscription, SubscriptionOffer $offer): bool => $offer->id === ($subscription['waitsFor'] ?? null)));
         $twig->addFunction(new TwigFunction('payment_subscription_store_url', static fn (): ?string => $storeUrl));
         $twig->addFunction(new TwigFunction('path', static fn (string $route): string => '/' . $route));
         $twig->addFunction(new TwigFunction('csrf_token', static fn (): string => 'token'));

@@ -358,9 +358,14 @@ class BasketController extends AbstractController
             'basket' => $basket,
             'payable' => $payable,
             'settled' => $basket->getStatus()->isSettled(),
-            // Followed from a reminder, the page is the customer's own way back and not a payer's: same order, same button, other words
-            'fromReminder' => $request->query->getBoolean('reminder'),
+            'fromReminder' => $this->isCustomersOwn($basket, $request),
         ]);
+    }
+
+    // Whether the payer's page is the customer's own, followed from a reminder or from the page of the site that wrote the order: same order, same button, other words
+    private function isCustomersOwn(Basket $basket, Request $request): bool
+    {
+        return $request->query->getBoolean('reminder') || null !== $basket->getReturnUrl();
     }
 
     // SHARED PAID - where the payer lands once the provider is done with them, which is never the customer's own order page
@@ -380,6 +385,11 @@ class BasketController extends AbstractController
         }
 
         $this->basketService->confirmReturn($basket, $request);
+
+        // The page of the site that wrote the order tells the rest; an order still being confirmed says so here first
+        if (null !== $basket->getReturnUrl() && $basket->getStatus()->isSettled()) {
+            return $this->redirect($basket->getReturnUrl(), Response::HTTP_SEE_OTHER);
+        }
 
         return $this->render('@c975LPayment/basket/shared_paid.html.twig', [
             'basket' => $basket,
