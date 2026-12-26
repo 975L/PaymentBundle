@@ -16,6 +16,11 @@
                 "en": "Subscriptions: the e-mail announcing a later start no longer mentions the right of withdrawal, the start also being put off by time already paid. If you saved this e-mail in your templates, remove the sentence there.",
                 "fr": "Abonnements : l'e-mail annonçant un début différé ne parle plus du droit de rétractation, le début pouvant aussi être reporté par du temps déjà payé. Si vous avez enregistré cet e-mail dans vos modèles, retirez-y la phrase.",
                 "es": "Suscripciones: el correo que anuncia un inicio aplazado ya no menciona el derecho de desistimiento, pues el inicio también puede aplazarse por tiempo ya pagado. Si guardó este correo en sus plantillas, quite allí la frase."
+            },
+            {
+                "en": "Subscriptions: when time paid ahead is refunded, a subscription waiting for its end can now start earlier. The member receives an e-mail with the new date.",
+                "fr": "Abonnements : quand du temps payé d'avance est remboursé, un abonnement qui en attendait la fin peut maintenant commencer plus tôt. Le membre reçoit un e-mail avec la nouvelle date.",
+                "es": "Suscripciones: cuando se reembolsa tiempo pagado por adelantado, una suscripción que esperaba su fin ya puede empezar antes. El miembro recibe un correo con la nueva fecha."
             }
         ]
     },

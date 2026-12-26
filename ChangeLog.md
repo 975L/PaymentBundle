@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.43.2
+
+Start of a subscription brought forward when paid days are refunded
+
+- The start of a subscription put off by days paid ahead can be brought forward, its member being e-mailed the new day (26/12/2026)
+
 ## v6.43.1
 
 CI no longer failing on an outage of Codacy

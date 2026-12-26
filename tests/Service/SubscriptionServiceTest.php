@@ -41,6 +41,7 @@ use c975L\PaymentBundle\Repository\SubscriptionRepository;
 use c975L\PaymentBundle\Service\BasketService;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use c975L\PaymentBundle\Service\SubscriptionService;
+use c975L\PaymentBundle\Service\WithdrawalPeriod;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -687,6 +688,81 @@ class SubscriptionServiceTest extends TestCase
         $this->assertFalse($this->service(gateway: $this->changingGateway())->isPostponable($this->running()));
     }
 
+    // Days taken back bring the start and the first charge forward, the member being written the new day unless they stopped it
+    #[TestWith([false])]
+    #[TestWith([true])]
+    public function testAStartIsBroughtForward(bool $stopped): void
+    {
+        $calls = [];
+        $subscription = $this->waitingForPaidTime();
+        $target = new \DateTimeImmutable('+40 days');
+        $emailSender = $this->createMock(SubscriptionEmailSender::class);
+        $emailSender->expects($this->exactly($stopped ? 0 : 1))->method('deferred')->with($subscription);
+
+        $this->assertTrue($this->service(emailSender: $emailSender, gateway: $this->waitingGateway($calls, time() + 100 * 86400, stopped: $stopped))->bringForward($subscription, $target));
+
+        $this->assertSame([[$target->getTimestamp(), ['starts_at' => (string) $target->getTimestamp()]]], $calls);
+        $this->assertSame($target->getTimestamp(), $subscription->getStartsAt()?->getTimestamp());
+        $this->assertSame($target->getTimestamp(), $subscription->getPeriodEnd()?->getTimestamp());
+    }
+
+    // Never before tomorrow, nor before the end of a right of withdrawal the member kept
+    public function testAStartIsNeverBroughtForwardTooEarly(): void
+    {
+        $calls = [];
+        $gateway = $this->waitingGateway($calls, time() + 100 * 86400);
+
+        $this->service(gateway: $gateway)->bringForward($this->waitingForPaidTime(), new \DateTimeImmutable('-1 day'));
+        $kept = $this->waitingForPaidTime()->setWithdrawalWaived(null);
+        $this->service(gateway: $gateway)->bringForward($kept, new \DateTimeImmutable('+2 days'));
+
+        $this->assertEqualsWithDelta(time() + 86400, $calls[0][0], 5);
+        $this->assertSame(WithdrawalPeriod::endOf($kept->getCreation())->getTimestamp(), $calls[1][0]);
+    }
+
+    // Asked for a day no earlier, or starting within the day, it stays where it is and nobody is written to
+    #[TestWith([10, '+10 days'])]
+    #[TestWith([10, '+20 days'])]
+    #[TestWith([0.25, '-1 day'])]
+    public function testAStartIsNeverPutOffByBringingItForward(float $days, string $target): void
+    {
+        $calls = [];
+        $emailSender = $this->createMock(SubscriptionEmailSender::class);
+        $emailSender->expects($this->never())->method('deferred');
+
+        $this->assertTrue($this->service(emailSender: $emailSender, gateway: $this->waitingGateway($calls, time() + (int) ($days * 86400)))->bringForward($this->waitingForPaidTime(), new \DateTimeImmutable($target)));
+        $this->assertSame([], $calls);
+    }
+
+    // Moved at the provider by a call whose transaction was undone here, the row follows it on the next try, started since or not
+    #[TestWith(['trialing', 40])]
+    #[TestWith(['active', -1])]
+    public function testARowLeftBehindFollowsTheProvider(string $status, int $days): void
+    {
+        $calls = [];
+        $start = time() + $days * 86400;
+        $subscription = $this->waitingForPaidTime();
+
+        $this->assertTrue($this->service(gateway: $this->waitingGateway($calls, 'active' === $status ? time() + 364 * 86400 : $start, $status, $start))->bringForward($subscription, new \DateTimeImmutable('+40 days')));
+
+        $this->assertSame([], $calls);
+        $this->assertSame($start, $subscription->getStartsAt()?->getTimestamp());
+    }
+
+    // A start put off by the right of withdrawal alone, a subscription ended or started, a provider unable to: nothing is asked
+    public function testOnlyAStartWaitingForPaidTimeIsBroughtForward(): void
+    {
+        $calls = [];
+        $target = new \DateTimeImmutable('+2 days');
+
+        foreach (['active', 'canceled'] as $status) {
+            $this->assertFalse($this->service(gateway: $this->waitingGateway($calls, time() + 100 * 86400, $status))->bringForward($this->waitingForPaidTime(), $target));
+        }
+        $this->assertFalse($this->service(gateway: $this->waitingGateway($calls, time() + 100 * 86400))->bringForward($this->running(), $target));
+        $this->assertFalse($this->service(gateway: $this->changingGateway())->bringForward($this->waitingForPaidTime(), $target));
+        $this->assertSame([], $calls);
+    }
+
     // Time paid ahead moves to a dearer offer at its worth, twice the price halving the days, and nothing is charged
     public function testPaidDaysFollowToADearerOffer(): void
     {
@@ -783,20 +859,38 @@ class SubscriptionServiceTest extends TestCase
     }
 
     // A provider putting charges off, its subscription ending on $end, each day asked for kept with its metadata
-    /** @param list<array{int, array<string, string>}> $calls */
-    private function postponingGateway(array &$calls, int $end, string $postponed = '', string $status = 'active'): PostponableSubscriptionGatewayInterface
+    /**
+     * @param list<array{int, array<string, string>}> $calls
+     * @param array<string, string>                   $metadata
+     */
+    private function postponingGateway(array &$calls, int $end, string $postponed = '', string $status = 'active', array $metadata = [], bool $stopped = false): PostponableSubscriptionGatewayInterface
     {
-        $metadata = ['postponed' => $postponed] + $this->state($status)->metadata;
+        $metadata += ['postponed' => $postponed] + $this->state($status)->metadata;
         $gateway = $this->createStub(PostponableSubscriptionGatewayInterface::class);
         $gateway->method('getSlug')->willReturn('stripe');
-        $gateway->method('readSubscription')->willReturn(new SubscriptionState('stripe', 'sub_1', 'cus_1', $status, $end, false, $metadata));
-        $gateway->method('postponeSubscription')->willReturnCallback(static function (string $id, int $chargeAt, array $sent) use (&$calls, $metadata): SubscriptionState {
+        $gateway->method('readSubscription')->willReturn(new SubscriptionState('stripe', 'sub_1', 'cus_1', $status, $end, $stopped, $metadata));
+        $gateway->method('postponeSubscription')->willReturnCallback(static function (string $id, int $chargeAt, array $sent) use (&$calls, $metadata, $stopped): SubscriptionState {
             $calls[] = [$chargeAt, $sent];
 
-            return new SubscriptionState('stripe', 'sub_1', 'cus_1', 'trialing', $chargeAt, false, $sent + $metadata);
+            return new SubscriptionState('stripe', 'sub_1', 'cus_1', 'trialing', $chargeAt, $stopped, $sent + $metadata);
         });
 
         return $gateway;
+    }
+
+    // The provider of a start put off by paid time, its metadata naming the day
+    /** @param list<array{int, array<string, string>}> $calls */
+    private function waitingGateway(array &$calls, int $end, string $status = 'trialing', ?int $start = null, bool $stopped = false): PostponableSubscriptionGatewayInterface
+    {
+        return $this->postponingGateway($calls, $end, status: $status, metadata: ['starts_at' => (string) ($start ?? $end)], stopped: $stopped);
+    }
+
+    // A yearly subscription to "item-1" starting when the time paid ahead ends, its right of withdrawal waived
+    private function waitingForPaidTime(): Subscription
+    {
+        $start = new \DateTimeImmutable('+100 days');
+
+        return $this->running()->sync(SubscriptionStatus::Trialing, $start, false)->setStartsAt($start)->setWithdrawalWaived(new \DateTimeImmutable());
     }
 
     // A yearly subscription to "item-1" whose member kept their right of withdrawal

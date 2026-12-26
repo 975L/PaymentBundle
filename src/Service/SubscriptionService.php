@@ -256,6 +256,39 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
+    // Brings forward the start of a subscription put off by time paid ahead, that time being taken back: never before tomorrow nor the end of a right of withdrawal kept, never later than it was. The member is written the new day, the first e-mail having promised no charge before the other one, unless they stopped it, no charge being to announce. True once done or nothing earlier being possible, getStartsAt() telling the day; false for one not waiting for paid time. Takes the lock of its notifications, as postpone() does
+    /** @throws \Exception when the provider refuses, nothing being changed */
+    public function bringForward(Subscription $subscription, \DateTimeImmutable $startsAt): bool
+    {
+        $id = $subscription->getGatewaySubscriptionId();
+        $lock = $this->lock($subscription->getGateway(), $id);
+
+        try {
+            $this->entityManager->refresh($subscription);
+            $gateway = $subscription->isHeld() && $subscription->isWaiting() ? $this->postponableGatewayOf($subscription) : null;
+            if (null === $gateway) {
+                return false;
+            }
+
+            $state = $gateway->readSubscription($id);
+            $chargeAt = $this->broughtForwardTo($state, $subscription, $startsAt);
+            if (null !== $chargeAt) {
+                $state = $gateway->postponeSubscription($id, $chargeAt, ['starts_at' => (string) $chargeAt]);
+            }
+
+            // Read from the provider even when nothing moved, a row left behind by a transaction undone keeping a paid subscription closed
+            $subscription->setStartsAt(self::moment($state->metadata['starts_at'] ?? '') ?? $subscription->getStartsAt());
+            $this->writeState($state, $subscription);
+            if (null !== $chargeAt && !$subscription->isCancelAtPeriodEnd()) {
+                $this->emailSender->deferred($subscription, $this->offerRegistry->get($subscription->getOffer()));
+            }
+
+            return SubscriptionStatus::Trialing === $subscription->getStatus() || $subscription->grantsAccess();
+        } finally {
+            $lock->release();
+        }
+    }
+
     // What moving a subscription to another offer or period would charge now, in cents, negative for a credit, nothing while time is paid ahead
     /**
      * @throws \InvalidArgumentException   for an offer or a period it cannot be moved to
@@ -577,6 +610,19 @@ class SubscriptionService implements SubscriptionCheckerInterface
         $chargeAt = max($state->periodEnd + $days * 86400, time() + 86400);
 
         return $chargeAt <= time() + self::LONGEST_POSTPONEMENT_DAYS * 86400 ? $chargeAt : null;
+    }
+
+    // The day a start is brought forward to, null when it would not be earlier or when the provider holds no paid time, a start put off by the right of withdrawal alone not being a trial
+    private function broughtForwardTo(SubscriptionState $state, Subscription $subscription, \DateTimeImmutable $startsAt): ?int
+    {
+        if (SubscriptionStatus::Trialing !== SubscriptionStatus::fromGateway($state->status) || null === $state->periodEnd) {
+            return null;
+        }
+
+        $withdrawalEnd = null === $subscription->getWithdrawalWaived() ? WithdrawalPeriod::endOf($subscription->getCreation())->getTimestamp() : 0;
+        $chargeAt = max($startsAt->getTimestamp(), time() + 86400, $withdrawalEnd);
+
+        return $chargeAt < $state->periodEnd ? $chargeAt : null;
     }
 
     // The references kept in the metadata, the oldest leaving first once it is full

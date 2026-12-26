@@ -33,7 +33,7 @@ class SubscriptionEmailSender
     ) {
     }
 
-    // Tells a member who kept their right of withdrawal when their subscription starts, at what price, and how to give it up before
+    // Tells a member whose start is put off, or brought forward since, when their subscription starts, at what price, and how to give it up before
     public function deferred(Subscription $subscription, ?SubscriptionOffer $offer): bool
     {
         return $this->send($subscription, $offer, 'subscription_deferred', 'label.subscription_deferred_subject');

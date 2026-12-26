@@ -1193,6 +1193,11 @@ whether it may work: a store, a late payment and a subscription not started yet 
 two years away (`SubscriptionService::LONGEST_POSTPONEMENT_DAYS`): past it, try again later with the same reference.
 Never call it from a listener of `SubscriptionConfirmedEvent`, which already holds the subscription's lock.
 
+When days sold before the subscription are taken back (a refund), `bringForward($subscription, $startsAt)` brings its start
+and first charge to that day: tomorrow at the earliest, never before the end of a right of withdrawal kept, never later
+than it was. The member receives the `subscription_deferred` e-mail again with the new day, unless they stopped the
+subscription. Read `getStartsAt()` afterwards for the day kept, and keep the access open until then.
+
 While time is paid ahead, a change to a dearer offer charges nothing: the days left are carried over at the price of
 the new one (`changeDate()`). A cheaper offer waits for them to run out (`waitsForPaidDays()`), the cards saying the day.
 
