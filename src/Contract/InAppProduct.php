@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// One product a site sells in its app, as the stores are told about it: a one-off purchase kept for good (a "non-consumable"). $price is in cents of euros, the price set for France from which the stores derive the others; $names and $descriptions are keyed by the site's locale ("fr", "en", "es"); $screenshot is the absolute path of the picture Apple's review is shown, null for none
+// One product a site sells in its app, as the stores are told about it: a one-off purchase kept for good, or, $consumable, one bought again each time it is used up - a type Apple never lets a product change once created. $price is in cents of euros, the price set for France from which the stores derive the others; $names and $descriptions are keyed by the site's locale ("fr", "en", "es"); $screenshot is the absolute path of the picture Apple's review is shown, null for none
 final readonly class InAppProduct
 {
     // The store locale each site locale is published as, the same at Apple and at Google
@@ -26,6 +26,7 @@ final readonly class InAppProduct
         public array $names,
         public array $descriptions = [],
         public ?string $screenshot = null,
+        public bool $consumable = false,
     ) {
         // Both stores refuse anything else, Google a hyphen included, and Apple never lets an id once used be taken again
         if (1 !== preg_match('/^[a-z0-9][a-z0-9._]{0,99}$/', $productId)) {

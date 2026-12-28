@@ -40,11 +40,25 @@ class StorePurchaseRepository extends ServiceEntityRepository
         $this->getEntityManager()->refresh($purchase);
     }
 
-    // Dates the delivery of a purchase not delivered yet, and says whether this call is the one that did: of two requests verifying the same proof at once, only one delivers (see InAppPurchaseService)
+    // Marks a purchase refunded, and says whether this call is the one that did: of two notifications of the same refund, only one takes back what was given. The entity is then read back from the row, a delivery that ended meanwhile included
+    public function claimRefund(StorePurchase $purchase): bool
+    {
+        $updated = $this->getEntityManager()
+            ->createQuery('UPDATE ' . StorePurchase::class . ' p SET p.isRefunded = true, p.refunded = :now WHERE p.id = :id AND p.isRefunded = false')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->setParameter('id', $purchase->getId())
+            ->execute();
+
+        $this->getEntityManager()->refresh($purchase);
+
+        return 1 === $updated;
+    }
+
+    // Dates the delivery of a purchase neither delivered nor refunded yet, and says whether this call is the one that did: of two requests verifying the same proof at once, only one delivers (see InAppPurchaseService)
     public function claimDelivery(StorePurchase $purchase): bool
     {
         $updated = $this->getEntityManager()
-            ->createQuery('UPDATE ' . StorePurchase::class . ' p SET p.delivered = :now WHERE p.id = :id AND p.delivered IS NULL')
+            ->createQuery('UPDATE ' . StorePurchase::class . ' p SET p.delivered = :now WHERE p.id = :id AND p.delivered IS NULL AND p.isRefunded = false')
             ->setParameter('now', new \DateTimeImmutable())
             ->setParameter('id', $purchase->getId())
             ->execute();

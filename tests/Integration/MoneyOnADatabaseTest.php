@@ -900,6 +900,50 @@ class MoneyOnADatabaseTest extends TestCase
         $this->assertNotNull($this->entityManager->getConnection()->fetchOne('SELECT delivered FROM payment_store_purchase'));
     }
 
+    // The statement a refund is claimed with, on the real schema: taken once, and no delivery starting after it
+    public function testARefundIsClaimedOnceAndStopsADelivery(): void
+    {
+        $purchase = new StorePurchase('apple', 'transaction', 'product', 'holder');
+        $this->entityManager->persist($purchase);
+        $this->entityManager->flush();
+        $repository = new StorePurchaseRepository($this->registry);
+
+        $this->assertTrue($repository->claimRefund($purchase));
+        $this->assertTrue($purchase->isRefunded());
+        $this->assertNotNull($purchase->getRefunded());
+        $this->assertFalse($repository->claimRefund($purchase));
+        $this->assertFalse($repository->claimDelivery($purchase));
+    }
+
+    // What fails to be taken back leaves the purchase unrefunded, for the notification the store sends again
+    public function testARefundThatFailsIsTakenBackOnTheRetry(): void
+    {
+        $revocations = 0;
+        $provider = $this->createStub(InAppProductProviderInterface::class);
+        $provider->method('revoke')->willReturnCallback(static function () use (&$revocations): void {
+            if (1 === ++$revocations) {
+                throw new \RuntimeException('down');
+            }
+        });
+        $service = $this->storeService($provider, 'production');
+        $service->verify('apple', 'holder', ['holder' => 'holder']);
+        $refund = new InAppTransaction('apple', 'product', 'transaction', event: PaymentEvent::Refunded);
+
+        try {
+            $service->applyNotification($refund);
+            $this->fail('The revocation failed');
+        } catch (\RuntimeException) {
+            $this->assertSame(0, (int) $this->entityManager->getConnection()->fetchOne('SELECT is_refunded FROM payment_store_purchase'));
+        }
+
+        // The store sends it again in a request of its own, then once too many
+        $this->entityManager->clear();
+        $service->applyNotification($refund);
+        $service->applyNotification($refund);
+        $this->assertSame(2, $revocations);
+        $this->assertSame(1, (int) $this->entityManager->getConnection()->fetchOne('SELECT is_refunded FROM payment_store_purchase'));
+    }
+
     public function testASandboxPurchaseGoesOnlyToAHolderTheShopNamed(): void
     {
         $provider = $this->createStub(InAppProductProviderInterface::class);

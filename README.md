@@ -917,6 +917,24 @@ A product id is derived, never typed: `InAppProduct::idFor('back', $slug)` turns
 renaming the slug leaves the old product behind at the store. `$holder` is whatever the site calls the owner, 191
 characters at most.
 
+A product is kept for good unless it is declared `consumable`, bought again each time it is used up (a pack of
+credits, a service paid per order):
+
+```php
+new InAppProduct('pack.small', 499, ['fr' => 'Petit pack', 'en' => 'Small pack'], consumable: true);
+```
+
+- Apple is told so when the product is created and **never lets it change afterwards**: decide before the first
+  `c975l:payment:store:publish`, which fails for a product whose type changed since, asking for another product id;
+- Google sells it again only once told the last one was used up, which `verify()` does after `deliver()`. Keep a pack
+  listed in `getProducts()` as long as one may still be proved: one no longer listed is acknowledged only;
+- each purchase gives one: a quantity bought in one go is not read, so the app never offers to choose it;
+- a purchase finished is not restored by the stores: what it gave has to be kept on the site;
+- `deliver()` runs once per transaction and gets no transaction id. When each purchase pays for one thing, name that
+  thing in the holder after a `|`, `accountToken('u1|order-7')` then `verify($store, 'u1|order-7', $proof)`: the
+  purchase, its delivery and its refund are then tied to it. Build that holder on the site, never from what the app
+  sends alone, 191 characters at most.
+
 **Buying**, from the site's own app endpoints, which know who the holder is:
 
 1. the app asks for `InAppPurchaseServiceInterface::accountToken($holder)` and buys under it (`appAccountToken` at
@@ -932,7 +950,8 @@ app, so `payment-test-mode` plays no part here. The sandbox is asked too when pr
 it does for an app never released on the App Store; if the sandbox does not know the purchase either,
 `PaymentUnavailableException` is thrown. A sandbox purchase is delivered only to a holder named in
 `payment-store-sandbox-holders`, comma-separated: put the account you hand Apple's reviewer there before submitting,
-and your own testers; for anyone else `verify()` answers `false` and records nothing.
+and your own testers; for anyone else `verify()` answers `false` and records nothing. A holder naming what they buy for
+(`u1|order-7`) is known in full or by the part before the `|`.
 
 A transaction is delivered once, the date on its row telling a retry from a replay: a failed delivery is retried by
 the next call, while a "Restore purchases" on a delivered one only acknowledges it. The date is taken by one
@@ -947,7 +966,7 @@ that dies rolls the date back for the retry.
 - Google: create a Pub/Sub topic, set it in the Play Console under *Monetization setup*, and give it a push
   subscription to `https://<site>/payment/store/google?token=<google-play-notification-token>`.
 
-A refund calls `revoke()`; a refund Apple reverses (`REFUND_REVERSED`), or a refunded purchase the store calls paid
+A refund calls `revoke()` once, and only for a purchase that was delivered; a refund Apple reverses (`REFUND_REVERSED`), or a refunded purchase the store calls paid
 again on a restore, calls `deliver()` again. The purchases are listed read-only in the back office, *Payment ›
 In-app purchases*, and the guided project `payment-in-app-setup` walks through the settings below.
 

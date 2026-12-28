@@ -66,6 +66,33 @@ class GooglePlayStoreTest extends TestCase
         $this->assertStringEndsWith('/purchases/products/back.a/tokens/tok:acknowledge', $this->calls[1]['url']);
     }
 
+    // Google sells a consumable again only once told it was used up, whether or not the purchase was acknowledged
+    public function testAPurchaseIsConsumed(): void
+    {
+        $this->store([])->consume(new InAppTransaction('google', 'pack.a', 'GPA.1', purchaseToken: 'tok'));
+
+        $this->assertStringEndsWith('/purchases/products/pack.a/tokens/tok:consume', $this->calls[1]['url']);
+    }
+
+    // Read from Google as consumed, it is not told again
+    public function testAConsumedPurchaseIsLeftAlone(): void
+    {
+        $store = $this->store(['purchaseState' => 0, 'consumptionState' => 1]);
+        $transaction = $store->verifyPurchase(['productId' => 'pack.a', 'purchaseToken' => 'tok']);
+        $this->assertTrue($transaction?->consumed);
+
+        $asked = \count($this->calls);
+        $store->consume($transaction);
+        $this->assertCount($asked, $this->calls);
+    }
+
+    public function testAFailedConsumptionMakesTheStoreUnavailable(): void
+    {
+        $this->expectException(PaymentUnavailableException::class);
+
+        $this->store(['error' => 'unavailable'], 503)->consume(new InAppTransaction('google', 'pack.a', 'token.x', purchaseToken: 'tok'));
+    }
+
     public function testAVoidedPurchaseNotificationIsARefund(): void
     {
         $transaction = $this->store([])->readNotification($this->notification(['packageName' => 'com.example.app', 'voidedPurchaseNotification' => ['purchaseToken' => 'tok', 'orderId' => 'GPA.1']]));

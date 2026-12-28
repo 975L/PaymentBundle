@@ -15,6 +15,7 @@ use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\InAppProductProviderInterface;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Contract\StoreConsumptionInterface;
 use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Entity\StorePurchase;
 use c975L\PaymentBundle\Enum\PaymentEvent;
@@ -189,11 +190,31 @@ class InAppPurchaseServiceTest extends TestCase
     // The refund names the transaction only; the holder and the product are the recorded ones
     public function testARefundRevokesWhatWasDelivered(): void
     {
-        $purchase = new StorePurchase('google', 'GPA.1', 'back.a', 'u1');
+        $purchase = new StorePurchase('google', 'GPA.1', 'back.a', 'u1')->markDelivered();
         $this->service($purchase)->applyNotification(new InAppTransaction('google', '', 'GPA.1', event: PaymentEvent::Refunded));
 
         $this->assertTrue($purchase->isRefunded());
         $this->assertSame(['revoke u1 back.a google'], $this->log);
+    }
+
+    // A delivery that failed gave nothing: taking a pack back would debit credits the holder never had
+    public function testARefundOfAPurchaseNeverDeliveredRevokesNothing(): void
+    {
+        $purchase = new StorePurchase('google', 'GPA.1', 'back.pack', 'u1');
+        $this->service($purchase)->applyNotification(new InAppTransaction('google', '', 'GPA.1', event: PaymentEvent::Refunded));
+
+        $this->assertTrue($purchase->isRefunded());
+        $this->assertSame([], $this->log);
+    }
+
+    // Two notifications of the same refund at once: the one that lost the claim takes nothing back
+    public function testARefundClaimedByAnotherRequestRevokesNothing(): void
+    {
+        $this->claimLost = true;
+        $purchase = new StorePurchase('google', 'GPA.1', 'back.pack', 'u1')->markDelivered();
+        $this->service($purchase)->applyNotification(new InAppTransaction('google', '', 'GPA.1', event: PaymentEvent::Refunded));
+
+        $this->assertSame(['rollback'], $this->log);
     }
 
     public function testARefundOfAnUnknownTransactionChangesNothing(): void
@@ -308,6 +329,71 @@ class InAppPurchaseServiceTest extends TestCase
         $this->assertTrue($existing->isDelivered());
     }
 
+    // Google sells a consumable again once told it was used up, a product kept for good being acknowledged only
+    public function testOnlyAConsumableIsUsedUpAtGoogle(): void
+    {
+        $service = $this->service();
+        foreach (['back.pack' => 'consume 1', 'back.a' => 'acknowledge 1', 'back.unlisted' => 'acknowledge 1'] as $productId => $told) {
+            $this->log = [];
+            $this->answer = new InAppTransaction('google', $productId, '1', $service->accountToken('u1'));
+
+            $this->assertTrue($service->verify('google', 'u1', []));
+            $this->assertSame(['deliver u1 ' . $productId . ' google', $told], $this->log);
+        }
+    }
+
+    // The same pack bought a second time by the same holder is a purchase of its own, delivered like the first
+    public function testAConsumableBoughtAgainIsDeliveredAgain(): void
+    {
+        $service = $this->service(new StorePurchase('google', '1', 'back.pack', 'u1')->markDelivered());
+        $this->answer = new InAppTransaction('google', 'back.pack', '2', $service->accountToken('u1'));
+
+        $this->assertTrue($service->verify('google', 'u1', []));
+        $this->assertSame(['deliver u1 back.pack google', 'consume 2'], $this->log);
+        $this->assertSame('2', $this->recorded?->getTransactionId());
+    }
+
+    // Google not told the first time is told on the retry, without the pack being given twice
+    public function testAConsumableDeliveredButNotUsedUpIsUsedUpOnTheRetry(): void
+    {
+        $service = $this->service(new StorePurchase('google', '1', 'back.pack', 'u1')->markDelivered());
+        $this->answer = new InAppTransaction('google', 'back.pack', '1', $service->accountToken('u1'));
+
+        $this->assertTrue($service->verify('google', 'u1', []));
+        $this->assertSame(['consume 1'], $this->log);
+    }
+
+    // Apple settles a consumable on the phone: nothing but the acknowledgement it ignores
+    public function testAConsumableIsNotUsedUpAtAStoreThatDoesNotAskForIt(): void
+    {
+        $service = $this->service();
+        $this->answer = new InAppTransaction('apple', 'back.pack', '1', $service->accountToken('u1'));
+
+        $this->assertTrue($service->verify('apple', 'u1', []));
+        $this->assertSame(['deliver u1 back.pack apple', 'acknowledge 1'], $this->log);
+    }
+
+    // The holder of an order is still the account the shop named, and an account named alike is not
+    public function testASandboxHolderIsKnownByTheAccountBeforeTheBar(): void
+    {
+        $service = $this->service(sandboxHolders: 'u1');
+
+        $this->assertTrue($service->isSandboxHolder('u1|order-7'));
+        foreach (['u12|order-7', 'u2|u1', '|u1', ''] as $holder) {
+            $this->assertFalse($service->isSandboxHolder($holder));
+        }
+    }
+
+    // A site whose own holders carry a bar lists them whole, which names nobody else sharing what comes before it
+    public function testASandboxHolderListedWholeIsKnownWhole(): void
+    {
+        $service = $this->service(sandboxHolders: 'auth|1');
+
+        $this->assertTrue($service->isSandboxHolder('auth|1'));
+        $this->assertFalse($service->isSandboxHolder('auth|2'));
+        $this->assertFalse($service->isSandboxHolder('auth'));
+    }
+
     // A refund the store reversed is delivered again, the revocation having taken it back
     public function testARefundReversedIsNoLongerDelivered(): void
     {
@@ -325,8 +411,13 @@ class InAppPurchaseServiceTest extends TestCase
         $configService->method('get')->willReturnCallback(static fn (string $slug): ?string => 'payment-store-sandbox-holders' === $slug ? $sandboxHolders : null);
 
         $repository = $this->createStub(StorePurchaseRepository::class);
-        $repository->method('findOneByTransaction')->willReturn($existing);
+        $repository->method('findOneByTransaction')->willReturnCallback(static fn (string $store, string $transactionId): ?StorePurchase => $transactionId === $existing?->getTransactionId() ? $existing : null);
         $repository->method('claimDelivery')->willReturnCallback(fn (): bool => !$this->claimLost);
+        $repository->method('claimRefund')->willReturnCallback(function (StorePurchase $purchase): bool {
+            $purchase->markRefunded();
+
+            return !$this->claimLost;
+        });
         $repository->method('restore')->willReturnCallback(static function (StorePurchase $purchase): void {
             $purchase->markRestored();
         });
@@ -349,7 +440,7 @@ class InAppPurchaseServiceTest extends TestCase
             $this->told[] = $purchase->getProductId();
         });
 
-        return new InAppPurchaseService(new InAppStoreRegistry([$this->store('apple'), $this->store('google')]), new InAppProductProviderRegistry([$this->provider()]), $repository, $entityManager, $configService, 'secret', $shopNotifier);
+        return new InAppPurchaseService(new InAppStoreRegistry([$this->store('apple'), $this->consumingStore('google')]), new InAppProductProviderRegistry([$this->provider()]), $repository, $entityManager, $configService, 'secret', $shopNotifier);
     }
 
     private function store(string $slug): InAppStoreInterface
@@ -398,6 +489,22 @@ class InAppPurchaseServiceTest extends TestCase
         };
     }
 
+    // A store told when a consumable was used up, as Google is
+    private function consumingStore(string $slug): InAppStoreInterface & StoreConsumptionInterface
+    {
+        $store = $this->createStubForIntersectionOfInterfaces([InAppStoreInterface::class, StoreConsumptionInterface::class]);
+        $store->method('getSlug')->willReturn($slug);
+        $store->method('isConfigured')->willReturn(true);
+        $store->method('verifyPurchase')->willReturnCallback(fn (): ?InAppTransaction => $this->answer);
+        foreach (['acknowledge', 'consume'] as $told) {
+            $store->method($told)->willReturnCallback(function (InAppTransaction $transaction) use ($told): void {
+                $this->log($told . ' ' . $transaction->transactionId);
+            });
+        }
+
+        return $store;
+    }
+
     private function provider(): InAppProductProviderInterface
     {
         $test = $this;
@@ -409,7 +516,7 @@ class InAppPurchaseServiceTest extends TestCase
 
             public function getProducts(): iterable
             {
-                return [];
+                return [new InAppProduct('back.a', 100, ['fr' => 'A']), new InAppProduct('back.pack', 500, ['fr' => 'Pack'], consumable: true)];
             }
 
             public function supports(string $productId): bool

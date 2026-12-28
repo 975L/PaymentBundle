@@ -62,6 +62,36 @@ class AppleCatalogWriterTest extends TestCase
         $this->assertSame('pp100', $byCall['POST /v1/inAppPurchasePriceSchedules']['included'][0]['relationships']['inAppPurchasePricePoint']['data']['id']);
     }
 
+    // A product bought again and again is created as such, Apple never letting its type change afterwards
+    public function testAConsumableProductIsCreatedAsOne(): void
+    {
+        $this->writer([
+            ...self::KNOWN_PRODUCT,
+            'GET /v1/apps/123/inAppPurchasesV2' => ['data' => []],
+            'POST /v2/inAppPurchases' => ['data' => ['id' => 'iap1']],
+            'GET /v1/territories' => ['data' => [['id' => 'FRA']]],
+            'POST /v1/inAppPurchaseAvailabilities' => ['data' => []],
+        ])->write(new InAppProduct('pack.a', 100, ['fr' => 'A'], consumable: true));
+
+        $created = array_find($this->calls, static fn (array $call): bool => 'POST' === $call['method'] && '/v2/inAppPurchases' === $call['path']);
+        $this->assertSame('CONSUMABLE', $created['body']['data']['attributes']['inAppPurchaseType'] ?? null);
+    }
+
+    // Declared consumable, or no longer, once Apple holds it: said rather than left to differ, and nothing written
+    public function testAProductWhoseTypeChangedIsRefused(): void
+    {
+        foreach (['NON_CONSUMABLE' => true, 'CONSUMABLE' => false] as $held => $consumable) {
+            $this->calls = [];
+            try {
+                $this->writer(['GET /v1/apps/123/inAppPurchasesV2' => ['data' => [['id' => 'iap1', 'attributes' => ['inAppPurchaseType' => $held]]]]])->write(new InAppProduct('pack.a', 100, ['fr' => 'A'], consumable: $consumable));
+                $this->fail('A type Apple never changes was let through');
+            } catch (\LogicException $e) {
+                $this->assertStringContainsString('another product id', $e->getMessage());
+                $this->assertCount(1, $this->calls);
+            }
+        }
+    }
+
     // A product already there is only brought up to date, never created twice
     public function testAKnownProductIsNotCreatedAgain(): void
     {

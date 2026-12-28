@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProduct;
 use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Contract\StoreConsumptionInterface;
 use c975L\PaymentBundle\Contract\StoreSubscriptionInterface;
 use c975L\PaymentBundle\Contract\StoreSubscriptionProduct;
 use c975L\PaymentBundle\Contract\SubscriptionState;
@@ -26,7 +27,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
 // Google Play, through the Android Publisher API and one service account doing it all - verifying, acknowledging, writing the catalogue - once it is invited on the app in the Play Console. Its notifications come by Pub/Sub push, the subscription's url carrying the token of google-play-notification-token, the payload itself being signed by nobody
-class GooglePlayStore implements InAppStoreInterface, StoreSubscriptionInterface
+class GooglePlayStore implements InAppStoreInterface, StoreConsumptionInterface, StoreSubscriptionInterface
 {
     use StoreConfigTrait;
 
@@ -105,17 +106,33 @@ class GooglePlayStore implements InAppStoreInterface, StoreSubscriptionInterface
             environment: 0 === ($purchase['purchaseType'] ?? null) ? 'sandbox' : 'production',
             purchaseToken: $token,
             acknowledged: 1 === ($purchase['acknowledgementState'] ?? null),
+            consumed: 1 === ($purchase['consumptionState'] ?? null),
         );
     }
 
     public function acknowledge(InAppTransaction $transaction): void
     {
-        if ($transaction->acknowledged || null === $transaction->purchaseToken) {
+        if (!$transaction->acknowledged) {
+            $this->tell($transaction, 'acknowledge');
+        }
+    }
+
+    public function consume(InAppTransaction $transaction): void
+    {
+        if (!$transaction->consumed) {
+            $this->tell($transaction, 'consume');
+        }
+    }
+
+    // Tells Google what became of a one-off purchase, found by its purchase token
+    private function tell(InAppTransaction $transaction, string $action): void
+    {
+        if (null === $transaction->purchaseToken) {
             return;
         }
 
         try {
-            $this->call('POST', 'purchases/products/' . rawurlencode($transaction->productId) . '/tokens/' . rawurlencode($transaction->purchaseToken) . ':acknowledge')->getContent();
+            $this->call('POST', 'purchases/products/' . rawurlencode($transaction->productId) . '/tokens/' . rawurlencode($transaction->purchaseToken) . ':' . $action)->getContent();
         } catch (HttpClientException $e) {
             throw $this->unreachable($e);
         }

@@ -56,6 +56,10 @@ class AppleCatalogWriter
         if (self::isInReview($found)) {
             throw self::reviewPending();
         }
+        $type = $found['attributes']['inAppPurchaseType'] ?? null;
+        if (null !== $type && self::type($product) !== $type) {
+            throw new \LogicException(sprintf('Apple holds "%s" as %s and never changes a type: sell it as %s under another product id', $product->productId, $type, self::type($product)));
+        }
 
         $id = $found['id'] ?? $this->create($product);
         $this->writeLocalized('/v2/inAppPurchases/' . $id . '/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', ['inAppPurchaseV2' => ['type' => 'inAppPurchases', 'id' => $id]], $product->names, $product->descriptions);
@@ -79,6 +83,12 @@ class AppleCatalogWriter
         } catch (ClientExceptionInterface $e) {
             throw 409 === $e->getResponse()->getStatusCode() && self::isInReview($found) ? self::reviewPending() : $e;
         }
+    }
+
+    // Apple's name of what a product is, bought again each time it is used up or kept for good
+    private static function type(InAppProduct $product): string
+    {
+        return $product->consumable ? 'CONSUMABLE' : 'NON_CONSUMABLE';
     }
 
     // Whether Apple is reviewing what it holds
@@ -275,7 +285,7 @@ class AppleCatalogWriter
     {
         $id = $this->call('POST', '/v2/inAppPurchases', ['data' => [
             'type' => 'inAppPurchases',
-            'attributes' => ['name' => mb_substr($product->names['fr'] ?? $product->productId, 0, 64), 'productId' => $product->productId, 'inAppPurchaseType' => 'NON_CONSUMABLE'],
+            'attributes' => ['name' => mb_substr($product->names['fr'] ?? $product->productId, 0, 64), 'productId' => $product->productId, 'inAppPurchaseType' => self::type($product)],
             'relationships' => ['app' => ['data' => ['type' => 'apps', 'id' => $this->config('apple-app-id')]]],
         ]])['data']['id'];
 

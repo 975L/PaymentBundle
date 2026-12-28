@@ -1,6 +1,6 @@
 ---
 name: c975l-payment-in-app
-description: "Use this skill when a site's mobile app sells through Apple's App Store or Google Play — plugging what the site sells in, verifying a purchase sent by the app, restoring purchases, taking back a refund, writing the store products. Triggers on: in-app purchase, IAP, App Store, Google Play, StoreKit, expo-iap, react-native-iap, InAppStoreInterface, InAppProductProviderInterface, InAppProduct, InAppTransaction, InAppPurchaseService, InAppPurchaseServiceInterface, accountToken, appAccountToken, obfuscatedAccountId, verifyPurchase, restore purchases, refund reversed, REFUND_REVERSED, StorePurchase, payment_store_purchase, StorePurchaseCrudController, AppleStore, GooglePlayStore, AppleJwsVerifier, AppleCatalogWriter, App Store Server API, App Store Server Notifications, Pub/Sub, voidedPurchaseNotification, store:publish, product id, non-consumable, payment_in_app_stores, InAppStoreExtension, terms of sale, privacy policy, legal_var, auto-renewable subscription, StoreSubscriptionService."
+description: "Use this skill when a site's mobile app sells through Apple's App Store or Google Play — plugging what the site sells in, verifying a purchase sent by the app, restoring purchases, taking back a refund, writing the store products. Triggers on: in-app purchase, IAP, App Store, Google Play, StoreKit, expo-iap, react-native-iap, InAppStoreInterface, InAppProductProviderInterface, InAppProduct, InAppTransaction, InAppPurchaseService, InAppPurchaseServiceInterface, accountToken, appAccountToken, obfuscatedAccountId, verifyPurchase, restore purchases, refund reversed, REFUND_REVERSED, StorePurchase, payment_store_purchase, StorePurchaseCrudController, AppleStore, GooglePlayStore, AppleJwsVerifier, AppleCatalogWriter, App Store Server API, App Store Server Notifications, Pub/Sub, voidedPurchaseNotification, store:publish, product id, non-consumable, consumable, StoreConsumptionInterface, payment_in_app_stores, InAppStoreExtension, terms of sale, privacy policy, legal_var, auto-renewable subscription, StoreSubscriptionService."
 ---
 
 # c975L PaymentBundle — selling in a mobile app
@@ -10,7 +10,7 @@ description: "Use this skill when a site's mobile app sells through Apple's App 
 **Package:** `c975l/payment-bundle` · **Bundle:** `c975L\PaymentBundle\`
 
 **Key source paths** (relative to the package root):
-`src/Contract/InAppStoreInterface.php`, `src/Contract/InAppProductProviderInterface.php`, `src/Contract/InAppProduct.php`, `src/Contract/InAppTransaction.php`, `src/Service/InAppPurchaseService.php`, `src/Service/InAppCatalogPublisher.php`, `src/Store/AppleStore.php`, `src/Store/AppleCatalogWriter.php`, `src/Store/AppleJwsVerifier.php`, `src/Store/GooglePlayStore.php`, `src/Controller/StoreNotificationController.php`, `src/Twig/InAppStoreExtension.php`, `src/Controller/Management/StorePurchaseCrudController.php`, `src/Entity/StorePurchase.php`
+`src/Contract/InAppStoreInterface.php`, `src/Contract/InAppProductProviderInterface.php`, `src/Contract/InAppProduct.php`, `src/Contract/InAppTransaction.php`, `src/Contract/StoreConsumptionInterface.php`, `src/Service/InAppPurchaseService.php`, `src/Service/InAppCatalogPublisher.php`, `src/Store/AppleStore.php`, `src/Store/AppleCatalogWriter.php`, `src/Store/AppleJwsVerifier.php`, `src/Store/GooglePlayStore.php`, `src/Controller/StoreNotificationController.php`, `src/Twig/InAppStoreExtension.php`, `src/Controller/Management/StorePurchaseCrudController.php`, `src/Entity/StorePurchase.php`
 
 **Related skills:** `c975l-payment-items` (the basket's equivalent) and `c975l-payment-gateway` in this same bundle.
 
@@ -29,6 +29,12 @@ One service implementing `InAppProductProviderInterface` — autoconfigured, no 
 
 Product ids are derived, never typed: `InAppProduct::idFor('back', $slug)`. Both stores refuse a hyphen, and Apple never gives an id back once used — renaming the slug orphans the store product.
 
+### Bought once, or again and again
+
+A product is kept for good unless built with `consumable: true` (a pack of credits, a service paid per order). Apple never lets the type change once the product is created. Google sells it again only once told it was used up: `verify()` calls `consume()` (`StoreConsumptionInterface`) after `deliver()` instead of `acknowledge()`, as long as `getProducts()` still lists the product. The stores do not restore a consumable once finished: keep on the site what it gave. Each purchase gives one: a quantity bought in one go is not read, never let the app set it.
+
+`deliver()` is given no transaction id. When each purchase pays for one thing, name it in the holder after a `|`: `accountToken('u1|order-7')`, then `verify($store, 'u1|order-7', $proof)`. The sandbox list knows the holder in full or by the part before the `|`. Build that holder on the site after checking the order is the account's, never from what the app sends alone.
+
 ## Buying, from the site's own app endpoints
 
 The bundle ships no endpoint for the app: only the site knows who its holder is. The site's controller:
@@ -42,7 +48,7 @@ Never deliver on what the phone says it bought: only `verify()` asks the store i
 
 ## Refunds
 
-`POST /payment/store/{store}` (route `payment_store_notification`): App Store Server Notifications version 2 for Apple, a Pub/Sub push subscription for Google with `?token=` set to `google-play-notification-token`. Apple's payloads are JWS checked down to Apple Root CA - G3 (`config/certificates`). A refund calls `revoke()`; Apple's `REFUND_REVERSED` calls `deliver()` again. Google purchases are recorded under `token.<sha1(purchaseToken)>`, the key both the purchase and its voided notification carry.
+`POST /payment/store/{store}` (route `payment_store_notification`): App Store Server Notifications version 2 for Apple, a Pub/Sub push subscription for Google with `?token=` set to `google-play-notification-token`. Apple's payloads are JWS checked down to Apple Root CA - G3 (`config/certificates`). A refund calls `revoke()` once (`StorePurchaseRepository::claimRefund()`), and only for a purchase that was delivered; Apple's `REFUND_REVERSED` calls `deliver()` again. Google purchases are recorded under `token.<sha1(purchaseToken)>`, the key both the purchase and its voided notification carry.
 
 The back office lists the recorded purchases read-only (*Payment › In-app purchases*), and the guided project `payment-in-app-setup` walks through the keys.
 
@@ -65,4 +71,5 @@ Once a store is fully set up, UiBundle's `france/terms-of-sales` model gains the
 - Deliver from the app's own claim: only `verify()` asks the store.
 - Write `StorePurchase` rows yourself, or delete them: a refund finds its holder through them.
 - Make `deliver()` fail on what is already held — it runs again on a restore, a retry and a refund reversed.
+- Declare `consumable` later on a product Apple already holds: `c975l:payment:store:publish` refuses it, it needs another product id.
 - Key a template on `config('apple-bundle-id')` or `config('google-play-package-name')`: an identifier alone is half a setup, ask `payment_in_app_stores()`.

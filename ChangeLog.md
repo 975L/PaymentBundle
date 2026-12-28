@@ -1,5 +1,15 @@
 # Changelog
 
+## v6.44.0
+
+Products bought again and again in a mobile app
+
+- In-app products bought again each time they are used up, `InAppProduct::$consumable` (28/12/2026)
+- Consumable purchases used up at Google once delivered, `StoreConsumptionInterface` (28/12/2026)
+- Test purchases accepted for a named holder buying for one order, `u1|order-7` (28/12/2026)
+- Refund of an in-app purchase taken back once, and only if it was delivered (28/12/2026)
+- Publication at Apple refused for a product whose type changed (28/12/2026)
+
 ## v6.43.2
 
 Start of a subscription brought forward when paid days are refunded

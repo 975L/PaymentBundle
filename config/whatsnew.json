@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-28",
+        "description": [
+            {
+                "en": "Mobile app: a site can now sell a product that is bought several times, such as a pack, and not only products kept for good.",
+                "fr": "Appli mobile : un site peut maintenant vendre un produit qui s'achète plusieurs fois, comme un lot, et plus seulement des produits gardés pour toujours.",
+                "es": "App móvil: un sitio ya puede vender un producto que se compra varias veces, como un lote, y no solo productos que se conservan para siempre."
+            }
+        ]
+    },
+    {
         "date": "2026-12-26",
         "description": [
             {

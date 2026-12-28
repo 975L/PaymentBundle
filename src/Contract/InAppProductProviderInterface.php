@@ -20,7 +20,7 @@ interface InAppProductProviderInterface
     // Whether this provider sells the product, so the registry knows whom a purchase goes to
     public function supports(string $productId): bool;
 
-    // Gives what was bought; called again on a restore, a retry or a refund the store reversed, so giving what is already held must be harmless
+    // Gives what was bought; called again on a restore, a retry or a refund the store reversed, so giving what is already held must be harmless - save for a consumable, each call being a purchase of its own that adds up
     public function deliver(string $holder, string $productId, string $store): void;
 
     // Takes back what a refund cancelled

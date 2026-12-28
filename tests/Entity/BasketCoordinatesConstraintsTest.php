@@ -38,10 +38,10 @@ class BasketCoordinatesConstraintsTest extends TestCase
         $setter = 'set' . ucfirst($property);
         $suffix = 'email' === $property ? '@example.org' : '';
 
-        $basket->$setter(str_repeat('a', $length - \strlen($suffix)) . $suffix);
+        $basket->{$setter}(str_repeat('a', $length - \strlen($suffix)) . $suffix);
         $this->assertCount(0, $this->validator()->validateProperty($basket, $property), $property);
 
-        $basket->$setter(str_repeat('a', $length + 1 - \strlen($suffix)) . $suffix);
+        $basket->{$setter}(str_repeat('a', $length + 1 - \strlen($suffix)) . $suffix);
         $this->assertGreaterThan(0, \count($this->validator()->validateProperty($basket, $property)), $property);
     }
 

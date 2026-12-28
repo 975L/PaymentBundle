@@ -46,6 +46,7 @@ class CodeRulesTest extends CodeRulesTestCase
                 'c975L\\PaymentBundle\\Repository\\GiftCardRepository::creditAmount' => 'A gift card balance, read live and never held in a cached fragment',
                 'c975L\\PaymentBundle\\Repository\\InvoiceSequenceRepository::bump' => 'The invoice counter, an atomic claim read by nothing cached',
                 'c975L\\PaymentBundle\\Repository\\StorePurchaseRepository::claimDelivery' => 'A store purchase row, an atomic claim read by nothing cached',
+                'c975L\\PaymentBundle\\Repository\\StorePurchaseRepository::claimRefund' => 'A store purchase row, an atomic claim read by nothing cached',
                 'c975L\\PaymentBundle\\Repository\\StorePurchaseRepository::restore' => 'A store purchase row, an atomic claim read by nothing cached',
             ],
         ];

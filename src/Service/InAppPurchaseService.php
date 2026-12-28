@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Service;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\InAppProductProviderInterface;
 use c975L\PaymentBundle\Contract\InAppTransaction;
+use c975L\PaymentBundle\Contract\StoreConsumptionInterface;
 use c975L\PaymentBundle\Email\ShopNotifierInterface;
 use c975L\PaymentBundle\Entity\StorePurchase;
 use c975L\PaymentBundle\Enum\PaymentEvent;
@@ -93,9 +94,34 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
             $this->shopNotifier->storePurchase($purchase);
         }
 
-        $this->storeRegistry->get($store)->acknowledge($transaction);
+        $this->settle($store, $transaction, $provider);
 
         return true;
+    }
+
+    // Tells the store the purchase was delivered: used up where the store sells it again on that word only, acknowledged otherwise
+    private function settle(string $store, InAppTransaction $transaction, InAppProductProviderInterface $provider): void
+    {
+        $inAppStore = $this->storeRegistry->get($store);
+        if ($inAppStore instanceof StoreConsumptionInterface && $this->isConsumable($provider, $transaction->productId)) {
+            $inAppStore->consume($transaction);
+
+            return;
+        }
+
+        $inAppStore->acknowledge($transaction);
+    }
+
+    // Whether the site sells the product to be bought again, one it no longer lists being kept for good
+    private function isConsumable(InAppProductProviderInterface $provider, string $productId): bool
+    {
+        foreach ($provider->getProducts() as $product) {
+            if ($productId === $product->productId) {
+                return $product->consumable;
+            }
+        }
+
+        return false;
     }
 
     // Delivers a purchase once: the row dated and the product given in one transaction, so a concurrent request waits on the row and finds it delivered, and a delivery that fails or a process that dies leaves it undated for the retry. Whether this call delivered it
@@ -104,15 +130,49 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
         if ($purchase->isDelivered()) {
             return false;
         }
+        $delivered = $this->claimed(
+            fn (): bool => $this->purchaseRepository->claimDelivery($purchase),
+            static fn () => $provider->deliver($purchase->getHolder(), $purchase->getProductId(), $purchase->getStore()),
+        );
+
+        // The entity told what the row now says
+        if ($delivered) {
+            $purchase->markDelivered();
+        }
+
+        return $delivered;
+    }
+
+    // Takes a purchase back once, the row marked and the product revoked in one transaction: a notification sent twice revokes once, one that fails is left for the store to send again, and a purchase never delivered has nothing to take back
+    private function refundOnce(StorePurchase $purchase, ?InAppProductProviderInterface $provider): void
+    {
+        $this->claimed(
+            fn (): bool => $this->purchaseRepository->claimRefund($purchase),
+            function () use ($purchase, $provider): void {
+                if ($purchase->isDelivered()) {
+                    $provider?->revoke($purchase->getHolder(), $purchase->getProductId(), $purchase->getStore());
+                    $this->entityManager->flush();
+                }
+            },
+        );
+    }
+
+    // Runs what a claim on the row allows, both in one transaction, a failure giving the claim back. Whether this call took the claim
+    /**
+     * @param callable(): bool $claim
+     * @param callable(): void $action
+     */
+    private function claimed(callable $claim, callable $action): bool
+    {
         $connection = $this->entityManager->getConnection();
         $connection->beginTransaction();
         try {
-            if (!$this->purchaseRepository->claimDelivery($purchase)) {
+            if (!$claim()) {
                 $connection->rollBack();
 
                 return false;
             }
-            $provider->deliver($purchase->getHolder(), $purchase->getProductId(), $purchase->getStore());
+            $action();
             $connection->commit();
         } catch (\Throwable $exception) {
             if ($connection->isTransactionActive()) {
@@ -122,18 +182,16 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
             throw $exception;
         }
 
-        // The entity told what the row now says
-        $purchase->markDelivered();
-
         return true;
     }
 
-    // Whether the shop named this holder as one who may buy in a store's test space: the review account it hands Apple, its own testers. Nobody by default (see the "payment-store-sandbox-holders" setting)
+    // Whether the shop named this holder as one who may buy in a store's test space: the review account it hands Apple, its own testers. Nobody by default (see the "payment-store-sandbox-holders" setting). A holder naming what they buy for after a "|" ("u1|order-7") is known in full or by the part before it
     public function isSandboxHolder(string $holder): bool
     {
         $holders = array_map(trim(...), explode(',', (string) $this->configService->get('payment-store-sandbox-holders')));
+        $owner = explode('|', $holder, 2)[0];
 
-        return '' !== $holder && \in_array($holder, $holders, true);
+        return '' !== $owner && [] !== array_intersect([$holder, $owner], $holders);
     }
 
     // A refund names the transaction only: the holder and the product are the ones recorded when it was delivered. A paid one is a refund the store reversed, giving back what it took
@@ -156,8 +214,6 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
             return;
         }
 
-        $purchase->markRefunded();
-        $provider?->revoke($purchase->getHolder(), $purchase->getProductId(), $purchase->getStore());
-        $this->entityManager->flush();
+        $this->refundOnce($purchase, $provider);
     }
 }
