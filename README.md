@@ -832,7 +832,9 @@ nothing overridable is involved: the subscriber only ever re-seats the basket's 
 
 A basket is validated **one request at a time per session**: `basket_validate` carries Symfony's `#[Lock]` on its
 post, so a second click on "pay" waits for the first rather than racing it over the same basket, its checkout and its
-code, then finds the order validated and opens the checkout again. The lock comes from the `default` lock resource,
+code, then finds the order validated and opens the checkout again. The payer's page of a shared order,
+`basket_shared_pay`, carries the same lock **per order**, whoever follows the link: the second payer calls off the
+first checkout rather than leaving two payable. Both locks come from the `default` lock resource,
 a file on the server unless `framework.lock` names another store - enough on one server, a shared store (Redis,
 database) being needed behind several.
 

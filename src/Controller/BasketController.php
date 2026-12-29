@@ -329,6 +329,8 @@ class BasketController extends AbstractController
         ],
         methods: ['GET', 'POST']
     )]
+    // One payment opened at a time per order, whoever follows the link: a second click waits, and the order is only read once it is its turn, so it finds the checkout to call off
+    #[Lock(new Expression('"basket-shared-pay-" ~ request.getPathInfo()'), blocking: true, methods: 'POST')]
     public function sharedPay(?Basket $basket, Request $request): Response
     {
         if (null === $basket || !$basket->isShared()) {

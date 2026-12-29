@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-29",
+        "description": [
+            {
+                "en": "Payment links and shared orders: two people clicking \"pay\" at the same moment can no longer end up with two payments open for the same order.",
+                "fr": "Liens de paiement et commandes partagées : deux personnes qui cliquent sur « payer » au même moment ne peuvent plus se retrouver avec deux paiements ouverts pour la même commande.",
+                "es": "Enlaces de pago y pedidos compartidos: dos personas que pulsan «pagar» al mismo tiempo ya no pueden acabar con dos pagos abiertos para el mismo pedido."
+            }
+        ]
+    },
+    {
         "date": "2026-12-28",
         "description": [
             {

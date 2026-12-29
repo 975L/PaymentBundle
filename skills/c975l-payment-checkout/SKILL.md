@@ -191,7 +191,8 @@ claiming it again if it can, until the order goes at thirty days.
 (`CONTENT_FLAG_DIGITAL` or `CONTENT_FLAG_SERVICE`, never `CONTENT_FLAG_CF_DIGITAL`, supplied after the campaign)
 adds a third box to `CoordinatesType`; all three carry `IsTrue`, the HTML attribute alone letting a forged POST
 through. `validate()` dates it on `withdrawalWaived`, unless the order is shared: then `basket_shared_pay` asks the
-payer, `sharedPay()` refuses a POST without it, and `payShared()` dates it. The `withdrawal_waived` slot of
+payer, `sharedPay()` refuses a POST without it, and `payShared()` dates it. `sharedPay()` is locked per order on its
+POST, as `validate()` is per session: two payers at once never leave two checkouts payable. The `withdrawal_waived` slot of
 `confirm_order` confirms it on a durable medium.
 
 **`shareToken` is deliberately not `securityToken`.** Sharing the latter would hand the payer the delivery page — the recipient's name and address, which is the one thing a gift must not disclose. `GiftCard` carries a `shareToken` of its own, named the same thing for the same reason and belonging to another entity: do not confuse the two.

@@ -679,16 +679,20 @@ class BasketControllerTest extends TestCase
         return $container;
     }
 
+    // Two people following the same link are queued, whatever their session, and never behind another order
+    public function testSharedPayIsLockedPerOrderOnItsPost(): void
+    {
+        $lock = $this->blockingPostLock('sharedPay');
+
+        $key = static fn (string $path): string => new ExpressionLanguage()->evaluate($lock->key, ['request' => Request::create($path, 'POST')]);
+        $this->assertSame($key('/shop/basket/pay/order-1/token'), $key('/shop/basket/pay/order-1/token?reminder=1'));
+        $this->assertNotSame($key('/shop/basket/pay/order-1/token'), $key('/shop/basket/pay/order-2/token'));
+    }
+
     // A double click on "pay" is queued behind the first rather than racing it: one lock per visitor's session, taken on the post only, the display of the form left free
     public function testValidateIsLockedPerSessionOnItsPost(): void
     {
-        $attributes = new \ReflectionMethod(BasketController::class, 'validate')->getAttributes(Lock::class);
-        $this->assertCount(1, $attributes);
-
-        $lock = $attributes[0]->newInstance();
-        $this->assertTrue($lock->blocking);
-        $this->assertSame(['POST'], $lock->methods);
-        $this->assertInstanceOf(Expression::class, $lock->key);
+        $lock = $this->blockingPostLock('validate');
 
         $session = new Session(new MockArraySessionStorage());
         $session->setId('session-1');
@@ -696,5 +700,19 @@ class BasketControllerTest extends TestCase
         $request->setSession($session);
 
         $this->assertSame('basket-validate-session-1', new ExpressionLanguage()->evaluate($lock->key, ['request' => $request]));
+    }
+
+    // The only lock of an action, checked to queue its posts rather than refuse them, and to leave its display free
+    private function blockingPostLock(string $action): Lock
+    {
+        $attributes = new \ReflectionMethod(BasketController::class, $action)->getAttributes(Lock::class);
+        $this->assertCount(1, $attributes);
+
+        $lock = $attributes[0]->newInstance();
+        $this->assertTrue($lock->blocking);
+        $this->assertSame(['POST'], $lock->methods);
+        $this->assertInstanceOf(Expression::class, $lock->key);
+
+        return $lock;
     }
 }

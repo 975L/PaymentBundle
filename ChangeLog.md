@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.44.1
+
+Shared order paid by one checkout at a time
+
+- `basket_shared_pay`: one checkout opened at a time per order (29/12/2026)
+
 ## v6.44.0
 
 Products bought again and again in a mobile app
