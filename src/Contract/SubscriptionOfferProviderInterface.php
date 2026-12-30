@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Implemented by an application or a bundle selling subscriptions: it lists what can be subscribed to, and reads whether a member is subscribed through SubscriptionCheckerInterface. Collected by SubscriptionOfferRegistry; a site implementing none sees nothing of subscriptions (menu, account section, terms of sale)
+// Implemented by subscription sellers to list offers, collected by SubscriptionOfferRegistry, else subscriptions are hidden
 interface SubscriptionOfferProviderInterface
 {
     // The offers on sale, each id unique across the site

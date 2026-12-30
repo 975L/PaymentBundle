@@ -76,7 +76,7 @@ class Discount implements \Stringable
     #[ORM\Column]
     private bool $active = true;
 
-    // Whether it was born while the shop was charging with the provider's test keys. Read by BasketCodeService, which never lets the two mix: a card issued by a rehearsal is not money, and a real code must not be spent on an order nobody is charged for
+    // Born in test mode or not, BasketCodeService never mixing test cards with real money
     #[ORM\Column]
     private bool $testMode = false;
 

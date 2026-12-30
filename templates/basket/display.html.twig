@@ -46,7 +46,7 @@
                 <twig:c975LPayment:Basket:GiftCards basket="{{ basket }}"/>
             {% endif %}
             <twig:c975LPayment:Basket:MessageUser message="{{ basket.message }}"/>
-            {# Offered once the payment went through and never before it: nothing competes with the checkout itself. "app.user" is read here and not in the component, which is also rendered into an email, where there is no visitor to ask about #}
+            {# Offered only after payment, reading "app.user" here as the component also renders into emails #}
             {% if confirmed and app.user is null %}
                 <twig:c975LPayment:Basket:AccountInvitation basket="{{ basket }}"/>
             {% endif %}

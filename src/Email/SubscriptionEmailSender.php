@@ -19,7 +19,7 @@ use c975L\UiBundle\Service\EmailTemplateRenderer;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The e-mails a subscription sends of its own, apart from the confirmation each period's order sends: the confirmation of one starting later, the reminder before a yearly renewal, a renewal refused by the bank, the end of the subscription. Each an EmailTemplate an admin composes (see PaymentEmailTemplateProvider), written in the language the subscription was taken out in
+// Subscription e-mails beyond order confirmations (delayed start, renewal reminder, refusal, end) as templates in its language
 class SubscriptionEmailSender
 {
     use SwitchesTranslatorLocaleTrait;

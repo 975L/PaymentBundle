@@ -1192,7 +1192,7 @@ the change page, which shows what Stripe would charge now, the time left deducte
 ```
 
 The change is made at once: the difference is charged or credited, and a card refused leaves the subscription as it
-was. A subscription that ended, one not started yet, one taken out in a store, a `repeatable` offer and an offer already running for the
+was. A subscription that ended, one whose payment is overdue (`past_due`), one not started yet, one taken out in a store, a `repeatable` offer and an offer already running for the
 same reference are refused. The site picks which of its offers replace one another, and links only those. In PHP:
 `SubscriptionService::previewChange()` and `change()`. A provider able to do it implements
 `ChangeableSubscriptionGatewayInterface`, as Stripe does.

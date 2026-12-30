@@ -96,7 +96,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         $this->assertNotContains('payment-subscription-review', $without);
     }
 
-    // The 7000 block GuidedProjectProviderInterface reserves this bundle, at the step of 10 it states - an order shared with another provider's leaves their sequence to the order the providers happen to be registered in, which is what a block per bundle exists to prevent
+    // This bundle's 7000 block in steps of 10, separate blocks keeping order independent of provider registration
     public function testGetGuidedProjectsContinuesTheOrderSequence(): void
     {
         $projects = $this->createProvider()->getGuidedProjects();
@@ -105,7 +105,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
             ['payment-gateway-setup', 'payment-in-app-setup', 'payment-shop-identity', 'payment-order-emails', 'payment-test-mode', 'payment-transaction-review', 'payment-refund-check', 'payment-charged-undelivered', 'payment-subscription-review', 'payment-author-statement', 'payment-payment-link', 'payment-gift-card-issue', 'payment-discount-code', 'payment-shipping-grid', 'payment-shipping', 'payment-archived-invoice', 'payment-basket-integrity', 'payment-export'],
             array_column($projects, 'slug'),
         );
-        // 7005, 7006, 7007, 7008, 7025, 7027, 7028, 7029, 7055 and 7065 slip between two tens rather than being appended: the keys, the app's store keys, the shop's identity and its email sender come before the test mode rehearsing against them, a refund follows the payments it is read against, the subscriptions and the author statement are read beside the payments, the delivery grid stands just before the parcel round it prices, and the archive follows the round that ends an order's life
+        // Explains the in-between step numbers 7005 to 7065 placed by topic logic rather than appended
         $this->assertSame([7005, 7006, 7007, 7008, 7010, 7020, 7025, 7027, 7028, 7029, 7030, 7040, 7050, 7055, 7060, 7065, 7070, 7080], array_column($projects, 'order'));
     }
 
@@ -212,7 +212,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         )), ...$this->customActionNames()];
     }
 
-    // The names this bundle's CRUD controllers declare themselves, read off their source whether given to Action::new() or to a private helper building the action: EasyAdmin renders `action-<name>` for them just the same, and a highlight pointing at one would fail the check above otherwise
+    // Action names read from CRUD source, direct or via helpers, so highlights of `action-<name>` are checked
     private function customActionNames(): array
     {
         $names = [];
@@ -236,7 +236,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         );
     }
 
-    // The rows this bundle fills on a screen it does not own: the parcours points at them, and at what each of them carries, by the very kind the provider declares, so a renamed kind fails here rather than silently highlighting nothing - or the first row of another check
+    // Rows filled on another bundle's screen are targeted by provider kind, so a renamed kind fails here
     public function testTheIntegrityStepPointsAtTheKindTheProviderDeclares(): void
     {
         $row = 'tr[data-kind="' . BasketIntegrityHealthCheckProvider::KIND . '"]:not([hidden])';
@@ -324,7 +324,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
         );
     }
 
-    // The keys are sensitive entries, listed by ConfigBundle's screen only once asked to: a parcours landing on the group without the toggle shows the settings around them and none of the keys - the shop's settings and the email sender, none of them sensitive, being opened without it
+    // Sensitive keys show only with the toggle, unlike shop settings and email sender
     public function testTheGatewayProjectOpensOnTheSensitiveEntriesOfThePaymentGroup(): void
     {
         $parameters = [];

@@ -10,7 +10,7 @@
                 <td><strong>{{ giftCard.code }}</strong></td>
                 <td>{{ (giftCard.initialAmount / 100)|format_currency(giftCard.currency) }}</td>
             </tr>
-            {# The address the card is seen at, which is what is forwarded when it was bought for somebody else - absolute, this table being read in an email as often as on the page. The cards issued before the address existed carry none and are used by their code alone #}
+            {# Absolute card address for forwarding, also used in emails; older cards without one are used by code alone #}
             {% if giftCard.shareToken %}
                 <tr>
                     <td colspan="2">

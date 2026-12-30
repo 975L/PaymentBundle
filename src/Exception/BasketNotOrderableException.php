@@ -10,8 +10,7 @@
 
 namespace c975L\PaymentBundle\Exception;
 
-// A basket that can no longer be ordered as it stands: what it holds ran out, was withdrawn or was taken offline between the moment it was filled and the moment it is checked out.
-// Its message is the provider's own, already translated, because only the bundle owning the item can say what is wrong with it. Thrown before anything is written, so the basket the visitor comes back to is the one they left.
+// Basket no longer orderable as is, thrown before any write with the provider's translated message, basket left intact
 class BasketNotOrderableException extends \RuntimeException
 {
 }

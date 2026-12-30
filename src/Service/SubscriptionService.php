@@ -42,10 +42,10 @@ use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\SharedLockInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
-// Takes a member's subscription out, keeps its row in step with the provider and records each period paid as an order. The provider is the truth: every notification reads the subscription back from it and writes it over the row, so replays and events out of order change nothing
+// Subscribes a member, syncs the row and records paid periods, re-reading the provider so replays change nothing
 class SubscriptionService implements SubscriptionCheckerInterface
 {
-    // How many days before a yearly renewal the member is reminded they may stop it, mid-way through the one to three months art. L 215-1 of the French consumer code asks, so a pass run late still lands inside
+    // Days before yearly renewal to remind the member, mid of art. L 215-1's one to three months so late runs still fit
     public const int RENEWAL_NOTICE_DAYS = 45;
 
     // How far a charge may be put off: Stripe refuses past 730 days, one kept for the time the call takes
@@ -83,7 +83,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
     ) {
     }
 
-    // Opens the provider's checkout for an offer: where to send the member. With $startNow, the waiver of the right of withdrawal was ticked and the first period is charged at once; without, it is opened and charged once that right has run out. With a reference, the subscription pays for that thing of the site rather than for the member, the caller having checked they may (see SubscriptionController)
+    // Opens checkout, $startNow waiving withdrawal to charge at once, else after it, a reference paying for that thing
     /**
      * @param array<string, string> $metadata what the site wants back with SubscriptionConfirmedEvent, the bundle's own entries winning
      *
@@ -142,7 +142,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         return $checkout->url;
     }
 
-    // Writes what a provider's notification says over the subscription's row, created on its first event, and records the period it paid. Held under a lock on the subscription: Stripe sends its events at once and out of order
+    // Writes a notification over the subscription row and records the paid period, under lock as Stripe events race
     public function apply(SubscriptionNotification $notification): void
     {
         $state = $notification->state;
@@ -168,7 +168,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
-    // Confirms a subscription as its member comes back from the checkout, without waiting for the webhook, which brings the same thing. The provider answers, not the url, and only about the member's own; a failure is logged, the webhook confirming on its own. The caller redirects to its url without "session_id", so a page reloaded asks nothing again
+    // Confirms on return from checkout via the provider, failures logged, redirect dropping "session_id" to avoid re-asking
     public function confirmReturn(Request $request, UserInterface $user): void
     {
         $gateway = $this->findGateway();
@@ -186,7 +186,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
-    // Stops the renewal at the end of the period paid, what the member asks from their account: the period paid stays open to its end. One not started yet ends at once, uncharged, its member told so in writing. Held under the lock of its notifications, those it brings waiting for it
+    // Stops renewal at period end, an unstarted one ending at once uncharged with written notice, under the lock
     public function cancel(Subscription $subscription): void
     {
         $gateway = $this->gatewayOf($subscription);
@@ -218,7 +218,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
             && null !== $this->postponableGatewayOf($subscription);
     }
 
-    // Puts its next charge off by that many days, paid otherwise or given; a negative number brings it back, to tomorrow at the earliest. $reference names what the days come from (an order's number), the same one never counting twice: days taken back go under one of their own. False when it cannot be put off, or not that far yet. Takes the lock of its notifications, so never called from a listener of SubscriptionConfirmedEvent, which holds it
+    // Postpones the next charge by days, once per $reference, false if not possible; never call from its Confirmed listener
     /** @throws \InvalidArgumentException for a malformed reference; whatever the provider refuses goes up as it is, nothing being changed */
     public function postpone(Subscription $subscription, int $days, string $reference): bool
     {
@@ -256,7 +256,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
-    // Brings forward the start of a subscription put off by time paid ahead, that time being taken back: never before tomorrow nor the end of a right of withdrawal kept, never later than it was. The member is written the new day, the first e-mail having promised no charge before the other one, unless they stopped it, no charge being to announce. True once done or nothing earlier being possible, getStartsAt() telling the day; false for one not waiting for paid time. Takes the lock of its notifications, as postpone() does
+    // Brings forward a delayed start when paid time is withdrawn, not before tomorrow or withdrawal end, emailing the day
     /** @throws \Exception when the provider refuses, nothing being changed */
     public function bringForward(Subscription $subscription, \DateTimeImmutable $startsAt): bool
     {
@@ -321,7 +321,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         return null === $current || $offer->yearlyValue() < $current->yearlyValue();
     }
 
-    // Moves a running subscription to another offer or period at once, the member having waived their right of withdrawal again. Held under the lock of its notifications, those the change brings waiting for it
+    // Moves a subscription to another offer or period at once after a new withdrawal waiver, under the notification lock
     /**
      * @throws \InvalidArgumentException   for an offer or a period it cannot be moved to
      * @throws PaymentUnavailableException when its provider moves no subscription
@@ -349,7 +349,7 @@ class SubscriptionService implements SubscriptionCheckerInterface
         return $this->gatewayOf($subscription)->createCustomerPortalUrl($subscription->getGatewayCustomerId(), $returnUrl);
     }
 
-    // Ends at once every subscription of an account being deleted: nobody is charged for an account that no longer exists. A failure is logged and the next one tried, the deletion going on. One taken out in a store is stopped there alone, by the member
+    // Ends all subscriptions of a deleted account, logging failures and going on, store ones being stopped by the member
     public function cancelAllOf(UserInterface $user): void
     {
         foreach ($this->subscriptionRepository->findNotCanceledOf($user) as $subscription) {
@@ -540,10 +540,10 @@ class SubscriptionService implements SubscriptionCheckerInterface
         }
     }
 
-    // Whether a subscription can move to another offer at all: running, started, since a change is charged at once, and not one of several units
+    // Whether a subscription can move to another offer at all: running, paid up to date, since the unpaid time would be credited, started, since a change is charged at once, and not one of several units
     private function isMovable(Subscription $subscription): bool
     {
-        return $subscription->getStatus()->grantsAccess() && !$subscription->isWaiting() && true !== $this->offerRegistry->get($subscription->getOffer())?->repeatable;
+        return $subscription->getStatus()->grantsAccess() && SubscriptionStatus::PastDue !== $subscription->getStatus() && !$subscription->isWaiting() && true !== $this->offerRegistry->get($subscription->getOffer())?->repeatable;
     }
 
     // What a subscription becomes, refused for one not movable, for what it is already and for an offer sold otherwise or held already for the same thing

@@ -14,13 +14,11 @@ use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Enum\PaymentEvent;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 
-// The step of the checkout that decides whether a Revolut order says "this basket is paid", split out of RevolutGateway so it can be exercised on its own: it reaches nothing, holds nothing and answers on the payload alone, where every other step of the gateway needs Revolut on the line
-// Both paths read an order through this class - the one the signed webhook names and the one fetched back when the customer returns - so the two cannot drift into disagreeing about what counts as paid
+// Decides from the payload alone if a Revolut order is paid, shared by webhook and return paths so they cannot disagree
 final class RevolutOrderReader
 {
+    // Reads an order as the Merchant API answers it and returns the payment it confirms.
     /**
-     * Reads an order as the Merchant API answers it and returns the payment it confirms.
-     *
      * @param array<string, mixed> $order
      *
      * @return PaymentNotification|null null when the order is authentic but does not say the money arrived, the only case the site acts on
@@ -29,12 +27,12 @@ final class RevolutOrderReader
      */
     public function read(array $order): ?PaymentNotification
     {
-        // "completed" is the only state saying the money arrived: an order sits at "authorised" while the funds are merely held for a capture nobody has asked for yet, and at "processing" while a method settling later is still on its way - a shop delivering on either ships against money it may never see
+        // Only "completed" means money arrived, "authorised" or "processing" would ship against money maybe never received
         if ('completed' !== ($order['state'] ?? null)) {
             return null;
         }
 
-        // Only an order taking money in settles a basket - a payment, or a payment request sent from Revolut's own portal. A refund or a chargeback is an order of its own, completed like a payment and announced by the same event: read as one, it would settle the basket again with its id. RevolutGateway reads a refund through readRefund(), and a type Revolut adds later stays ignored until it is known
+        // Only money-in orders settle baskets, refunds and chargebacks being orders of their own, read by readRefund()
         if (!\in_array($order['type'] ?? 'payment', ['payment', 'payment_request'], true)) {
             return null;
         }
@@ -51,7 +49,7 @@ final class RevolutOrderReader
         );
     }
 
-    // Reads the order a refund was taken from and returns the running total handed back so far, partial refunds included - a refund order carries its own amount alone, and whether that total is the whole order is BasketRefundService's call
+    // Returns the running refunded total of the original order, BasketRefundService deciding whether it is the whole order
     /**
      * @param array<string, mixed> $order      the original payment order, as the Merchant API answers it
      * @param bool                 $replayable whether a total still at zero may yet catch up, which RevolutGateway decides from the refund's date
@@ -62,7 +60,7 @@ final class RevolutOrderReader
      */
     public function readRefund(array $order, bool $replayable = true): ?PaymentNotification
     {
-        // Revolut warns its events can arrive out of order: an original read before its total caught up with the refund would answer nothing refunded, and the refund would be dropped for good. Refused instead, so Revolut replays it and the next read counts it - for as long as that can still happen
+        // Out-of-order events may show nothing refunded yet, so the event is refused for Revolut to replay while that can still happen
         $refunded = (int) ($order['refunded_amount'] ?? 0);
         if ($refunded <= 0) {
             if ($replayable) {
@@ -97,7 +95,7 @@ final class RevolutOrderReader
         return new PaymentNotification(null, RevolutGateway::SLUG, $orderId, null, isset($dispute['amount']) ? (int) $dispute['amount'] : null, PaymentEvent::ChargebackLost);
     }
 
-    // Revolut hands nothing of ours back but the merchant reference, which is what the checkout wrote the basket into; the order fetched from the api names it under the key it was sent with, the webhook under its own
+    // Revolut returns only the merchant reference, holding the basket, under different keys in the API and the webhook
     private function basketId(array $order): string
     {
         $basketId = $order['merchant_order_ext_ref'] ?? $order['merchant_order_data']['reference'] ?? null;
@@ -119,7 +117,7 @@ final class RevolutOrderReader
         return $orderId;
     }
 
-    // An order carries every attempt made on it, a card declined then a wallet accepted included: the method of the one payment that went through is what the customer actually paid with, and null when none did
+    // Method of the one successful payment among all attempts, null when none went through
     private function readPaymentMethod(array $order): ?string
     {
         foreach ($order['payments'] ?? [] as $payment) {
@@ -133,7 +131,7 @@ final class RevolutOrderReader
         return null;
     }
 
-    // The amount sits at the root of the order in the api version this bundle pins, and under "order_amount" in the versions around it - read wherever it is rather than left null, the checkout matching it against what the basket was worth before it delivers anything
+    // Amount read at the root or under "order_amount" depending on api version, as checkout matches it before delivering
     private function readAmount(array $order): ?int
     {
         $amount = $order['amount'] ?? $order['order_amount']['value'] ?? null;

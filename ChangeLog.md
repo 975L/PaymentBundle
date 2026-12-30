@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.44.2
+
+Subscription overdue no longer moved to another plan
+
+- Gift cards, discounts, shipping zones: lists open to administrators only (30/12/2026)
+- `c975l:payment:revolut:webhook`: signing secret printed only when it could not be stored (30/12/2026)
+- Subscriptions: one whose payment is overdue can no longer be moved nor changed until it is paid (30/12/2026)
+- Subscription offers: reason shown in place of the change button while a payment is overdue (30/12/2026)
+- License header on every source file (30/12/2026)
+- Comments: shortened, one line each, in English (30/12/2026)
+
 ## v6.44.1
 
 Shared order paid by one checkout at a time

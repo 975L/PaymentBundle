@@ -15,6 +15,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Entity\Discount;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
@@ -28,7 +29,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// The one of the two codes a shop writes by hand. A gift card is not editable here and has no screen of its own to create one: it is money somebody paid for, so it is issued by the order that bought it (see GiftCardCrudController)
+// The only one of the two codes written by hand, gift cards being issued by their buying order (GiftCardCrudController)
 class DiscountCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -38,7 +39,7 @@ class DiscountCrudController extends AbstractCrudController
     ) {
     }
 
-    // Stamped when the row is written and never offered as a field: a code is born in the mode the shop is charging in, and moving it to the other one afterwards would make a rehearsal's code spendable for real
+    // Set on write and not editable, so a test-mode code can never become spendable in live mode
     #[\Override]
     public function persistEntity(EntityManagerInterface $entityManager, mixed $entityInstance): void
     {
@@ -69,6 +70,12 @@ class DiscountCrudController extends AbstractCrudController
     // Icon-only row buttons, as everywhere else in the back office: worded ones widen a table that already carries ten columns
     public function configureActions(Actions $actions): Actions
     {
+        // The list too: its search would tell anyone else whether a code exists
+        $role = $this->configService->get('site-role-admin');
+        foreach ([Action::INDEX, Action::NEW, Action::EDIT, Action::DELETE] as $actionName) {
+            $actions->setPermission($actionName, $role);
+        }
+
         return EasyAdminActionHelper::iconOnlyDefaults($actions, $this->translator);
     }
 
@@ -82,7 +89,7 @@ class DiscountCrudController extends AbstractCrudController
                 ->setLabel(t('label.discount_kind', [], 'payment'))
                 // Two choices: a native select is enough, and unlike TomSelect it keeps the #Discount_kind the guided project highlights visible
                 ->renderAsNativeWidget()
-                // setTranslatableChoices(), not setChoices(): a plain choice key is resolved in the CRUD's own translation domain, which is the dashboard's ("config"), never "payment" - a t() object carries its domain with it, on the form as on the index
+                // setTranslatableChoices() since plain choice keys resolve in the dashboard's "config" domain while t() keeps its own domain
                 ->setTranslatableChoices([
                     Discount::KIND_PERCENTAGE => t('label.discount_percentage', [], 'payment'),
                     Discount::KIND_AMOUNT => t('label.discount_amount', [], 'payment'),

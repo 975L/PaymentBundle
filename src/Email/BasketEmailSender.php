@@ -14,7 +14,7 @@ use c975L\PaymentBundle\Entity\Basket;
 use c975L\UiBundle\Service\EmailService;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The one place a basket email is written in the customer's language rather than in whoever's language happens to be current: a reminder goes out from a nightly command and a shipping notice from the shopkeeper's click, and the order is the only thing that remembers what language it was placed in
+// Single place writing basket emails in the customer's language, since commands and admin clicks run in another one
 class BasketEmailSender
 {
     use SwitchesTranslatorLocaleTrait;
@@ -26,13 +26,8 @@ class BasketEmailSender
     ) {
     }
 
+    // Sends a basket email and reports success, building within the language window so nothing renders later by a worker
     /**
-     * Sends one basket email, and says whether it left.
-     *
-     * The whole build and send happens inside the language window on purpose: the subject, the fragments and - on
-     * the Twig path, which renders eagerly under "wrapLayout" - the body itself are all translated as they are
-     * built, so nothing is left to be rendered later by a worker that would know nothing of this customer.
-     *
      * @param array<string, mixed>  $context what the body template and the slots need on top of the basket
      * @param ?string               $to      an address other than the buyer's - see BasketEmailFactory::create()
      * @param array<string, string> $headers extra headers on the message - see BasketEmailFactory::create()

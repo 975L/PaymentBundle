@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// The Apple subscription group several offers replacing one another share (see SubscriptionOffer::$storeGroup): a member holds one subscription of a group at a time, and moves up at once or down at the renewal by the rank of each, 1 for the offer opening the most. $names, keyed by locale, is what Apple shows above them all, the same on every offer of the group
+// Apple group of mutually replacing offers, one per member, upgrade at once or downgrade at renewal by rank, $names by locale
 final readonly class StoreSubscriptionGroup
 {
     /** @param array<string, string> $names */

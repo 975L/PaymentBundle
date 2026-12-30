@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Sends the products written by AppleCatalogWriter to Apple's review, all in one submission. Apple takes the first one-off product of an app with a version of the app only: its refusal leaves the submission prepared, for the next version to go with it
+// Submits products for Apple review in one batch, a first product needing an app version, else left prepared
 class AppleReviewSubmitter
 {
     use AppStoreConnectTrait;

@@ -10,10 +10,7 @@
 
 namespace c975L\PaymentBundle\Tests\Registry;
 
-use c975L\PaymentBundle\Contract\AccountBasketItemProviderInterface;
 use c975L\PaymentBundle\Contract\BasketItemProviderInterface;
-use c975L\PaymentBundle\Contract\CatalogueBasketItemProviderInterface;
-use c975L\PaymentBundle\Contract\ShippingBasketItemProviderInterface;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use PHPUnit\Framework\TestCase;
 
@@ -149,19 +146,4 @@ class BasketItemProviderRegistryTest extends TestCase
 
         return $provider;
     }
-}
-
-// A provider selling out of a listing, both contracts held at once as ShopBundle's own does
-interface CatalogueProviderDouble extends BasketItemProviderInterface, CatalogueBasketItemProviderInterface
-{
-}
-
-// A provider whose lines land on an account, both contracts held at once as PurchaseCreditsBundle's own does
-interface AccountProviderDouble extends BasketItemProviderInterface, AccountBasketItemProviderInterface
-{
-}
-
-// A provider whose lines can be posted, both contracts held at once as ShopBundle's own does
-interface ShippingProviderDouble extends BasketItemProviderInterface, ShippingBasketItemProviderInterface
-{
 }

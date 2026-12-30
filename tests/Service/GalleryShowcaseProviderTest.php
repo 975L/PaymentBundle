@@ -16,10 +16,10 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-// What the showcase says of this bundle's kinds on a site that sells nothing. The amounts handed to the component are the whole point: read from the configuration instead, they would all be unset there and the block would show empty frames - the very hole this provider fills
+// Showcase provides sample amounts since config is unset on a non-selling site and blocks would be empty
 class GalleryShowcaseProviderTest extends TestCase
 {
-    // The real component is not rendered here: it reads config() and formats a currency, neither of which a bare Environment offers. What it receives is what this provider is responsible for, so the stub prints it back
+    // Real component not rendered as bare Environment lacks config() and currency formatting, so a stub prints input
     private function createProvider(): GalleryShowcaseProvider
     {
         $twig = new Environment(new ArrayLoader([

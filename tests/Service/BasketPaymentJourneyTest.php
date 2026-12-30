@@ -12,9 +12,7 @@ namespace c975L\PaymentBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\CheckoutSession;
-use c975L\PaymentBundle\Contract\ExpirableGatewayInterface;
 use c975L\PaymentBundle\Contract\PaymentNotification;
-use c975L\PaymentBundle\Contract\ReturnAwareGatewayInterface;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Entity\Payment;
 use c975L\PaymentBundle\Enum\BasketStatus;
@@ -50,13 +48,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * The checkout taken one step at a time, from the moment a basket is numbered to the moment it is delivered.
- *
- * What is pinned here is the rule the whole tunnel rests on: the site delivers on a payment a provider confirms,
- * never on the url the customer comes back with - that url is handed to them before they pay. Each step is asked
- * on its own, the two paths that reach it (the provider's webhook, the customer's return) sharing every gate.
- */
+// Delivery requires a provider-confirmed payment, never the return url, both webhook and return sharing every gate
 class BasketPaymentJourneyTest extends TestCase
 {
     // What the items of these baskets are, as their provider says: posted by default, so the delivery is priced rather than skipped outright
@@ -224,7 +216,7 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertSame(BasketStatus::Validated, $basket->getStatus());
     }
 
-    // The attack the check is there for: the basket is added to after it was validated, and the customer pays the checkout priced before that. Both the payment row and the charge read the old price and agree with each other - only what the basket holds now tells them apart
+    // Basket grown after validation then paid at old price is caught only by comparing current contents
     public function testANotificationMatchingThePaymentButNotTheGrownBasketDeliversNothing(): void
     {
         $payment = $this->payment(2500, finished: false);
@@ -342,7 +334,7 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertTrue($session->has('basket'));
     }
 
-    // On a shared order the visitor coming back is the payer and not the customer: their own basket is none of this order's business, and dropping it would take the recovery cookie with it (see BasketRecoverySubscriber)
+    // A shared order's payer keeps their own basket and recovery cookie (BasketRecoverySubscriber)
     public function testTheOrderOfSomebodyElseLeavesThePayersOwnBasketAlone(): void
     {
         $basket = $this->basket(2500, $this->payment(2500, finished: true));
@@ -395,7 +387,7 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertArrayHasKey(1, $basket->getItems()['product']);
     }
 
-    // The customer still has the checkout open in a tab; editing the basket calls it off at the provider, so paying it is no longer possible - refusing that payment afterwards would leave them charged and empty-handed
+    // Editing the basket calls off the open checkout, else the customer could be charged and get nothing
     public function testEditingAValidatedBasketCallsOffTheCheckoutItHadOpened(): void
     {
         $basket = $this->basket(2500, $this->payment(2500, finished: false));
@@ -615,13 +607,7 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertSame(['product' => ['contributor' => 'Camille']], $basket->getCheckoutData());
     }
 
-    /**
-     * The mode the checkout is opened in, stamped on the order as it is frozen.
-     *
-     * Read afterwards by InvoiceService::assign(), which bills no number to an order charged against the
-     * provider's test keys - and read from the order rather than from the toggle, which can be flipped back
-     * between the moment an order is validated and the moment it is paid.
-     */
+    // Test mode stamped at freeze, read by InvoiceService::assign() instead of the toggle which may flip
     public function testAnOrderRemembersTheModeItsCheckoutWasOpenedIn(): void
     {
         $basket = $this->basket(2500, $this->payment(2500, finished: false));
@@ -656,7 +642,7 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertNotNull($shared->getWithdrawalWaived());
     }
 
-    // An order covered in full by a code or a gift card is delivered exactly like a paid one: the free path used to return before this loop, and every provider was handed an empty array when the order was delivered
+    // Free orders deliver like paid ones, as the old free path handed providers an empty array
     public function testWhatAProviderHandsOverIsKeptOnAnOrderWithNothingLeftToPay(): void
     {
         $basket = $this->basket(0, null);
@@ -667,7 +653,7 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertSame(['product' => ['contributor' => 'Camille']], $basket->getCheckoutData());
     }
 
-    // The code was read when the basket was last touched, which can be days ago: one turned off or expired since then is taken off the order rather than left lowering what it is charged, and the customer is sent back to a basket saying the true price
+    // A code expired or disabled since last touch is removed and the customer sent back to the true price
     public function testACodeThatStoppedApplyingRefusesTheOrderAndLeavesTheBasket(): void
     {
         $basket = $this->basket(2500, null);
@@ -844,8 +830,7 @@ class BasketPaymentJourneyTest extends TestCase
         $this->assertSame('cs_1', $payment->getGatewayReference());
     }
 
-    // The whole point of counting the basket again in validate(): until the coordinates form ran, the delivery was priced on the country the shop posts to by default, and the order has to be charged for where it actually goes
-    // Written on the basket and refused rather than charged: no page of the site ever showed that price, and the basket the customer comes back to now says it
+    // Delivery recounted in validate() with the real country, refused if it differs from what was shown
     public function testDeliveryCostingMoreToTheAddressGivenIsWrittenAndRefused(): void
     {
         $basket = $this->basket(2500, null);
@@ -1369,9 +1354,4 @@ class BasketPaymentJourneyTest extends TestCase
 
         return $configService;
     }
-}
-
-// A gateway that both charges and reads the customer's return, which is what a stub has to implement for BasketService to ask it
-abstract class TestReturnAwareGateway implements \c975L\PaymentBundle\Contract\PaymentGatewayInterface, ExpirableGatewayInterface, ReturnAwareGatewayInterface
-{
 }

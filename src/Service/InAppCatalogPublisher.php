@@ -20,7 +20,7 @@ use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
-// Pushes what the sites' providers sell, and every period of their subscription offers, into every store holding the keys to write it, as BookBundle pushes its books to Google Books: the database is the only place a product is ever set up. What a store already holds unchanged is not written again, so it runs every day; a store failing on one product does not stop the others, its reason is reported instead
+// Pushes products and subscription periods to every configured store daily, skipping unchanged, reporting failures
 class InAppCatalogPublisher
 {
     public function __construct(

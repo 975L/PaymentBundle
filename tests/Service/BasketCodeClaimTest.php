@@ -46,11 +46,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * A code is spent once: the amount is taken at validate() by the database, given back when the order stops being one, and an order the code did not cover is held rather than delivered.
- *
- * The repositories are played by fakes holding the same conditions as their SQL (see GiftCardRepositoryTest for the statements themselves), so two baskets can race for one card here.
- */
+// Code claimed atomically at validate(), returned on reopen, uncovered orders held, fakes mimicking the SQL
 class BasketCodeClaimTest extends TestCase
 {
     private GiftCard $card;

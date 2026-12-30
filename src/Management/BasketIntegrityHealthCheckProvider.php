@@ -22,11 +22,7 @@ use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The failures a shop never sees: they leave no error page, no log line and no red screen anywhere - the customer is charged and nothing follows, an order is delivered and no payment answers for it, a basket holds an article that no longer exists. Each one is read off two rows that are only ever looked at apart, which is exactly what nobody does by hand
-//
-// One row per check rather than one per offending order (see IntrusionHealthCheckProvider, same shape): a shop with fifty stalled orders would otherwise push every other check off the dashboard, and the orders themselves are listed under their row by BasketIntegrityHealthCheckAdviceProvider
-//
-// Orders placed in test mode are out of all six, the queries themselves leaving them behind: a shop trying its checkout out writes orders nobody settles, delivers or invoices, and every one of them would read here as a defect
+// Silent failures such as charged but undelivered orders, one row per check, test orders excluded
 class BasketIntegrityHealthCheckProvider implements HealthCheckSiteWideInterface
 {
     public const string KIND = 'basket-integrity';
@@ -39,7 +35,7 @@ class BasketIntegrityHealthCheckProvider implements HealthCheckSiteWideInterface
     public const string ROW_TOTAL_MISMATCH = '#total-mismatch';
     public const string ROW_UNRESOLVABLE_ITEMS = '#unresolvable-items';
 
-    // How far back the orders are read. A database carries orders written by older versions of this engine, imported from elsewhere or migrated (see BasketLine::VERSION): reporting a three-year-old order for a shape that changed since is noise, and noise is what makes a dashboard stop being read
+    // How far back orders are read, older ones having shapes changed since (BasketLine::VERSION) which would be noise
     private const int MONTHS = 12;
 
     // The webhook and the customer's return settle an order within seconds of the charge - a payment confirmed while the run was under way is on its way to being delivered, not stuck
@@ -110,7 +106,7 @@ class BasketIntegrityHealthCheckProvider implements HealthCheckSiteWideInterface
         );
     }
 
-    // What the provider was asked for against what the order adds up to - a gift card, a promotional code or a delivery charge applied on one side and not the other reconciles to the cent everywhere except here
+    // Amount asked of the provider against the order total, catching a card, code or delivery applied on one side only
     private function amountMismatch(\DateTimeInterface $since): array
     {
         $offenders = [];
@@ -165,7 +161,7 @@ class BasketIntegrityHealthCheckProvider implements HealthCheckSiteWideInterface
         return $offenders;
     }
 
-    // A basket holding what the catalogue no longer has: the customer fills it, comes back, and the checkout refuses it without anybody being told - the withdrawn article is only named by an id in a json column
+    // Baskets holding withdrawn articles, only named by id in a json column, refused at checkout with no one told
     private function unresolvableItems(): array
     {
         $offenders = [];
@@ -256,12 +252,7 @@ class BasketIntegrityHealthCheckProvider implements HealthCheckSiteWideInterface
         return number_format((int) $amount / 100, 2, '.', '') . ' ' . strtoupper((string) $currency);
     }
 
-    /**
-     * Runs one check and turns what it found into its row, a check that blows up saying so rather than taking the five others with it.
-     *
-     * HealthCheckRunner drops every row of a provider that throws (see its own catch), so an unresolvable article
-     * in one basket would otherwise leave the dashboard with nothing at all - and nothing at all reads as "no problem".
-     */
+    // Runs one check into its row, a crash reported there, since HealthCheckRunner drops all rows of a throwing provider
     private function guard(string $url, string $labelId, callable $check): array
     {
         $label = $this->translator->trans($labelId, [], 'payment');

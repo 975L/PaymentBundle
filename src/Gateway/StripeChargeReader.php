@@ -13,7 +13,7 @@ namespace c975L\PaymentBundle\Gateway;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Enum\PaymentEvent;
 
-// Decides whether a Stripe charge or dispute takes money back, split out of StripeGateway like StripeSessionReader to answer on the payload alone. The charge never names the basket, so both answers carry the payment intent the session recorded
+// Decides from payload alone if a Stripe charge or dispute takes money back, answering with the session's payment intent
 final class StripeChargeReader
 {
     // Reads a refunded charge and returns the running total handed back so far, Stripe sending one on every refund, partial ones included

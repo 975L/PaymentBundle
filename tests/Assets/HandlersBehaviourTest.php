@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/handlers.js run rather than read: "getLanguage" and "translate" are UiBundle's own, working on this bundle's catalogue only because both read "this.translations" - a borrowing that breaks silently, so it is asked for a word only this catalogue holds
+// Runs handlers.js since UiBundle's "getLanguage" and "translate" rely on "this.translations" and could break silently
 #[Group('browser')]
 class HandlersBehaviourTest extends JsCase
 {

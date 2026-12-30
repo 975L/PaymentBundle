@@ -36,7 +36,7 @@ class InvoiceAttachmentProvider implements EmailAttachmentProviderInterface
     {
         $basket = $context['basket'] ?? null;
 
-        // Nothing to attach rather than an error: this provider is offered on every email a site sends, and most of them are about no order at all. An order not yet paid carries no number, and InvoiceService answers null for it
+        // Nothing attached rather than an error, as this is offered on every email and unpaid orders have no invoice number
         if (self::KIND !== $kind || !$basket instanceof Basket) {
             return null;
         }

@@ -56,13 +56,7 @@ use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-/**
- * Where the visitor is sent when they validate their basket.
- *
- * The three ways out are pinned here: the provider's checkout when the basket can be ordered and paid for,
- * and the basket page carrying a flash when it cannot - a payment key missing, or a line that ran out while
- * the basket sat there. In both refusals the basket is left untouched, so the visitor comes back to it.
- */
+// Pins basket validation redirects: provider checkout, or basket with flash on missing key or sold out line, untouched
 class BasketControllerTest extends TestCase
 {
     private Session $session;
@@ -365,7 +359,7 @@ class BasketControllerTest extends TestCase
         $this->assertSame(Response::HTTP_FOUND, $response->getStatusCode());
     }
 
-    // An address dictated over the telephone and retyped comes back capitalised, and must open the order it names all the same - the token is stored in lower case, and looked up in lower case whatever the site's collation says
+    // A dictated token retyped with capitals must still open its order, stored and looked up in lower case
     public function testAnAddressRetypedInCapitalsOpensTheSameOrder(): void
     {
         $basket = new Basket()

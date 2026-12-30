@@ -17,7 +17,7 @@ use c975L\PaymentBundle\Entity\GiftCard;
 use c975L\PaymentBundle\Repository\GiftCardRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-// Issues the cards a paid order bought. Called by whichever bundle sells them (see ShopBundle's ProductBasketItemProvider::onBasketPaid()): that bundle knows which of its items is a gift card and what it is worth, this one owns the money
+// Issues the cards bought by a paid order, called by the selling bundle which knows which items are cards
 class GiftCardService
 {
     // No I, O, 0, 1: a code is read off a screen and typed on another, and those four are what a customer gets wrong. What is left is 32 characters, so each one carries 5 bits
@@ -34,11 +34,7 @@ class GiftCardService
     ) {
     }
 
-    /**
-     * Creates a card the order that paid for it is worth, and hands it back so the caller can say so to the customer.
-     *
-     * Not flushed here: this runs inside BasketService::paid(), which flushes once for everything the delivery wrote - a card persisted on its own would survive a later failure of that same delivery.
-     */
+    // Creates the card without flushing, as BasketService::paid() flushes once so a failed delivery leaves no card
     public function issue(int $amount, string $currency, ?Basket $basket = null, ?\DateTimeInterface $validUntil = null, ?GiftCardDesign $design = null): GiftCard
     {
         $giftCard = new GiftCard()
@@ -62,11 +58,8 @@ class GiftCardService
         return $giftCard;
     }
 
-    /**
-     * The cards one order paid for - what its confirmation email prints, and nothing else has to be carried across the checkout for it.
-     *
-     * @return GiftCard[]
-     */
+    // The cards one order paid for - what its confirmation email prints, and nothing else has to be carried across the checkout for it.
+    /** @return GiftCard[] */
     public function findIssuedBy(Basket $basket): array
     {
         $number = $basket->getNumber();
@@ -74,13 +67,7 @@ class GiftCardService
         return null === $number ? [] : $this->giftCardRepository->findByBasketNumber($number);
     }
 
-    /**
-     * How long a card issued today stays spendable, counted from the day it is bought.
-     *
-     * A setting and not a rule written here: the law imposes no ceiling on a multi-purpose voucher, so how long a shop stands behind its own cards is the shop's decision. Zero means for good, which is what a shop that wants no expiry sets.
-     *
-     * The date is what the card has to print: a card whose expiry only lives in a database is a promise the holder cannot read.
-     */
+    // Card validity is the shop's setting since law sets no ceiling, zero meaning no expiry, date printed on the card
     private function defaultValidUntil(): ?\DateTimeInterface
     {
         $months = (int) $this->configService->get('payment-gift-card-validity');
@@ -94,7 +81,7 @@ class GiftCardService
         return null === $date ? null : \DateTimeImmutable::createFromInterface($date)->setTime(23, 59, 59);
     }
 
-    // A code no row already holds. Retried rather than trusted: the odds are negligible, but a collision would hand a second customer the first one's balance, and the unique index would only say so on the flush
+    // Retries until the code is unused, as a collision would give a customer another's balance
     public function generateCode(): string
     {
         do {
@@ -104,17 +91,7 @@ class GiftCardService
         return $code;
     }
 
-    /**
-     * The address whoever the card is for is given, which is not its code.
-     *
-     * Hexadecimal and not the code's own alphabet: nobody reads this one out loud, it is followed from a message, so
-     * it is sized for what it has to withstand rather than for what a customer types back - 128 bits, against the 80
-     * of a code meant to be read off a card.
-     *
-     * Twice the length of the basket's own share token (BasketService::generateSecurityToken()), and named the same
-     * thing for the same reason - both are what a link handed to somebody else carries. That one opens an order
-     * waiting to be paid, i.e. an afternoon; this one opens money that stands for a year.
-     */
+    // 128-bit hex address token, longer than the code and basket share token since it opens money for a year
     public function generateShareToken(): string
     {
         do {

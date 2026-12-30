@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Hands a paid order to Matomo's queue, which applies the site id and the tracker url first whatever the order things were pushed in. Matomo counts an order number once, so a reload or a Turbo restore records nothing twice
+// Queues a paid order to Matomo, which counts an order number once so reloads record nothing twice
 export default class extends Controller {
     connect() {
         const order = JSON.parse(this.element.dataset.matomoOrder);

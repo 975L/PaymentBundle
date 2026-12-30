@@ -22,7 +22,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// What the delivery grid does not say and would cost the shop in silence, an empty grid posting every parcel free. Site-wide, the grid being written once for the whole shop. Exhaustive, an empty grid and a filled one keying their rows differently
+// Site-wide shipping grid gaps costing silently, exhaustive since empty and filled grids key rows differently
 class ShippingHealthCheckProvider implements HealthCheckSiteWideInterface, HealthCheckExhaustiveInterface
 {
     public const string KIND = 'payment-shipping';
@@ -49,7 +49,7 @@ class ShippingHealthCheckProvider implements HealthCheckSiteWideInterface, Healt
 
     public function runChecks(): array
     {
-        // Thrown rather than an empty run: the provider being exhaustive, an empty run would have the runner delete every row it wrote before, where a provider that throws is skipped and its rows left as they were (see HealthCheckRunner::runProvider())
+        // Throws instead of an empty run, which would delete all rows of this exhaustive provider (HealthCheckRunner::runProvider())
         $siteRoot = $this->siteUrlResolver->siteRoot();
         if (null === $siteRoot) {
             throw new \RuntimeException('No site url to key the shipping health check rows on.');
@@ -78,7 +78,7 @@ class ShippingHealthCheckProvider implements HealthCheckSiteWideInterface, Healt
         ];
     }
 
-    // A country named in no zone falls into the catch-all, and without one its order is refused; two catch-alls is the other half of the same question, the resolver taking the first it is handed, which is the database's own order and not a decision anybody made
+    // Countries in no zone need one catch-all else orders are refused, two catch-alls leaving database order to decide
     /**
      * @param list<ShippingZone> $zones
      *
@@ -106,7 +106,7 @@ class ShippingHealthCheckProvider implements HealthCheckSiteWideInterface, Healt
         ];
     }
 
-    // The zones whose tiers all stop short, a heavier parcel being refused at checkout (see BasketService::validate()), named on one row: a row keyed on a zone's id would outlive the zone, results being stored per url
+    // Zones whose tiers all stop short of heavier parcels (refused by validate()), on one row so none outlives its zone
     /**
      * @param list<ShippingZone> $zones
      *
@@ -167,7 +167,7 @@ class ShippingHealthCheckProvider implements HealthCheckSiteWideInterface, Healt
         ];
     }
 
-    // The zone list in the back office, the rows' own urls being keys rather than pages. Kept relative: from the console, with no admin context, EasyAdmin hands an absolute url on whatever host the request context holds
+    // Back office zone list, row urls being keys kept relative since from console EasyAdmin yields host-dependent absolute urls
     private function editUrl(): string
     {
         $url = $this->adminUrlGenerator

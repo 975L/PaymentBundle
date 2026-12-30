@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Event;
 
 use c975L\PaymentBundle\Entity\Subscription;
 
-// Dispatched when the provider confirms a subscription taken out on the site, started or waiting for its start, a test one included: what a site creates only once paid is created here. Runs in the transaction writing the row, so a listener that throws has the provider send its notification again; a subscription coming back from unpaid dispatches it again, so a listener checks what it did already
+// Dispatched in the row's transaction on provider confirmation; a throw retries, and it recurs after unpaid so check done work
 final readonly class SubscriptionConfirmedEvent
 {
     /** @param array<string, string> $metadata what the checkout was opened with, the site's own entries included (see SubscriptionService::subscribe()) */

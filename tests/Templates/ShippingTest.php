@@ -17,7 +17,7 @@ use Twig\Loader\ArrayLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The component saying what delivery costs. Its three props are what lets the block showcase render it on a site with no shop configuration, and the way they fall back is what keeps a real page reading that configuration exactly as before
+// Shipping cost component whose three props let showcases render it without shop config, falling back as before
 class ShippingTest extends TestCase
 {
     private function component(): string

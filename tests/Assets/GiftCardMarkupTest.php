@@ -12,14 +12,14 @@ namespace c975L\PaymentBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// The card is drawn by a template and a stylesheet, and what holds them to the controller GiftCardBehaviourTest runs is checked here - a scenario mounting markup of its own can say nothing about the markup that ships. The one property worth guarding above the rest: a card whose code is fetched must not carry that code in its markup
+// Checks template and stylesheet match the tested controller, above all that a fetched code is not in the markup
 class GiftCardMarkupTest extends TestCase
 {
     private const string COMPONENT = 'templates/components/GiftCard/Card.html.twig';
     private const string BARREL = 'assets/controllers.js';
     private const string STYLESHEET = 'sass/_gift-card.scss';
 
-    // The panel hides a request and not a hidden element: a page pasted into a chat is fetched by a robot that reads the markup and runs no script, and a code sitting in that markup is a balance read off an unfurl
+    // The panel hides a request, not an element, as link preview robots read the markup without running scripts
     public function testThePanelIsOnlyDrawnWhereTheCodeIsFetchedRatherThanWritten(): void
     {
         $component = $this->read(self::COMPONENT);
@@ -28,7 +28,7 @@ class GiftCardMarkupTest extends TestCase
         $this->assertStringContainsString('<span class="gift-card-code" data-giftCard-target="code" hidden></span>', $component, 'The panel writes the code into the page instead of leaving it to be asked for.');
     }
 
-    // Basket:Items is rendered read-only on the two pages a shared order is settled from, which the payer reads and the customer does not: the code that paid for it is printed on the basket its holder edits and nowhere else
+    // Basket:Items is read-only on shared order pages, so the code used shows only on the holder's editable basket
     public function testTheBasketPrintsTheCodeOnlyWhereItIsTheReadersOwn(): void
     {
         $component = $this->read('templates/components/Basket/Items.html.twig');
@@ -37,12 +37,7 @@ class GiftCardMarkupTest extends TestCase
         $this->assertStringNotContainsString('|trans }} {{ basket.discountCode }}', $component, 'The code is printed whatever the page, the payer of a shared order included.');
     }
 
-    /**
-     * The email sent to whoever a card was bought for shows an amount and an address, never a code.
-     *
-     * The same reason the panel exists at all, one step earlier: that message travels through a mailbox that is
-     * not the buyer's, and a code printed in it is a balance anybody forwarding the mail can spend.
-     */
+    // Recipient emails show amount and address but never the code, as forwarding the mail would spend the balance
     public function testTheEmailToTheRecipientCarriesNoCode(): void
     {
         $component = $this->read('templates/components/Basket/GiftCardsShared.html.twig');
@@ -87,7 +82,7 @@ class GiftCardMarkupTest extends TestCase
         $this->assertStringContainsString('data-giftCard-target="code"', $component);
     }
 
-    // A class and not a style attribute, the sites running this bundle serving a CSP with no unsafe-inline. That the controller writes the class is a scenario's business; that anything paints it is this one's
+    // A class rather than a style attribute due to CSP without unsafe-inline, checking that it is painted
     public function testThePanelIsRubbedOffThroughAClassTheStylesheetDeclares(): void
     {
         $this->assertStringContainsString('.gift-card-scratched .gift-card-scratch {', $this->read(self::STYLESHEET));

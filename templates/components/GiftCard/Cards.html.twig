@@ -6,7 +6,7 @@
     <h2>{{ 'label.gift_cards_bought'|trans }}</h2>
     <div class="cards">
         {% for giftCard in giftCards %}
-            {# The buyer's own page prints the code rather than hiding it under a panel: they paid for it, and the confirmation email of that very order carries it in clear too. The panel is for the page whoever it was given to opens #}
+            {# Buyer's own page prints the code since they paid and the confirmation email carries it, the panel being for recipients #}
             <twig:c975LPayment:GiftCard:Card
                 image="{{ giftCard.designImage }}"
                 text="{{ giftCard.designText }}"

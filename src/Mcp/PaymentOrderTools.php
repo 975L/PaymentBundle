@@ -17,7 +17,7 @@ use c975L\PaymentBundle\Repository\BasketRepository;
 use Doctrine\ORM\QueryBuilder;
 use Mcp\Server\Exception\ToolCallException;
 
-// The orders on the site's MCP endpoint, as on their back-office screen (see BasketCrudController): listed and read by their number, never changed, and never with what names or reaches the customer - e-mail, name, address, company, message, tokens or a gift card's code
+// Orders on MCP, read by number, never changed and without customer data, tokens or gift card codes
 class PaymentOrderTools
 {
     // Orders a list gives at most

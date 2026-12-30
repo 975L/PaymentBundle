@@ -218,7 +218,7 @@ class AppleCatalogWriterTest extends TestCase
         ])->write(new InAppProduct('back.a', 100, ['fr' => 'A'], screenshot: '/nowhere.png'));
     }
 
-    // A new subscription: its offer's group created and named, the subscription created by its period and sold everywhere, named, then priced in France and in every territory Apple equalises it to, the members already subscribed keeping their price
+    // New subscription: group, subscription, names, prices for France and equalised territories, existing prices kept
     public function testANewSubscriptionIsCreatedInItsGroupNamedAndPriced(): void
     {
         $this->writer([

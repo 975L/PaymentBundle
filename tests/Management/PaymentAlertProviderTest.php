@@ -119,7 +119,7 @@ class PaymentAlertProviderTest extends TestCase
         $this->assertSame('label.payment_gateway_unavailable', $alerts[0]['label']);
     }
 
-    // Both entries to fill in sit in the payment group, and the keys alert alone needs its sensitive values shown - the bcc is not sensitive, and asking for it to be revealed would show keys nothing asked for
+    // Only the keys alert needs sensitive values shown, the bcc being not sensitive
     public function testEachAlertLinksToTheGroupHoldingItsOwnEntry(): void
     {
         $calls = [];

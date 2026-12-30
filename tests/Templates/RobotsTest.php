@@ -12,14 +12,11 @@ namespace c975L\PaymentBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// Every page this bundle serves a visitor is that one visitor's own - a basket, an order, a card - and an indexed copy of any of them is either an empty cart standing for a page of the shop, or an order handed to whoever searched for it. The layout reads "robots", so a page not setting it is offered to the indexes by default and nothing says so
+// Every visitor page is private and must set "robots", else it is indexed by default with no warning
 class RobotsTest extends TestCase
 {
-    /**
-     * The templates extending the site layout, which are the pages a visitor is served.
-     *
-     * @return array<string, string>
-     */
+    // The templates extending the site layout, which are the pages a visitor is served.
+    /** @return array<string, string> */
     private function pages(): array
     {
         $directory = new \RecursiveDirectoryIterator(\dirname(__DIR__, 2) . '/templates');

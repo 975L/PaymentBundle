@@ -16,7 +16,7 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
-// UiBundle's "france/privacy-policy" model includes these by name, "ignore missing" hiding any mistake: each locale must exist and name the providers the shop offers in its payment unit, the app stores only on a site selling in an app
+// UiBundle's "france/privacy-policy" includes these with "ignore missing", so each locale must exist and name providers
 class LegalPrivacyPolicyTest extends TestCase
 {
     /** @return iterable<array{string}> */

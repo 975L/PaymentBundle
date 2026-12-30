@@ -14,7 +14,7 @@ use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Service\VatCalculator;
 use Twig\Attribute\AsTwigFunction;
 
-// A Twig function rather than a column carried across the checkout: the rate a line was added with is already frozen in the basket, so the tax is read back from it whenever a page or an email states it (see VatCalculator)
+// Twig function reading VAT back from the rates frozen on basket lines (VatCalculator)
 class VatExtension
 {
     public function __construct(private readonly VatCalculator $vatCalculator)
@@ -30,11 +30,8 @@ class VatExtension
         return $this->vatCalculator->breakdown($basket);
     }
 
-    /**
-     * The rate one line is taxed at, or null when it is taxed at none - what a page, an email and an invoice state beside the article.
-     *
-     * @param array<string, mixed> $itemData
-     */
+    // The rate one line is taxed at, or null when it is taxed at none - what a page, an email and an invoice state beside the article.
+    /** @param array<string, mixed> $itemData */
     #[AsTwigFunction('payment_vat_rate')]
     public function lineRate(array $itemData, string $type): ?float
     {

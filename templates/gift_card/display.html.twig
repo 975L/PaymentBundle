@@ -3,7 +3,7 @@
 
 {# The page whoever the card was bought for opens, from an address forwarded to them - no account, and nothing here saying who bought it #}
 {% set title = 'label.gift_card'|trans %}
-{# Out of every index: the address is the card, and one listed in a search engine is a balance handed to whoever searched for it. The variable the layout reads, and the response header says the same to whatever never renders the page (see GiftCardController) #}
+{# noindex since the address is the card, the response header saying the same (GiftCardController) #}
 {% set robots = 'noindex, nofollow' %}
 
 {% block content %}

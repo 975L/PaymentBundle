@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 
-// A stated setting rather than a key sniffed for the word "test": a live key holding it anywhere would have turned a real shop into a rehearsal, and a test key not holding it charged nobody while the site claimed it did
+// A setting rather than detecting "test" in keys, which could turn a live shop into a rehearsal or charge nobody
 class PaymentTestMode implements PaymentTestModeInterface
 {
     public function __construct(

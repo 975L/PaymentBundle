@@ -15,7 +15,7 @@ use c975L\PaymentBundle\Contract\SubscriptionPeriod;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Service\VatCalculator;
 
-// The line of the order a subscription's period is recorded as (see BasketService::recordSubscriptionCharge()), registered like any other kind because BasketService::paid() looks it up. Never added from a page: a subscription is taken out on its own checkout, and its periods are written by the provider's notifications alone
+// Subscription period line, registered for BasketService::paid(), written only by provider notifications, never from a page
 class SubscriptionItemProvider implements BasketItemProviderInterface
 {
     public const string KIND = 'subscription';

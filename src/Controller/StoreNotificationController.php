@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// What the stores say after a sale - a refund above all, and every change of a subscription - on one url per store, the same shape as PaymentWebhookController: the payload is read by the store the url names, never by the site
+// Store notifications after a sale (refunds, subscription changes) on one url per store, payload read by the named store
 class StoreNotificationController extends AbstractController
 {
     public function __construct(

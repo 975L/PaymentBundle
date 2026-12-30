@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// Guards skills/*/SKILL.md, the bundle's documentation for the coding agents of the apps installing it (see the README's "AI agent skills" section) - prose an agent trusts, so what is checkable in it is checked here: a renamed class, route, config slug, block kind or command otherwise leaves the file compiling, the tests green and the agent confidently wrong
+// Checks names in every SKILL.md, which agents trust, so renames do not go unnoticed
 class SkillsTest extends TestCase
 {
     // What this bundle names its own things, the only part of this test that differs from one bundle to the next
@@ -136,7 +136,7 @@ class SkillsTest extends TestCase
         return $this->matchesInSources("/'(c975l:[a-z0-9:-]+)'/");
     }
 
-    // Whether a name this bundle doesn't declare itself is one the ecosystem does somewhere - a config slug of ConfigBundle's, a block context of UiBundle's, a Twig option a template passes. The installed vendor tree is what makes it visible, so a checkout without dependencies lets those through rather than failing on what it cannot see
+    // Accepts names declared elsewhere in the ecosystem, lenient when vendor is not installed
     private function isDeclaredSomewhere(string $name): bool
     {
         static $haystack = null;
@@ -258,13 +258,13 @@ class SkillsTest extends TestCase
                     continue;
                 }
 
-                // This bundle names its own command under the c975l:shop: prefix, so the pattern above cannot be scoped to a prefix of its own - a command it does not declare is checked against the ecosystem, exactly as a config slug is
+                // Own command under c975l:shop: prefix means undeclared commands are checked against the ecosystem
                 $this->assertTrue($this->isDeclaredSomewhere($command), sprintf('%s quotes "%s", which no command of the ecosystem answers to', $directory, $command));
             }
         }
     }
 
-    // A class of this bundle quoted by its name, on its own or carrying a constant or a method - the ecosystem's other packages and the app's own classes are skipped, both being out of this repository's reach
+    // Checks quoted class names of this bundle only, other packages and app classes being out of reach
     public function testEveryClassMemberQuotedExists(): void
     {
         foreach ($this->loadSkills() as $directory => $content) {
@@ -278,7 +278,7 @@ class SkillsTest extends TestCase
 
                 [$class, $member] = array_pad(explode('::', $token, 2), 2, null);
 
-                // Only what this bundle could hold: a namespaced name is checked when its first segment is a real folder of src/ ("Service\UploadLimits"), a bare one when src/ holds a file of that name at all - Symfony's own "Assert\Email" or "FormBuilder::add()" are neither, and are no business of this repository
+                // Checks a name only when src/ could hold it, skipping Symfony's own
                 $file = $this->findClassFile($class);
                 if (null === $file && !is_dir($this->root() . '/src/' . strstr($class . '\\', '\\', true))) {
                     continue;

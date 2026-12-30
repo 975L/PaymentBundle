@@ -22,8 +22,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// The buyer's own order history - what the emailed link never was: it expires, and it is the only trace a purchase left until now
-// Only baskets carrying a user are listed. Matching on the email address instead would hand someone the orders of whoever used that address before them, the moment they register an account with it
+// Buyer's order history, only baskets with a user, since matching by email would expose orders of a previous address owner
 #[IsGranted('IS_AUTHENTICATED_FULLY')]
 class CustomerAreaController extends AbstractController
 {
@@ -35,7 +34,7 @@ class CustomerAreaController extends AbstractController
     ) {
     }
 
-    // Every language the site declares, with nothing to gate on: an order is the buyer's own record, not content written in one language - what is read around it is this bundle's interface, which ships as a catalogue per language
+    // All declared languages with no gating, as an order is the buyer's record and the interface ships per language
     /** @return list<string> */
     private function everyLanguage(): array
     {

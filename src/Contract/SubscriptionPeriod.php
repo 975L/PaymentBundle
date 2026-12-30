@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// One period of a subscription as the order recording its payment holds it (see SubscriptionItemProvider). Not an entity: the basket line is the only trace a period needs. Amount in cents, VAT included; dates are the period the payment covers, null when the provider did not say
+// One paid subscription period as its order holds it, not an entity, cents with VAT, dates null if the provider gave none
 final readonly class SubscriptionPeriod
 {
     // The line every basket entry of this kind is filed under, one period per order

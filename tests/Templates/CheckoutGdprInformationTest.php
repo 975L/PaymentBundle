@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// What the checkout owes its customer about their data: an information line and never a consent box, the processing resting on the contract itself. Read off the template, the page it lives on booting a whole basket to render.
+// Checks the checkout shows a data information line, not a consent box, since processing rests on the contract
 class CheckoutGdprInformationTest extends TestCase
 {
     public function testTheCheckoutPrintsTheInformationLine(): void

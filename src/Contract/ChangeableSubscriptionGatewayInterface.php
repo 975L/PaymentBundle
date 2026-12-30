@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Implemented, on top of SubscriptionGatewayInterface, by a provider able to move a running subscription to another offer or period. Optional, like ExpirableGatewayInterface: without it a member stops one subscription and takes out the other
+// Optional interface to move a running subscription to another offer or period, else members cancel and subscribe anew
 interface ChangeableSubscriptionGatewayInterface extends SubscriptionGatewayInterface
 {
     // What the change would charge now, in cents, the time left on the current period deducted; negative for what it would credit to the next periods

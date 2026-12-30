@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-30",
+        "description": [
+            {
+                "en": "Subscriptions: a member whose payment is overdue can no longer move to another offer until it is settled.",
+                "fr": "Abonnements : un membre dont le paiement est en retard ne peut plus changer d'offre tant qu'il n'est pas réglé.",
+                "es": "Suscripciones: un miembro con un pago atrasado ya no puede cambiar de oferta hasta regularizarlo."
+            }
+        ]
+    },
+    {
         "date": "2026-12-29",
         "description": [
             {

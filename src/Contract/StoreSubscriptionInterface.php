@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// A store that also sells the site's subscriptions, beside InAppStoreInterface. The store is the merchant of record: no order, no invoice, no renewal e-mail on this side, only a Subscription row kept in step with what the store answers. The SubscriptionState it gives carries in its metadata the "product" bought, the "account_token" the app bought under and the "environment"; its subscriptionId stays the same across renewals and a switch of period
+// Store also selling subscriptions as merchant of record, the site only syncing Subscription rows with stable subscriptionId
 interface StoreSubscriptionInterface
 {
     // Asks the store itself about a subscription the app reports ("transactionId" from Apple, "productId" and "purchaseToken" from Google), never trusting the phone

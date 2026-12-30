@@ -12,6 +12,6 @@ namespace c975L\PaymentBundle\Service;
 
 interface PaymentTestModeInterface
 {
-    // Whether the site charges with the provider's test keys, which is what the payment-test-mode config holds - the one answer telling a real order from a rehearsal, read by the gateway to pick its keys, by the order number to carry its TEST- prefix and by the banner shown to the customer.
+    // Whether test keys are used (payment-test-mode), driving gateway keys, TEST- order prefix and customer banner
     public function isEnabled(): bool;
 }

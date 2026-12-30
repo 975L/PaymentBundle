@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/gift-card.js run over the card GiftCard/Card.html.twig draws: the code is fetched rather than rendered because a forwarded link is read by robots that run no script, so a failed request must leave the panel rubbable rather than a card carrying neither code nor panel
+// Runs gift-card.js on the card template; a failed code fetch must leave the panel rubbable
 #[Group('browser')]
 class GiftCardBehaviourTest extends JsCase
 {

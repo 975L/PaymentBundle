@@ -14,7 +14,7 @@ use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Service\VatCalculator;
 use Twig\Attribute\AsTwigFunction;
 
-// A paid order in the terms Matomo's e-commerce tracking reads it, amounts in units rather than cents - every bundle selling through the basket (shop, gallery prints, crowdfunding) is measured by this one call
+// Paid order in Matomo e-commerce terms with amounts in units, shared by every bundle selling through the basket
 class MatomoOrderExtension
 {
     public function __construct(private readonly VatCalculator $vatCalculator)

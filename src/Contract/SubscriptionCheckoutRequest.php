@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 
-// What opening a subscription asks of a provider, in terms no provider owns: SubscriptionService builds it, a SubscriptionGatewayInterface maps it to its own API. $amount is in cents, VAT included; $metadata is what the provider hands back on every event of the subscription
+// Request to open a subscription, built by SubscriptionService: $amount in cents with VAT, $metadata returned on every event
 final readonly class SubscriptionCheckoutRequest
 {
     /** @param array<string, string> $metadata */

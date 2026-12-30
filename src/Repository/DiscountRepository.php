@@ -30,13 +30,7 @@ class DiscountRepository extends ServiceEntityRepository
         return $this->findOneBy(['code' => mb_strtoupper(trim($code))]);
     }
 
-    /**
-     * Counts one more order against the quota, and says whether there was still room for it.
-     *
-     * A single statement rather than a read then a write: two orders settling at the same second both read the same count, and both would fit under a quota that only had room for one. The condition is the quota itself, so the database is what refuses the second.
-     *
-     * It carries the switch and the dates too, and not the quota alone: a code turned off or run out of validity between the moment the basket was priced and the moment it is claimed must not be counted as used (see BasketCodeService::claim()).
-     */
+    // Counts a quota use atomically, also checking switch and dates, so two concurrent orders cannot both fit
     public function claimUse(Discount $discount): bool
     {
         return 1 === (int) $this->getEntityManager()->getConnection()->executeStatement(
@@ -57,7 +51,7 @@ class DiscountRepository extends ServiceEntityRepository
             ['id' => $discount->getId()]
         );
 
-        // Read back: the statement went round the unit of work, and the same request goes on to price a basket against this quota (see BasketCodeService::release()). A closed manager has no such request to serve, and refreshing would throw over the cause that closed it
+        // Re-read since the statement bypassed the unit of work, skipping a closed manager whose refresh would hide the cause
         if ($this->getEntityManager()->isOpen()) {
             $this->getEntityManager()->refresh($discount);
         }

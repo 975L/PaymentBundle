@@ -19,7 +19,7 @@ use c975L\PaymentBundle\Repository\DiscountRepository;
 use c975L\PaymentBundle\Repository\PaymentRepository;
 use Mcp\Server\Exception\ToolCallException;
 
-// The payments and discount codes on the site's MCP endpoint, for an account administering them on the back office: read only, no refund, capture or code ever written, no customer identity nor address given - the orders' tools joined from PaymentOrderTools, the author statement's from AuthorStatementTools under its own bar
+// Read-only payments and discount codes on MCP for back office admins, no refunds, codes or customer identity
 class PaymentMcpProvider implements McpToolProviderInterface
 {
     // Rows a list gives at most

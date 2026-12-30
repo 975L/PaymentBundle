@@ -14,7 +14,7 @@ use c975L\PaymentBundle\Contract\InAppStoreInterface;
 use c975L\PaymentBundle\Registry\InAppStoreRegistry;
 use Twig\Attribute\AsTwigFunction;
 
-// What a page may say about selling in an app. An app identifier alone is half a setup, the store still lacking the keys to verify a purchase; a legal text asking through here announces in-app purchases only once the purchase endpoint can actually take them
+// Whether in-app purchases can be announced, needing store keys and not just an app identifier
 class InAppStoreExtension
 {
     public function __construct(private readonly InAppStoreRegistry $storeRegistry)

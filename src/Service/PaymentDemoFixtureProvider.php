@@ -15,17 +15,7 @@ use c975L\PaymentBundle\Entity\ShippingZone;
 use c975L\UiBundle\Contract\DemoFixtureProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * What a demo shop charges to post a parcel, and the only rows of this bundle a dataset has any business writing.
- *
- * A grid is settings, not history: it is what the shop decided before anyone ordered anything, and a screen showing
- * none says nothing about what a zone is or how a weight bracket reads. The orders themselves are not here - an
- * order copies what it holds, so it can only be written beside a catalogue (see ShopBundle's ShopDemoOrderLinker).
- *
- * Three zones, which is the fewest that shows what a zone is for: the country the shop is in, everything around
- * it at another price, and the catch-all that carries no country and takes whatever the first two did not. The
- * brackets are cheap-to-heavy, the last one open-ended, which is how a grid is read.
- */
+// Demo shipping grid with three zones (home, around, catch-all) and open-ended top bracket, no orders
 class PaymentDemoFixtureProvider implements DemoFixtureProviderInterface
 {
     // Written down rather than taken from the clock, a demo being reloaded often

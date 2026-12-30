@@ -17,7 +17,7 @@ use c975L\PaymentBundle\Repository\InvoiceSequenceRepository;
 use c975L\UiBundle\Contract\PdfGeneratorInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
-// The invoice of a paid order and the credit note cancelling it once it is taken back: each numbered once in a gapless series of its own, drawn on demand from what was frozen on the order so it stays reproducible for six years - a B2C invoice, not a Factur-X document
+// Invoice and credit note, numbered once in gapless series and drawn from frozen data for six years, not Factur-X
 class InvoiceService
 {
     // What a number looks like: the prefix a shop sets, the year, and the rank inside that year
@@ -32,12 +32,7 @@ class InvoiceService
     ) {
     }
 
-    /**
-     * Numbers a paid order, once.
-     *
-     * Idempotent on purpose although its one caller runs once: a number already held is the invoice the customer
-     * was sent, and drawing a second one would leave the first as a gap in the sequence.
-     */
+    // Numbers a paid order once, idempotent since a second number would leave a gap in the sequence
     public function assign(Basket $basket): ?string
     {
         if (null !== $basket->getInvoiceNumber()) {
@@ -54,7 +49,7 @@ class InvoiceService
 
         $basket->setInvoiceNumber($number);
         $basket->setInvoiceDate(new \DateTimeImmutable());
-        // Frozen in the same breath as the number: the two are the document, and an invoice numbered without its issuer is one that will be reissued under whoever the shop has become since. Frozen as the configuration holds it and not as a template printed it, the formatting being the renderer's business (see the invoice template) - a value frozen already escaped would be escaped a second time on the way out
+        // Issuer frozen with the number, raw as configured so the template does not escape it twice
         $basket->setInvoiceIssuer(
             $this->config('site-owner'),
             $this->config('site-address'),
@@ -106,15 +101,8 @@ class InvoiceService
         ]);
     }
 
-    /**
-     * Who the invoice says issued it: what was frozen when it was numbered.
-     *
-     * Falls back on the configuration as it stands for the orders billed before the shop started freezing anything -
-     * those invoices were already being reissued with today's company, and an empty seller block would be worse than a
-     * dated one.
-     *
-     * @return array{owner: string, address: string, email: string}
-     */
+    // Invoice issuer as frozen, falling back on current config for orders billed before freezing began
+    /** @return array{owner: string, address: string, email: string} */
     private function seller(Basket $basket): array
     {
         return [
@@ -124,7 +112,7 @@ class InvoiceService
         ];
     }
 
-    // A setting as the shop filled it in, or nothing at all: a shop numbering its first invoice before stating who it is freezes nothing, so its invoices go on reading the configuration until it is filled in - which "" frozen once would have forbidden for ever
+    // Returns a filled setting or null, as freezing "" would blank the issuer forever
     private function config(string $slug): ?string
     {
         $value = trim((string) $this->configService->get($slug));

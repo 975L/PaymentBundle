@@ -13,10 +13,10 @@ namespace c975L\PaymentBundle\Service;
 use c975L\ConfigBundle\Service\LocalizedUrlGenerator;
 use c975L\UiBundle\Contract\InternalLinkLocalizerInterface;
 
-// Rewrites this bundle's own links into the language the page around them is being read in - the counterpart of SiteBundle's PageLinkLocalizer, for the three screens a visitor navigates to on purpose. Without it a call to action stored on an English page sends a visitor into the writing language at the first click on "the basket"
+// Localises this bundle's three visitor links, like SiteBundle's PageLinkLocalizer, to keep the page language
 class PaymentLinkLocalizer implements InternalLinkLocalizerInterface
 {
-    // The three screens this bundle answers both bare and localised, listed rather than matched on a prefix: the rest of "/shop/basket/..." is a checkout step or an endpoint, a token url is read in the order's own language and the invoice has no twin. A query string or an anchor travels with the link, a further segment does not - "/account/orders/{number}" is another screen
+    // The three screens served bare and localised, listed exactly, keeping query or anchor but no extra segment
     private const array PATHS = [
         '#^/shop/basket/display(?<rest>[?\#].*)?$#' => 'basket_display',
         '#^/shop/basket/validate(?<rest>[?\#].*)?$#' => 'basket_validate',

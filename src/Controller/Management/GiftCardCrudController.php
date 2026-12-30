@@ -38,7 +38,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// A register and not a form: a card is money somebody paid for, so it is issued by the order that bought it (see GiftCardService::issue()) and never typed in here. What an admin may still do is read a balance, trace a card back to its order, and switch off one that was stolen
+// Read-only register, as cards are issued by orders (GiftCardService::issue()), admins only checking, tracing or disabling
 class GiftCardCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -68,7 +68,7 @@ class GiftCardCrudController extends AbstractCrudController
         ;
     }
 
-    // No "new": a card nobody bought is money out of nowhere, so a card is minted by "issue" and never typed in. Deleting one is allowed, and it is a real deletion: the balance goes with the card, so an admin who only wants to take a card out of circulation switches "active" off instead
+    // No "new" since unpaid cards are money from nowhere; deleting removes the balance, so use "active" to disable instead
     public function configureActions(Actions $actions): Actions
     {
         // "Issue" and not "new": the amount is written once and the card is minted from it, where a creation form would let a balance be typed - and edited afterwards
@@ -83,17 +83,21 @@ class GiftCardCrudController extends AbstractCrudController
         // EasyAdmin's own Edit, Delete and Detail as icons on the list, their label kept as the title: worded ones widen a table that already carries nine columns
         EasyAdminActionHelper::iconOnlyDefaults($actions, $this->translator, [Action::EDIT, Action::DELETE, Action::DETAIL]);
 
-        return $actions
+        $actions
             ->disable(Action::NEW)
             ->add(Crud::PAGE_INDEX, $issue)
         ;
+
+        // The list too: its search would tell anyone else whether a code exists
+        $role = $this->configService->get('site-role-admin');
+        foreach ([Action::INDEX, Action::DETAIL, Action::EDIT, Action::DELETE, 'issue'] as $actionName) {
+            $actions->setPermission($actionName, $role);
+        }
+
+        return $actions;
     }
 
-    /**
-     * Mints one card by hand - a gesture after an incident, a card sold face to face, the cards a shop already had before this screen existed.
-     *
-     * The same GiftCardService::issue() a purchase calls, so the code is drawn the same way and the balance is the amount and nothing else. What tells the two apart afterwards is the order column: a card issued here names none, which is exactly what an accountant wants to be able to isolate.
-     */
+    // Issues a card by hand (gesture, face-to-face sale, legacy cards) via GiftCardService::issue(), with no order for accounting
     #[AdminRoute(options: ['methods' => ['GET', 'POST']])]
     public function issue(Request $request): Response
     {
@@ -168,7 +172,7 @@ class GiftCardCrudController extends AbstractCrudController
             TextField::new('issuedByBasket')
                 ->setLabel(t('label.order_number', [], 'payment'))
                 ->setFormTypeOption('disabled', 'disabled'),
-            // What the holder was given, which support is asked for the day a customer loses the message it was sent in. Read-only like everything else here: it is the card's address, and rewriting it would take the card away from whoever holds it
+            // The card address given to the holder, needed by support, read-only as rewriting it would take the card from its holder
             UrlField::new('shareToken')
                 ->setLabel(t('label.gift_card_share_url', [], 'payment'))
                 ->formatValue(fn (?string $shareToken): ?string => null === $shareToken ? null : $this->urlGenerator->generate('gift_card_display', ['shareToken' => $shareToken], UrlGeneratorInterface::ABSOLUTE_URL))

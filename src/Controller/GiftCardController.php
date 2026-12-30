@@ -18,7 +18,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The card as whoever it was given to sees it, which is nobody the site knows: a card is bought for someone else, so its page asks for no account and is reached by an address of its own instead (see GiftCard::$shareToken)
+// Gift card page for its recipient, unknown to the site, so no account and reached by its own address (GiftCard::$shareToken)
 class GiftCardController extends AbstractController
 {
     // The card cut out of an A4, which is the only sheet a home printer takes - the two faces are drawn at the 85.6 by 54 millimetres of an ID-1 card, one above the other, inside a cutting line
@@ -29,8 +29,7 @@ class GiftCardController extends AbstractController
     ) {
     }
 
-    // THE CARD ITSELF
-    // The token and never the code: an address travels through browser histories, referrers, chat servers and link previews, and a code read off one of those logs is a balance spent by somebody who never held the card
+    // Card addressed by token, never code, as urls leak via history, referrers, chat servers and previews
     #[Route(
         '/gift-card/{shareToken:giftCard}',
         name: 'gift_card_display',
@@ -46,8 +45,7 @@ class GiftCardController extends AbstractController
         return $this->headers($response);
     }
 
-    // THE CODE UNDER THE PANEL
-    // Asked for rather than written in the page: the address is meant to be forwarded, and a link pasted into a chat is fetched by a robot that reads the markup and runs no script. Nothing here is a check the display above skipped - both hand out what the same address already gives - it is the markup that holds no code until this is asked
+    // Code fetched on demand so forwarded links and robot previews find none in the markup, no extra authorization being involved
     #[Route(
         '/gift-card/{shareToken:giftCard}/code',
         name: 'gift_card_reveal',
@@ -64,8 +62,7 @@ class GiftCardController extends AbstractController
         return $this->headers(new JsonResponse(['code' => $giftCard->getCode()]));
     }
 
-    // THE CARD AS A FILE
-    // What a card printed, posted or simply kept is: a document holds no fold and no panel to rub off, so its code is on it - which is why it is refused on a card switched off, exactly like the panel above
+    // Card as a printable file showing its code, hence refused for a switched-off card like the scratch panel
     #[Route(
         '/gift-card/{shareToken:giftCard}/pdf',
         name: 'gift_card_pdf',
@@ -86,7 +83,7 @@ class GiftCardController extends AbstractController
         return $this->headers($response);
     }
 
-    // What a page carrying a bearer instrument answers with: out of every index, out of every referrer, and out of every cache - the balance changes, and a shared machine must not hand the next visitor the page the last one opened
+    // Bearer instrument pages are kept out of indexes, referrers and caches, as balances change and machines are shared
     private function headers(Response $response): Response
     {
         $response->headers->set('X-Robots-Tag', 'noindex, nofollow, noarchive');

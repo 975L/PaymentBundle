@@ -183,7 +183,7 @@ class BasketIntegrityHealthCheckProviderTest extends TestCase
         $this->assertSame(HealthCheckResult::STATUS_OK, $row['status']);
     }
 
-    // HealthCheckRunner drops every row of a provider that throws, and no rows at all reads as "nothing to report". The row says the verdict is missing, not that the shop is broken, so HealthCheckErrorRow makes it a warning
+    // A throwing provider loses all rows in HealthCheckRunner, so a warning row says the verdict is missing
     public function testAFailingCheckReportsItselfWithoutTakingTheOthersDown(): void
     {
         $repository = $this->createStub(BasketRepository::class);

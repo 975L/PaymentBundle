@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Service\SiteUrlResolver;
 use c975L\PaymentBundle\Command\RevolutWebhookCommand;
 use c975L\PaymentBundle\Gateway\RevolutGateway;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Application;
@@ -40,7 +41,7 @@ class RevolutWebhookCommandTest extends TestCase
         $tester = $this->tester($gateway);
 
         $this->assertSame(Command::SUCCESS, $tester->execute([]));
-        $this->assertStringContainsString('wsk_1', $tester->getDisplay());
+        $this->assertStringNotContainsString('wsk_1', $tester->getDisplay());
         $this->assertSame(['revolut-webhook-secret', 'wsk_1'], $this->stored);
     }
 
@@ -158,13 +159,15 @@ class RevolutWebhookCommandTest extends TestCase
     }
 
     // Revolut answers the secret once: a run that stored nothing must still leave it on screen, or the webhook it just declared can never be checked
-    public function testTheSecretIsShownEvenWhenStoringItFails(): void
+    #[TestWith([false])]
+    #[TestWith([true])]
+    public function testTheSecretIsShownEvenWhenStoringItFails(bool $throws): void
     {
         $gateway = $this->gateway();
         $gateway->method('listWebhooks')->willReturn([]);
         $gateway->expects($this->once())->method('registerWebhook')->willReturn('wsk_1');
 
-        $tester = $this->tester($gateway, storeFails: true);
+        $tester = $this->tester($gateway, storeFails: true, storeThrows: $throws);
 
         $this->assertSame(Command::FAILURE, $tester->execute([]));
         $this->assertStringContainsString('wsk_1', $tester->getDisplay());
@@ -181,7 +184,7 @@ class RevolutWebhookCommandTest extends TestCase
         return $gateway;
     }
 
-    private function tester(RevolutGateway | MockObject $gateway, bool $testMode = false, ?string $siteUrl = 'https://example.com', bool $storeFails = false): CommandTester
+    private function tester(RevolutGateway | MockObject $gateway, bool $testMode = false, ?string $siteUrl = 'https://example.com', bool $storeFails = false, bool $storeThrows = false): CommandTester
     {
         $mode = $this->createStub(PaymentTestModeInterface::class);
         $mode->method('isEnabled')->willReturn($testMode);
@@ -194,15 +197,15 @@ class RevolutWebhookCommandTest extends TestCase
         // The secret is stored through c975l:config:set, which the command finds on the application rather than writing the row itself - so the application is what the double is hung on
         $application = new Application();
         $application->addCommand($command);
-        $application->addCommand($this->configSetCommand($storeFails));
+        $application->addCommand($this->configSetCommand($storeFails, $storeThrows));
 
         return new CommandTester($command);
     }
 
-    private function configSetCommand(bool $fails): Command
+    private function configSetCommand(bool $fails, bool $throws): Command
     {
-        $command = new class ($this, $fails) extends Command {
-            public function __construct(private readonly RevolutWebhookCommandTest $test, private readonly bool $fails)
+        $command = new class ($this, $fails, $throws) extends Command {
+            public function __construct(private readonly RevolutWebhookCommandTest $test, private readonly bool $fails, private readonly bool $throws)
             {
                 parent::__construct('c975l:config:set');
             }
@@ -217,6 +220,10 @@ class RevolutWebhookCommandTest extends TestCase
 
             protected function execute(InputInterface $input, OutputInterface $output): int
             {
+                if ($this->throws) {
+                    throw new \RuntimeException('No encryption key');
+                }
+
                 if ($this->fails) {
                     return Command::FAILURE;
                 }

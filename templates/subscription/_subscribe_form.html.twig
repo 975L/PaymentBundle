@@ -1,4 +1,4 @@
-{# Posted outside Turbo, whose fetch cannot follow the redirect to Stripe. The form a site places beside an offer to take a subscription out: "offer" is its id, "interval" "month" or "year", "label" the button's text, "reference" and "reference_label" the thing of the site it pays for when sold per thing (see SubscriptionReference), "starts_at" the day the time already paid ends, told in place of both starts. Depends on the visitor (account, CSRF), so never placed in a cached fragment. A visitor not signed in is sent to sign in first, the subscription being an account's #}
+{# Subscribe form posted outside Turbo (Stripe redirect), visitor-dependent so never cached, sign-in required #}
 {% trans_default_domain 'payment' %}
 {% if app.user %}
     <form method="post" action="{{ path('payment_subscribe', {'offer': offer, 'interval': interval}) }}" class="subscription-form" data-turbo="false">

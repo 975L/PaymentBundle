@@ -101,20 +101,12 @@ class RevolutWebhookCommand extends Command
             return Command::FAILURE;
         }
 
-        // Said before it is stored, and said whatever storing it does next: Revolut answers this secret once, and a run that printed nothing would leave the operator with a webhook they cannot check the events of
         $io->success('Webhook declared at ' . $endpoint);
-        $io->text('Signing secret: ' . $secret);
 
         return $this->store($isTestMode ? 'revolut-webhook-secret-test' : 'revolut-webhook-secret', $secret, $io, $output);
     }
 
-    /**
-     * Takes down what is already declared for this endpoint, or stops the run rather than stacking on it.
-     *
-     * Revolut has no call that replaces a webhook: a second one on the same url is simply added, and both then
-     * deliver. Only the one whose secret is stored here is accepted, the other being refused and retried three
-     * times - a setup that looks finished and fills the provider's dashboard with failures.
-     */
+    // Deletes existing webhooks or stops: Revolut adds rather than replaces, duplicates both delivering and the old one failing
     private function clearEndpoint(string $endpoint, bool $replace, SymfonyStyle $io): int
     {
         try {
@@ -154,7 +146,7 @@ class RevolutWebhookCommand extends Command
         return Command::SUCCESS;
     }
 
-    // Stored through c975l:config:set rather than by writing the row here: it is the one place that knows when a sensitive value may be written and how it is encrypted, and a second copy of that rule in this bundle would be one to keep in step
+    // Stored via c975l:config:set, which encrypts it, and shown only when that failed: Revolut returns this secret once
     private function store(string $slug, string $secret, SymfonyStyle $io, OutputInterface $output): int
     {
         $application = $this->getApplication();
@@ -164,10 +156,15 @@ class RevolutWebhookCommand extends Command
             return Command::SUCCESS;
         }
 
-        $status = $application->find('c975l:config:set')->run(
-            new ArrayInput(['slug' => $slug, 'value' => $secret]),
-            $output
-        );
+        try {
+            $status = $application->find('c975l:config:set')->run(
+                new ArrayInput(['slug' => $slug, 'value' => $secret]),
+                $output
+            );
+        } catch (\Throwable $e) {
+            $io->error($e->getMessage());
+            $status = Command::FAILURE;
+        }
 
         if (Command::SUCCESS !== $status) {
             $io->warning('The secret was not stored. Once the reason above is fixed: php bin/console c975l:config:set ' . $slug . ' "' . $secret . '"');

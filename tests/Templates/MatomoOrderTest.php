@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The sale handed to Matomo. None of its ends raises an error when it drifts: an order pushed before it is confirmed counts a sale that never happened, a page forgetting the component counts none, and a dataset name the controller no longer reads sends nothing
+// Guards the Matomo sale, where early push, missing component or renamed dataset fail silently
 class MatomoOrderTest extends TestCase
 {
     // Same check as the tracker snippet, so a site not measuring its audience gets nothing pushed

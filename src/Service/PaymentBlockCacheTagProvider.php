@@ -13,7 +13,7 @@ namespace c975L\PaymentBundle\Service;
 use c975L\UiBundle\Contract\BlockCacheTagProviderInterface;
 use c975L\UiBundle\Entity\Block;
 
-// The delivery block states what shipping starts at, read off the grid and off two settings at render time (see components/Basket/Shipping.html.twig) - neither of which a Block event ever signals a change of. Its entry therefore carries a tag of its own, dropped by PaymentCacheInvalidationListener whenever the grid or one of those settings is saved
+// Delivery block cached under its own tag, dropped by PaymentCacheInvalidationListener on grid or setting saves
 class PaymentBlockCacheTagProvider implements BlockCacheTagProviderInterface
 {
     public function getCacheTagResolvers(): array

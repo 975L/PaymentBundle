@@ -1,7 +1,7 @@
 {% extends 'layout.html.twig' %}
 {% trans_default_domain 'payment' %}
 
-{# The payer's own page. It shows what is being bought and what it costs, and nothing of who it is for: this url travels by message, and the name and address of whoever the order is going to must not travel with it #}
+{# Payer page shows the items and price but not the recipient's name or address since the url travels by message #}
 {% set title = (fromReminder ? 'label.basket_reminder_pay' : 'label.pay_for_someone')|trans %}
 {# No indexing: an order page is nobody's search result, and this one is reachable by its link alone #}
 {% set robots = 'noindex, nofollow' %}

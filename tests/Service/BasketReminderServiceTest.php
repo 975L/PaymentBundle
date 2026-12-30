@@ -22,13 +22,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-/**
- * Reminding a customer who validated an order and never paid it.
- *
- * Two reminders and then silence, which is what the count on the basket is for. The dates are the delicate part:
- * the reminder must leave "modification" exactly as it found it, that date being the one the retention pass reads
- * to know when the visitor last touched their order.
- */
+// Two reminders then silence, leaving "modification" untouched since the retention pass reads it
 class BasketReminderServiceTest extends TestCase
 {
     private bool $sends = true;
@@ -100,12 +94,7 @@ class BasketReminderServiceTest extends TestCase
         $this->assertNotNull($basket->getShareToken());
     }
 
-    /**
-     * The way out carried by every reminder.
-     *
-     * What makes the follow-up of an unpaid order something other than prospection is that the person it goes
-     * to can end it in one click, so a reminder leaving without that link is one that should not have left.
-     */
+    // A reminder without its one-click opt-out link must not be sent, since it is what keeps it from prospection
     public function testEveryReminderCarriesTheLinkThatStopsThem(): void
     {
         $basket = $this->basket();

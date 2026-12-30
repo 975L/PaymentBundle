@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Implemented by an application or a bundle selling works written by authors (courses, books...): it says which works a basket line of its kind covers and who wrote each, so the author statement (Service\AuthorStatement) pays each author their share of what was collected. Collected by AuthorStatementProviderRegistry; a site implementing none sees nothing of the statement
+// Implemented by sellers of authored works to tell which works a line covers and their authors, for AuthorStatement shares
 interface AuthorStatementProviderInterface
 {
     // The kind of the basket lines this provider answers for, the one its BasketItemProviderInterface sells

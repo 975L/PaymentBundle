@@ -17,14 +17,10 @@ use c975L\UiBundle\Service\EmailTemplateRenderer;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-// Builds the EmailSendRequest every basket email shares - same envelope, same subject shape - so the sending itself is left to UiBundle's EmailService. Deliberately not an interface: it carries no extension point, unlike the EmailServiceInterface it replaces
+// Builds the EmailSendRequest shared by basket emails, leaving sending to UiBundle's EmailService, no interface needed
 class BasketEmailFactory
 {
-    /**
-     * The fragments a basket email can hold, each rendered by a template of templates/emails/slots/ and each
-     * responsible for coming out empty when it has nothing to show - an EmailBlock naming an empty slot renders
-     * nothing at all, which is what keeps an order carrying no gift card from printing a blank row.
-     */
+    // Basket email fragments from templates/emails/slots/, each empty when it has nothing so no blank rows are printed
     private const array SLOTS = [
         'order_link',
         'items',
@@ -49,14 +45,8 @@ class BasketEmailFactory
     ) {
     }
 
+    // Builds a basket email from its EmailTemplate in the order's language, falling back to PaymentEmailTemplateProvider wording
     /**
-     * Builds the request for one basket email.
-     *
-     * Always composed from the EmailTemplate of that name, in the language the order was placed in: the site's own
-     * row when it has one, the wording PaymentEmailTemplateProvider declares when it does not (see
-     * EmailTemplateRenderer::renderNamed). This bundle ships no Twig body beside them any more - a second copy of
-     * the same sentences is a second copy to keep in step, and it was already drifting.
-     *
      * @param array<string, mixed>  $context on top of "basket", what the slots need
      * @param ?string               $to      an address other than the buyer's, for the one e-mail this bundle sends
      *                                       to somebody who never ordered anything: whoever a gift card was bought for
@@ -89,16 +79,14 @@ class BasketEmailFactory
             replyToName: $this->config('shop-email-reply-to-name'),
             bcc: $this->config('shop-email-bcc'),
             wrapLayout: false,
-            // What that same template says it travels with - the invoice and the terms of sale a shop attaches to its order confirmations, and whatever else its bundles offer. Which ones is ticked in the builder beside the blocks, and a template with nothing ticked goes out with nothing
+            // Attachments ticked in the template builder, such as invoice and terms of sale, none if nothing is ticked
             attachments: $this->emailTemplateRenderer->attachmentsFor($template, ['basket' => $basket] + $context, $basket->getLocale()),
             headers: $headers,
         );
     }
 
+    // Template input: scalars for "{{ key }}" placeholders and fragments for slot blocks
     /**
-     * What the composed template is given: the scalars its "{{ key }}" placeholders resolve against, and the
-     * fragments its slot blocks stand in for.
-     *
      * @param array<string, mixed> $context
      *
      * @return array<string, scalar|array<string, mixed>>
@@ -131,7 +119,7 @@ class BasketEmailFactory
             . ' - ' . $basket->getNumber();
     }
 
-    // A key left blank comes back as null rather than as an empty string, so UiBundle falls back on the site-wide "email-*" address instead of building a broken one - trimmed, a key holding a space alone being blank too, and an Address built on it throwing on every order email
+    // Blank or space-only keys become null so UiBundle uses "email-*" addresses, avoiding an Address error on every order email
     private function config(string $key): ?string
     {
         return trim((string) $this->configService->get($key)) ?: null;

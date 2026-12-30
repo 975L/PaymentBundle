@@ -26,7 +26,7 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface as HttpClientExcep
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-// Google Play, through the Android Publisher API and one service account doing it all - verifying, acknowledging, writing the catalogue - once it is invited on the app in the Play Console. Its notifications come by Pub/Sub push, the subscription's url carrying the token of google-play-notification-token, the payload itself being signed by nobody
+// Google Play via one service account; Pub/Sub notifications are unsigned, authenticated by the url token
 class GooglePlayStore implements InAppStoreInterface, StoreConsumptionInterface, StoreSubscriptionInterface
 {
     use StoreConfigTrait;
@@ -182,7 +182,7 @@ class GooglePlayStore implements InAppStoreInterface, StoreConsumptionInterface,
         return \is_string($token) && '' !== $token ? $this->subscriptionState($token) : null;
     }
 
-    // A subscription of its own per period, its one base plan named after the period, priced in France and converted by Google for every other region, then activated; one Google already holds so is left alone
+    // One subscription and base plan per period, priced for France and converted elsewhere, unchanged ones skipped
     public function publishSubscription(StoreSubscriptionProduct $product): void
     {
         $path = 'subscriptions/' . $product->productId;
@@ -358,7 +358,7 @@ class GooglePlayStore implements InAppStoreInterface, StoreConsumptionInterface,
         return $data;
     }
 
-    // A subscription as Google holds it now, keyed by its purchase token, which stays the same across renewals; a token replacing another (a resubscription, a switch of period, one bought again from Google Play) names the one it replaced
+    // Google subscription keyed by purchase token, a replacing token naming the one it replaced
     private function subscriptionState(string $token): SubscriptionState
     {
         try {

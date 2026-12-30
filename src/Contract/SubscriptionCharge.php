@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// One period of a subscription paid, which the site records as a paid order of its own, invoiced like any other (see BasketService::recordSubscriptionCharge()). $reference is the provider's invoice id, met once; $transactionId is what a refund or a dispute names, so the order is found back from it. Amount in cents
+// One paid subscription period recorded as an invoiced order, $reference seen once, $transactionId for refunds, amount in cents
 final readonly class SubscriptionCharge
 {
     public function __construct(

@@ -17,8 +17,7 @@ use c975L\PaymentBundle\Contract\VerifiableGatewayInterface;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 
-// Whether the keys of every provider the shop offers actually authenticate, which is the one thing PaymentAlertProvider cannot say: it reads the config and sees a key, where a revoked, rotated or mistyped one looks exactly the same until a customer tries to pay
-// Run from c975l:health-check:run only - it reaches the provider's API, and no dashboard page may block on that
+// Checks offered providers' keys really authenticate, only from c975l:health-check:run as dashboard pages must not block
 class GatewayHealthCheckProvider implements HealthCheckProviderInterface
 {
     public const string KIND = 'payment-gateway';
@@ -38,8 +37,7 @@ class GatewayHealthCheckProvider implements HealthCheckProviderInterface
     {
         $mode = $this->paymentTestMode->isEnabled() ? 'test' : 'live';
 
-        // One row per provider the customer may be sent to, not only the default: a second provider whose key was revoked charges nobody, and nothing else would say so
-        // A shop offering none is a site that does not sell, not a site that is broken - PaymentAlertProvider is the one that speaks up when a provider is named without its keys
+        // One row per offered provider, not only the default, a shop offering none being simply not selling
         $results = [];
         foreach ($this->paymentGatewayRegistry->getOffered() as $slug => $gateway) {
             $results[] = $this->check($slug, $gateway, $mode);

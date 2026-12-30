@@ -30,12 +30,7 @@ class PaymentRepositoryTest extends TestCase
      */
     private array $parameters = [];
 
-    /**
-     * A payment settling a test order is not a charge nobody was told about.
-     *
-     * The order is left where it is on purpose, and reporting it would have a shopkeeper trying their own
-     * checkout out fill the dashboard with money nobody ever took.
-     */
+    // A payment settling a test order is not unreported money, so the order is left and not reported
     public function testAPaymentSettlingATestOrderIsLeftOut(): void
     {
         $this->createRepository()->findFinishedWithoutDeliveredBasket(new \DateTimeImmutable('-12 months'), new \DateTimeImmutable('-60 minutes'));

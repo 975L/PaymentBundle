@@ -21,7 +21,7 @@ use c975L\PaymentBundle\Repository\BasketRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 
-// Money going back to the customer, as a provider reports it: the order stays the one record of the sale, and its status alone says whether it still hands anything over, and a provider that wrote something of its own is told to take it back (see RefundableBasketItemProviderInterface)
+// Refunds keep the order as the sale record with its status, providers that wrote data being told to take it back
 class BasketRefundService
 {
     public function __construct(
@@ -45,7 +45,7 @@ class BasketRefundService
             return;
         }
 
-        // Compared to what the customer was charged, not to the order total: a discount or a gift card paid part of it, and the provider can only ever hand back what it took. A lost chargeback takes the order back whatever the amount
+        // Compared to amount charged, not order total, since discounts and cards paid part; lost chargebacks take the whole order
         $amount = $notification->amount ?? $basket->getPayable();
         if (PaymentEvent::ChargebackLost !== $notification->event && $amount < $basket->getPayable()) {
             $this->partial($basket, $amount);
@@ -139,7 +139,7 @@ class BasketRefundService
         }
     }
 
-    // A card bought by a refunded order is money the shop gave back already. Deactivated rather than emptied, so the balance still says what was left on it; the orders it already paid for stay as they are, their money having been spent before the refund
+    // Deactivates cards bought by a refunded order, keeping balance and already paid orders as they are
     private function deactivateGiftCards(Basket $basket): void
     {
         $cards = $this->giftCardService->findIssuedBy($basket);

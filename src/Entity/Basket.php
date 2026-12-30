@@ -39,7 +39,7 @@ class Basket implements \Stringable
     public const CONTENT_FLAG_CF_SHIPPING = 4;
     public const CONTENT_FLAG_CF_DIGITAL = 8;
     public const CONTENT_FLAG_SERVICE = 16;
-    // What a gift card is sold as: money bought in advance, and so the one line a promotional code must not be taken off - a percentage off a card, or a card bought with a card, is a loop the shop pays for (see BasketCodeService::discountBase())
+    // Gift card line, excluded from promotional discounts since discounting cards or card-bought cards is a loop the shop pays
     public const CONTENT_FLAG_GIFT_CARD = 32;
 
     // Pre-defined flags
@@ -73,7 +73,7 @@ class Basket implements \Stringable
     #[Assert\Length(max: 16)]
     private ?string $shareToken = null;
 
-    // The third secret, and the only one a basket carries before it becomes an order: it is what a visitor's browser keeps, so a basket filled anonymously is still theirs once their session has been recycled - which PHP does after 24 minutes of inactivity by default, while the basket sits in the database for days (see BasketRecoverySubscriber)
+    // Browser-kept secret restoring an anonymous basket after PHP recycles the session, 24 minutes by default
     #[ORM\Column(length: 16, nullable: true, unique: true)]
     #[Assert\Length(max: 16)]
     private ?string $recoveryToken = null;
@@ -81,7 +81,7 @@ class Basket implements \Stringable
     #[ORM\Column]
     private array $items = [];
 
-    // What each provider handed over at validation, keyed by item kind, given back to it once the basket is delivered. Persisted rather than kept in the visitor's session: the provider's webhook confirms the payment on a request that carries no session of theirs, and anything left there would be lost for every customer who does not come back to the site first
+    // Provider data kept by item kind until delivery, persisted since the payment webhook carries no customer session
     #[ORM\Column(nullable: true)]
     private ?array $checkoutData = null;
 
@@ -147,7 +147,7 @@ class Basket implements \Stringable
     #[Assert\PositiveOrZero]
     private int $discountAmount = 0;
 
-    // Whether the amount above has already been taken off the card or counted against the quota, which validate() does (see BasketCodeService::claim()): what tells a release to give something back, and paid() to take nothing a second time
+    // Whether the amount was already claimed by validate() (BasketCodeService::claim()), so release returns it and paid() skips it
     #[ORM\Column(options: ['default' => false])]
     private bool $discountClaimed = false;
 
@@ -181,46 +181,46 @@ class Basket implements \Stringable
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $withdrawalWaived = null;
 
-    // When the order left the back-office active list: it is still kept for the ten years the accounting obligation asks for, but it has stopped being current business once the legal warranty has run out, and setting it apart is what the CNIL asks for rather than leaving it among the orders being handled
+    // When the order left the active list: kept ten years for accounting but archived after warranty as the CNIL asks
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $archived = null;
 
-    // When the provider last reported money handed back: the date the customer area and the back office show beside the "refunded" status, which says what but not when. Set on a partial refund too, the order then staying paid - which is what lets the dashboard tell the shopkeeper about the recent ones (see PaymentAlertProvider)
+    // When money was last handed back, partial refunds included, shown with the status and used by PaymentAlertProvider
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $refundedAt = null;
 
-    // What the provider has handed back so far, in the currency's smallest unit, as the provider totals it: a partial refund leaves the order paid and is only told to the shopkeeper, who decides what it takes away
+    // Total refunded so far in smallest currency unit, partial refunds leaving the order paid for the shopkeeper to decide
     #[ORM\Column(options: ['default' => 0])]
     #[Assert\PositiveOrZero]
     private int $refundedAmount = 0;
 
-    // How many reminders an abandoned basket has already been sent, so the second one is not the first one over again. Counted here rather than read from "modification": the retention pass reads that date to know when the visitor last touched their basket, and a reminder writing to it would push the purge back every time it fires
+    // Reminders sent for an abandoned basket, not using "modification" which the purge reads and would be pushed back
     #[ORM\Column(type: 'smallint', options: ['default' => 0])]
     private int $remindersSent = 0;
 
-    // The day the customer asked to hear no more about this order. Null for as long as they have not: a reminder is not prospection but the follow-up of an order they placed themselves and left unpaid, so it goes out without being asked for - and stops the moment the link at the foot of it is clicked
+    // Day the customer opted out of reminders, which follow their own unpaid order and so are sent unasked until then
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $reminderOptOutAt = null;
 
-    // The language the order was placed in, remembered because the e-mails that follow it are not all sent from the customer's own request: a reminder goes out from a nightly command and a shipping notice from the shopkeeper's click, and neither would know what language to write in. Null on the orders taken before this was kept, which the site's own language answers for
+    // Order language for later e-mails sent by cron or admin, null on old orders which use the site language
     #[ORM\Column(length: 5, nullable: true)]
     #[Assert\Length(max: 5)]
     private ?string $locale = null;
 
-    // The day the invoice was issued, kept beside its number and never read off "modification": that date moves every time the order is touched - a parcel posted two days later would redate an invoice already in the customer's mailbox, and the same number would then name two documents
+    // Invoice issue date kept with its number, as "modification" changes and would redate a mailed invoice
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $invoiceDate = null;
 
-    // Whether the checkout was opened while the shop was charging with the provider's test keys. Stamped when the order is frozen and never afterwards - the toggle can be flipped back between the moment an order is validated and the moment it is paid, and what a rehearsal is, is an order charged against test keys. Read by InvoiceService, which numbers no such order: an invoice sequence an accountant reads holds no document for a sale that never happened
+    // Whether checkout used test keys, stamped at freeze since the toggle may flip; InvoiceService numbers no such order
     #[ORM\Column]
     private bool $testMode = false;
 
-    // The invoice this order was billed under, drawn once when it is paid and never again: an invoice number is a sequence an accountant reads, not a value recomputed from the order (see InvoiceService::assign()). Null on the orders taken before the shop issued any, and on everything not yet paid
+    // Invoice number drawn once at payment (InvoiceService::assign()), null on old or unpaid orders
     #[ORM\Column(length: 30, nullable: true)]
     #[Assert\Length(max: 30)]
     private ?string $invoiceNumber = null;
 
-    // Who issued the invoice, frozen with its number and never looked up again (see InvoiceService::assign()). A shop is renamed, moves, changes its status; an invoice has to be reproducible as it was issued for six years, so the seller block is copied onto the order rather than read back off a configuration that has since moved on. Null on every order billed before the shop started freezing it, which is what the invoice falls back on the live values for
+    // Seller block frozen with the invoice number so it stays reproducible six years, null on older orders using live values
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $invoiceSeller = null;
 
@@ -231,11 +231,11 @@ class Basket implements \Stringable
     #[Assert\Length(max: 255)]
     private ?string $invoiceSellerEmail = null;
 
-    // The registration numbers, the VAT number, or the article exempting the shop from charging any. Frozen for the sharpest reason of the four: a shopkeeper crossing the VAT threshold rewrites these, and every invoice issued before that day must keep saying what it said
+    // Registration, VAT number or exemption article, frozen since crossing the VAT threshold must not change past invoices
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $invoiceMentions = null;
 
-    // The credit note cancelling the invoice once the order is refunded in full or lost to a chargeback, numbered in a series of its own (see InvoiceService::assignCreditNote()). It states the invoice's own seller and mentions, so nothing more is frozen for it. Null on every order not taken back, and on one that was never invoiced
+    // Credit note for a full refund or lost chargeback, own series (InvoiceService::assignCreditNote()), null otherwise
     #[ORM\Column(length: 30, nullable: true)]
     #[Assert\Length(max: 30)]
     private ?string $creditNoteNumber = null;
@@ -243,7 +243,7 @@ class Basket implements \Stringable
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $creditNoteDate = null;
 
-    // Whoever the gift cards of this order were bought for, and what the buyer wanted said to them. One address per order, not one per card: a shopper buying two cards for the same person is the ordinary case, and asking twice for two lines that go to the same mailbox helps nobody
+    // Gift card recipient and message, one address per order since buying two cards for the same person is common
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Email]
     #[Assert\Length(max: 255)]
@@ -257,7 +257,7 @@ class Basket implements \Stringable
     #[Assert\Length(max: 255)]
     private ?string $message = null;
 
-    // What the basket page's JavaScript is answered with, so the three secrets are taken out of it: they guard the order-tracking page, the shared payment page and the basket itself, and none of them is anything the browser has to be told
+    // Answer to the basket page JavaScript without the three secrets guarding tracking, shared payment and basket
     public function toArray(): array
     {
         $vars = get_object_vars($this);
@@ -535,7 +535,7 @@ class Basket implements \Stringable
         return $this;
     }
 
-    // Digital content or a service supplied at once is asked for before the 14-day withdrawal period ends, and that right is only waived when ticked expressly before paying (EU directive 2011/83, art. 16 - L221-28 in France). Not a crowdfunding counterpart, supplied after the campaign
+    // Express waiver of the 14-day withdrawal for immediate digital content or service (L221-28), not crowdfunding rewards
     public function asksWithdrawalWaiver(): bool
     {
         return 0 !== ($this->contentflags & (self::CONTENT_FLAG_DIGITAL | self::CONTENT_FLAG_SERVICE));
@@ -764,7 +764,7 @@ class Basket implements \Stringable
         return $this;
     }
 
-    // The provider took the money and the order was not delivered: a code that no longer covers it or a delivery that threw, BasketService::paid() having moved it back to "validated" for a retry. Neither a basket to edit nor something left to pay, and what the dashboard asks the shop to look at
+    // Charged but undelivered (code no longer covering or delivery throwing), back to "validated" by paid() for retry
     public function isChargedUndelivered(): bool
     {
         return BasketStatus::Validated === $this->status && true === $this->payment?->isFinished();
@@ -869,7 +869,7 @@ class Basket implements \Stringable
         return $this->invoiceMentions;
     }
 
-    // Written by InvoiceService::assign() alone, at the same moment as the number, and never afterwards - the four together are what makes the document reproducible, so they are set as one rather than one setter at a time
+    // Written only by InvoiceService::assign() with the number, all four set at once to keep the document reproducible
     public function setInvoiceIssuer(?string $seller, ?string $address, ?string $email, ?string $mentions): static
     {
         $this->invoiceSeller = $seller;

@@ -1,4 +1,4 @@
-{# The offers side by side, one period shown at a time: "cards" (see SubscriptionCard), "subscribe" to place the forms, "link" for a button per card leading there when no form is placed, "__card__" and "__interval__" in it standing for the card and the period picked, "reference" and "reference_label" for a subscription sold per thing of the site. With one of them running, its payer moves it to another instead of paying twice, and nobody else does. Depends on the visitor, so never placed in a cached fragment #}
+{# Offer cards with period switch and subscribe or link buttons; visitor-dependent so never in cached fragments #}
 {% trans_default_domain 'payment' %}
 {% set currency = currency|default(config('shop-currency') ?: 'EUR') %}
 {% set reference = reference|default(null) %}
@@ -71,6 +71,8 @@
                                             <p class="subscription-offers__current"><strong>{{ 'label.subscription_current'|trans }}</strong></p>
                                             {% if waiting and not current.cancelAtPeriodEnd %}<p>{{ 'text.subscription_starts_on'|trans({'%date%': current.startsAt|date('d/m/Y')}) }}</p>{% endif %}
                                             {% if store_url %}<p><a class="btn btn-secondary" href="{{ store_url }}" target="_blank" rel="noopener">{{ ('label.subscription_manage_' ~ current.gateway)|trans }}</a></p>{% endif %}
+                                        {% elseif payer and not store_url and not waiting and current.status.value == 'past_due' %}
+                                            <p class="text-muted">{{ 'text.subscription_change_past_due'|trans }}</p>
                                         {% elseif payer and not store_url and not waiting and payment_subscription_waits_for_paid_days(current, card.offer) %}
                                             <p class="text-muted">{{ 'text.subscription_change_from_date'|trans({'%date%': current.periodEnd|date('d/m/Y')}) }}</p>
                                         {% elseif payer and not store_url and not waiting %}

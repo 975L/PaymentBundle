@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// What a basket becomes once it is priced and ready to be charged, in terms no payment provider owns: BasketService builds it, and each PaymentGatewayInterface maps it to its own checkout API. Amounts are in the currency's smallest unit (cents), as they are stored on the basket
+// Priced, chargeable basket independent of providers, built by BasketService and mapped by gateways, amounts in cents
 final readonly class CheckoutRequest
 {
     /**

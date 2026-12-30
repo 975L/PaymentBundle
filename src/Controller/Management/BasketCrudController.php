@@ -231,7 +231,7 @@ class BasketCrudController extends AbstractCrudController
     // The global tools: the export, the payment link and the shipping labels
     private function toolActions(): array
     {
-        // Orders leave the site as a flat table dump (see ConfigBundle's TableExporter), never as a re-importable content archive: a basket belongs to the site that took it, and nothing syncs it from dev to prod
+        // Orders are exported as a flat table dump (TableExporter), never re-importable, since baskets are not synced across sites
         $exportGroup = ActionGroup::new('export', t('label.export', [], 'payment'), 'fa fa-download')
             ->createAsGlobalActionGroup()
             ->addAction(Action::new('exportSql', 'SQL')->linkToCrudAction('exportSql'))
@@ -253,7 +253,7 @@ class BasketCrudController extends AbstractCrudController
         return [$exportGroup, $paymentLink, $shippingLabels];
     }
 
-    // The order's own invoice, the same file the customer downloads - a shop is asked for it often enough that hunting for the customer's page is not the answer - and the credit note cancelling it once the order was taken back
+    // The order's own invoice as the customer downloads it, plus the credit note once taken back
     private function documentActions(): array
     {
         return [
@@ -354,13 +354,7 @@ class BasketCrudController extends AbstractCrudController
         ;
     }
 
-    /**
-     * Leaves the archived orders out of the list, unless the archive is what is being asked for.
-     *
-     * An order kept for the ten years of the accounting obligation has stopped being business the shop is
-     * handling, and the CNIL asks for it to be set apart rather than left among the current ones. A condition
-     * on the list and an action of its own are the logical separation it accepts - no second table needed.
-     */
+    // Hides archived orders unless requested, CNIL requiring ten-year accounting records to be set apart from current ones
     public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
     {
         $queryBuilder = parent::createIndexQueryBuilder($searchDto, $entityDto, $fields, $filters);
@@ -409,7 +403,7 @@ class BasketCrudController extends AbstractCrudController
         return $this->redirect($index);
     }
 
-    // A checkout removed from here is called off at its provider and gives back what it held of its code, one found paid being settled and kept; an order, a charged one included, is never deleted, a refund being the way money goes back
+    // Removing a checkout cancels it at the provider and frees its code, a paid one being settled; orders are never deleted
     public function deleteEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         // An accounting record kept for ten years, its invoice number in an unbroken sequence
@@ -428,13 +422,7 @@ class BasketCrudController extends AbstractCrudController
         parent::deleteEntity($entityManager, $entityInstance);
     }
 
-    /**
-     * Writes an order for something the catalogue does not sell, and shows the address to send whoever settles it.
-     *
-     * The same BasketService::createPaymentLink() nothing else calls: the order is frozen exactly as a shared one
-     * is, so the checkout, the webhook, the payment row and this very list all read it as the order it is. What
-     * tells the two apart afterwards is the kind of its line.
-     */
+    // Creates a frozen order for uncatalogued goods via BasketService::createPaymentLink(), told apart only by its line kind
     #[AdminRoute(options: ['methods' => ['GET', 'POST']])]
     public function paymentLink(Request $request): Response
     {
@@ -518,12 +506,7 @@ class BasketCrudController extends AbstractCrudController
         return $this->tableExporter->export(ExportFormat::Json, self::TABLE, $this->fetchExportRows());
     }
 
-    /**
-     * The address labels of everything still to post, as one sheet to feed the printer.
-     *
-     * Plain address labels and nothing else: a carrier's own label carries a tracking barcode that only that
-     * carrier can issue, which is an account and an API and not a template.
-     */
+    // Plain address labels of everything left to post on one sheet, not carrier labels which need their tracking barcode and API
     #[AdminRoute]
     public function shippingLabels(AdminContext $context): Response
     {
@@ -553,7 +536,7 @@ class BasketCrudController extends AbstractCrudController
         ]);
     }
 
-    // The tokens are never exported, a dump carrying them handing over every customer's order page and every open basket; the columns are read from the mapping, their names depending on the site's naming strategy
+    // Tokens are never exported as they open every order page and open basket, column names read from the mapping
     private function fetchExportRows(): array
     {
         $rows = $this->entityManager->getConnection()

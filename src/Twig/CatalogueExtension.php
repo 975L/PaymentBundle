@@ -13,7 +13,7 @@ namespace c975L\PaymentBundle\Twig;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use Twig\Attribute\AsTwigFunction;
 
-// Where the "continue shopping" button sends the customer, asked of whichever bundle sells out of a catalogue - this one holds baskets and knows of no shop of its own (see CatalogueBasketItemProviderInterface)
+// "continue shopping" address from whichever bundle sells from a catalogue (CatalogueBasketItemProviderInterface)
 class CatalogueExtension
 {
     public function __construct(private readonly BasketItemProviderRegistry $itemProviderRegistry)

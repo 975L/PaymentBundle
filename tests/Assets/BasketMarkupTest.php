@@ -12,13 +12,13 @@ namespace c975L\PaymentBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// What holds the shipped markup to the controller BasketBehaviourTest runs: that test mounts a page of its own, so it says nothing about the templates. The bar showed its count and its total in it and nowhere else, its fixture carrying a controller the template did not
+// Checks shipped templates match the controller BasketBehaviourTest runs, after the bar showed a count they lacked
 class BasketMarkupTest extends TestCase
 {
     private const string NAVBAR = 'templates/components/Basket/Navbar.html.twig';
     private const string BUTTON = 'templates/components/Basket/ViewButton.html.twig';
 
-    // The bar is placed once in the site layout, outside every element a shop, a campaign or a print offer carries: without a controller of its own, its two targets belong to no instance and stay empty under a bar that shows
+    // The layout-placed bar needs its own controller or its count and total targets stay empty
     public function testTheBarMountsTheControllerItsCountersAreTargetsOf(): void
     {
         $this->assertStringContainsString('data-controller="basket"', $this->read(self::NAVBAR), 'The bar waits for a controller around it, which the layout it is placed in never gives it.');

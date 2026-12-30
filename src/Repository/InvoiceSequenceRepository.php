@@ -25,17 +25,7 @@ class InvoiceSequenceRepository extends ServiceEntityRepository
         parent::__construct($registry, InvoiceSequence::class);
     }
 
-    /**
-     * The next number of that year, drawn once and never twice.
-     *
-     * The counter is bumped by the database rather than read, incremented in PHP and written back: two orders
-     * settled in the same second would both read the same value and be handed the same number, and an invoice
-     * sequence that repeats a number is the one thing it must not do. The row the UPDATE touched stays locked
-     * until this transaction commits, so the read below sees this request's own value and nobody else's.
-     *
-     * Deliberately not the unit of work: nothing here loads or flushes an entity, so drawing a number never
-     * writes out whatever else the caller had pending on the order it is drawing it for.
-     */
+    // Draws the year's next number by locked database increment, never duplicated, bypassing the unit of work
     public function next(int $year, string $kind = InvoiceSequence::KIND_INVOICE): int
     {
         $manager = $this->getEntityManager();
@@ -63,13 +53,7 @@ class InvoiceSequenceRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    /**
-     * Opens a year at its first invoice.
-     *
-     * The unique index settles the race and not this code: two first orders of a January would both find no row,
-     * and the one that loses reads the winner's instead of failing an order over it. Written through the
-     * connection rather than persisted, so opening a year flushes nothing else.
-     */
+    // Opens a year's first invoice via the connection, the unique index settling races so the loser reads the winner's
     private function open(int $year, string $kind): void
     {
         try {

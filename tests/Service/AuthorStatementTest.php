@@ -120,7 +120,7 @@ class AuthorStatementTest extends TestCase
         $this->assertNull(AuthorStatement::parseMonth(''));
     }
 
-    // The statement over a provider of the kind "item": the packs "pack-1" (item-1) and "pack-2" (item-1 and item-2), item-1 by author-1, item-2 by author-2, the rest of the house; the kind "gift" sells gift cards
+    // Author statement fixture: packs "pack-1" and "pack-2" of items by author-1 and author-2, "gift" selling cards
     private function statement(?string $share = '50', ?BasketRepository $repository = null): AuthorStatement
     {
         $provider = $this->createStub(AuthorStatementProviderInterface::class);

@@ -16,7 +16,7 @@ use c975L\UiBundle\Contract\GalleryShowcaseProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
-// Shows this bundle's two block kinds in a block showcase (see UiBundle's GalleryShowcaseRegistry). Neither fits BlockFixtureProviderInterface: "payment_shipping" reads its rate from the configuration and "payment_subscription_offers" what the site sells, and a site running a showcase sells nothing, so both would render nothing at all. Rendered here instead, directly against the same templates, with sample amounts handed over
+// Renders this bundle's two block kinds in showcases with sample amounts, since a showcase site sells nothing
 class GalleryShowcaseProvider implements GalleryShowcaseProviderInterface
 {
     private const string TEMPLATE = '@c975LPayment/components/Basket/Shipping.html.twig';

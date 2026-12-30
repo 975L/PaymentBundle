@@ -27,14 +27,14 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface as HttpExceptionIn
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-// Revolut ships no PHP SDK, so its Merchant API is called over the http client and nothing of its shapes leaves this class - the same bargain StripeGateway makes with Stripe\*. Which pair of keys it uses is decided here and nowhere else: nothing outside reads a key to guess whether the site charges for real (see PaymentTestMode)
+// Revolut has no PHP SDK, so its Merchant API is called here over HTTP, only this class choosing keys (PaymentTestMode)
 class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterface, ReturnAwareGatewayInterface, VerifiableGatewayInterface
 {
     public const string SLUG = 'revolut';
 
-    // The Merchant API refuses a call that names no version and answers a different shape per version: what this class reads back is the shape of that date, so it is pinned here rather than left to whatever Revolut serves that day
+    // Merchant API version pinned, as responses differ by version and this class reads that date's shape
     private const string API_VERSION = '2024-05-01';
-    // The first version naming the order a refund was taken from ("related_order_id") and serving the disputes: asked for on what the webhook names, the checkout and the customer's return staying on the version they were written against
+    // First version giving "related_order_id" and disputes, used for webhook reads, checkout and return keeping theirs
     private const string REFUND_API_VERSION = '2024-09-01';
 
     // The sandbox is a separate space with its own keys and its own orders, exactly as Stripe's test dashboard is
@@ -45,7 +45,7 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
     // The five minutes Revolut asks a receiver to enforce: a signature stays valid for as long as the secret does, so replaying an old event is only stopped by refusing an old timestamp
     private const int TIMESTAMP_TOLERANCE = 300;
 
-    // How long a refund whose original order counts nothing refunded yet is refused for Revolut to replay: its events arriving out of order catch up within minutes, and a total still at zero a day later never will (a refund cancelled)
+    // How long a refund whose order shows zero refunded is refused for replay, events arriving out of order or cancelled
     private const int REFUND_REPLAY_WINDOW = 86400;
 
     public function __construct(
@@ -67,7 +67,7 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         return '' !== $this->getSecret();
     }
 
-    // Revolut charges one amount for the whole order where Stripe itemises it, so the lines are added up here and named in the description - what the customer reads on the checkout page is otherwise a bare total
+    // Revolut charges one total, so lines are summed and named in the description shown at checkout
     /** @return array{0: int, 1: string} */
     private function totalAndDescription(CheckoutRequest $request): array
     {
@@ -135,7 +135,7 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         };
     }
 
-    // The customer coming back from Revolut, on a url the site chose before the order existed and which therefore carries nothing to look up: the order id is the reference kept on the payment, and the order is re-read from Revolut itself
+    // Return url has nothing to look up, so the payment's stored order id is used to re-read the order from Revolut
     public function readReturn(Request $request, ?string $reference): ?PaymentNotification
     {
         if (null === $reference || '' === $reference) {
@@ -145,13 +145,13 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         return $this->orderReader->read($this->call('GET', '/orders/' . $reference));
     }
 
-    // Revolut publishes no stable address for an order in its business portal, and a link guessed at would send the shopkeeper to a page that does not exist: the back-office shows the order id and links to nothing
+    // Revolut has no stable portal address for an order, so the back office shows the id without link
     public function getTransactionUrl(string $transactionId): ?string
     {
         return null;
     }
 
-    // Where the hosted checkout page lives, the sandbox host named alongside the live one: the redirection leaving the basket form lands there, and an extra form-action host authorises no navigation the site does not open itself
+    // Hosted checkout hosts, sandbox and live, an extra form-action host authorising nothing the site does not open
     public function getCheckoutDomains(): array
     {
         return ['checkout.revolut.com', 'sandbox-checkout.revolut.com'];
@@ -173,13 +173,8 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         return null;
     }
 
+    // Declares the webhook and returns its secret, given once, called only by c975l:payment:revolut:webhook, never by web requests
     /**
-     * Declares the site's webhook endpoint at Revolut and hands back the secret its events will be signed with.
-     *
-     * Revolut offers no screen for this, only this call, and it answers the secret once - which is why it is a
-     * method here and a command on top of it, rather than a curl line in a README nobody runs twice the same way.
-     * Called from c975l:payment:revolut:webhook only: it writes at the provider, and no web request may do that.
-     *
      * @throws HttpExceptionInterface      when Revolut refuses the call or cannot be reached
      * @throws PaymentUnavailableException when Revolut accepts the call but answers no secret to check events with
      */
@@ -199,13 +194,8 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         return $secret;
     }
 
+    // Existing webhooks of the space, checked first since Revolut adds duplicates, each then delivering every event
     /**
-     * The webhooks already declared for the space in use.
-     *
-     * Revolut takes a second webhook on the same url rather than replacing the first, and then delivers every
-     * event twice - one accepted on the secret the site stores, the other refused and retried three times. So
-     * declaring one starts by reading what is already there.
-     *
      * @return list<array{id?: string, url?: string, events?: list<string>}> as Revolut answers them
      *
      * @throws HttpExceptionInterface when Revolut refuses the call or cannot be reached
@@ -222,7 +212,7 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         $this->send('DELETE', '/webhooks/' . $id)->getStatusCode();
     }
 
-    // The event carries the order id and the merchant reference, and nothing of the state or the amount: the order itself is read back, so what settles a basket is what Revolut answers rather than what it posted. Read on the version naming the order a refund was taken from, a refund completing as an order of its own - the fields a payment is read on are the same in both versions
+    // Event has only order id and reference, so the order is read back, on the version naming a refund's original order
     private function readCompletedOrder(array $event): ?PaymentNotification
     {
         $orderId = $event['order_id'] ?? null;
@@ -270,7 +260,7 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         return $this->orderReader->readDispute($this->call('GET', '/disputes/' . $disputeId, null, self::REFUND_API_VERSION));
     }
 
-    // Whether an authentic event comes from the sandbox while the site takes real payments: a rehearsal the sandbox webhook still sends here, concerning nothing, answered rather than refused so Revolut stops retrying
+    // Authentic sandbox event on a live site, answered rather than refused so Revolut stops retrying
     private function isRehearsal(Request $request, string $payload): bool
     {
         try {
@@ -289,7 +279,7 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         }
     }
 
-    // Refuses an event that is not Revolut's, an event replayed later than the tolerance, and an event arriving on a site holding no signing secret to check it with - a payload nobody signed is anybody's, and marking a basket paid on it would hand the order away
+    // Refuses events that are not Revolut's, too old or unverifiable for lack of secret, else orders could be given away
     private function verifySignature(Request $request, string $payload, string $secret): void
     {
         $timestamp = (string) $request->headers->get('revolut-request-timestamp');
@@ -316,9 +306,8 @@ class RevolutGateway implements ExpirableGatewayInterface, PaymentGatewayInterfa
         throw new InvalidNotificationException('The signature does not match the payload');
     }
 
+    // Calls the Merchant API and returns what it answered.
     /**
-     * Calls the Merchant API and returns what it answered.
-     *
      * @param array<string, mixed>|null $body
      *
      * @return array<string, mixed>

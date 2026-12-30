@@ -3,6 +3,9 @@
 /*
  * (c) 2025: 975L <contact@975l.com>
  * (c) 2025: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
  */
 
 namespace c975L\PaymentBundle\Service;
@@ -133,7 +136,7 @@ class BasketService implements BasketServiceInterface
     {
         $this->basket = $this->get();
 
-        // An order is the shop's record, a charged one included: the visitor lets go of it and the row stays. A checkout still open goes back to being a basket on the way out, so its code is given back and its session called off
+        // An order, charged included, is never deleted; an open checkout reverts to basket, freeing its code and session
         if (null !== $this->basket && !$this->basket->isOrder() && $this->reopen($this->basket)) {
             $this->entityManager->remove($this->basket);
             $this->entityManager->flush();
@@ -220,8 +223,7 @@ class BasketService implements BasketServiceInterface
         $this->basket->setContentFlags($contentFlags);
         $this->basket->setTotal($total);
 
-        // Shipping only for physical items, weighed against what the basket holds and not what is paid: a code must not cost the customer the free shipping they had earned
-        // A threshold left unset is no threshold at all, and no longer "free from zero": read as an amount it made "$total < null" false on every basket, so a shop that had not set one was charging no delivery whatever its rate said - which the grid would have inherited, written in full and applied to nobody
+        // Shipping only for physical items on basket weight, codes keeping earned free shipping, and unset threshold meaning none
         $requiresShipping = ($contentFlags & Basket::FLAG_NEEDS_SHIPPING) > 0;
         $freeFrom = (int) $shippingFree;
         $applyShipping = $requiresShipping && (0 === $freeFrom || $total < $freeFrom);
@@ -257,7 +259,7 @@ class BasketService implements BasketServiceInterface
         return $weight;
     }
 
-    // Whether the grid stops short of this parcel, free shipping or not: a carrier that does not take it does not take it because the basket is large. Read on the basket page as on validate(), the json the page loads with never running updateTotals()
+    // Whether the grid stops short of this parcel even with free shipping, checked on the basket page as on validate()
     private function tooHeavy(): bool
     {
         return ($this->basket->getContentFlags() & Basket::FLAG_NEEDS_SHIPPING) > 0
@@ -272,15 +274,7 @@ class BasketService implements BasketServiceInterface
         return \is_string($country) ? $country : null;
     }
 
-    /**
-     * Reads the lines again off their own providers, while the basket is still a basket.
-     *
-     * A basket sits for days, and what it says an article costs, is called or looks like has to be what the catalogue
-     * says today - the customer is charged the price they are shown, not the one that stood the evening they filled it.
-     *
-     * The snapshot only stops moving when validate() numbers the order: freezing a line is an event, and not the state
-     * it is born in (see the frozen "discountCode" and "invoiceNumber" the same order carries).
-     */
+    // Re-reads lines from providers while still a basket so today's price is charged; snapshots freeze only at validate()
     private function refreshItems(): void
     {
         // Nothing is read again once the order is numbered: what it holds is what was sold, and what its invoice and its emails still read years later
@@ -296,12 +290,12 @@ class BasketService implements BasketServiceInterface
             foreach ($itemsOfThisKind as $id => $itemContent) {
                 $item = $provider->findItem($id);
 
-                // A line whose provider resolves nothing is left exactly as it stands: a payment link is minted once and never found again (see PaymentLinkItemProvider::findItem()), and saying whether an article ran out is validateCheckout()'s job at the checkout, not this pass's
+                // Unresolved lines are kept as is, since payment links are never found again and availability is checked at checkout
                 if (null === $item) {
                     continue;
                 }
 
-                // Union rather than assignment: the fresh line wins on every key it holds, and whatever a provider keeps beside the documented shape - an engraving, an option chosen at the time - survives a refresh it knows nothing about
+                // Union so the fresh line wins on its keys while provider extras such as engraving or options survive a refresh
                 $items[$type][$id] = $this->line($provider, $item, $itemContent['quantity']) + $itemContent;
             }
         }
@@ -309,7 +303,7 @@ class BasketService implements BasketServiceInterface
         $this->basket->setItems($items);
     }
 
-    // The one place a line is built, so the shape it was written in is written down with it and no caller has to remember to (see BasketLine::VERSION). It also says whether it is digital, as its provider flags it, for the basket page to offer no "+" on what is held once (see Basket:AddOneButton)
+    // Single place building a line, recording its BasketLine::VERSION and digital flag so the page offers no "+" on those
     private function line(BasketItemProviderInterface $provider, object $item, int $quantity): array
     {
         $line = $provider->toBasketData($item, $quantity);
@@ -318,11 +312,7 @@ class BasketService implements BasketServiceInterface
         return BasketLine::stamp($line);
     }
 
-    /**
-     * Re-resolves the code the basket is carrying, and drops it when it no longer applies.
-     *
-     * Silent on purpose: this runs on every add and every removal, where the customer is looking at the basket and not at a form they just submitted. The line simply disappears from the totals - BasketController::applyCode() is where a refusal is spelled out, because that is where one was asked for.
-     */
+    // Re-resolves the basket code and silently drops it if it no longer applies, refusals being told by applyCode()
     private function refreshCode(int $giftCardTotal): void
     {
         $code = $this->basket->getDiscountCode();
@@ -353,7 +343,7 @@ class BasketService implements BasketServiceInterface
         return $giftCardTotal;
     }
 
-    // The code was last read when the basket was last touched, which can be days ago: one deactivated, expired or drained since then must not still be lowering what this order is charged. Dropped from the basket and refused rather than dropped silently, the customer having clicked "pay" on a total they were shown - and dropped first, so the basket they come back to says the true price instead of refusing again forever
+    // A code expired or drained since last touch is dropped and the order refused, so the next view shows the true price
     private function assertCodeStillHolds(): void
     {
         $code = $this->basket->getDiscountCode();
@@ -386,7 +376,7 @@ class BasketService implements BasketServiceInterface
         return true;
     }
 
-    // Asked first, and for the same reason as the gateway: a basket holding something that ran out, was withdrawn or was taken offline while it sat there takes no order at all, rather than being numbered and charged for what cannot be delivered. Every path of validate() is behind it, the free one included
+    // Items checked first like the gateway, so sold out or withdrawn lines refuse every validate() path, free included
     private function assertItemsOrderable(): void
     {
         foreach ($this->basket->getItems() as $type => $itemsOfThisKind) {
@@ -404,7 +394,7 @@ class BasketService implements BasketServiceInterface
         }
     }
 
-    // What updateTotals() has just written against what the customer was last shown. Flushed before it refuses, so the basket they come back to says the true price instead of refusing again forever - the same rule as assertCodeStillHolds()
+    // Compares updated totals with what was shown, flushing before refusing so the basket then shows the true price
     private function assertUnchanged(?int $displayed, ?int $counted, string $error): void
     {
         // Cast: a basket never counted yet carries no shipping at all, which is the same promise as a shipping of zero
@@ -417,7 +407,7 @@ class BasketService implements BasketServiceInterface
         throw new BasketNotOrderableException($this->translator->trans($error, [], 'payment'));
     }
 
-    // Each provider hands over what it will need back once the basket is delivered, which is kept on the basket rather than in the visitor's session - the webhook that confirms the payment carries no session of theirs. Asked before the free path returns: an order covered in full is delivered just like a paid one, and paid() reads the same data back
+    // Providers' delivery data is kept on the basket, not session, and gathered before the free path since paid() reads it
     private function collectCheckoutData(Request $request): array
     {
         $requestData = $request->request->all();
@@ -433,13 +423,12 @@ class BasketService implements BasketServiceInterface
         return $checkoutData;
     }
 
-    // Validates basket; $forSharing freezes the numbered order without opening a checkout, returning a link to hand to whoever settles it
-    // The code is asserted first, then the items, both before anything is written: a basket refused leaves nothing half-persisted behind
+    // Validates the basket; $forSharing freezes the order and returns a link; code then items checked before any write
     public function validate(Request $request, bool $forSharing = false): string
     {
         $this->basket = $this->get();
 
-        // An order the session still names, its customer having paid and never come back: the session lets go of it and the visitor starts over, rather than numbering a sale a second time and having it charged or delivered again
+        // A paid order the session still names is released and the visitor starts over, never charged or delivered twice
         if ($this->basket->isOrder()) {
             $this->session()?->remove('basket');
 
@@ -451,7 +440,7 @@ class BasketService implements BasketServiceInterface
             throw new BasketNotOrderableException($this->translator->trans('error.quantity_invalid', [], 'payment'));
         }
 
-        // The same order posted again goes back to being a basket first: the checkout it opened is called off and what it held of its code given back, before the code is read against the card. Flushed apart so a refusal below comes back to a basket that says so
+        // A reposted order reverts to basket, cancelling checkout and releasing the code, flushed apart before the card check
         if (BasketStatus::Validated === $this->basket->getStatus()) {
             // Opened in the other payment mode, its checkout may still be paid: the order is kept as it stands and the visitor starts a new basket, never told it is paid
             if ($this->isCheckoutOfTheOtherMode($this->basket)) {
@@ -477,10 +466,10 @@ class BasketService implements BasketServiceInterface
         $displayedShipping = $this->basket->getShipping();
         $displayedDiscount = $this->basket->getDiscountAmount();
 
-        // Counted again now that the address is bound, and this is the last pass: the coordinates form has just written the country on the basket, and until it did, the delivery was priced on the zone the shop posts to by default. What is charged has to be what the parcel actually costs to where it goes - the status turns to "validated" three lines below, after which refreshItems() lets nothing move again
+        // Recounted now the address sets the country, as status "validated" then freezes lines and shipping must be exact
         $this->updateTotals();
 
-        // Refused rather than posted free: the grid stops short of this parcel, or names no zone for its country, and only the shop can say what it costs. Flushed before it refuses, so the basket they come back to shows the delivery of the country it was refused for - the same rule as assertUnchanged()
+        // Refused rather than posted free when the grid has no answer for the parcel, flushed so the basket shows that delivery
         if ($this->tooHeavy()) {
             $this->entityManager->flush();
 
@@ -490,7 +479,7 @@ class BasketService implements BasketServiceInterface
         // Refused rather than charged silently: the total the customer clicked "pay" on was the one estimated on the shop's default country, and no page of the site ever showed them this one
         $this->assertUnchanged($displayedShipping, $this->basket->getShipping(), 'error.shipping_changed');
 
-        // The same for the promotional code, which updateTotals() has just resolved again: assertCodeStillHolds() reads the totals of before the refresh, so a code falling short only on the fresh ones is caught here
+        // Same check for the promo code on fresh totals, since assertCodeStillHolds() reads those from before the refresh
         $this->assertUnchanged($displayedDiscount, $this->basket->getDiscountAmount(), 'error.code_changed');
 
         // Asked before anything is written, and on what is left to charge: an order covered in full needs no gateway, and a shop able to charge with none leaves the basket as it was rather than half-persisted
@@ -565,7 +554,7 @@ class BasketService implements BasketServiceInterface
         $this->entityManager->flush();
 
         if ($forSharing) {
-            // The order stops being the customer's basket: they go on browsing with a new one, and what they shared can no longer be edited under the payer's feet (see reopen(), which only ever touches the basket the session names)
+            // The order stops being the session basket so what was shared cannot be edited under the payer (see reopen())
             $this->session()?->remove('basket');
 
             return $this->urlGenerator->generate(
@@ -595,11 +584,7 @@ class BasketService implements BasketServiceInterface
         );
     }
 
-    /**
-     * Opens the checkout of an order somebody else is settling, and hands back the page to send them to.
-     *
-     * The success url is the payer's own and not the customer's: the one the customer gets back shows the delivery page, i.e. the name and the address the order is going to, which is the one thing a gift must not disclose.
-     */
+    // Opens checkout for a third-party payer, with their own success url that hides the gift recipient's name and address
     public function payShared(Basket $basket): string
     {
         // Only an order still waiting for its money: one already settled, or one the customer took back to a basket, has nothing to charge
@@ -661,14 +646,7 @@ class BasketService implements BasketServiceInterface
         return $checkout->url;
     }
 
-    /**
-     * Writes the order a payment link stands for, and hands back the address to send whoever is going to settle it.
-     *
-     * The same frozen order payShared() charges, with the shop typing the line in place of a catalogue: nothing of
-     * the checkout, the webhook, the payment row or the back-office is duplicated for it. It is written here rather
-     * than in a service of its own because the numbering, the tokens and what is flushed when all live in this
-     * class - three internals a second service would have to be handed.
-     */
+    // Writes a payment link's frozen order here since numbering, tokens and flushing are internals of this class
     public function createPaymentLink(string $label, int $amount, string $email, ?string $description = null): string
     {
         return $this->createOrder(PaymentLinkItemProvider::KIND, new PaymentLinkItem($label, $amount, $description), $email);
@@ -684,7 +662,7 @@ class BasketService implements BasketServiceInterface
             throw new \InvalidArgumentException('An order to settle is worth more than nothing');
         }
 
-        // Asked before anything is written, as validate() asks it: a link nobody can open a checkout from is a link nobody can settle. Nobody is standing in front of a basket page to pick a provider here, so the shop's default is what the payer will be sent to
+        // Checked before writing, as an unpayable link is useless, the shop's default provider being used
         $this->gateway = $this->resolveGateway(null);
         if (null === $this->gateway) {
             throw new PaymentUnavailableException('No payment gateway holds a key');
@@ -721,7 +699,7 @@ class BasketService implements BasketServiceInterface
         $this->entityManager->persist($basket);
         $this->entityManager->flush();
 
-        // The short address and not the long one: a payment link is sent by text message as often as by e-mail, and the number in the long address names nothing the token does not (see BasketController::shortPay())
+        // Short address for payment links sent by SMS, the number in the long one adding nothing to the token
         return $this->urlGenerator->generate(
             'basket_short_pay',
             ['shareToken' => $basket->getShareToken()],
@@ -729,7 +707,7 @@ class BasketService implements BasketServiceInterface
         );
     }
 
-    // Records one period of a subscription paid as an order of its own, numbered, invoiced and confirmed like any other, a refund naming the same transaction finding it back. Written here beside createPaymentLink() as the numbering, the tokens and the delivery are this class's internals; the caller holds a lock on the subscription (see SubscriptionService), and a period already recorded is answered with its order
+    // Records a paid subscription period as its own invoiced order, under a subscription lock, reusing one already recorded
     public function recordSubscriptionCharge(Subscription $subscription, SubscriptionCharge $charge, SubscriptionPeriod $period): Basket
     {
         // Recorded already: delivered again, paid() being a no-op on an order delivered and the retry of one that failed
@@ -792,19 +770,19 @@ class BasketService implements BasketServiceInterface
             return;
         }
 
-        // Nothing is delivered on the strength of the url the customer came back on: that url is handed to them before they pay. A basket with something to pay is only delivered once a provider's confirmation has recorded its payment as finished - a basket with nothing to pay has no payment at all, and is the one case that goes through on its own
+        // Never delivers on the return url, which is given before payment; only a finished payment or a free basket delivers
         if ($basket->getPayable() > 0 && true !== $basket->getPayment()?->isFinished()) {
             return;
         }
 
-        // An order numbered before addItem() refused them, whose line below one made it free or brought its total down: charged or not, it is not delivered, and a charged one stands on the dashboard as charged and undelivered
+        // Old orders with lines below one, made free or cheaper, are not delivered; charged ones show as undelivered
         if (!$this->holdsOnlyWholeLines($basket)) {
             $this->logger->critical('Basket {number}: a line below one, the order is not delivered', ['number' => $basket->getNumber()]);
 
             return;
         }
 
-        // The webhook and the customer's return confirm the same payment within the same second, and both would read "validated" and deliver. Only the request the database hands the basket to goes on to decrement stock and send the email
+        // Webhook and return race within a second, so only the request the database hands the basket to delivers
         if (!$this->basketRepository->claimPaid($basket)) {
             return;
         }
@@ -819,7 +797,7 @@ class BasketService implements BasketServiceInterface
         }
     }
 
-    // What a paid order is owed, in one transaction: the code if validate() no longer holds it, each provider's effects, the invoice number. The status moved before this and stays out of it, deciding between the webhook and the customer's return: whatever happens below moves it back, so a retry finds the order where it was and delivers it whole
+    // Delivery in one transaction (code, provider effects, invoice number), failure moving the status back for retry
     /** @return bool whether the order was delivered; false when its code no longer covers what it took off, which no replay can change until the shop has acted */
     private function deliver(Basket $basket): bool
     {
@@ -870,7 +848,7 @@ class BasketService implements BasketServiceInterface
         return true;
     }
 
-    // Moves an order that was not delivered back to where a retry finds it, and tells the shop: the critical line is what raises the alert, the charged payment on it what the dashboard and the integrity check read (see Basket::isChargedUndelivered())
+    // Moves an undelivered order back for retry and logs critical, the charged payment feeding dashboard and checks
     private function holdOrder(Basket $basket, string $reason): void
     {
         $this->basketRepository->releasePaid($basket);
@@ -879,7 +857,7 @@ class BasketService implements BasketServiceInterface
         $this->logger->critical('Basket {number}: charged and not delivered, {reason}', ['number' => $basket->getNumber(), 'reason' => $reason]);
     }
 
-    // The customer's own return to the site, which asks the provider whether that payment went through rather than trusting the url it arrived on. The webhook confirms the same payment on its own, so this is a shortcut, never the only path
+    // Customer return asks the provider rather than trusting the url, a shortcut as the webhook confirms too
     public function confirmReturn(Basket $basket, Request $request): void
     {
         if (BasketStatus::Validated === $basket->getStatus()) {
@@ -896,13 +874,13 @@ class BasketService implements BasketServiceInterface
             }
         }
 
-        // Whichever path numbered it, an order is no longer the visitor's current basket - but only when the session names this one: on a shared order the visitor here is the payer, and their own basket is none of this order's business
+        // A numbered order leaves the session basket only if the session names it, a shared order's visitor being the payer
         if ($basket->isOrder() && $this->session()?->get('basket') === $basket->getId()) {
             $this->session()?->remove('basket');
         }
     }
 
-    // Asks the provider that took the money to read the return, when it is able to - which the shop's default is no longer once the customer picks, and never was for an order settled before the shop changed provider
+    // Return is read by the provider that took the money, which may differ from the shop's current default
     private function confirmWithGateway(Basket $basket, Request $request): void
     {
         $slug = (string) $basket->getPayment()?->getGateway();
@@ -933,7 +911,7 @@ class BasketService implements BasketServiceInterface
         // Tell the shop, whether or not the order names somebody to confirm it to
         $this->messageBus->dispatch(new ShopOrderMessage($basket->getId()));
 
-        // Confirm order, when the order names somebody to confirm it to. An order taken from the front always does, CoordinatesType asking for the address - one written in the back-office may not, and EmailService falling back on the site's own address would send the customer's confirmation to the shop, or fail outright on a site having none and leave Messenger retrying for ever
+        // Confirms by email only when there is an address, as falling back to the site's would email the shop or retry forever
         if (null !== $basket->getEmail() && '' !== $basket->getEmail()) {
             $this->messageBus->dispatch(new ConfirmOrderMessage($basket->getId()));
         }
@@ -985,8 +963,7 @@ class BasketService implements BasketServiceInterface
         return $basket;
     }
 
-    // What the call asks to be added, refused whole rather than half-read
-    // Read before anything is created: what the body carries used to be read after the basket, so a call carrying nothing crashed on the read and left that empty basket behind
+    // Refuses the whole add request if malformed, read before creating anything to avoid leaving an empty basket
     /** @return array{0: mixed, 1: int, 2: string} */
     private function readAddition(Request $request): array
     {
@@ -998,7 +975,7 @@ class BasketService implements BasketServiceInterface
         return [$data['id'], $this->readQuantity($data['quantity']), $data['type']];
     }
 
-    // A whole number in range and nothing a cast would round or wrap: "1.9" is no quantity, and neither is a number past what a line, its total and the stock columns behind it can count. Negative is the "-" button walking a line down (see addToItems())
+    // Quantity must be a whole number in range with no rounding or wrapping, negative being the "-" button
     private function readQuantity(mixed $quantity): int
     {
         $whole = is_numeric($quantity)
@@ -1042,7 +1019,7 @@ class BasketService implements BasketServiceInterface
             throw new BadRequestHttpException(\sprintf('A line holds at most %d.', self::MAX_LINE_QUANTITY));
         }
 
-        // Otherwise updates quantity unless its provider flags it digital - a file, a card back, whatever is held once. Only the quantity is written here: the price, totals and VAT are drawn from the item by the refresh updateTotals() runs afterwards
+        // Updates quantity unless flagged digital, price, totals and VAT being redrawn by updateTotals()
         if (0 === ($provider->getContentFlags($items[$type][$itemId]) & Basket::CONTENT_FLAG_DIGITAL)) {
             $items[$type][$itemId]['quantity'] += $quantity;
         }
@@ -1076,7 +1053,7 @@ class BasketService implements BasketServiceInterface
             return ['error' => $error];
         }
 
-        // A negative quantity walks an existing line down, the way the page's "-" button takes it off; with no line to walk down it would open one at a price below nothing, and a quantity of 0 a free line delivered all the same
+        // Negative quantity only lowers an existing line, otherwise it would open a negative price, and zero a free line
         if ($quantity < 1 && !isset($items[$type][$itemId])) {
             return ['error' => $this->translator->trans('error.quantity_invalid', [], 'payment')];
         }
@@ -1093,13 +1070,8 @@ class BasketService implements BasketServiceInterface
         return $this->payload();
     }
 
-    /**
-     * Takes the one code the basket page asks for - a promotional code or a gift card, the customer holding a code and not a category.
-     *
-     * The refusal is spelled out here and nowhere else: this is the one place a customer typed something and is waiting to be told what became of it (see BasketService::refreshCode() for the silent path).
-     *
-     * @return array{basket?: array<string, mixed>, error?: string}
-     */
+    // Applies the one entered code, promo or gift card, spelling out refusals only here (silent path is refreshCode())
+    /** @return array{basket?: array<string, mixed>, error?: string} */
     public function applyCode(Request $request): array
     {
         // Read first, so a body refused moves nothing: reopening calls a checkout off at the provider
@@ -1206,7 +1178,7 @@ class BasketService implements BasketServiceInterface
         }
     }
 
-    // What the back-office asks before deleting a basket, a customer's tab being able to pay its checkout afterwards: the same way out as delete(), which answers false when that checkout turns out to be paid, the order being settled and kept
+    // Back-office deletion releases like delete(), returning false if the checkout turns out paid and the order kept
     public function callOffCheckout(Basket $basket): bool
     {
         // A rehearsal checkout can only ever be paid with a test card: the live shop lets it go, what it held of its code given back
@@ -1227,7 +1199,7 @@ class BasketService implements BasketServiceInterface
         return null !== $payment?->getGatewayReference() && true !== $payment->isFinished() && $basket->isTestMode() !== $this->testMode->isEnabled();
     }
 
-    // A basket edited after it was validated no longer matches the checkout the customer is looking at, so it goes back to being a basket. The checkout left open at the provider can then deliver nothing - paid() only ever delivers a "validated" basket - and validate() numbers it again, with a new order number and a new security token that make the old return url useless
+    // Editing a validated basket reverts it, voiding the open checkout, and validate() gives a new number and token
     private function reopen(Basket $basket): bool
     {
         if (BasketStatus::Validated !== $basket->getStatus()) {
@@ -1247,7 +1219,7 @@ class BasketService implements BasketServiceInterface
         return true;
     }
 
-    // Calls off the checkout this basket had already opened, so the customer who still has it in a tab cannot pay for a basket that no longer exists. Refusing that payment afterwards is all the site could otherwise do, and by then they are charged and take delivery of nothing. Answers whether that checkout turned out to be paid, the provider having refused to call it off for that reason
+    // Cancels the open checkout so a deleted basket cannot be paid from another tab, reporting whether it was already paid
     private function expireCheckout(Basket $basket): bool
     {
         $payment = $basket->getPayment();
@@ -1289,7 +1261,7 @@ class BasketService implements BasketServiceInterface
         return false;
     }
 
-    // A provider refuses to call off a checkout already paid, the customer having come back by the browser's back button ahead of the webhook. The checkout is read again, by the call the customer's return makes, and the order settled the way that return settles it: paid means no second checkout, even when the order then refuses that payment, which applyNotification() logs for the shop to settle
+    // A paid checkout refuses cancelling, so it is re-read and settled like a customer return, never opening a second one
     private function settleIfPaid(Basket $basket, object $gateway, string $reference): bool
     {
         if (!$gateway instanceof ReturnAwareGatewayInterface) {
@@ -1375,14 +1347,7 @@ class BasketService implements BasketServiceInterface
         return ($this->gateway ?? $this->gatewayRegistry->getActive())->createCheckout($this->buildCheckoutRequest($successUrl));
     }
 
-    /**
-     * The provider an order is charged with, from what was asked for.
-     *
-     * Never the slug as it arrived: it comes off a form, and a provider named there but not offered - one whose
-     * keys were cleared since the page was drawn, or one simply typed in - would open a checkout the shop cannot
-     * be paid through. Anything unoffered falls back on the shop's default, and on the first provider that does
-     * hold keys when even the default holds none.
-     */
+    // Picks the requested provider only if offered, else the default, else the first with keys, never trusting the form slug
     private function resolveGateway(?string $asked): ?PaymentGatewayInterface
     {
         $offered = $this->gatewayRegistry->getOffered();
@@ -1440,7 +1405,7 @@ class BasketService implements BasketServiceInterface
         );
     }
 
-    // Records a payment the provider confirms and delivers the basket it settles, whether the provider said so through its webhook or when asked on the customer's return. Money going back is BasketRefundService's business, which finds its order on its own
+    // Records a provider-confirmed payment from webhook or return and delivers, refunds being BasketRefundService's job
     public function applyNotification(PaymentNotification $notification): void
     {
         if (PaymentEvent::Paid !== $notification->event) {
@@ -1457,14 +1422,14 @@ class BasketService implements BasketServiceInterface
             return;
         }
 
-        // A basket reopened since: its old checkout got paid before it could be called off, and nothing delivers it. Nothing is written over the payment the next validate() opens, and the shop is told, the customer having paid
+        // A reopened basket's old checkout paid before cancel is not delivered or overwritten, and the shop is told
         if (BasketStatus::New === $basket->getStatus()) {
             $this->logger->critical('Basket {basket}: charged by {transaction} on a checkout reopened since, nothing delivered, to refund', ['basket' => $notification->basketId, 'transaction' => $notification->transactionId]);
 
             return;
         }
 
-        // What the provider charged, against what the basket holds *now* rather than against the payment row: both were written when the basket was validated, and comparing them would agree with itself. A basket can still be added to once it is validated, and the checkout the customer paid was priced before that - so a basket grown since is refused in both directions, the charge staying for an admin to settle rather than delivering contents nobody paid for. What is due is what was payable - the checkout is opened for the discounted amount (see buildCheckoutRequest()), so comparing against the undiscounted total refuses every order settled with a code or a gift card
+        // Charge compared with the current payable, discounts included, so a basket grown since validation is refused for admin
         $due = $basket->getPayable();
         if (null !== $notification->amount && $notification->amount !== $due) {
             $this->logger->error('Payment notification amount does not match the basket', [
@@ -1501,7 +1466,7 @@ class BasketService implements BasketServiceInterface
         $this->paid($basket);
     }
 
-    // A provider's session settles one order once: the transaction the payment recorded goes on only to retry the delivery that followed it. Another one on an order already charged is the customer paying a second time, on a checkout that could not be called off: the first stays the one a refund finds, and the shop is told
+    // A provider session settles one order once; a second transaction is a double payment, the first kept and shop told
     private function alreadySettled(Basket $basket, PaymentNotification $notification): bool
     {
         $recorded = $basket->getPayment()?->getTransactionId();

@@ -41,12 +41,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * What a basket says an article costs, against what the catalogue says today.
- *
- * A basket sits for days: the line is read again off its provider on every change, so the customer is charged the
- * price they are being shown. The snapshot only stops moving when the order is numbered.
- */
+// Lines are re-read from providers on every change until numbering, so the shown price is charged
 class BasketItemRefreshTest extends TestCase
 {
     // The catalogue's price, read again rather than kept from the evening the basket was filled
@@ -220,26 +215,5 @@ class BasketItemRefreshTest extends TestCase
             $this->createStub(ShippingRateResolverInterface::class),
             $this->createStub(BasketRefundService::class),
         );
-    }
-}
-
-// A catalogue entry as the refresh reads it: an id and a price, which is all BasketService ever asks an item for
-class RefreshableItem
-{
-    public function __construct(
-        private readonly int | string $id,
-        private readonly int $price,
-        public readonly string $title,
-    ) {
-    }
-
-    public function getId(): int | string
-    {
-        return $this->id;
-    }
-
-    public function getPrice(): int
-    {
-        return $this->price;
     }
 }

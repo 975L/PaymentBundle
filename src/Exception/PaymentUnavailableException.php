@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Exception;
 
-// A basket that cannot be charged: no gateway named, or the one in use holding no key. The visitor gets a message and an untouched basket, where the provider's own exception used to reach them as a 500 (see PaymentAlertProvider, which says the same thing to the shopkeeper)
+// No gateway or key, giving a message and untouched basket instead of the provider's 500 (see PaymentAlertProvider)
 class PaymentUnavailableException extends \RuntimeException
 {
 }

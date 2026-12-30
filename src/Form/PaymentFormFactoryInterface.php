@@ -14,9 +14,8 @@ use Symfony\Component\Form\FormInterface;
 
 interface PaymentFormFactoryInterface
 {
+    // Builds one of the bundle's own forms by name, bound to the given entity.
     /**
-     * Builds one of the bundle's own forms by name, bound to the given entity.
-     *
      * @param string $name   the form's short name (e.g. "basket")
      * @param mixed  $object the entity the form is bound to
      */

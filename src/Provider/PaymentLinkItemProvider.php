@@ -16,7 +16,7 @@ use c975L\PaymentBundle\Contract\PaymentLinkItem;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Service\VatCalculator;
 
-// The only item provider this bundle ships for itself: a line whose label and price are typed by the shopkeeper instead of read from a catalogue (see BasketService::createPaymentLink()). Registered like any other, because BasketService::paid() looks its kind up in the registry - a basket holding a kind nobody answers for cannot be delivered
+// The only built-in item provider, a typed payment link line, registered so paid() can deliver it
 class PaymentLinkItemProvider implements BasketItemProviderInterface
 {
     public const string KIND = 'payment_link';
@@ -49,14 +49,7 @@ class PaymentLinkItemProvider implements BasketItemProviderInterface
         return null;
     }
 
-    /**
-     * Builds the line the payer's page, the checkout and the confirmation email all read.
-     *
-     * The one place that shape is written, the creation service calling this rather than hand-building an array
-     * the templates would then have to be told about twice. "parent" is left empty on purpose: a payment link
-     * hangs under no catalogue entry, and the components draw the line without a link and without a picture
-     * when it names none.
-     */
+    // Single place shaping the payment link line, "parent" empty so components draw no link or picture
     public function toBasketData(object $item, int $quantity): array
     {
         if (!$item instanceof PaymentLinkItem) {

@@ -67,7 +67,7 @@ class CoordinatesType extends AbstractType
             ->add('zip', TextType::class, [
                 'label' => 'label.zip',
             ])
-            // A list and not a free text: the delivery is priced on the country, and a zone naming "FR" recognises nothing in "france", "France" or "FRANCE". CountryType stores the ISO 3166-1 alpha-2 code and shows the customer the name in their own language
+            // A country list since zone "FR" matches no free text, CountryType storing the ISO code and showing the localised name
             ->add('country', CountryType::class, [
                 'label' => 'label.country',
             ])
@@ -78,7 +78,7 @@ class CoordinatesType extends AbstractType
         ;
     }
 
-    // Who the gift cards are for. A card is bought for somebody else by definition, and the address asked for here is what lets them open it without an account of their own - left blank, the buyer forwards the link themselves
+    // Gift card recipient address letting them open it without account, left blank the buyer forwards the link
     private function addGiftCard(FormBuilderInterface $builder, Basket $basket): void
     {
         if (0 === ($basket->getContentFlags() & Basket::CONTENT_FLAG_GIFT_CARD)) {
@@ -150,7 +150,7 @@ class CoordinatesType extends AbstractType
         ;
     }
 
-    // Invoice made out to a business, optional: the postal address a business invoice has to carry is asked here when the order is entirely digital, and required once a company is given (see validateCompany())
+    // Optional business invoice, postal address asked for digital-only orders and required once a company is given
     private function addBusiness(FormBuilderInterface $builder, Basket $basket): void
     {
         $builder
@@ -195,7 +195,7 @@ class CoordinatesType extends AbstractType
         $builder->addEventListener(FormEvents::SUBMIT, fn (FormEvent $event) => $this->forgetBusiness($event->getData()));
     }
 
-    // Terms of use and of sales, then the waiver of the right of withdrawal where the basket holds something supplied at once (see Basket::asksWithdrawalWaiver()), all checked on the server too: the HTML attribute alone lets a replayed POST through
+    // Terms and withdrawal waiver (Basket::asksWithdrawalWaiver()) also checked server-side against replayed POSTs
     private function addAgreements(FormBuilderInterface $builder, Basket $basket, array $config): void
     {
         $builder
@@ -238,7 +238,7 @@ class CoordinatesType extends AbstractType
         $resolver->setRequired('config');
     }
 
-    // An emptied company takes the rest of the prefilled business details with it, so a buyer ordering for themselves this time isn't invoiced with a VAT number or, on an order posting nothing, an address that belong to their company
+    // Clearing the company also clears prefilled business details so a personal order carries no business VAT or address
     public function forgetBusiness(Basket $basket): void
     {
         if (null !== $basket->getCompany()) {

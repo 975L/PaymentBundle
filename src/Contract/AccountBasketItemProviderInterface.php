@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Implemented, on top of BasketItemProviderInterface, by a provider whose items land on an account rather than at an address - credits, a subscription. Kept apart on purpose, like CatalogueBasketItemProviderInterface: the visitor fills the basket freely and is asked to sign in once, at the checkout, rather than before choosing anything. A marker only: validateCheckout() stays the provider's own guard
+// Marker for providers whose items land on an account (credits, subscription): sign-in asked at checkout, validateCheckout guards
 interface AccountBasketItemProviderInterface
 {
 }

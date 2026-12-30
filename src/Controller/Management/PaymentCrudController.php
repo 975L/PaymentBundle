@@ -143,7 +143,7 @@ class PaymentCrudController extends AbstractCrudController
             ->linkToUrl(fn (Payment $payment) => $this->getTransactionUrl($payment) ?? '#')
             ->displayIf(fn (Payment $payment) => null !== $this->getTransactionUrl($payment)), $this->translator->trans('label.transaction', [], 'payment'));
 
-        // Same flat table dump as the baskets it pays for (see BasketCrudController), the provider's reference travelling with it: it is what a payment is reconciled by, and the admin already reads it on the index
+        // Flat table dump like baskets (BasketCrudController), with the provider reference used to reconcile payments
         $exportGroup = ActionGroup::new('export', t('label.export', [], 'payment'), 'fa fa-download')
             ->createAsGlobalActionGroup()
             ->addAction(Action::new('exportSql', 'SQL')->linkToCrudAction('exportSql'))

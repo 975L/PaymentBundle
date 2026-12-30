@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 
-// One period of a subscription offer as the stores sell it: an auto-renewable product of its own per offer and period, both periods of an offer in one Apple group, or in the one its offer shares with others (see StoreSubscriptionGroup), so a member switches between them without holding both. $price is in cents of euros VAT included, the French price the stores derive the others from, $vatRate the French VAT the site sells it at, the stores applying their own
+// One offer period as an auto-renewable store product, both periods in one Apple group, French VAT-included $price in cents
 final readonly class StoreSubscriptionProduct
 {
     // What every subscription product id starts with, never a one-off product's (see InAppProduct::idFor())

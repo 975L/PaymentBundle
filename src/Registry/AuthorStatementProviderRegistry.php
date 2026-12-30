@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Registry;
 
 use c975L\PaymentBundle\Contract\AuthorStatementProviderInterface;
 
-// Every provider of authors installed, by the kind of basket line it answers for - empty on a site selling no work of an author, which keeps the statement out of its menu, guided projects and agent tools
+// Installed author providers by basket line kind, empty hiding the statement from menu, guided projects and agent tools
 class AuthorStatementProviderRegistry
 {
     /** @var array<string, AuthorStatementProviderInterface>|null */

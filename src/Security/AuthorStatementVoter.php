@@ -17,7 +17,7 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
-// Grants READ, the bar of the author statement's screen, menu entry, guided project and agent tool, on a site selling works of authors: to the staff (editors, admins and the super admin, no role hierarchy being shipped), who read every author, and to an author, who reads their own lines (see reader())
+// Grants READ on the author statement to staff (all authors) and authors (own lines), on sites selling authored works
 /** @extends Voter<string, mixed> */
 class AuthorStatementVoter extends Voter
 {

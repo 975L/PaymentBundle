@@ -38,13 +38,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * What happens after the money: an order is shipped, in one go or in two.
- *
- * A basket holding both a physical product and a crowdfunding counterpart is shipped by two different people
- * at two different moments, so the status only moves to "shipped" once both have gone out - a basket holding
- * one kind moves on the first. Each call is announced by a message, which is what sends the customer's email.
- */
+// Orders holding product and counterpart move to "shipped" only once both are sent, each message emailing
 class BasketShippingTest extends TestCase
 {
     private ?Envelope $dispatched = null;

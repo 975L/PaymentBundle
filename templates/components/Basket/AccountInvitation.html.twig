@@ -1,5 +1,5 @@
 {# <twig:c975LPayment:Basket:AccountInvitation basket="{{ basket }}"/> - the invitation an order left by a guest carries, on its own page and in its confirmation email #}
-{# Nothing at all when the order already belongs to an account, or when no provider offers the one-click sign-in this is worth following: creating a password on the way out of a checkout is the friction this exists to avoid #}
+{# Nothing for account-owned orders or without one-click sign-in, to avoid password creation friction #}
 {% trans_default_domain 'payment' %}
 {% set link = link|default(false) %}
 

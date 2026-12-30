@@ -12,10 +12,10 @@ namespace c975L\PaymentBundle\Contract;
 
 use c975L\PaymentBundle\Entity\Basket;
 
-// Implemented, on top of BasketItemProviderInterface, by a provider whose onBasketPaid() wrote something of its own that a full refund must take back - credits, a stock, an edition copy. Optional: a provider whose access is read off the order status alone needs nothing more
+// Optional hook for providers that wrote data in onBasketPaid() (credits, stock, edition copy) to take back on full refund
 interface RefundableBasketItemProviderInterface extends BasketItemProviderInterface
 {
-    // Called once the order, delivered, is refunded in full or a dispute lost, its status already Refunded and the credit note drawn - never on a partial refund, never twice, from the webhook so nothing is read off the request; an exception is logged and the other providers are still told
+    // Called once on full refund or lost dispute after the credit note, never partial, from the webhook, exceptions only logged
     /** @param array<int|string, array<string, mixed>> $itemsOfThisKind this provider's own basket entries, keyed by item id */
     public function onBasketRefunded(Basket $basket, array $itemsOfThisKind): void;
 }

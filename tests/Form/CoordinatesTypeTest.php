@@ -173,7 +173,7 @@ class CoordinatesTypeTest extends TestCase
         $this->assertSame(CountryType::class, $added['country']['type']);
     }
 
-    // The reminder of an unpaid order is the follow-up of that order and not prospection, so no box asks for it: what the customer is offered is the way out at the foot of each one. No GDPR box either - the checkout processes what the contract needs, and a consent that cannot be refused is none. Every box left here is contractual, and one they have to tick
+    // Unpaid order reminders are follow-up not prospection so no consent box, only contractual mandatory ones
     public function testEveryBoxLeftInTheFormIsRequired(): void
     {
         $added = $this->build(Basket::CONTENT_FLAG_PHYSICAL);
@@ -189,7 +189,7 @@ class CoordinatesTypeTest extends TestCase
         }
     }
 
-    // Digital content or a service supplied at once asks the buyer to waive their right of withdrawal, ticked expressly and checked on the server - an order only shipped, or a crowdfunding counterpart supplied after the campaign, asks nothing of the kind
+    // Immediate digital content or service requires an express server-checked withdrawal waiver, shipped orders do not
     public function testAnOrderSuppliedAtOnceAsksToWaiveTheWithdrawal(): void
     {
         foreach ([Basket::CONTENT_FLAG_SERVICE, Basket::CONTENT_FLAG_DIGITAL, Basket::CONTENT_FLAG_DIGITAL | Basket::CONTENT_FLAG_PHYSICAL] as $flags) {

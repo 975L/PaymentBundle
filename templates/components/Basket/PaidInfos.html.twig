@@ -1,6 +1,6 @@
 {# <twig:c975LPayment:Basket:PaidInfos number="{{ basket.number }}" confirmed="{{ basket.status.isSettled }}"/> #}
 {% trans_default_domain 'payment' %}
-{# The customer reaching this page is not proof their payment went through: the provider may have been unreachable on the way back, and its webhook confirms the order a moment later. Thanking them for an order that is not one yet is the very thing this page used to do #}
+{# Reaching this page does not prove payment, the webhook possibly confirming later, so no premature thanks #}
 {% if confirmed|default(true) %}
     <p class="text text-center lead">{{ 'label.thanks_shopping'|trans }}</p>
     <p class="text text-center">{{ 'label.basket_thanks'|trans }}</p>

@@ -24,12 +24,8 @@ class ShippingZoneRepository extends ServiceEntityRepository
         parent::__construct($registry, ShippingZone::class);
     }
 
-    /**
-     * The zones in use, their tiers loaded with them - a handful of rows a shop wrote by hand, read whole rather
-     * than queried tier by tier for a basket that changes on every click.
-     *
-     * @return list<ShippingZone>
-     */
+    // The zones in use, their tiers loaded with them - a handful of rows a shop wrote by hand, read whole rather than queried tier by tier for a basket that changes on every click.
+    /** @return list<ShippingZone> */
     public function findActive(): array
     {
         return $this->createQueryBuilder('z')

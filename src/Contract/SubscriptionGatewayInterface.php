@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// Implemented, on top of PaymentGatewayInterface, by a provider able to charge on a cadence. Optional, like ExpirableGatewayInterface: a provider without it sells no subscription, and nothing of PaymentGatewayInterface changes for the others
+// Optional gateway ability to charge on a cadence, providers without it selling no subscriptions
 interface SubscriptionGatewayInterface extends PaymentGatewayInterface
 {
     // Opens a checkout that subscribes the customer: where to send them, and what the provider calls the checkout by

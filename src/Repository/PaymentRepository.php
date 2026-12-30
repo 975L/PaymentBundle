@@ -25,7 +25,7 @@ class PaymentRepository extends ServiceEntityRepository
         parent::__construct($registry, Payment::class);
     }
 
-    // The payments a provider confirmed whose order was never delivered, the last hour left out while the webhook may still be settling it - a refunded order counts as delivered, a test order is left out, a payment with no order is kept
+    // Confirmed payments without delivered order, last hour excluded, refunded counted delivered, test excluded, orphans kept
     /** @return list<Payment> */
     public function findFinishedWithoutDeliveredBasket(\DateTimeInterface $since, \DateTimeInterface $before, int $limit = 50): array
     {

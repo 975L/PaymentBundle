@@ -16,12 +16,7 @@ use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use c975L\PaymentBundle\Service\VatCalculator;
 use PHPUnit\Framework\TestCase;
 
-/**
- * The tax a basket carries, prices being held VAT included.
- *
- * Nothing is stored: the rate is the one frozen on the line when the item was added, and the shipping and the
- * discount are the basket's own columns, so the same basket answers the same amounts however long after the sale.
- */
+// VAT from frozen line rates with prices VAT included, computed on read so answers never drift
 class VatCalculatorTest extends TestCase
 {
     // 20 % of a hundred euros sold VAT included is 16,67 € - taken out of the price, not added to it
@@ -148,7 +143,7 @@ class VatCalculatorTest extends TestCase
         $this->assertNull($this->calculator()->lineRate('product', $basket->getItems()['product'][0]));
     }
 
-    // Two lines taxed at a rate and sold for nothing - samples, counterparts given away - weigh nothing to share the shipping over. Answered rather than divided by, which used to be a 500 on the basket page and on every email that prints a breakdown
+    // Zero-priced taxed lines give nothing to prorate shipping, avoiding a former division by zero 500
     public function testShippingOnABasketWorthNothingIsLeftUntaxedRatherThanCrashing(): void
     {
         $basket = $this->basket([

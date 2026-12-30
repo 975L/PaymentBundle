@@ -15,7 +15,7 @@ use c975L\PaymentBundle\Entity\ShippingZone;
 use c975L\PaymentBundle\Repository\ShippingZoneRepository;
 use Symfony\Contracts\Service\ResetInterface;
 
-// What a parcel of that weight costs to that country, read off the grid a shop wrote in the back office (see ShippingZone). Nothing written is nothing charged: a shop that has posted no zone posts free, which is what it was already doing when "shop-shipping" was left empty
+// Parcel cost by weight and country from ShippingZone, no grid meaning free as before with empty "shop-shipping"
 class ShippingRateResolver implements ShippingRateResolverInterface, ResetInterface
 {
     // Read once per run: the basket asks for a price and whether the parcel exceeds the grid on every change, and the grid does not move in between
@@ -34,7 +34,7 @@ class ShippingRateResolver implements ShippingRateResolverInterface, ResetInterf
             return null;
         }
 
-        // Smallest tier first, so the parcel is charged at the first one it fits in rather than at whichever the database handed over first. Sorted here and not in SQL: the boundless tier is a null, and where a null sorts is the database's own idea
+        // Tiers sorted in PHP, smallest first with the null unbounded one last, since database null ordering varies
         $rates = $zone->getRates()->toArray();
         usort($rates, static fn (ShippingRate $a, ShippingRate $b): int => match (true) {
             null === $a->getMaxWeight() => 1,

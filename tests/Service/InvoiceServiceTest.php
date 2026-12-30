@@ -42,12 +42,7 @@ class InvoiceServiceTest extends TestCase
         $this->assertStringStartsWith('FA', (string) $this->service(prefix: '')->assign(new Basket()));
     }
 
-    /**
-     * The number already held is the invoice the customer was sent.
-     *
-     * Drawing a second one would leave the first as a gap in the sequence, which is the one thing an invoice
-     * sequence must not have.
-     */
+    // The number already held is the invoice the customer was sent. Drawing a second one would leave the first as a gap in the sequence, which is the one thing an invoice sequence must not have.
     public function testAnOrderAlreadyNumberedKeepsItsNumberAndDrawsNothing(): void
     {
         $sequence = $this->createMock(InvoiceSequenceRepository::class);
@@ -58,12 +53,7 @@ class InvoiceServiceTest extends TestCase
         $this->assertSame('FA2026-0001', $this->service(sequence: $sequence)->assign($basket));
     }
 
-    /**
-     * An order checked out against the provider's test keys is billed nothing at all.
-     *
-     * Drawn and then removed, the number would leave the gap this sequence must not hold - and kept, it would
-     * name an invoice for a sale that never happened. So it is never drawn.
-     */
+    // Test key orders get no invoice number, since removing or keeping one would break the sequence
     public function testAnOrderCheckedOutInTestModeIsNeverNumbered(): void
     {
         $sequence = $this->createMock(InvoiceSequenceRepository::class);
@@ -83,13 +73,7 @@ class InvoiceServiceTest extends TestCase
         $this->assertSame($this->service()->assign($basket), $basket->getInvoiceNumber());
     }
 
-    /**
-     * The invoice carries a date of its own, and not the order's last change.
-     *
-     * "modification" moves every time the order is touched - the day the parcel goes out, among others - so an
-     * invoice reading it would be redated after the customer already had a copy, and the same number would then
-     * name two documents.
-     */
+    // Invoice has its own date, as "modification" changes would redate the same number
     public function testTheInvoiceIsDatedTheDayItIsIssuedAndNotTheDayTheOrderLastMoved(): void
     {
         $basket = new Basket();
@@ -138,7 +122,7 @@ class InvoiceServiceTest extends TestCase
         $this->assertSame('TVA non applicable, art. 293 B du CGI', $basket->getInvoiceMentions());
     }
 
-    // A shop numbering its first invoice before saying who it is freezes nothing rather than an empty seller block: "" frozen once would have printed a blank issuer for ever, even after the configuration was filled in
+    // An unconfigured issuer is not frozen as "", which would print blank forever
     public function testAShopThatHasNotSaidWhoItIsFreezesNothing(): void
     {
         $basket = new Basket();
@@ -149,7 +133,7 @@ class InvoiceServiceTest extends TestCase
         $this->assertNull($basket->getInvoiceSellerEmail());
     }
 
-    // Mentions are the exception: a shop charging no VAT and having nothing to state freezes that emptiness, and its old invoices keep saying nothing rather than picking up whatever it writes the day it crosses the threshold
+    // Empty mentions are frozen, so old invoices do not pick up wording added after crossing the VAT threshold
     public function testMentionsLeftBlankAreFrozenAsBlank(): void
     {
         $basket = new Basket();

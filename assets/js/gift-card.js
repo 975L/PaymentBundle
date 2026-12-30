@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import Handlers from "./handlers.js";
 
-// Rubs the panel off the verso of a card, i.e. asks the server for the code it hides. The code is never in the page before that: a card's address is meant to be forwarded, and a link pasted into a chat is fetched by a robot that reads the markup and runs no script
+// Fetches the hidden gift card code on rubbing, never in the page since link preview robots read markup
 export default class extends Controller {
     static targets = ["code", "scratch"];
     static values = { url: String };

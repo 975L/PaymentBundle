@@ -19,9 +19,7 @@ use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Service\PaymentTestModeInterface;
 use Doctrine\ORM\QueryBuilder;
 
-// The numbers a maintainer acts on the morning they read them, read across every site at once: the orders waiting to be shipped, the payments that started and never came back, and whether the site is still charging with test keys
-// These live here and not in ShopBundle, which used to report them: all three are read off Basket, which belongs to this bundle - and a site running Payment without Shop (CrowdfundingBundle does) reported nothing at all
-// A plain count of baskets or of payments stays out: it is looked at once, decides nothing, and drowns what matters
+// Cross-site indicators (to ship, unreturned payments, test keys), read off Basket so sites without Shop get them
 class PaymentStatusProvider implements StatusProviderInterface
 {
     // Past this, a basket still "validated" is a payment that was started and never confirmed - the provider took the customer away and nothing came back

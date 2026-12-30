@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// Implemented, on top of SubscriptionGatewayInterface, by a provider able to confirm a subscription when the member comes back to the site, as ReturnAwareGatewayInterface does for a basket. Optional: a provider without it is confirmed by its webhook alone, a moment later
+// Optional gateway confirmation of a subscription on return, else only the webhook confirms it
 interface ReturnAwareSubscriptionGatewayInterface extends SubscriptionGatewayInterface
 {
     // Reads the subscription the member comes back from, asked to the provider itself: the url only tells which checkout to look up and proves nothing, whose subscription it is being the caller's to check

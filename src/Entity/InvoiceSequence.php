@@ -14,7 +14,7 @@ use c975L\PaymentBundle\Repository\InvoiceSequenceRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// The counter an invoice number is drawn from, one row per year and per kind: locked while read so two orders settled in the same second never share a number (see InvoiceSequenceRepository::next()), restarting each January as the number says, credit notes kept in a series of their own so the invoices' one holds no gap
+// Invoice counter per year and kind, locked on read (InvoiceSequenceRepository::next()), credit notes separate to leave no gap
 #[ORM\Entity(repositoryClass: InvoiceSequenceRepository::class)]
 #[ORM\Table(name: 'payment_invoice_sequence')]
 #[ORM\UniqueConstraint(name: 'uniq_invoice_sequence_kind_year', columns: ['kind', 'sequence_year'])]

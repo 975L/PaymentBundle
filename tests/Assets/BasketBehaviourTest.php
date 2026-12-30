@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Assets;
 
 use PHPUnit\Framework\Attributes\Group;
 
-// assets/js/basket.js run rather than read, over the three blocks a page carries: Intl decides how an amount reads, so the browser's totals are checked against the server's, and each scenario takes a fresh module, the basket being held between instances
+// Runs assets/js/basket.js over three page blocks, comparing Intl totals with the server's, fresh module per scenario
 #[Group('browser')]
 class BasketBehaviourTest extends JsCase
 {

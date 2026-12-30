@@ -27,15 +27,8 @@ class PaymentGatewayRegistry
         }
     }
 
-    /**
-     * The providers a customer chooses between, the default one first.
-     *
-     * A provider is offered as soon as its keys are filled in for the mode in use - which is what isConfigured()
-     * answers - so a shop opens a second one by storing its keys and closes it by clearing them. There is no
-     * second list to keep in step with the keys, and therefore no way for the two to disagree.
-     *
-     * @return array<string, PaymentGatewayInterface> keyed by slug
-     */
+    // Customer-selectable providers, default first, offered once isConfigured(), so no second list can disagree with the keys
+    /** @return array<string, PaymentGatewayInterface> keyed by slug */
     public function getOffered(): array
     {
         $offered = [];
@@ -60,7 +53,7 @@ class PaymentGatewayRegistry
         return $this->get((string) $this->configService->get('payment-gateway'));
     }
 
-    // The default gateway, or null when the site cannot charge at all - "payment-gateway" left empty or naming a provider no bundle registers, which getActive() answers with an exception. Both are an admin's typo away, so what reads it to decide (see PaymentAlertProvider, BasketService::validate()) asks here instead of guarding a throw
+    // Default gateway or null when unusable, so callers ask here instead of catching getActive() exceptions
     public function getActiveOrNull(): ?PaymentGatewayInterface
     {
         $slug = (string) $this->configService->get('payment-gateway');

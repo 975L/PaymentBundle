@@ -32,7 +32,7 @@ class PaymentWebhookController extends AbstractController
     ) {
     }
 
-    // One url for every provider, the gateway named by the path. ShopBundle's own /shop/stripe/webhook was kept alongside it for a while so a shop upgrading had a day to move its dashboard over; it is gone now, and a site still declaring it at Stripe collects a 404 on every event until it points at this one
+    // One webhook url for all providers, gateway in the path; old /shop/stripe/webhook removed, so Stripe must use this one
     #[Route('/payment/webhook/{gateway}', name: 'payment_webhook', methods: ['POST'])]
     public function handleWebhook(Request $request, string $gateway): Response
     {

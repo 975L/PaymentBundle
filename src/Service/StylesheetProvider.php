@@ -22,7 +22,7 @@ class StylesheetProvider implements BundleStylesheetProviderInterface, BundleSty
         ];
     }
 
-    // The silhouettes of this bundle's block kinds (see sass/block-thumbs.scss), for the visual picker of the back-office. A site showing them on a public page - a block showcase - contributes the same file through its own stylesheet provider, rather than every site carrying it on every page for the one that has such a page.
+    // Block kind silhouettes for the back-office picker, also usable on a public showcase through its stylesheet provider
     public function getManagementStylesheets(): array
     {
         return [

@@ -15,24 +15,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
-/**
- * Gives a customer the orders they placed before they had an account, the first time they sign in.
- *
- * A shop takes orders from visitors who never opened an account: those baskets carry the address typed at the
- * checkout and nothing else. The day that address signs in, they become theirs - which is what makes the
- * invitation the order confirmation carries worth following, and what fills the customer area of somebody who
- * bought for years without ever registering.
- *
- * On the login and not on the sign-up, deliberately: it then works for an account opened through a provider, one
- * opened at the registration form, and one that predates all of this - a single place rather than one per door.
- * Running it on every login rather than only on the first costs an indexed update that matches nothing once the
- * orders have been claimed, and needs no "already done" flag to be kept anywhere.
- *
- * The address has to have been proved for any of this to be safe, which is what isEnabled() says: an account is
- * only ever enabled by EmailVerifier, once its owner followed the link sent to that address, or by an OAuth
- * sign-in, where the provider vouched for it. Matching on an address nobody proved would hand a stranger's
- * orders - delivery address included - to whoever registered with their email.
- */
+// Attaches past guest orders on login to the account, only for proven addresses (isEnabled()) lest orders reach strangers
 class BasketAccountLinkSubscriber
 {
     // The logger is optional: an app without Monolog leaves it null and everything else works the same

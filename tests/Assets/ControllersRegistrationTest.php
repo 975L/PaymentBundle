@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-// Guards assets/controllers.js, the front-end Stimulus barrel - the repository has no browser to load it in, so a barrel starting no app is silent here and leaves every add button of the ecosystem dead in a consuming app
+// Guards assets/controllers.js, as a barrel starting no app fails silently and kills all add buttons in consuming apps
 class ControllersRegistrationTest extends TestCase
 {
     private const string BARREL = 'assets/controllers.js';
@@ -27,7 +27,7 @@ class ControllersRegistrationTest extends TestCase
         $this->assertStringNotContainsString('export function register', $barrel, 'The barrel still exports register(), which no consuming app calls any more.');
     }
 
-    // The identifier every template writes in its data-controller, this bundle's basket pages as much as the add buttons ShopBundle draws - registered lazily, the layout loading this barrel site-wide and the basket bar it carries putting a data-controller on every page of a site that sells
+    // Identifier used in templates' data-controller, registered lazily since the layout loads this barrel site-wide
     public function testTheBasketControllerIsRegisteredAsALazyFrontController(): void
     {
         $this->assertStringContainsString("basket: () => import('./js/basket.js'),", $this->read());

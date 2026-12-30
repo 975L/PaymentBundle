@@ -18,17 +18,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
 
-/**
- * The seam between what an admin composes and what the code fills in.
- *
- * A slot block names a fragment: get the name wrong and nothing is reported, the block simply renders nothing and
- * the order's lines quietly vanish from the confirmation. So the names are checked against the templates that
- * render them, in both directions.
- *
- * Built against this bundle's real catalogues rather than a stub translator, the sentences now being read from them:
- * a mistyped key is not an error anywhere, trans() hands back the key itself and it would be that string - not the
- * sentence - that gets seeded into a site and mailed to a customer.
- */
+// Checks slot block names against rendering templates both ways, using real catalogues so missing keys show
 class PaymentEmailTemplateProviderTest extends TestCase
 {
     private const string SLOTS_DIR = __DIR__ . '/../../templates/emails/slots';
@@ -63,13 +53,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
         }
     }
 
-    /**
-     * The way out is a slot in both reminders, and a slot in nothing else.
-     *
-     * A slot rather than a sentence because only data blocks are backfilled into the templates a site was seeded
-     * with before it existed: written as a sentence, this link would only ever reach the shops installed after it,
-     * and every one already running would go on sending reminders carrying no way to stop them.
-     */
+    // The opt-out is a slot in both reminders only, as data blocks alone are backfilled into existing site templates
     public function testBothRemindersCarryTheUnsubscribeSlotAndNoOtherEmailDoes(): void
     {
         foreach ($this->provider()->getEmailTemplates() as $name => $blocksByLocale) {

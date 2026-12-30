@@ -18,7 +18,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A group of countries posted at the same tariff, written by hand in the back office. The countries are held once here rather than on every weight tier, so a country added to a zone is typed once and no tier is left behind
+// Countries posted at one tariff, held once on the zone rather than on every weight tier
 #[ORM\Entity(repositoryClass: ShippingZoneRepository::class)]
 #[ORM\Table(name: 'payment_shipping_zone')]
 class ShippingZone implements \Stringable
@@ -36,15 +36,8 @@ class ShippingZone implements \Stringable
     #[Assert\Length(max: 60)]
     private ?string $name = null;
 
-    /**
-     * The ISO 3166-1 alpha-2 codes this zone posts to, as CountryType stores them on the order.
-     *
-     * Left empty on the catch-all zone, the one a country named in no other zone falls into - a shop posting
-     * everywhere at one tariff writes that zone and nothing else. Two empty zones is a shop's own mistake, and the
-     * first one found answers: the health check says so rather than the resolver picking a winner in silence.
-     *
-     * @var list<string>
-     */
+    // ISO 3166-1 alpha-2 codes of the zone, empty for the catch-all, two empty ones being a mistake the health check reports
+    /** @var list<string> */
     #[ORM\Column(type: Types::JSON)]
     private array $countries = [];
 

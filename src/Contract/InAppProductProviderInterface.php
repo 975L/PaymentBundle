@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Plugs what a site sells in its app into the stores, as BasketItemProviderInterface does for the basket: the bundle verifies, records and takes back, the site says what it sells and what a purchase gives. $holder is whatever the site calls the one who owns what is bought - a user id, a device's anonymous code, 191 characters at most - the bundle only ever compares and stores it
+// Plugs app sales into the stores, the site saying what it sells and grants; $holder (191 chars max) is only compared and stored
 interface InAppProductProviderInterface
 {
     // Everything for sale in the app, as the stores are to be told
@@ -20,7 +20,7 @@ interface InAppProductProviderInterface
     // Whether this provider sells the product, so the registry knows whom a purchase goes to
     public function supports(string $productId): bool;
 
-    // Gives what was bought; called again on a restore, a retry or a refund the store reversed, so giving what is already held must be harmless - save for a consumable, each call being a purchase of its own that adds up
+    // Grants a purchase, called again on restore, retry or refund reversal, so it must be idempotent except for consumables
     public function deliver(string $holder, string $productId, string $store): void;
 
     // Takes back what a refund cancelled

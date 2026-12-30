@@ -124,7 +124,7 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
         return false;
     }
 
-    // Delivers a purchase once: the row dated and the product given in one transaction, so a concurrent request waits on the row and finds it delivered, and a delivery that fails or a process that dies leaves it undated for the retry. Whether this call delivered it
+    // Delivers once in one transaction, so concurrent requests wait and failures stay undated for retry, reports if it did
     private function deliverOnce(StorePurchase $purchase, InAppProductProviderInterface $provider): bool
     {
         if ($purchase->isDelivered()) {
@@ -143,7 +143,7 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
         return $delivered;
     }
 
-    // Takes a purchase back once, the row marked and the product revoked in one transaction: a notification sent twice revokes once, one that fails is left for the store to send again, and a purchase never delivered has nothing to take back
+    // Takes back once in one transaction, so duplicate or failed notifications are safe and undelivered ones do nothing
     private function refundOnce(StorePurchase $purchase, ?InAppProductProviderInterface $provider): void
     {
         $this->claimed(
@@ -185,7 +185,7 @@ class InAppPurchaseService implements InAppPurchaseServiceInterface
         return true;
     }
 
-    // Whether the shop named this holder as one who may buy in a store's test space: the review account it hands Apple, its own testers. Nobody by default (see the "payment-store-sandbox-holders" setting). A holder naming what they buy for after a "|" ("u1|order-7") is known in full or by the part before it
+    // Holders allowed store sandbox purchases ("payment-store-sandbox-holders"), none by default, matched whole or before "|"
     public function isSandboxHolder(string $holder): bool
     {
         $holders = array_map(trim(...), explode(',', (string) $this->configService->get('payment-store-sandbox-holders')));

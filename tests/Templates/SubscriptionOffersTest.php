@@ -13,6 +13,7 @@ namespace c975L\PaymentBundle\Tests\Templates;
 use c975L\PaymentBundle\Contract\SubscriptionCard;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
+use c975L\PaymentBundle\Enum\SubscriptionStatus;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\TokenParser\TransDefaultDomainTokenParser;
@@ -139,6 +140,17 @@ class SubscriptionOffersTest extends TestCase
         $this->assertSame(1, substr_count($html, 'customer_subscription_change'));
     }
 
+    // Payment overdue: the change the site would refuse is not offered, the reason said in its place
+    public function testAnOverdueSubscriptionIsNotOfferedAChange(): void
+    {
+        $html = $this->render('member', ['status' => SubscriptionStatus::PastDue] + $this->subscription('stripe', 'member'));
+
+        $this->assertSame(1, substr_count($html, 'subscription-offers__current'));
+        $this->assertSame(3, substr_count($html, 'text.subscription_change_past_due'));
+        $this->assertStringNotContainsString('customer_subscription_change', $html);
+        $this->assertStringNotContainsString('<form', $html);
+    }
+
     // Not started yet: said on its card with its date, neither taken out twice nor moved
     public function testAWaitingSubscriptionIsOnlyTold(): void
     {
@@ -241,7 +253,7 @@ class SubscriptionOffersTest extends TestCase
     /** @return array<string, mixed> */
     private function subscription(string $gateway, string $payer): array
     {
-        return ['id' => 1, 'user' => $payer, 'offer' => 'item-1', 'interval' => SubscriptionInterval::Month, 'gateway' => $gateway, 'isWaiting' => false, 'cancelAtPeriodEnd' => false];
+        return ['id' => 1, 'user' => $payer, 'offer' => 'item-1', 'interval' => SubscriptionInterval::Month, 'gateway' => $gateway, 'status' => SubscriptionStatus::Active, 'isWaiting' => false, 'cancelAtPeriodEnd' => false];
     }
 
     /**

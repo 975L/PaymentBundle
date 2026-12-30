@@ -30,11 +30,8 @@ class BasketCodeService
     ) {
     }
 
+    // Pure evaluation of a typed code against a basket, writing nothing so it can be re-run on every change
     /**
-     * What a typed code is worth against a basket, or why it is worth nothing.
-     *
-     * Pure on purpose - it writes nothing and reads no basket - so BasketService can call it again on every change of the basket without anything to undo first.
-     *
      * @param int $itemsTotal    the items alone, shipping excluded
      * @param int $giftCardTotal what of those items are gift cards, which a promotional code is never taken off
      *
@@ -48,7 +45,7 @@ class BasketCodeService
             return $this->refused('error.code_unknown');
         }
 
-        // A gift card is printed in groups of four and typed back the way it is read - "ABCD-EFGH-JKLM-NPQR", or with spaces - while what is stored carries no separator at all. The typed code is tried as it stands first, so a promotional code the shop wrote with a dash of its own is still found by its own spelling
+        // Tries the typed code as is, then without separators, since cards print as "ABCD-EFGH-JKLM-NPQR" and are stored bare
         $candidates = [$code];
         $compact = (string) preg_replace('/[\s\-]+/u', '', $code);
         if ($compact !== $code && '' !== $compact) {
@@ -101,7 +98,7 @@ class BasketCodeService
         ;
     }
 
-    // Sets aside what this order uses of its code at validation, and says whether the code still held it, so the second of two baskets priced against one card is refused before paying. Marker first, debit second, the same request sent twice debiting once; the database says whether the amount is set aside, never the entity, which the nightly pass can leave stale. Asked again by BasketService::paid() for an order holding no claim
+    // Claims the code at validation, marker first then debit so retries debit once, the database deciding, redone by paid()
     public function claim(Basket $basket): bool
     {
         if (null === $basket->getDiscountCode() || $basket->getDiscountAmount() <= 0) {
@@ -124,7 +121,7 @@ class BasketCodeService
         return true;
     }
 
-    // Gives back what claim() set aside, the order being no longer one: reopened, deleted, or given up on. The database says whether there is anything to give back, the entity can be stale; a card or a code deleted since has nothing to receive it
+    // Returns what claim() set aside when an order is dropped, the database deciding as the entity may be stale
     public function release(Basket $basket): void
     {
         if (null === $basket->getDiscountCode() || !$this->basketRepository->markCodeReleased($basket)) {
@@ -148,7 +145,7 @@ class BasketCodeService
         }
     }
 
-    // Spends what the order uses, and says whether the code still held it - the statements decide, the same conditions as resolve() read on the row as it stands now (see GiftCardRepository::claimAmount(), DiscountRepository::claimUse())
+    // Spends the code amount if still available, database statements deciding with resolve()'s conditions
     private function redeem(Basket $basket): bool
     {
         $code = (string) $basket->getDiscountCode();
@@ -278,13 +275,8 @@ class BasketCodeService
         ];
     }
 
-    /**
-     * Refuses a code born in the other mode, the way a provider refuses a test key in production.
-     *
-     * A live shop says nothing more than "no such code": telling a stranger that a code exists but is a test one says one thing too many. A shop in test mode is being rehearsed by its own owner, so it gets told exactly what happened.
-     *
-     * @return array{kind: null, code: null, amount: 0, error: string}|null null when the code belongs to the mode the shop is charging in
-     */
+    // Refuses other-mode codes, live shops answering "no such code" to strangers, test shops explaining
+    /** @return array{kind: null, code: null, amount: 0, error: string}|null null when the code belongs to the mode the shop is charging in */
     private function wrongMode(bool $codeIsTest): ?array
     {
         $shopIsTest = $this->testMode->isEnabled();

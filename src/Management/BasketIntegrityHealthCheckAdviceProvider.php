@@ -18,7 +18,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The orders behind each of BasketIntegrityHealthCheckProvider's counts, one link per order: "three orders were charged and never delivered" is only worth reading if the next click opens the first of the three
+// One link per order behind each BasketIntegrityHealthCheckProvider count, so the first faulty order opens at once
 class BasketIntegrityHealthCheckAdviceProvider implements HealthCheckAdviceProviderInterface
 {
     public function __construct(

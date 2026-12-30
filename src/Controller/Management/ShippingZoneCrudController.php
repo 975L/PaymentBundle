@@ -14,6 +14,7 @@ use c975L\ConfigBundle\Management\EasyAdminActionHelper;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Entity\ShippingZone;
 use c975L\PaymentBundle\Form\ShippingRateType;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
@@ -55,6 +56,12 @@ class ShippingZoneCrudController extends AbstractCrudController
     // Icon-only row buttons, as everywhere else in the back office
     public function configureActions(Actions $actions): Actions
     {
+        // The list too, the entity permission hiding its rows alone
+        $role = $this->configService->get('site-role-admin');
+        foreach ([Action::INDEX, Action::NEW, Action::EDIT, Action::DELETE] as $actionName) {
+            $actions->setPermission($actionName, $role);
+        }
+
         return EasyAdminActionHelper::iconOnlyDefaults($actions, $this->translator);
     }
 
@@ -76,7 +83,7 @@ class ShippingZoneCrudController extends AbstractCrudController
                 ->setHelp(t('help.shipping_rates', [], 'payment'))
                 ->hideOnIndex()
                 ->setEntryType(ShippingRateType::class)
-                // What the "payment-shipping-grid" guided project points at: EasyAdmin puts no id on a collection's row (see its crud/form_theme.html.twig), so a collection carrying nothing of its own is a step with nothing to show
+                // Target of the "payment-shipping-grid" guided project, as EasyAdmin gives collection rows no id
                 ->setFormTypeOption('row_attr', ['data-shipping-rates' => 'true'])
                 ->allowAdd()
                 ->allowDelete(),

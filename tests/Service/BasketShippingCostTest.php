@@ -12,7 +12,6 @@ namespace c975L\PaymentBundle\Tests\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PaymentBundle\Contract\BasketItemProviderInterface;
-use c975L\PaymentBundle\Contract\WeighableBasketItemProviderInterface;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Enum\BasketStatus;
 use c975L\PaymentBundle\Form\PaymentFormFactoryInterface;
@@ -188,9 +187,4 @@ class BasketShippingCostTest extends TestCase
 
         return $provider;
     }
-}
-
-// A provider of both contracts, which is what a bundle selling something posted implements
-abstract class WeighingProviderDouble implements BasketItemProviderInterface, WeighableBasketItemProviderInterface
-{
 }

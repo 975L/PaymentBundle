@@ -28,7 +28,7 @@ export default class extends Controller {
         this.loadBasketData().then((data) => this.update(data));
     }
 
-    // Sets the timezone in the Symfony session, once for the browsing session and not once per page: the post opens that session server-side, and the basket bar connects this controller on every page of a site that sells. The module flag holds the instances of one page, sessionStorage the pages of one tab - a browser refusing storage falls back on one post per page, and a timezone that moved mid-session is sent again
+    // Posts the timezone once per browsing session, resent if changed, via module flag and sessionStorage
     sendTimezoneOnce() {
         if (timezoneSent) {
             return;
@@ -260,7 +260,7 @@ export default class extends Controller {
         this.updateBasketButton(data);
         this.updateBasketPage(data);
 
-        // Outside updateBasketPage(), which returns as soon as the document is not the basket: a product sheet carries add buttons and no basket table, and its digital items would stay clickable for a file already in the basket
+        // Outside updateBasketPage() since product sheets have add buttons but no table, and digital items would stay clickable
         this.updateAddButtons(data);
 
         // Prefixed with the identifier by Stimulus, so the event name stays "basket:update"

@@ -26,7 +26,7 @@ use c975L\PaymentBundle\Security\SubscriptionReference;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Lock\LockFactory;
 
-// The site's subscription offers sold in its app: each period a product of the stores (see StoreSubscriptionProduct), the subscription bought kept as a Subscription row of the store's slug, which SubscriptionCheckerInterface reads like any other. The store being the merchant of record, no order, invoice nor e-mail to the member comes from here, the shop alone being told of a new one, and stopping one happens in the store alone
+// Site subscription offers sold in its app, stored as Subscription rows with no order or invoice, stopped in the store
 class StoreSubscriptionService
 {
     // The currency a product's price is set in, the stores deriving the others
@@ -56,7 +56,7 @@ class StoreSubscriptionService
         return array_find($this->products(), static fn (StoreSubscriptionProduct $product): bool => $product->productId === $productId);
     }
 
-    // The token the app buys under: the holder's own or, for a subscription paying for a reference (a family, a workspace...), one tying both, so a proof never opens another reference than the one it was bought for
+    // Purchase token: the holder's, or one tied to the reference so a proof cannot open another reference
     /** @throws \InvalidArgumentException when the reference is malformed */
     public function accountToken(string $holder, ?string $reference = null): string
     {
@@ -70,7 +70,7 @@ class StoreSubscriptionService
         return $this->purchaseService->accountToken($holder . '|' . $reference);
     }
 
-    // Verifies a subscription the app reports with its store and keeps its row for the member, paying for the reference it was bought for if any - again on a restore, harmlessly. Whether it opens what it sells now
+    // Verifies an app-reported subscription and saves its row, harmless on restore, returns whether it opens what it sells
     /**
      * @param array<string, mixed> $proof what the app sends (see StoreSubscriptionInterface::verifySubscription())
      *
@@ -101,7 +101,7 @@ class StoreSubscriptionService
         return true;
     }
 
-    // What a store notification says of a subscription, written over its row; one the app never reported is left for its verification, which reads it from the store, unless it replaces a member's, bought again in the store itself. Acknowledged once it opens something, the app being nowhere to do it
+    // Writes a store notification over its row, unreported ones left to verification unless replacing one, then acknowledged
     public function applyNotification(SubscriptionState $state): void
     {
         $subscription = $this->write($state, null);
@@ -119,7 +119,7 @@ class StoreSubscriptionService
         return $store instanceof StoreSubscriptionInterface ? $store->manageUrl(StoreSubscriptionProduct::idFor($subscription->getOffer(), $subscription->getInterval())) : null;
     }
 
-    // The row of the subscription, created for the member on its first verification, its period and state written as the store holds them; null when it is not theirs (see claim()) or, from a notification, is unknown. A row whose offer is no longer on sale keeps following the store, which still charges it. Held under the lock SubscriptionService takes, so a notification and a verification never write at once, the shop being told once it is released
+    // Creates or updates the subscription row under lock as the store holds it, null if not the caller's or unknown
     private function write(SubscriptionState $state, ?UserInterface $user, ?string $reference = null, ?string $referenceLabel = null): ?Subscription
     {
         $product = $this->product($state->metadata['product'] ?? '');
@@ -157,7 +157,7 @@ class StoreSubscriptionService
         return $subscription;
     }
 
-    // Whether the row is for who verifies it. Apple keeps the same subscription when it is bought again for another member or reference: the token it now runs under, already checked against theirs, hands them the row, a notification of it being left for that verification
+    // Whether the row is the verifier's, Apple rebuys for another member or reference handing it over by token
     private function claim(Subscription $subscription, SubscriptionState $state, ?UserInterface $user, ?string $reference, ?string $referenceLabel): bool
     {
         $known = $subscription->getGatewayCustomerId();
@@ -183,7 +183,7 @@ class StoreSubscriptionService
         return null !== $referenceLabel ? mb_substr($referenceLabel, 0, 120) : null;
     }
 
-    // A new row for the member verifying it or, from a notification, the member and the reference of the row it replaces, of a product an offer sells; null for nobody known, the verification reading it from the store
+    // New row for the verifying member, or the replaced row's on notification, null if nobody known or product not offered
     private function create(SubscriptionState $state, ?UserInterface $user, ?StoreSubscriptionProduct $product, ?string $reference, ?string $referenceLabel): ?Subscription
     {
         if (null === $user) {

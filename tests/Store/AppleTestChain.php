@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Store;
 
 use c975L\PaymentBundle\Store\Jwt;
 
-// A certificate chain shaped like Apple's - a root, an intermediate and a leaf carrying Apple's App Store marks - generated on the fly, so the verifier is tested on real signatures without Apple's private keys
+// Apple-shaped certificate chain generated on the fly to test the verifier on real signatures without Apple's private keys
 final class AppleTestChain
 {
     public readonly string $rootPath;

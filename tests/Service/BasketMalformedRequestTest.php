@@ -41,13 +41,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * What the three basket calls answer to a body they cannot read.
- *
- * They are public routes, so anything at all reaches them: an empty POST, a truncated payload, a kind no provider
- * answers for. Each is the caller's error and is answered as one - the site used to crash on the read instead, and
- * the crash came late enough to leave an empty basket behind it.
- */
+// Unreadable bodies on public basket routes answer as caller errors, after a crash once left empty baskets
 class BasketMalformedRequestTest extends TestCase
 {
     // The route is a POST like any other: crawlers and probes reach it with nothing in hand

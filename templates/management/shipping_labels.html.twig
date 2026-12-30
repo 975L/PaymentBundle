@@ -1,5 +1,5 @@
 {# The address labels of the orders still to post, ten to an A4 sheet - drawn by BasketCrudController::shippingLabels() and meant for a sheet of 105 x 57 mm labels, the size the stationers sell #}
-{# Laid out as a table and not as floated boxes: a float is where the two engines disagree, and dompdf packs a sheet of them onto one page instead of breaking it. A table row is what both of them paginate correctly #}
+{# Table rather than floats, which dompdf packs onto one page instead of paginating like both engines do tables #}
 {% trans_default_domain 'payment' %}
 <meta charset="utf-8">
 <title>{{ 'label.shipping_labels'|trans }}</title>
@@ -8,7 +8,7 @@
     @page { size: A4; margin: 6mm 0; }
     body { font-family: "DejaVu Sans", sans-serif; margin: 0; }
     table { width: 210mm; border-collapse: collapse; table-layout: fixed; }
-    {# 45 mm of content plus 8 above and 4 below makes the 57 the sheet is cut at: the padding is added to the height rather than taken out of it, "box-sizing" being one of the things the two engines read differently #}
+    {# 45 mm content plus 8 and 4 padding makes the 57 cut, padding added since engines read box-sizing differently #}
     td {
         width: 105mm;
         height: 45mm;

@@ -35,13 +35,7 @@ class GiftCardRepository extends ServiceEntityRepository
         return $this->findOneBy(['shareToken' => $shareToken]);
     }
 
-    /**
-     * Takes an amount off a card, and says whether the card still held it.
-     *
-     * A single statement, for the same reason as DiscountRepository::claimUse(): two orders settling at the same second both read the same balance, and both would spend it. The remaining balance is the condition, so the database is what refuses the second.
-     *
-     * The switch and the expiry date are conditions of it as well, and not the balance alone: a card turned off or expired between the moment the basket was priced and the moment it is paid must not be drained.
-     */
+    // Atomically debits a card if balance, switch and expiry allow, so concurrent orders cannot spend it twice
     public function claimAmount(GiftCard $giftCard, int $amount): bool
     {
         if ($amount <= 0) {
@@ -69,17 +63,14 @@ class GiftCardRepository extends ServiceEntityRepository
             ['id' => $giftCard->getId(), 'amount' => $amount]
         );
 
-        // Read back: the statement went round the unit of work, and the same request goes on to price a basket against this card (see BasketCodeService::release()). A closed manager has no such request to serve, and refreshing would throw over the cause that closed it
+        // Re-read since the statement bypassed the unit of work, skipping a closed manager whose refresh would hide the cause
         if ($this->getEntityManager()->isOpen()) {
             $this->getEntityManager()->refresh($giftCard);
         }
     }
 
-    /**
-     * The cards one order paid for, which is what its confirmation email prints.
-     *
-     * @return GiftCard[]
-     */
+    // The cards one order paid for, which is what its confirmation email prints.
+    /** @return GiftCard[] */
     public function findByBasketNumber(string $number): array
     {
         return $this->findBy(['issuedByBasket' => $number], ['id' => 'ASC']);

@@ -1,5 +1,5 @@
 {# The card as a file the holder keeps, and not as the page they open: no fold, no panel to scratch off - a printed card is read on both sides at once, and its code is on it #}
-{# Written against what DompdfGenerator reads and not against the site's stylesheet: no flexbox, no grid, no custom properties, and lengths in millimetres. The two faces are laid on an A4 rather than on a page of their own, a home printer having no 85.6 mm tray #}
+{# Written for DompdfGenerator: no flexbox, grid or custom properties, millimetres, both faces on one A4 #}
 {% trans_default_domain 'payment' %}
 <html lang="{{ app.request.locale|default('fr') }}">
 <head>

@@ -13,7 +13,7 @@ namespace c975L\PaymentBundle\Service;
 use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 
-// The VAT a basket carries, computed on read and never stored: a line holds the rate the item was added with and the shipping and the discount are the basket's own columns, so an order answers the same amounts the day an item's rate is changed in the back-office
+// Basket VAT computed on read from line rates and basket columns, so later item rate changes do not alter orders
 class VatCalculator
 {
     public function __construct(
@@ -27,13 +27,8 @@ class VatCalculator
         return $rate <= 0 ? 0 : (int) round($total * $rate / (100 + $rate));
     }
 
-    /**
-     * The basket's VAT, one entry per rate, all amounts in cents.
-     *
-     * Prices are held VAT included, which is what the customer is charged, so the tax is taken out of the total rather than added to it.
-     *
-     * @return array{rates: list<array{rate: float, total: int, base: int, amount: int}>, amount: int}
-     */
+    // The basket's VAT, one entry per rate, all amounts in cents. Prices are held VAT included, which is what the customer is charged, so the tax is taken out of the total rather than added to it.
+    /** @return array{rates: list<array{rate: float, total: int, base: int, amount: int}>, amount: int} */
     public function breakdown(Basket $basket): array
     {
         $totals = $this->totalsByRate($basket);
@@ -53,16 +48,8 @@ class VatCalculator
         return ['rates' => $rates, 'amount' => $amount];
     }
 
-    /**
-     * The rate one line of the basket is taxed at, or null when it is taxed at none.
-     *
-     * The one place that answers it, so a page, an email and an invoice state the same rate as the breakdown they
-     * sit beside - the rate is never read straight off the line anywhere else. Null and not zero: an order placed
-     * before the rate was kept carries a zero it was never charged at, and a shop charging no VAT states why in its
-     * own mentions rather than printing "0 %" on every line.
-     *
-     * @param array<string, mixed> $itemData
-     */
+    // A line's tax rate or null, the only source; null not zero as old orders hold zeros and VAT-free shops print mentions
+    /** @param array<string, mixed> $itemData */
     public function lineRate(string $type, array $itemData): ?float
     {
         // Money bought in advance is taxed the day it is spent and not the day it is sold, so a gift card is taxed at no rate at all (see Basket::CONTENT_FLAG_GIFT_CARD)
@@ -122,7 +109,7 @@ class VatCalculator
     {
         $taxable = array_sum($totals);
 
-        // Nothing to share, or nothing to share it over: lines taxed at a rate but sold for nothing - samples, counterparts given away - add up to a base of zero, and there is no proportion to take of it. The shipping is then left untaxed rather than landing on a rate picked at random
+        // Lines summing to zero give no proportion, so shipping is left untaxed rather than put on a random rate
         if (0 === $adjustment || $taxable <= 0) {
             return $totals;
         }

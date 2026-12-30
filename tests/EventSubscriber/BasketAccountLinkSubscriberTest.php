@@ -78,7 +78,7 @@ class BasketAccountLinkSubscriberTest extends TestCase
         $this->assertSame([['buyer@example.test', 'buyer@example.test']], $calls);
     }
 
-    // An account is only ever enabled once its address was proved - by the confirmation email, or by the provider that vouched for it. Matching on an unproved one would hand a stranger's orders, delivery address included, to whoever registered with their email
+    // Orders are matched only to proven addresses, else a stranger would get others' orders and delivery addresses
     public function testAnAccountThatNeverProvedItsAddressIsGivenNothing(): void
     {
         $calls = [];

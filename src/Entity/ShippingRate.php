@@ -28,7 +28,7 @@ class ShippingRate implements \Stringable
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?ShippingZone $zone = null;
 
-    // The heaviest parcel this tier covers, in grams, the weight itself included - a 1000 g tier posts a parcel of exactly 1000 g. Null is the tier with no ceiling, the one that catches everything above the others, and a zone without it refuses to post what none of its tiers covers
+    // Heaviest parcel of this tier in grams inclusive, null being the catch-all without which heavier parcels are refused
     #[ORM\Column(nullable: true)]
     #[Assert\PositiveOrZero]
     private ?int $maxWeight = null;

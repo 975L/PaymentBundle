@@ -7,7 +7,7 @@
         <twig:c975LUi:AgeGate age="{{ basket.minimumAge }}">
         {{ form_start(form, {'attr': {'data-turbo': 'false'}}) }}
             {{ form_widget(form) }}
-            {# Who the customer wants to pay through, when the shop is paid through more than one. Read straight off the request by BasketService::validate(), exactly as the "share" button below is, and checked there against what is really offered #}
+            {# Chosen payment provider read from the request by BasketService::validate() and checked against those offered #}
             {% if basket.payable > 0 %}
                 <twig:c975LPayment:Basket:GatewayChoice/>
             {% endif %}
@@ -20,7 +20,7 @@
             {% if basket.payable > 0 %}
                 <div>
                     <button type="submit" name="share" value="1" class="btn btn-secondary">{{ 'label.share_order'|trans }}</button>
-                    {# How long the shop says it will hold the order, and what its code sets aside with it (see BasketRetentionService::releaseStaleClaims()): stock only moves when the order is paid, and an unpaid order goes at thirty days whatever is said here #}
+                    {# Order hold time (BasketRetentionService::releaseStaleClaims()), unpaid orders going at thirty days anyway #}
                     <p class="text-muted">{{ 'label.share_order_help'|trans({'%days%': config('payment-share-validity')}) }}</p>
                 </div>
             {% endif %}
@@ -28,7 +28,7 @@
             <p class="text-muted">
                 {{ 'label.mandatory_field'|trans({}, 'site') }}
             </p>
-            {# The GDPR information the checkout owes the customer, the processing resting on the contract itself and never on a consent they could not refuse. Skipped rather than shown broken when the admin has not filled the url in #}
+            {# GDPR information for a contract-based checkout, not consent, skipped if the url is not filled in #}
             {% if config('url-privacy-policy') %}
                 <p class="text-muted small">
                     {{ 'text.gdpr_information'|trans({'%privacyUrl%': config('url-privacy-policy')}, 'ui')|raw }}

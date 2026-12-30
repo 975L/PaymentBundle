@@ -6,7 +6,7 @@ services:
 
     c975L\PaymentBundle\:
         resource: '../src/'
-        # Contract, Event and Exception hold the gateway's value objects (CheckoutRequest, PaymentNotification), what is dispatched and its exception, built by hand from their scalars - registering them would ask the container to autowire a currency and an amount
+        # Contract, Event and Exception hold hand-built value objects and events, not registered as they cannot be autowired
         exclude: '../src/{Contract,DependencyInjection,Entity,Event,Exception,Message}'
 
     # Before ShopBundle's own sheet (priority 10), which builds on the table and quantity rules declared here
@@ -20,7 +20,7 @@ services:
         tags:
             - { name: 'ui.script', priority: 100 }
 
-    # Same reading as UiBundle's limiters: this bundle prepends "payment_code" itself, so the code route is never served unlimited, and a site that took the limiter away still gets a controller rather than a container that refuses to compile
+    # This bundle prepends "payment_code" so the code route is always limited, while removing the limiter still compiles
     c975L\PaymentBundle\Controller\BasketController:
         arguments:
             $codeLimiterFactory: '@?limiter.payment_code'
@@ -61,7 +61,7 @@ services:
         arguments:
             $providers: !tagged_iterator payment.basket_download_provider
 
-    # The block saying what delivery costs, in the same "Boutique" group of the picker as the kinds ShopBundle offers. Its threshold is read from the configuration and its starting price off the shipping grid at render time, neither of which a Block event signals - so its entry carries a tag of its own (see PaymentBlockCacheTagProvider), dropped whenever the grid or one of those two settings is saved (see PaymentCacheInvalidationListener)
+    # Delivery cost block with its own cache tag (PaymentBlockCacheTagProvider), dropped on grid or setting saves
     payment.block.shipping:
         class: stdClass
         tags:

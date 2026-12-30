@@ -101,11 +101,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * The whole journey of a code and of a charge, on the real entities, the real repositories and a real database.
- *
- * The other tests read the SQL as strings or play it with fakes: these execute it. Each "request" starts from an emptied entity manager, as a new request does in production.
- */
+// Runs code and charge flow on real entities and database, clearing the entity manager between requests
 #[RequiresPhpExtension('pdo_sqlite')]
 class MoneyOnADatabaseTest extends TestCase
 {
@@ -319,7 +315,7 @@ class MoneyOnADatabaseTest extends TestCase
         $this->assertSame(0, $this->balance());
     }
 
-    // The real Stripe gateway in the chain, only Stripe's api answered here: the checkout opened for the basket, the customer's return reading it paid at Stripe, the signed webhook that follows delivering nothing twice
+    // Real Stripe gateway with its api faked: checkout, paid return, then webhook delivering nothing twice
     public function testTheJourneyThroughStripe(): void
     {
         $delivered = 0;

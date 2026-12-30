@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The invitation an order left by a guest carries. Its conditions are what keep it from being shown to somebody it has nothing to offer - and none of them is an error anywhere: get one wrong and the wrong people are simply invited, on every order, for as long as nobody notices.
+// The guest order invitation, whose conditions fail silently and would show it to the wrong people on every order
 class AccountInvitationTest extends TestCase
 {
     private function component(): string
@@ -20,7 +20,7 @@ class AccountInvitationTest extends TestCase
         return (string) file_get_contents(\dirname(__DIR__, 2) . '/templates/components/Basket/AccountInvitation.html.twig');
     }
 
-    // An order already belonging to an account has nothing to gain, and a site with no one-click provider has nothing to offer: creating a password on the way out of a checkout is the friction this exists to avoid
+    // No invitation for account-owned orders or sites without one-click providers, to avoid password creation friction
     public function testItIsShownOnlyForAGuestOrderOnASiteOfferingOneClickSignIn(): void
     {
         $this->assertStringContainsString('{% if basket.user is null and oauth_login_providers() is not empty %}', $this->component());

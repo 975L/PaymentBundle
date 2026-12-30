@@ -16,7 +16,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// Money somebody already paid for, carried by whoever holds the code. Not a Discount with a counter: a discount is a rule the shop writes, where this is a balance that goes down and can be spent over several orders - which is why it is issued by a purchase (see GiftCardService::issue()) and never typed in the back office
+// Prepaid money held by code bearer with a decreasing balance, issued by purchase (GiftCardService::issue()), never typed
 #[ORM\Entity(repositoryClass: GiftCardRepository::class)]
 #[ORM\Table(name: 'payment_gift_card')]
 #[ORM\UniqueConstraint(name: 'uniq_gift_card_code', columns: ['code'])]
@@ -34,7 +34,7 @@ class GiftCard implements \Stringable
     #[Assert\Length(max: 40)]
     private ?string $code = null;
 
-    // What the address given to whoever the card is for carries, the code itself never being in it: a url travels through browser histories, referrers, chat servers and link previews, and a code read off one of those logs is a balance spent by somebody who never held the card. Nullable: the cards issued before the page existed carry none and are read off their code alone
+    // Token in the card's address instead of the code, which urls would leak; nullable for cards predating the page
     #[ORM\Column(length: 32, nullable: true)]
     #[Assert\Length(max: 32)]
     private ?string $shareToken = null;
@@ -64,7 +64,7 @@ class GiftCard implements \Stringable
     #[ORM\Column]
     private bool $active = true;
 
-    // The picture the card was sold with, copied here rather than pointed at: the visual belongs to whichever bundle sold it, and a card outlives what that catalogue holds - a design withdrawn from sale next month must not blank a card somebody still carries. Same reasoning as the article a basket copies onto itself
+    // Card picture copied at sale so a design withdrawn from the catalogue does not blank cards still held
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     private ?string $designImage = null;
@@ -74,11 +74,11 @@ class GiftCard implements \Stringable
     #[Assert\Length(max: 100)]
     private ?string $designText = null;
 
-    // Whether the code is hidden under a panel to be scratched off, the way a card on a rack is. Not decoration alone: scratched, the code is not written in the page at all and is asked for only once the panel is rubbed off - a page pasted into a chat is unfurled by a robot that fetches it and runs no script
+    // Whether the code is under a scratch panel, then absent from the page until rubbed off, safe from link preview robots
     #[ORM\Column(options: ['default' => true])]
     private bool $scratch = true;
 
-    // Whether it was born while the shop was charging with the provider's test keys. Read by BasketCodeService, which never lets the two mix: a card issued by a rehearsal is not money, and a real code must not be spent on an order nobody is charged for
+    // Born in test mode or not, BasketCodeService never mixing test cards with real money
     #[ORM\Column]
     private bool $testMode = false;
 

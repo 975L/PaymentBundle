@@ -17,7 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// Reminds the visitors who validated an order and never paid it, twice and then never again. Only they can be reminded: a basket still "new" carries no e-mail more often than not, and the one it does carry belongs to somebody who has told the shop nothing yet - which is what BasketRecoverySubscriber's cookie is for, a way back that asks no one anything
+// Reminds validated unpaid orders twice only, as "new" baskets rarely have an email and are covered by the recovery cookie
 class BasketReminderService
 {
     // The morning after, when an order left at the payment step is still what the customer meant to buy
@@ -119,12 +119,7 @@ class BasketReminderService
         return true;
     }
 
-    /**
-     * The link that takes the customer straight back to their payment page.
-     *
-     * The shared-payment route rather than a new one of its own: it already opens the checkout of an order
-     * waiting for its money without asking anything to be filled in again.
-     */
+    // Direct link back to payment through the shared-payment route, which needs nothing filled in again
     private function payUrl(Basket $basket): string
     {
         return $this->urlGenerator->generate(

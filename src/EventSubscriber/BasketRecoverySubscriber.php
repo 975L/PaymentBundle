@@ -23,24 +23,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-/**
- * Gets a visitor their basket back once their session has gone.
- *
- * A basket is named by the session and by nothing else, while PHP recycles a session after 24 minutes of
- * inactivity by default: a visitor who filled a basket, left the tab open over lunch and came back to it found
- * it empty, and the row stayed in the database until the nightly purge - which is what fills the back-office
- * basket list with baskets nobody abandoned on purpose.
- *
- * Two ways back, tried in that order: the recovery cookie the browser keeps, which is the only one an anonymous
- * visitor has, then the basket the customer's own account carries, which follows them from one device to the next.
- * Both only ever re-seat the basket's id in the session, so BasketService goes on reading the session and nothing
- * else knows a recovery took place.
- *
- * The cookie itself is written on the way out, mirroring what the session holds: an open basket poses it, anything
- * else - the basket ordered, deleted, or gone from the database - takes it away. Nothing is remembered between the
- * two passes, which is what keeps a lost session ("no basket, but the row is still there") apart from a finished
- * one ("no basket, and the row says why").
- */
+// Restores a lost basket from the recovery cookie then the account, only re-seating the id in session, cookie synced on response
 class BasketRecoverySubscriber
 {
     public const COOKIE_NAME = 'basket_recovery';
@@ -67,7 +50,7 @@ class BasketRecoverySubscriber
         $token = $request->cookies->get(self::COOKIE_NAME);
         $user = $this->getUser();
 
-        // Asked before the session is touched: a visitor holding neither cookie nor account has nothing to recover, and reading the session for the sake of finding that out would start one - i.e. hand a session cookie to every anonymous page and take it out of any cache
+        // Checked before touching the session, which would set a cookie on every anonymous page and break caching
         if (null === $token && null === $user) {
             return;
         }
@@ -102,7 +85,7 @@ class BasketRecoverySubscriber
         $token = $request->cookies->get(self::COOKIE_NAME);
 
         if (null !== $basket && BasketStatus::New === $basket->getStatus() && null !== $basket->getRecoveryToken()) {
-            // Posed again on every response rather than only when it changes: the cookie then lives as long from the visitor's last page as the basket does from its last change, and a shopper coming back every week never has it expire under them
+            // Cookie set on every response so it lasts from the last visit as long as the basket from its last change
             $event->getResponse()->headers->setCookie($this->createCookie($request, $basket->getRecoveryToken()));
 
             return;
@@ -123,7 +106,7 @@ class BasketRecoverySubscriber
 
         $basket = $this->basketRepository->findRecoverable($token);
 
-        // A basket already belonging to somebody is given back to them and to nobody else: a cookie surviving a logout on a shared computer would otherwise open the previous customer's basket, with what they mean to buy in it
+        // An owned basket is restored only to its owner, so a leftover cookie on a shared computer opens nothing
         if (null === $basket || (null !== $basket->getUser() && $basket->getUser() !== $user)) {
             return null;
         }

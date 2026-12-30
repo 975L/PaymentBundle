@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface as HttpClientException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Apple's App Store: a purchase or a subscription is looked up by its transaction id through the App Store Server API, with the "In-App Purchase" key, and the catalogue is written through the App Store Connect API with the team key (see AppleCatalogWriter)
+// Apple App Store: looks up by transaction id with the "In-App Purchase" key, catalogue written with the team key
 class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface, StoreReviewInterface
 {
     use StoreConfigTrait;
@@ -68,7 +68,7 @@ class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface, Sto
         return '' !== $this->config('apple-bundle-id') && '' !== $this->config('apple-issuer-id') && '' !== $this->config('apple-iap-key-id') && '' !== $this->config('apple-iap-private-key');
     }
 
-    // Asked of production first, then of the sandbox on a 404, or on the 401 production answers for an app never released yet: Apple's own review buys in the sandbox from the production app, so the mode cannot be told in advance (see payment-test-mode, which plays no part here, and InAppPurchaseService, which delivers a sandbox purchase only to a holder the shop named)
+    // Production first, sandbox on 404 or 401 for unreleased apps, as Apple review buys in sandbox from production
     public function verifyPurchase(array $proof): ?InAppTransaction
     {
         [$info] = $this->lookUp($proof);
@@ -106,7 +106,7 @@ class AppleStore implements InAppStoreInterface, StoreSubscriptionInterface, Sto
     {
     }
 
-    // Any notification about a subscription transaction - subscribed, renewed, expired, renewal stopped, refunded - reads the subscription back from Apple, a notification replayed or come out of order never writing an older state over a newer one
+    // Any subscription notification re-reads the subscription from Apple, so replays never write older state
     public function readSubscriptionNotification(Request $request): ?SubscriptionState
     {
         $notification = $this->verifier->verify($this->signedPayload($request));

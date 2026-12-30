@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use c975L\PaymentBundle\Enum\PaymentEvent;
 
-// What a provider says about a payment - paid, refunded or charged back - reduced to what the site records of it. $amount is what the provider charged in the currency's smallest unit (on a refund the total handed back so far, on a lost chargeback what the bank took back), null when the gateway cannot report it; $basketId is null on a refund or a chargeback, the basket being found back from $transactionId
+// Payment, refund or chargeback as recorded: $amount in cents or null, $basketId null on refund, found from $transactionId
 final readonly class PaymentNotification
 {
     public function __construct(

@@ -12,13 +12,7 @@ namespace c975L\PaymentBundle\Tests\Assets;
 
 use PHPUnit\Framework\TestCase;
 
-/**
- * The three places a basket line is drawn, read against a line hanging under no catalogue entry.
- *
- * A payment link is the first kind this bundle sells that names no parent: no page to link to, no picture, no
- * slug. Nothing here renders Twig - what is guarded is that none of these templates dereferences a catalogue
- * entry it may not have, which is a 500 on the page a payer reaches after being charged.
- */
+// Guards the three line templates against lines with no catalogue entry, like payment links, which would 500 after charge
 class PaymentLinkMarkupTest extends TestCase
 {
     // The row of the basket, the payer's page and the order emails all rendering this same component

@@ -13,18 +13,15 @@ namespace c975L\PaymentBundle\Twig;
 use c975L\PaymentBundle\Registry\PaymentGatewayRegistry;
 use Twig\Attribute\AsTwigFunction;
 
-// What a page may say about how the shop is paid. The config alone used to answer it, one provider being named there; a customer choosing between those whose keys are filled in cannot be read off a single value, and a template asking the registry through here is asking the same question the checkout asks
+// Template access to offered payment providers, the same registry answer as checkout since config cannot say
 class GatewayExtension
 {
     public function __construct(private readonly PaymentGatewayRegistry $gatewayRegistry)
     {
     }
 
-    /**
-     * The slugs of the providers offered, the default one first.
-     *
-     * @return list<string>
-     */
+    // The slugs of the providers offered, the default one first.
+    /** @return list<string> */
     #[AsTwigFunction('payment_gateways')]
     public function gateways(): array
     {

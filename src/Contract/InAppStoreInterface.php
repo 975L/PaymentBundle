@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// A mobile store selling inside an app - Apple's App Store, Google Play. Kept apart from PaymentGatewayInterface on purpose: the store is the merchant of record, so there is no checkout to open, no basket, no invoice and no VAT on this side, only a purchase to verify, deliver and take back on a refund. InAppStoreRegistry finds every implementation by itself
+// Mobile store selling in-app, apart from PaymentGatewayInterface as it is merchant of record, found by InAppStoreRegistry
 interface InAppStoreInterface
 {
     // Stable identifier of the store ("apple", "google"), what the notification route carries and what a site records as the source of what it delivered

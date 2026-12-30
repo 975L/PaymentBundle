@@ -19,7 +19,7 @@ use c975L\PaymentBundle\MessageHandler\ItemsShippedMessageHandler;
 use c975L\PaymentBundle\Repository\BasketRepository;
 use PHPUnit\Framework\TestCase;
 
-// UiBundle's EmailService reports a failed send as false rather than throwing, which suits a controller but would drop an order email in an async handler - both handlers must turn that false into an exception so Messenger retries
+// UiBundle's EmailService returns false on failure, so both handlers must throw for Messenger to retry
 class EmailRetryTest extends TestCase
 {
     public function testAFailedOrderConfirmationIsThrownSoMessengerRetriesIt(): void

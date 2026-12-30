@@ -42,13 +42,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * What clicking "add" a second time does to a line already in the basket.
- *
- * The three answers are not the same: an article is counted up, a file is not - the customer downloads the one copy
- * they bought however many times they click - and a quantity brought back to zero takes the line off the basket
- * rather than leaving it at nought.
- */
+// Second "add": articles count up, files do not, and quantity zero removes the line
 class BasketAdditionTest extends TestCase
 {
     // An id nobody sells is the caller's mistake and a 404: as a 500 it raised an alert each time a robot made one up
@@ -313,43 +307,5 @@ class BasketAdditionTest extends TestCase
             $this->createStub(ShippingRateResolverInterface::class),
             $this->createStub(BasketRefundService::class),
         );
-    }
-}
-
-// A catalogue entry as the addition reads it: an id and a price, which is all BasketService asks an ordinary article for
-class AddableItem
-{
-    public function __construct(
-        private readonly int | string $id,
-        private readonly int $price,
-    ) {
-    }
-
-    public function getId(): int | string
-    {
-        return $this->id;
-    }
-
-    public function getPrice(): int
-    {
-        return $this->price;
-    }
-}
-
-// The same, carrying a file: what tells BasketService the article is downloaded rather than shipped
-class DownloadableItem extends AddableItem
-{
-    public function getFile(): object
-    {
-        return new DownloadableFile();
-    }
-}
-
-// Vich hands back an object naming the stored file, and the name is the only thing read of it here
-class DownloadableFile
-{
-    public function getName(): string
-    {
-        return 'manual.pdf';
     }
 }

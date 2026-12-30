@@ -18,12 +18,7 @@ use c975L\UiBundle\Service\EmailService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Translator;
 
-/**
- * Writing to the customer in the customer's language.
- *
- * Nothing else knows it: a reminder goes out from a nightly command with no request at all, and a shipping notice
- * from the shopkeeper's own click, in the shopkeeper's own language. The order is the only thing that remembers.
- */
+// Customer language for cron reminders and admin shipping notices, known only from the order
 class BasketEmailSenderTest extends TestCase
 {
     private ?string $localeWhileBuilding = null;

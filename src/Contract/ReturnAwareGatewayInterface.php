@@ -12,16 +12,11 @@ namespace c975L\PaymentBundle\Contract;
 
 use Symfony\Component\HttpFoundation\Request;
 
-// Implemented, on top of PaymentGatewayInterface, by a provider able to confirm a payment when the customer comes back to the site, rather than only through its webhook. Kept apart from PaymentGatewayInterface on purpose, exactly like VerifiableGatewayInterface: a provider offering no such call stays valid and is simply confirmed by its webhook alone
-// The two paths back each other up - the webhook covers the customer who closes the tab, this one covers the site whose webhook endpoint is misconfigured - and both end up in the same BasketService::paid(), which delivers nothing until a payment is recorded as finished
+// Optional gateway confirmation on customer return, backing up the webhook, both ending in BasketService::paid()
 interface ReturnAwareGatewayInterface
 {
+    // Confirms the payment with the provider on return, the return url proving nothing and only used to look the payment up
     /**
-     * Reads the customer's return to the site and asks the provider itself whether that payment went through.
-     *
-     * The url the customer comes back on proves nothing - it is handed to them before they pay - so what it
-     * carries is only ever used to look the payment up at the provider, never as the confirmation itself.
-     *
      * @param string|null $reference what the provider called the checkout when it was opened, kept on the
      *                               payment since. A provider writing nothing of its own into the return url
      *                               has this and nothing else to look the payment up by; null when the

@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// This bundle spoke the "shop" domain until 21/08/2026, whose catalog lives in ShopBundle - which requires this package, not the other way round. A site running Payment without Shop (CrowdfundingBundle does) showed raw keys across the whole checkout. These tests keep it from coming back
+// Guards against the old "shop" translation domain that showed raw keys on sites with Payment but no Shop
 class TranslationDomainTest extends TestCase
 {
     private const array LOCALES = ['en', 'fr', 'es'];

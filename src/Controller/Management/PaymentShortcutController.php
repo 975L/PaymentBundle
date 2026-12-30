@@ -43,14 +43,7 @@ class PaymentShortcutController extends AbstractController
         return $this->toggle($request, 'payment-test-mode', self::TOGGLE_ROUTE_TEST_MODE, 'flash.payment_test_mode');
     }
 
-    /**
-     * Flips one boolean config from its tile, and says so.
-     *
-     * Shared by every toggle tile this bundle offers: the route name is the CSRF token's id, and the flash key is
-     * suffixed with "_enabled" or "_disabled" - so a new tile is a route and two translation keys, nothing else.
-     * A slug no site holds is left alone rather than created: the declaration is seeded by ConfigBundle, and a row
-     * missing there means the bundle is half-installed.
-     */
+    // Toggles a boolean config from its tile, route name as CSRF id and "_enabled" or "_disabled" flash, unknown slugs left alone
     private function toggle(Request $request, string $slug, string $route, string $flashKey): RedirectResponse
     {
         $this->denyAccessUnlessGranted($this->configService->get('site-role-admin'));

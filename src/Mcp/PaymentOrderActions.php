@@ -18,7 +18,7 @@ use c975L\PaymentBundle\Repository\BasketRepository;
 use c975L\PaymentBundle\Service\BasketServiceInterface;
 use Mcp\Server\Exception\ToolCallException;
 
-// What an administrator does to the orders from their screen, through the same BasketService: a parcel marked as sent (the customer emailed), an order charged and not delivered delivered again, a payment link written for something the catalogue does not sell
+// Admin order actions through BasketService: mark shipped with email, redeliver, create a payment link
 class PaymentOrderActions
 {
     public function __construct(

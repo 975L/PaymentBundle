@@ -29,7 +29,7 @@ class StorePurchaseRepository extends ServiceEntityRepository
         return $this->findOneBy(['store' => $store, 'transactionId' => $transactionId]);
     }
 
-    // Counts a refunded purchase again, the refund having been reversed, in one conditional statement: a request that read the row refunded before another delivered it writes nothing over that delivery. The entity is then read back from the row
+    // Re-counts a refund-reversed purchase in one conditional statement, then re-reads, so stale requests overwrite nothing
     public function restore(StorePurchase $purchase): void
     {
         $this->getEntityManager()
@@ -40,7 +40,7 @@ class StorePurchaseRepository extends ServiceEntityRepository
         $this->getEntityManager()->refresh($purchase);
     }
 
-    // Marks a purchase refunded, and says whether this call is the one that did: of two notifications of the same refund, only one takes back what was given. The entity is then read back from the row, a delivery that ended meanwhile included
+    // Marks refunded and reports if this call did it, so only one notification takes back the goods
     public function claimRefund(StorePurchase $purchase): bool
     {
         $updated = $this->getEntityManager()
@@ -54,7 +54,7 @@ class StorePurchaseRepository extends ServiceEntityRepository
         return 1 === $updated;
     }
 
-    // Dates the delivery of a purchase neither delivered nor refunded yet, and says whether this call is the one that did: of two requests verifying the same proof at once, only one delivers (see InAppPurchaseService)
+    // Dates delivery once, so concurrent verifications of a proof deliver once (InAppPurchaseService)
     public function claimDelivery(StorePurchase $purchase): bool
     {
         $updated = $this->getEntityManager()

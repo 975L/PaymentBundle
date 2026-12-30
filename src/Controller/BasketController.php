@@ -39,9 +39,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+// Basket, checkout and payer pages
 /**
- * Main Controller class.
- *
  * @author Laurent Marquet <laurent.marquet@laposte.net>
  * @copyright 2024 975L <contact@975l.com>
  */
@@ -63,7 +62,7 @@ class BasketController extends AbstractController
     ) {
     }
 
-    // Every language the site declares, with nothing to gate on: a basket holds the visitor's own choices, not content written in one language - what is read around them is this bundle's interface, which ships as a catalogue per language, and the items name themselves as they were named when they were put in
+    // All declared languages with no gating, as a basket holds the visitor's choices and the interface ships per language
     /** @return list<string> */
     private function everyLanguage(): array
     {
@@ -91,7 +90,7 @@ class BasketController extends AbstractController
         return new JsonResponse($this->basketService->getJson());
     }
 
-    // DISPLAY - the same basket, in another language: the writing language keeps "/shop/basket/display" byte for byte, the others go through "/{_locale}/shop/basket/display". The pattern holds the languages the site declares beside the one it is written in, and matches nothing while there are none (see ConfigBundle's c975LConfigBundle::declareLocalesPattern())
+    // Same basket in another language: writing language keeps "/shop/basket/display", others add "/{_locale}" from declared ones
     #[Route(
         '/{_locale}/shop/basket/display',
         name: 'basket_display_localized',
@@ -141,7 +140,7 @@ class BasketController extends AbstractController
         name: 'basket_validate',
         methods: ['GET', 'POST']
     )]
-    // One validation at a time per visitor: a second click on "pay" waits for the first to finish rather than racing it over the same basket, its checkout and its code, then finds the order validated and opens the checkout again
+    // One validation at a time per visitor, so a double click on "pay" waits then reopens checkout instead of racing
     #[Lock(new Expression('"basket-validate-" ~ request.getSession().getId()'), blocking: true, methods: 'POST')]
     public function validate(Request $request): Response
     {
@@ -174,7 +173,7 @@ class BasketController extends AbstractController
         $form = $this->basketService->createForm('coordinates', $basket);
         $form->handleRequest($request);
 
-        // A line for adults is paid for once the age verification found the visitor of age: the page draws the gate in place of the form, and a form posted around it is turned back here (see UiBundle's AgeVerifier)
+        // Adult lines require passed age verification, a posted form bypassing the gate being turned back (AgeVerifier)
         if ($form->isSubmitted() && $this->ageVerifier->isGateClosed($basket->getMinimumAge())) {
             $this->addFlash('danger', $this->translator->trans('flash.age_verification_required', [], 'payment'));
 
@@ -191,7 +190,7 @@ class BasketController extends AbstractController
 
                 return $this->backToBasket($request);
             } catch (BasketNotOrderableException $exception) {
-                // The provider's own message, already translated: only the bundle owning the item can say whether it ran out, was withdrawn or was taken offline. The basket is untouched, so the visitor comes back to it and takes out what no longer holds
+                // Provider's translated message, as only the item's bundle knows why it is unavailable, the basket left untouched
                 $this->addFlash('danger', $exception->getMessage());
 
                 return $this->backToBasket($request);
@@ -284,16 +283,7 @@ class BasketController extends AbstractController
         ]);
     }
 
-    // SHORT PAY - the same page at an address short enough to travel in a text message, which is how a payment link is often sent
-    /**
-     * The share token alone names the order, being unique in its own right - the number beside it in the long
-     * address guards nothing, and dropping it takes 28 characters off a link that has 160 to live in.
-     *
-     * A redirection and not a second page: the "already settled", the "no longer available" and the noindex
-     * headers stay written once, where the payer's page has always held them. Sixty-four bits are what a shared
-     * order has always been reached by, and are not enumerable - GiftCard is reached by its own token in the
-     * same way.
-     */
+    // SHORT PAY - short address for text messages, the share token alone naming the order, redirecting to the payer page that checks status
     #[Route(
         '/pay/{shareToken}',
         name: 'basket_short_pay',
@@ -302,7 +292,7 @@ class BasketController extends AbstractController
     )]
     public function shortPay(string $shareToken, BasketRepository $basketRepository): Response
     {
-        // Read here rather than left to the route's own resolution: this address is dictated over the telephone and retyped, and a token capitalised on the way must open the order it names. Lower-cased before the query and not left to the database, a site whose collation is binary telling the two apart where another does not
+        // Token lower-cased before querying since dictated addresses may be capitalised and binary collations are case-sensitive
         $basket = $basketRepository->findOneBy(['shareToken' => strtolower($shareToken)]);
 
         if (null === $basket || !$basket->isShared()) {
@@ -521,7 +511,7 @@ class BasketController extends AbstractController
         return new JsonResponse($this->basketService->delete());
     }
 
-    // ITEMS SHIPPED - reached by a link from the back-office, which writes nothing and asks: an address an admin can be sent to must not move an order or email a customer on its own. Only the form that page posts, with the token of this admin's session, does
+    // Items shipped link from the back-office only asks; only the posted form with the admin's token changes the order or emails
     #[Route(
         '/shop/basket/items-shipped/{number}/{type}',
         name: 'items_shipped',
@@ -545,7 +535,7 @@ class BasketController extends AbstractController
 
         $basket = $this->basketService->itemsShipped($number, $type);
 
-        // Not cached for an hour as it used to be: this page reports a write, and the admin's own browser served its copy back rather than the state of the order they had just changed - the same copy standing in for the page that carries what the email debug mode held back
+        // Not cached: this page reports a write, and the browser served a stale copy of the order state and held email debug content
         return $this->render(
             '@c975LPayment/basket/shipped.html.twig',
             [

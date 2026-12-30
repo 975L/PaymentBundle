@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// Who the invoice says issued it, printed from what was frozen on the order when it was numbered. A legal_var() creeping back into that block would state whoever the shop has become since, and the file would go on looking right - which is what makes it worth asserting on the template itself.
+// Checks the invoice prints the issuer frozen at numbering, as legal_var() would state today's shop and look right
 class InvoiceSellerTest extends TestCase
 {
     // The seller block reads the order, never the configuration as it stands

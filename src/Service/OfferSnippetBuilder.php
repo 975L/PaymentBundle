@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Service;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 
-// Builds the schema.org nodes every Offer of the ecosystem shares - the shipping rate, the return policy and the seller's brand - out of this bundle's own settings, so a shop product and a gallery print publish the same delivery and return terms the checkout applies
+// Builds shared schema.org shipping rate, return policy and brand nodes from settings, matching checkout terms
 class OfferSnippetBuilder
 {
     public function __construct(
@@ -21,7 +21,7 @@ class OfferSnippetBuilder
     ) {
     }
 
-    // The OfferShippingDetails node of an article weighing $weight grams, priced on the grid to the one destination the shop names - a rate published without saying where it posts to is a rate for nowhere. A downloaded file costs nothing to deliver, which Google reads from a zero rate rather than from a missing node, and neither does an article priced $price cents at or above the free shipping threshold, as the basket charges it
+    // OfferShippingDetails for a weight and destination, zero rate for downloads or above the free shipping threshold
     public function shippingDetails(?int $weight, bool $downloaded = false, ?int $price = null): array
     {
         $country = $this->country();
@@ -52,7 +52,7 @@ class OfferSnippetBuilder
         return $this->shippingNode($shipping, $country, $this->configuredDeliveryTime());
     }
 
-    // The return window the shop configured, for the country it sells to - no node at all when either is missing, an incomplete policy being what Google flags. An unfilled int setting reads as zero, so only a window above zero is published, while a downloaded file is not returnable whatever window the posted articles are granted
+    // Return policy node only with country and positive window, never for downloadable files
     public function returnPolicy(bool $downloaded = false): array
     {
         $country = $this->country();

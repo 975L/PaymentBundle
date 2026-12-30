@@ -1,7 +1,13 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* BASKET NAVBAR */
-// Declared on ":root, [data-theme]" and not on ":root" alone, as UiBundle's own token contract requires: the pair below reads --primary and --background, which a section opening its own ambiance redeclares
+// Declared on ":root, [data-theme]" as UiBundle's token contract requires, since sections redeclare the colours read
 :root, [data-theme] {
-    // Flat and ink of the basket bar fixed at the bottom of the sheet: the bar is a brand surface, so it moves with --primary instead of staying on the ecosystem's neutral dark surface, which read as a foreign band on a site that is not black-on-white
+    // Basket bar colours follow --primary as a brand surface, the neutral dark surface looking foreign on other sites
     --payment-navbar-background: var(--primary);
     --payment-navbar-color: var(--background);
 }
@@ -31,7 +37,7 @@
     transform: translateY(100%);
 }
 
-// The room the bar takes at the bottom of the viewport, published as a token rather than kept for the page's own padding: anything a site fixes to the bottom corners (SiteBundle's scroll buttons) steps over the bar by reading it, without either bundle knowing the other's classes
+// Publishes the bar height as a token so site bottom-corner elements like scroll buttons step over it
 body.has-basket-navbar {
     --bottom-bar-height: 72px;
     padding-bottom: var(--bottom-bar-height);

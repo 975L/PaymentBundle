@@ -17,13 +17,7 @@ use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Routing\Attribute\Route;
 
-/**
- * The hour the dates of this bundle are printed in, taken from the browser that is reading them.
- *
- * What is pinned here is the exchange itself: the timezone the page sends is the one the session holds,
- * a request saying nothing leaves the site's own hour in place rather than an empty one, and the address
- * answering all this is the one the basket controller calls - the two having lived in separate bundles once.
- */
+// Pins the timezone exchange: page sends it, session holds it, empty request keeps site time, basket controller calls it
 class TimezoneControllerTest extends TestCase
 {
     // The timezone read off the browser is what the session holds, the dates being printed in it afterwards

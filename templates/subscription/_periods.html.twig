@@ -1,4 +1,4 @@
-{# The month or the year picked by a pill, for a page showing the prices of one period at a time: "periods" the values sold, "shown" the one checked, "percent" the most a year saves, "name" the field's, "model" a live component's property when one draws the prices. Nothing with a single period, there being nothing to pick #}
+{# Month or year pill with shown period and yearly saving, nothing when only one period is sold #}
 {% trans_default_domain 'payment' %}
 {% if periods|length > 1 %}
     <fieldset class="subscription-periods">

@@ -16,7 +16,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-// Names every offered provider's checkout in "form-action", checked over the whole redirection chain, so a policy limited to 'self' takes the order then loses the customer on the way to paying; read from the config, it follows the back-office
+// Adds every offered checkout to "form-action", checked over the whole redirect chain, following the back office config
 class CheckoutCspSubscriber
 {
     public function __construct(
@@ -33,7 +33,7 @@ class CheckoutCspSubscriber
             return;
         }
 
-        // Every provider offered and not only the default one: the customer picks at the basket, and a host left out of the policy takes the order then loses them on the way to paying. A shop offering none has no checkout to authorize
+        // All offered providers, not only the default, since a missing host would lose the customer at payment
         $domains = [];
         foreach ($this->gatewayRegistry->getOffered() as $gateway) {
             $domains = array_merge($domains, $gateway->getCheckoutDomains());

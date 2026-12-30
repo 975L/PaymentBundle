@@ -50,11 +50,8 @@ class StylesheetProviderTest extends TestCase
         }
     }
 
-    /**
-     * The kinds this bundle registers and the picker offers, read off its own tagged services.
-     *
-     * @return list<string>
-     */
+    // The kinds this bundle registers and the picker offers, read off its own tagged services.
+    /** @return list<string> */
     private function pickableKinds(): array
     {
         $services = (string) file_get_contents(\dirname(__DIR__, 2) . '/config/services.yaml');

@@ -63,7 +63,7 @@ class Payment implements \Stringable
     #[Assert\Length(max: 255)]
     private ?string $gatewayReference = null;
 
-    // The basket this payment paid for: a collection holding one basket at most, the unique column of Basket::$payment seeing to it, because an inverse one-to-one cannot be lazy and would cost a query for every payment hydrated - read through getBasket()
+    // Basket paid by this payment, a collection of at most one since an inverse one-to-one cannot be lazy, via getBasket()
     /** @var Collection<int, Basket> */
     #[ORM\OneToMany(targetEntity: Basket::class, mappedBy: 'payment')]
     private Collection $baskets;

@@ -1,4 +1,4 @@
-{# The invoice of a paid order, drawn on demand by InvoiceService::pdf() - a print document and not a page: no link, no picture, no script, nothing that means anything on paper. The credit note cancelling it is the same document under its own title (see InvoiceService::creditNotePdf()) #}
+{# Print invoice from InvoiceService::pdf() without links or scripts, credit note being the same under its own title #}
 {% trans_default_domain 'payment' %}
 {% set credit_note = credit_note|default(false) %}
 {% set document = credit_note ? 'label.credit_note'|trans ~ ' ' ~ basket.creditNoteNumber : 'label.invoice'|trans ~ ' ' ~ basket.invoiceNumber %}
@@ -32,7 +32,7 @@
     <tr>
         <td>
             <h2>{{ 'label.seller'|trans }}</h2>
-            {# The seller as this invoice was issued, frozen on the order when it was numbered - never legal_var(), which would state whoever the shop has become since (see InvoiceService::seller). Frozen raw, so each value is formatted here: the owner block is rich text an editor writes, through the sanitizer made for what the PDF generator reads off the disk and the network, the address is plain text over several lines, the email is printed as it stands #}
+            {# Seller as frozen at numbering, not legal_var(), values formatted here including sanitised rich text owner block #}
             {{ seller.owner|default('')|sanitize_html('c975l.legal') }}<br>
             {{ seller.address|nl2br }}<br>
             {{ seller.email }}
@@ -64,9 +64,9 @@
     <tbody>
         {% for type, items in basket.items %}
             {% for item in items %}
-                {# "Parent (item)" is how a catalogue entry names its line; one hanging under no catalogue entry - a payment link - is named by its own label, and not by an empty pair of brackets on an accounting document #}
+                {# Catalogue lines read "Parent (item)", payment links just their label, without empty brackets on accounting documents #}
                 {% set line = item.parent.title|default('') is empty ? item.item.title : item.parent.title ~ ' (' ~ item.item.title ~ ')' %}
-                {# The rate applying to this line, which is what an invoice states article by article. Empty rather than "0 %" on a line taxed at none - a gift card, an exempt article, or an order placed before the rate was kept: the amounts per rate are stated in the recap below, and what the shop charges no VAT on is its own mentions to explain #}
+                {# Line rate on invoices, empty rather than "0 %" when none, rates recapped below and exemptions in mentions #}
                 {% set vatRate = payment_vat_rate(item, type) %}
                 <tr>
                     <td>{{ line }}</td>
@@ -121,5 +121,5 @@
     </tfoot>
 </table>
 
-{# Whatever the shop is required to state - its registration numbers, its VAT number, or the article exempting it from charging any. Written by the shopkeeper, who is the only one who knows their own situation #}
+{# Mandatory shop statements (registration, VAT or exemption article) written by the shopkeeper #}
 {% if mentions %}<div class="mentions">{{ mentions }}</div>{% endif %}

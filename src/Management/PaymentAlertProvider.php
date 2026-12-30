@@ -24,7 +24,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Form\Type\ComparisonType;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Says on the dashboard what the visitor used to discover at the checkout: the shop takes orders it cannot charge. The severity carried by each key entry cannot say it - which pair is read depends on the test mode, and a key filled but unreadable (a sensitive value encrypted with another secret) is empty to the gateway while the entry looks filled - so the question is put to the gateway itself, which is what isConfigured() is for
+// Dashboard alert that orders cannot be charged, asking isConfigured() since test mode or unreadable keys look filled
 class PaymentAlertProvider implements AlertProviderInterface
 {
     public function __construct(
@@ -42,11 +42,8 @@ class PaymentAlertProvider implements AlertProviderInterface
         return [...$this->gatewayAlerts(), ...$this->archiveAlerts(), ...$this->partialRefundAlerts(), ...$this->chargedUndeliveredAlerts()];
     }
 
-    /**
-     * Whether the shop can charge at all.
-     *
-     * @return list<array{label: string, description: ?string, severity: Config::SEVERITY_*, url: string, role?: string}>
-     */
+    // Whether the shop can charge at all.
+    /** @return list<array{label: string, description: ?string, severity: Config::SEVERITY_*, url: string, role?: string}> */
     private function gatewayAlerts(): array
     {
         // Said whatever else the shop can charge with: "payment-gateway" naming a provider no bundle registers is a typo, and the provider the basket pre-selects is then not the one the shopkeeper meant
@@ -70,15 +67,8 @@ class PaymentAlertProvider implements AlertProviderInterface
         )];
     }
 
-    /**
-     * Whether the shop keeps a copy of what it sends.
-     *
-     * "shop-email-bcc" is the only record a shopkeeper has of the order confirmations and download links that went
-     * out: nothing else keeps them, and an order disputed months later is then answered with the buyer's word alone.
-     * Left empty it is silent - the email simply leaves without its blind copy - which is what this says out loud.
-     *
-     * @return list<array{label: string, description: ?string, severity: Config::SEVERITY_*, url: string, role?: string}>
-     */
+    // Warns when "shop-email-bcc" is empty, the only record of sent confirmations and download links in a dispute
+    /** @return list<array{label: string, description: ?string, severity: Config::SEVERITY_*, url: string, role?: string}> */
     private function archiveAlerts(): array
     {
         if ('' !== trim((string) $this->configService->get('shop-email-bcc'))) {
@@ -95,7 +85,7 @@ class PaymentAlertProvider implements AlertProviderInterface
         )];
     }
 
-    // Whether recent orders were refunded in part and still hand over what they sold - a gesture on the postage, or a full refund typed short at the provider, which only the shopkeeper can tell apart: said for a month, the date moving on with every further refund
+    // Recent partial refunds still delivering goods, possibly a short full refund, shown a month from the latest refund
     /** @return list<array{label: string, description: ?string, severity: Config::SEVERITY_*, url: string, role?: string}> */
     private function partialRefundAlerts(): array
     {
@@ -119,7 +109,7 @@ class PaymentAlertProvider implements AlertProviderInterface
         ]];
     }
 
-    // Whether customers paid and received nothing: a code that no longer covered its share or a delivery that threw, each order listed with a button to deliver it again once the cause is settled - said for a month, the integrity check going on naming them afterwards
+    // Paid but undelivered orders with a redeliver button, shown a month, the integrity check naming them after
     /** @return list<array{label: string, description: ?string, severity: Config::SEVERITY_*, url: string, role?: string}> */
     private function chargedUndeliveredAlerts(): array
     {
@@ -142,12 +132,8 @@ class PaymentAlertProvider implements AlertProviderInterface
         ]];
     }
 
+    // Links to the config group to fill, using "showSensitive" and its role since the gateway keys are sensitive
     /**
-     * Sent to the group of the config listing holding the entry to fill in.
-     *
-     * "showSensitive" for the keys alert alone, and the role with it: the gateway keys it points at are sensitive,
-     * so the listing hid them without it - and the role is the one that may reveal them.
-     *
      * @param array<string, string> $parameters
      *
      * @return array{label: string, description: ?string, severity: Config::SEVERITY_*, url: string, role?: string}
@@ -169,7 +155,7 @@ class PaymentAlertProvider implements AlertProviderInterface
             'description' => $this->translator->trans($description, $parameters, 'payment'),
             'severity' => $severity,
             'url' => $url->generateUrl(),
-            // ConfigService fills a missing "site-role-admin" with ROLE_ADMIN, and blanking it locks the back office out long before this alert matters - so the entry is read as it stands, like every other consumer does
+            // "site-role-admin" is defaulted by ConfigService, so it is read as is like other consumers
             'role' => (string) $this->configService->get('site-role-admin'),
         ];
     }

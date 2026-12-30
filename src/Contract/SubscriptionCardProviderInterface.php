@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Optional: implemented by a site saying more of its offers than their name and price (a free one, what each holds, the one put forward). Read by SubscriptionCards; with no provider, the block draws every offer on sale that is not repeatable
+// Optional richer offer details (free, contents, highlighted) read by SubscriptionCards, else every non-repeatable offer is drawn
 interface SubscriptionCardProviderInterface
 {
     // The cards side by side, from the lowest offer to the highest, each replacing the others

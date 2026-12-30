@@ -19,13 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Twig\Environment;
 
-/**
- * The page whoever a card was given to opens, reached by an address of its own and by no account at all.
- *
- * What is pinned here is what that page must never leak: it stays out of every index, out of every referrer
- * and out of every cache, and the code it hides is handed over by a request of its own - which a card taken
- * out of circulation is refused.
- */
+// The card page stays out of indexes, referrers and caches, its code fetched separately and refused if disabled
 class GiftCardControllerTest extends TestCase
 {
     // Out of the indexes, out of the referrers, out of the caches: the address is the card, and a balance changes

@@ -93,9 +93,8 @@ class BasketPaidForTest extends TestCase
         return new Basket()->setItems($items)->setStatus(BasketStatus::Paid);
     }
 
+    // The two finders are all this method has of the database, and each is a query of its own.
     /**
-     * The two finders are all this method has of the database, and each is a query of its own.
-     *
      * @param list<Basket> $byUser
      * @param list<Basket> $byEmail
      */

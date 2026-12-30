@@ -11,10 +11,7 @@
 namespace c975L\PaymentBundle\Tests;
 
 use c975L\PaymentBundle\c975LPaymentBundle;
-use c975L\PaymentBundle\Contract\BasketItemProviderInterface;
-use c975L\PaymentBundle\Contract\BasketRecommendationProviderInterface;
 use c975L\PaymentBundle\Controller\BasketController;
-use c975L\PaymentBundle\Entity\Basket;
 use c975L\PaymentBundle\Service\BasketServiceInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -133,60 +130,5 @@ class c975LPaymentBundleTest extends TestCase
         $bundle = new c975LPaymentBundle();
 
         $this->assertSame(\dirname(__DIR__), $bundle->getPath());
-    }
-}
-
-class c975LPaymentBundleTestBasketItemProviderFixture implements BasketItemProviderInterface
-{
-    public function getKind(): string
-    {
-        return 'test';
-    }
-
-    public function findItem(int | string $id): ?object
-    {
-        return null;
-    }
-
-    public function validateAddition(object $item, int $quantity): ?string
-    {
-        return null;
-    }
-
-    public function validateCheckout(Basket $basket, array $itemsOfThisKind): ?string
-    {
-        return null;
-    }
-
-    public function toBasketData(object $item, int $quantity): array
-    {
-        return [];
-    }
-
-    public function getContentFlags(array $itemData): int
-    {
-        return 0;
-    }
-
-    public function onBasketValidated(Basket $basket, array $itemsOfThisKind, array $requestData): array
-    {
-        return [];
-    }
-
-    public function onBasketPaid(Basket $basket, array $itemsOfThisKind, array $checkoutData): void
-    {
-    }
-}
-
-class c975LPaymentBundleTestBasketRecommendationProviderFixture implements BasketRecommendationProviderInterface
-{
-    public function getRecommendations(Basket $basket, int $limit): array
-    {
-        return [];
-    }
-
-    public function getTemplate(): string
-    {
-        return 'a-template.html.twig';
     }
 }

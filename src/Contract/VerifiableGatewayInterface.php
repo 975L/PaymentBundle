@@ -10,14 +10,10 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Implemented, on top of PaymentGatewayInterface, by a provider whose credentials can be checked against its API rather than only read from the config. Kept apart from PaymentGatewayInterface on purpose: a provider offering no such call stays valid, and adding this never breaks one that already exists
-// Only ever called from c975l:health-check:run, never from a controller - it reaches a third party, and a dashboard page may not block on that
+// Optional credential check against the provider API, only from c975l:health-check:run since a dashboard must not block
 interface VerifiableGatewayInterface
 {
-    /**
-     * Asks the provider whether the configured keys actually authenticate.
-     *
-     * @return string|null null when they do; the reason they do not otherwise, ready to be shown to an admin
-     */
+    // Asks the provider whether the configured keys authenticate
+    /** @return string|null null when they do; the reason they do not otherwise, ready to be shown to an admin */
     public function verifyCredentials(): ?string;
 }

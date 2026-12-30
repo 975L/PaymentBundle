@@ -17,7 +17,7 @@ use c975L\PaymentBundle\Service\AuthorStatement;
 use Mcp\Server\Exception\ToolCallException;
 use Symfony\Bundle\SecurityBundle\Security;
 
-// The author statement on the site's MCP endpoint, read only and under the bar of its screen: the staff read every author, an author their own lines - joined to the payments' tools by PaymentMcpProvider, on a site selling works of authors only
+// Author statement on MCP, read only under its screen's bar, joined by PaymentMcpProvider on sites selling authored works
 class AuthorStatementTools
 {
     public function __construct(

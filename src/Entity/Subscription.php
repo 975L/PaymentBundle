@@ -19,7 +19,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A member's subscription to an offer, mirrored from the provider that charges it: the site reads access from this row alone, never from the provider while a page renders. Each period paid is an order of its own (see BasketService::recordSubscriptionCharge()), so invoices, refunds and accounting stay the orders'
+// Member subscription mirrored from the provider, pages reading only this row, each paid period being its own order
 #[ORM\Entity(repositoryClass: SubscriptionRepository::class)]
 #[ORM\Table(name: 'payment_subscription')]
 #[ORM\UniqueConstraint(name: 'gateway_subscription', columns: ['gateway', 'gateway_subscription_id'])]
@@ -203,7 +203,7 @@ class Subscription implements \Stringable
         return $this->cancelAtPeriodEnd;
     }
 
-    // The offer and period a store subscription is on now, a member switching period inside the store keeping the same subscription; the amount of the new period is frozen then, a price changed later leaving it as it was
+    // Current offer and period of a store subscription, amount frozen at each switch regardless of later price changes
     public function changePlan(string $offer, SubscriptionInterval $interval, int $amount): static
     {
         if ($offer !== $this->offer || $interval !== $this->interval) {
@@ -243,7 +243,7 @@ class Subscription implements \Stringable
         return $this->isHeld($now) && !$this->isWaiting($now) && !$this->isFirstChargeRefused();
     }
 
-    // Whether the bank refused the first charge of a start put off: past due without a period ever paid, where a renewal retried keeps its access. Counted in UTC as Stripe does, a change of time not moving the period end past it
+    // First charge of a delayed start refused: past due with no period paid, counted in UTC like Stripe
     private function isFirstChargeRefused(): bool
     {
         return SubscriptionStatus::PastDue === $this->status && null !== $this->startsAt && $this->periodEnd <= $this->startsAt->setTimezone(new \DateTimeZone('UTC'))->modify('+1 ' . $this->interval->value);

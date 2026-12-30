@@ -14,27 +14,10 @@ use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\UiBundle\Contract\EmailTemplateProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * The six e-mails a shop sends about an order, as templates an admin composes rather than Twig files nobody but a
- * developer can touch.
- *
- * Each is cut along the seam that matters: the sentences, which an admin rewrites, and the fragments the code
- * computes - the order's lines, its delivery address, its download links - which appear here as slot blocks named
- * after templates/emails/slots/ and hold whatever BasketEmailFactory rendered into them. A slot that comes out
- * empty renders nothing, so an order carrying no gift card shows no gap.
- *
- * Only the structure is written here. Every sentence is read from the translation catalogue, which is the one
- * place this bundle's default wording lives: what is seeded into a site's EmailTemplate row on the first
- * c975l:ui:email-templates:ensure, what EmailTemplateRenderer falls back on if that row is ever deleted, and what
- * a translator edits for a language the bundle does not ship yet. An admin's own rewriting happens afterwards, on
- * the row, and is never overwritten by either.
- *
- * Declared and not seeded on the spot: the same declaration is what c975l:ui:email-templates:ensure seeds from and
- * what EmailTemplateHealthCheckProvider reports a site to be missing.
- */
+// Six order emails as admin-editable templates, sentences from translations, computed parts as slot blocks, admin edits kept
 class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
 {
-    // The languages this bundle ships a payment catalogue for. Listed rather than read from kernel.enabled_locales: the translator answers every locale, falling back on the default one, so iterating the site's languages would seed a Spanish row holding French sentences
+    // Languages with a payment catalogue, listed since the translator falls back to default and would seed French as Spanish
     private const array LOCALES = ['fr', 'en', 'es'];
 
     public function __construct(
@@ -139,15 +122,8 @@ class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
         ];
     }
 
-    /**
-     * The two reminders differ by their opening sentence alone, the rest saying the same thing at J+1 and J+7.
-     *
-     * The way out is a slot and not a sentence: what makes the follow-up of an unpaid order something other than
-     * prospection is that the person it goes to can end it in one click, and a sentence is the admin's to write,
-     * to move and to delete - where a slot reaches the sites seeded before it existed, backfilled at the end.
-     *
-     * @return list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}>
-     */
+    // Reminders at J+1 and J+7 differ by opening only; the opt-out is a slot so older sites get it and admins cannot lose it
+    /** @return list<array{0: string, 1: ?string, 2: ?string, 3: ?string, 4: ?string, 5: ?string}> */
     private function reminder(string $opening, string $locale): array
     {
         return [
@@ -172,7 +148,7 @@ class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
         return ['slot', null, null, null, $name, null];
     }
 
-    // A catalogue parameter becomes the "{{ name }}" an EmailTemplate block substitutes: the two placeholder syntaxes have to meet somewhere, and an admin editing that sentence in the back-office sees the one the editor documents
+    // Turns a catalogue parameter into the "{{ name }}" placeholder EmailTemplate blocks use, as admins see it in the editor
     private function trans(string $key, string $locale, array $parameters = []): string
     {
         return $this->translator->trans($key, $parameters, 'payment', $locale);

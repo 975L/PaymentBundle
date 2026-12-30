@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// What a shopkeeper types in to be paid for something the catalogue does not sell - a deposit, a repair, an invoice settled online. Not an entity: a payment link is charged once and its basket line is the only trace it needs, where a row would be a second catalogue to keep
+// Payment link for something not in the catalogue (deposit, repair, invoice), not an entity as its basket line is the only trace
 final readonly class PaymentLinkItem
 {
     // The line every basket entry of this kind is filed under. There is exactly one of them per link, so it is a constant rather than an identifier drawn from anywhere

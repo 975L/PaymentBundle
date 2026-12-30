@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Service;
 
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
-// The tag the delivery block carries, and the one place it is dropped from. UiBundle's BlockCacheInvalidationListener only ever invalidates the changed Block itself, and knows nothing of the shipping grid nor of the settings that block states its prices from
+// Cache tag of the delivery block, as UiBundle's listener ignores grid and setting changes
 class PaymentBlockCacheInvalidator
 {
     public const string CACHE_TAG_SHIPPING = 'payment_shipping';

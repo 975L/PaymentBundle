@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Tests\Templates;
 
 use PHPUnit\Framework\TestCase;
 
-// The rate an article is taxed at, stated everywhere its line is drawn - the basket page, the order emails that render the very same component, and the invoice. Read through payment_vat_rate() at each of them and never off the snapshot, so a gift card and a line taxed at no rate say the same thing in all three places.
+// VAT rate read by payment_vat_rate() everywhere a line shows, never off the snapshot, so they all agree
 class VatPerLineTest extends TestCase
 {
     // The component the basket page and the order emails both render: one place to state the rate, one place for it to be wrong
@@ -34,7 +34,7 @@ class VatPerLineTest extends TestCase
         $this->assertStringNotContainsString('colspan="3"', $invoice, 'The foot still spans the table as it was before the column was added.');
     }
 
-    // Null and not zero is what the calculator answers, and the templates have to read it as such: "{% if vatRate %}" would print nothing on a line taxed at no rate either, but "0 %" is a statement, and an "is not null" test is what says the difference is deliberate
+    // Calculator answers null not zero, so templates test "is not null" as a "0 %" rate is a deliberate statement
     public function testALineTaxedAtNoRateIsLeftBlankRatherThanPrintedAsZero(): void
     {
         $this->assertStringContainsString('{% if vatRate is not null %}', $this->read('templates/components/Basket/Item.html.twig'));

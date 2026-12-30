@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
-// The browser's timezone, held in the session so the dates this bundle prints - an order registered, items shipped, a download - read in the hour of whoever is reading them. It lives here rather than in a satellite bundle because it is this bundle's own basket controller that sends it (see assets/js/basket.js) and its own templates that read it back
+// Browser timezone kept in session for printed dates, here because basket.js sends it and this bundle's templates read it
 class TimezoneController extends AbstractController
 {
     #[Route(

@@ -29,13 +29,7 @@ use Psr\Log\AbstractLogger;
 use Psr\Log\NullLogger;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * How long a basket lives, and what going away means.
- *
- * The durations themselves are read off the constants rather than asserted: they answer to the law and not to
- * this suite, and a test restating "ten years" would only say twice what one change would have to correct twice.
- * What is worth holding is the shape of each pass - what it takes, what it leaves, and what leaves with it.
- */
+// Tests what each retention pass takes and leaves, durations read from constants as they follow the law
 class BasketRetentionServiceTest extends TestCase
 {
     /** @var object[] */
@@ -67,7 +61,7 @@ class BasketRetentionServiceTest extends TestCase
         $this->assertSame([$basket], $this->removed);
     }
 
-    // Archiving is a date and not a status: the checkout reads the status as a string in half a dozen places, and an order that stopped answering to "shipped" would stop being recognised as the delivered one it still is
+    // Archiving is a date, not a status, so shipped orders are still recognised as delivered
     public function testArchivingStampsADateAndLeavesTheStatusAlone(): void
     {
         $basket = new Basket()->setStatus(BasketStatus::Shipped);
@@ -80,7 +74,7 @@ class BasketRetentionServiceTest extends TestCase
         $this->assertSame([], $this->removed, 'An archived order is kept, not deleted');
     }
 
-    // "Taken and never confirmed" leaves the very same row behind as "never paid" - a lost webhook, a notification whose amount did not match - so the figures are written to the log before the only local trace of them goes
+    // Figures are logged before purge, as a lost webhook or wrong amount looks like never paid
     public function testAnAbandonedOrderIsLoggedBeforeItGoes(): void
     {
         $payment = new Payment()->setGateway('stripe')->setGatewayReference('cs_test_42');

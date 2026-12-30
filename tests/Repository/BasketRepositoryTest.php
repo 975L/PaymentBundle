@@ -103,13 +103,7 @@ class BasketRepositoryTest extends TestCase
         $this->assertEqualsWithDelta(new \DateTimeImmutable('-7 days')->getTimestamp(), $this->parameters['sharedDate']->getTimestamp(), 5);
     }
 
-    /**
-     * The three conditions that keep an order out of the reminders.
-     *
-     * Read here rather than trusted to the defaults that happen to satisfy them: a query dropping the
-     * opposition would write to somebody who asked to hear no more, and one dropping the service flag would
-     * start dunning the clients a shopkeeper wrote a payment link for and is chasing themselves.
-     */
+    // Three reminder exclusions asserted so opted-out customers and payment link clients are never dunned
     public function testTheOppositionTheAddressAndThePaymentLinksAllGateTheReminders(): void
     {
         $this->createRepository()->findToRemind(1, 0);
@@ -161,13 +155,7 @@ class BasketRepositoryTest extends TestCase
         $this->assertSame(BasketStatus::OPEN, $this->parameters['open']);
     }
 
-    /**
-     * Every query behind the integrity check leaves the test orders out.
-     *
-     * A shop trying its checkout out writes orders nobody settles, delivers or invoices, and each one of them
-     * would be reported as a defect - the dashboard filling up with the shopkeeper's own trials until the one
-     * order that is genuinely wrong is no longer visible among them.
-     */
+    // Integrity check queries exclude test orders, which would bury real defects on the dashboard
     public function testEveryIntegrityQueryLeavesTheTestOrdersOut(): void
     {
         $since = new \DateTimeImmutable('-12 months');

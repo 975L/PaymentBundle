@@ -16,7 +16,7 @@ use c975L\PaymentBundle\Service\BasketRetentionService;
 use c975L\PaymentBundle\Service\SubscriptionService;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-// An account anonymized, by its owner or by the inactivity cleanup, takes its never-validated baskets with it - a validated one waits for the nightly pass, the paid ones stay, nominative, for the accounting retention - and ends its subscriptions at the provider, nobody being charged for an account that no longer exists. An unused account paying a running subscription is kept from the inactivity cleanup
+// Anonymising an account drops unvalidated baskets and ends its subscriptions, paid ones kept for accounting
 class AccountDeletionSubscriber
 {
     public function __construct(

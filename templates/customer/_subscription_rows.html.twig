@@ -1,4 +1,4 @@
-{# The member's subscriptions as their page and their account section both list them (see SubscriptionController and AccountSectionProvider): what each costs, how far it is paid, and the two gestures - stopping the renewal, reaching the provider's page for the card - or, taken out in the app, the store's page that alone stops it #}
+{# Member subscriptions with cost, paid-until, stop renewal and card page, store ones stopped only in the store #}
 {% trans_default_domain 'payment' %}
 {% for subscription in subscriptions %}
     {% set offer = offers[subscription.offer] ?? null %}

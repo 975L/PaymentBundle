@@ -15,7 +15,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// One purchase made in an app through a store, kept apart from Payment: the store is the merchant of record, so there is nothing to invoice nor any VAT here. The row is what makes a restore harmless and a refund possible - the store's transaction id is met once, and the holder it was delivered to is found back from it when the store announces a refund
+// One in-app store purchase, apart from Payment as the store is merchant of record; transaction id seen once for refunds
 #[ORM\Entity(repositoryClass: StorePurchaseRepository::class)]
 #[ORM\Table(name: 'payment_store_purchase')]
 #[ORM\UniqueConstraint(name: 'store_transaction', columns: ['store', 'transaction_id'])]

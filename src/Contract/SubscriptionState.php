@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// A subscription as its provider holds it, read from the provider itself rather than from an event: events replay and come out of order, the subscription as it stands does not. $metadata is what SubscriptionCheckoutRequest gave it; $periodEnd is a timestamp
+// Subscription read from the provider rather than events, which replay and arrive out of order, $periodEnd a timestamp
 final readonly class SubscriptionState
 {
     /** @param array<string, string> $metadata */

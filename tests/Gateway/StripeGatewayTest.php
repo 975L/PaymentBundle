@@ -385,6 +385,20 @@ class StripeGatewayTest extends TestCase
         $this->assertSame('active', $state->status);
     }
 
+    // A renewal Stripe could not charge refuses the change before anything is created
+    public function testAPastDueSubscriptionIsNotChanged(): void
+    {
+        $calls = [];
+        ApiRequestor::setHttpClient($this->subscriptionClient($calls, 'past_due'));
+
+        try {
+            $this->gateway($this->configService(['stripe-secret' => 'sk_live_1']), false)->changeSubscription('sub_1', $this->changeRequest(SubscriptionInterval::Year));
+            $this->fail('A past due subscription was changed');
+        } catch (\InvalidArgumentException) {
+            $this->assertCount(1, $calls);
+        }
+    }
+
     private function changeRequest(SubscriptionInterval $interval): SubscriptionChangeRequest
     {
         return new SubscriptionChangeRequest('EUR', 'Item 2', 1500, $interval, ['offer' => 'item-2']);
@@ -392,16 +406,16 @@ class StripeGatewayTest extends TestCase
 
     // Stripe holding one monthly subscription, each call kept
     /** @param list<array{url: string, params: array<string, mixed>}> $calls */
-    private function subscriptionClient(array &$calls): ClientInterface
+    private function subscriptionClient(array &$calls, string $status = 'active'): ClientInterface
     {
         $client = $this->createStub(ClientInterface::class);
-        $client->method('request')->willReturnCallback(static function (string $method, string $url, array $headers, array $params) use (&$calls): array {
+        $client->method('request')->willReturnCallback(static function (string $method, string $url, array $headers, array $params) use (&$calls, $status): array {
             $calls[] = ['url' => $url, 'params' => $params];
             $answer = match (true) {
                 str_ends_with($url, '/sessions') => ['id' => 'cs_1', 'object' => 'checkout.session', 'url' => 'https://checkout.stripe.com/c/cs_1'],
                 str_ends_with($url, '/products') => ['id' => 'prod_2', 'object' => 'product'],
                 str_ends_with($url, '/create_preview') => ['id' => 'upcoming_1', 'object' => 'invoice', 'lines' => ['object' => 'list', 'data' => [['object' => 'line_item', 'amount' => 250, 'parent' => ['subscription_item_details' => ['proration' => true]]], ['object' => 'line_item', 'amount' => 1500]]]],
-                default => ['id' => 'sub_1', 'object' => 'subscription', 'customer' => 'cus_1', 'status' => 'active', 'items' => ['object' => 'list', 'data' => [['id' => 'si_1', 'object' => 'subscription_item', 'current_period_end' => 1731536000, 'price' => ['object' => 'price', 'product' => 'prod_1', 'recurring' => ['interval' => 'month']]]]], 'metadata' => ['offer' => 'item-1']],
+                default => ['id' => 'sub_1', 'object' => 'subscription', 'customer' => 'cus_1', 'status' => $status, 'items' => ['object' => 'list', 'data' => [['id' => 'si_1', 'object' => 'subscription_item', 'current_period_end' => 1731536000, 'price' => ['object' => 'price', 'product' => 'prod_1', 'recurring' => ['interval' => 'month']]]]], 'metadata' => ['offer' => 'item-1']],
             };
 
             return [json_encode($answer), 200, []];

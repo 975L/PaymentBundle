@@ -17,7 +17,7 @@ use c975L\PaymentBundle\Exception\StoreReviewPendingException;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-// Writes a product or a subscription into App Store Connect with the team key (the one EAS builds with): created once with its availability everywhere, then on every run its names and descriptions, its price for France, and a one-off product's review screenshot until Apple holds a whole one. Apple caps a store name at 30 characters and a description at 45, so both are cut there
+// Writes a product or subscription into App Store Connect, truncating names at 30 and descriptions at 45 characters
 class AppleCatalogWriter
 {
     use AppStoreConnectTrait;
@@ -134,7 +134,7 @@ class AppleCatalogWriter
         return $id;
     }
 
-    // The French price as one of Apple's price points, and its equivalent in every other territory, Apple deriving none by itself for a subscription. Nothing is written once France is at its price, Apple's equivalents moving with the exchange rates; else only a territory not at its price yet is, France last, so a run cut short is finished by the next
+    // Prices via Apple price points per territory, skipping those already set, France last so a cut run resumes
     private function writeSubscriptionPrice(string $id, int $price, bool $approved): void
     {
         if ($price === ($this->currentPrices($id, 'FRA')['FRA'] ?? null)) {
@@ -241,7 +241,7 @@ class AppleCatalogWriter
         return array_map(static fn (array $territory): array => ['type' => 'territories', 'id' => $territory['id']], $this->call('GET', '/v1/territories', query: ['limit' => 200])['data']);
     }
 
-    // The names, and descriptions where given, of each language the stores know: updated where Apple has another, created where it has none; one unchanged is not sent again, Apple refusing any write on it while a review is pending
+    // Updates or creates store names and descriptions per language, skipping unchanged ones Apple refuses during review
     /**
      * @param array<string, array{type: string, id: string}> $relationship
      * @param array<string, string>                          $names

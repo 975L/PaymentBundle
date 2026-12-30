@@ -15,7 +15,7 @@ use c975L\PaymentBundle\Contract\SubscriptionCharge;
 use c975L\PaymentBundle\Contract\SubscriptionState;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 
-// Turns what Stripe holds of a subscription and of an invoice it paid into the bundle's own value objects. Read through ArrayAccess, as StripeSessionReader reads a session: the objects come from Stripe's API, retrieved rather than taken from the event, whose shape follows the endpoint's API version and not the SDK's
+// Maps Stripe subscriptions and invoices to bundle objects, retrieved from the API as event shapes follow endpoint versions
 class StripeSubscriptionReader
 {
     // The subscription an event is about, null for an event that concerns none

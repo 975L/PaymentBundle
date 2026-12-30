@@ -67,12 +67,7 @@ class PaymentLinkTest extends TestCase
         $this->assertNull($this->persisted->getPayment());
     }
 
-    /**
-     * The mode the shop was charging in the day the link was written, stamped on the order.
-     *
-     * A link minted during a rehearsal is settled with the provider's test keys, so it is billed no invoice
-     * number - see InvoiceService::assign(), which reads this very flag.
-     */
+    // Test mode stamped on a payment link at writing, so rehearsal links get no invoice number
     public function testTheLinkRemembersTheModeItWasWrittenIn(): void
     {
         $this->service()->createPaymentLink('Acompte', 5000, 'marie@example.org');
@@ -140,12 +135,7 @@ class PaymentLinkTest extends TestCase
         $this->assertSame(0, $this->persisted->getRemindersSent());
     }
 
-    /**
-     * What the provider prints on the payer's card statement.
-     *
-     * A catalogue line is named "Parent (item)"; one hanging under no catalogue entry is named by its label
-     * alone, rather than by that same label wrapped in an empty pair of brackets.
-     */
+    // Card statement name is "Parent (item)", or the label alone without empty brackets
     public function testTheProviderIsGivenTheLabelAloneAsTheLineName(): void
     {
         $service = $this->service();

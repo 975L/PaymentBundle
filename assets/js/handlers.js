@@ -55,7 +55,7 @@ export default {
         return timezone;
     },
 
-    // Formats an amount held in cents the way the page's language writes it - Intl carries the separator, the place of the symbol and the decimals of the currency, so a total rewritten here reads exactly as the one the server rendered with |format_currency
+    // Formats cents with Intl in the page language, matching the server's |format_currency
     formatAmount(amount, currencyCode) {
         const value = amount / 100;
 

@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Store;
 
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 
-// Reads what Apple signs - a transaction, a server notification - only once its certificate chain leads to Apple's own root and the signature checks out against it. A notification reaches a public url, so this is the one thing standing between anybody and a refund taking a back away; Apple publishes no PHP library for it, hence these few checks, the ones its own libraries make
+// Accepts Apple-signed data only after verifying the chain to Apple's root, as notifications hit a public url
 class AppleJwsVerifier
 {
     // The marks Apple puts on the two certificates below its root, the leaf signing App Store data and the intermediate issuing it

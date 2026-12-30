@@ -429,6 +429,15 @@ class SubscriptionServiceTest extends TestCase
         $this->service(gateway: $this->changingGateway())->change($subscription, 'item-5', SubscriptionInterval::Month);
     }
 
+    // A renewal left unpaid is not credited toward another offer
+    public function testAPastDueSubscriptionIsNotMoved(): void
+    {
+        $subscription = $this->running()->sync(SubscriptionStatus::PastDue, new \DateTimeImmutable('+1 month'), false);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->service(gateway: $this->changingGateway())->change($subscription, 'item-5', SubscriptionInterval::Month);
+    }
+
     // An offer another subscription opens already for the same thing would be paid twice
     public function testAnOfferHeldAlreadyForTheSameThingIsRefused(): void
     {

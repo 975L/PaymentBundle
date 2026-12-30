@@ -27,7 +27,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\Translation\t;
 
-// The members' subscriptions, read only: the provider charges them and every change comes from it, so the screen answers a member - what they took, how far it is paid, whether it renews. Each period paid is an order of its own, on the orders' screen
+// Read-only member subscriptions, all changes coming from the provider, each paid period being its own order
 class SubscriptionCrudController extends AbstractCrudController
 {
     public function __construct(

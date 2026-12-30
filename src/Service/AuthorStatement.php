@@ -18,7 +18,7 @@ use c975L\PaymentBundle\Registry\AuthorStatementProviderRegistry;
 use c975L\PaymentBundle\Registry\BasketItemProviderRegistry;
 use c975L\PaymentBundle\Repository\BasketRepository;
 
-// What the works of each author brought in over a month and the author's share of it (setting "payment-author-share", in percent): for every real order delivered that month holding one of their works, the amount really collected for it (a promotional code spread over the lines it lowers, what was refunded taken off), before VAT, a pack split evenly between its works; a work of the house, without an author, is left out. Which works a line covers and who wrote them is told by the site (AuthorStatementProviderInterface)
+// Monthly author revenue and share ("payment-author-share" %): collected, net of discounts, refunds and VAT, packs split
 class AuthorStatement
 {
     // The share of an author when the setting is empty
@@ -151,7 +151,7 @@ class AuthorStatement
         return $found;
     }
 
-    // What a promotional code takes off the lines it lowers, as a fraction of each (a gift card pays an order, it discounts nothing, and is never lowered itself), and the fraction of the order kept: none once refunded in full (a gift card it used being credited back), otherwise what the provider charged less what it handed back
+    // Fraction a promo code takes off lowered lines (never gift cards) and fraction kept, none once fully refunded
     /** @return array{float, float} */
     private function rates(Basket $basket): array
     {

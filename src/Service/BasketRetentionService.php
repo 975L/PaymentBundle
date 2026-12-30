@@ -17,10 +17,10 @@ use c975L\PaymentBundle\Repository\BasketRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 
-// How long a basket lives, in one place: the four durations below are what the law asks for rather than what a shop prefers, which is why they are constants of this bundle and not settings of each site. Deliberately not an interface, like BasketEmailFactory: there is no extension point to offer, a site free to keep its orders longer than ten years being a site that is no longer compliant
+// Legally set basket lifetimes as constants rather than settings, deliberately with no interface to extend
 class BasketRetentionService
 {
-    // A checkout left open holds the amount of its code about as long as the provider keeps it payable (Stripe: 24 hours): past that the card reads what it holds again, and a payment still arriving claims it afresh (see BasketCodeService::claim())
+    // Time an open checkout holds a code amount, about the provider's payable window (Stripe 24 hours), then reclaimable
     public const int CLAIM_HOURS = 24;
 
     // What "payment-share-validity" reads as when it holds no number of days: the value it ships with
@@ -49,11 +49,8 @@ class BasketRetentionService
     ) {
     }
 
-    /**
-     * The whole nightly pass, in the order that leaves each step the least to do.
-     *
-     * @return array<string, int> what each step took away, keyed by step
-     */
+    // The whole nightly pass, in the order that leaves each step the least to do.
+    /** @return array<string, int> what each step took away, keyed by step */
     public function run(): array
     {
         return [
@@ -89,15 +86,7 @@ class BasketRetentionService
         return $this->delete($this->basketRepository->findUnvalidated(self::UNVALIDATED_DAYS));
     }
 
-    /**
-     * Orders validated but never paid, coordinates and all.
-     *
-     * Each one is written to the log before it goes, and this step alone: "taken and never confirmed" is not
-     * told apart from "never paid" from here - a lost webhook, or a notification whose amount did not match,
-     * leaves the very same row behind, and neither isFinished nor transactionId is filled in precisely in the
-     * cases worth keeping. What is logged carries the order and its figures and no personal data at all, so
-     * the purge stays the purge, and a customer who writes in a year later can still be answered.
-     */
+    // Purges validated unpaid orders after logging figures without personal data, as lost webhooks look the same as unpaid
     public function deleteAbandoned(): int
     {
         $baskets = $this->basketRepository->findAbandoned(self::ABANDONED_DAYS);
@@ -107,7 +96,7 @@ class BasketRetentionService
         return $this->delete($baskets);
     }
 
-    // The baskets of an account being deleted that were never validated, right away: nothing obliges keeping them, and their owner asked for their data to go. A validated one stays for the thirty days of deleteAbandoned(), which logs it: a payment may still be on its way
+    // Deletes unvalidated baskets of a deleted account at once, validated ones waiting 30 days for possible payments
     public function deleteUnpaidOf(UserInterface $user): int
     {
         return $this->delete($this->basketRepository->findOpenByUser($user));
@@ -119,7 +108,7 @@ class BasketRetentionService
         return $this->delete($this->basketRepository->findExpired(self::RETENTION_YEARS));
     }
 
-    // Moves the orders no longer current business to the intermediate archive. A date and not a status: an archived order is still paid or shipped, and every check reading BasketStatus::SETTLED would stop recognising it
+    // Archives orders no longer current by date, not status, so BasketStatus::SETTLED checks still recognise them
     public function archiveDelivered(): int
     {
         $count = 0;
@@ -154,14 +143,8 @@ class BasketRetentionService
         ]);
     }
 
-    /**
-     * Removes those baskets and the payment attached to each.
-     *
-     * The relation is a OneToOne without cascade, so a payment whose basket goes without it is a row nothing
-     * points to any more - and the personal data of an abandoned order is not what a lingering amount makes up for.
-     *
-     * @param Basket[] $baskets
-     */
+    // Removes baskets and their payments, the OneToOne having no cascade and leaving personal data behind otherwise
+    /** @param Basket[] $baskets */
     private function delete(array $baskets): int
     {
         $count = 0;

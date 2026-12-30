@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 /* BASKET */
 // Everything here is scoped to the table the basket draws: this stylesheet is concatenated with the others, and the bare "td" and "th" rules it carried until 22/08/2026 sized every cell of the site
 .basket-table {
@@ -76,7 +82,7 @@
     text-align: right;
 }
 
-// The site draws a thick rule over a foot holding one row; here there are five, and five bars read as a fence. Only the total keeps a strong one, the lines leading to it are parted by the hairline the articles use
+// Only the total keeps a thick rule, article hairlines parting the other five foot rows
 .basket-table tfoot tr {
     border-top: 1px solid var(--border-color);
 }
@@ -167,12 +173,12 @@
     margin: 0;
 }
 
-// A button carries "margin: 1em auto" from the buttons of the library, and an auto margin in a flex row eats the free space justify-content would have shared: the row ended up with its label at one end and its button at the other
+// Resets the library button's auto margin, which in a flex row pushed label and button to opposite ends
 .basket-code-form .btn {
     margin: 0;
 }
 
-// Emptying the basket reads as a link and is a button, so what a button brings with it is taken back off: the colour is the page's own, the one this used to state by hand being unreadable on a dark theme
+// Makes the empty basket button look like a link with the page colour, the old colour unreadable on dark themes
 .delete-link {
     display: block;
     margin: 0 auto;

@@ -25,11 +25,8 @@ class BasketDownloadRegistry
         }
     }
 
-    /**
-     * Every downloadable file of that basket, gathered from all providers - unlike recommendations, a basket can hold files of several kinds at once.
-     *
-     * @return list<array{title: string, url: string, size: ?int}>
-     */
+    // Every downloadable file of that basket, gathered from all providers - unlike recommendations, a basket can hold files of several kinds at once.
+    /** @return list<array{title: string, url: string, size: ?int}> */
     public function getDownloads(Basket $basket): array
     {
         $downloads = [];

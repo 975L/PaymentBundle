@@ -13,13 +13,11 @@ namespace c975L\PaymentBundle\Gateway;
 use c975L\PaymentBundle\Contract\PaymentNotification;
 use c975L\PaymentBundle\Exception\InvalidNotificationException;
 
-// The step of the checkout that decides whether a Stripe Checkout Session says "this basket is paid", split out of StripeGateway so it can be exercised on its own: it reaches nothing, holds nothing and answers on the payload alone, where every other step of the gateway needs Stripe on the line
-// Both paths read a session through this class - the signed webhook event and the session fetched back when the customer returns - so the two cannot drift into disagreeing about what counts as paid
+// Decides from payload alone if a Checkout Session is paid, shared by webhook and return paths so they cannot disagree
 final class StripeSessionReader
 {
+    // Reads a Checkout Session and returns the payment it confirms.
     /**
-     * Reads a Checkout Session and returns the payment it confirms.
-     *
      * @param array<string, mixed>|\ArrayAccess<string, mixed> $session as Stripe sends it, read through ArrayAccess: the webhook carries a bare StripeObject, whose shape is known to Stripe alone
      *
      * @return PaymentNotification|null null when the session is authentic but does not say the money arrived, the only case the site acts on
@@ -28,7 +26,7 @@ final class StripeSessionReader
      */
     public function read(array | \ArrayAccess $session): ?PaymentNotification
     {
-        // "completed" is not "paid": a session settled asynchronously (SEPA debit, bank transfer) completes while the money is still on its way, and the shop would ship against funds that may never arrive. Which methods a site offers is a setting of its Stripe dashboard, so this is asked whatever the checkout was opened with
+        // "completed" is not "paid": asynchronous methods (SEPA, transfer) complete before money arrives, whatever the checkout
         if ('paid' !== ($session['payment_status'] ?? null)) {
             return null;
         }

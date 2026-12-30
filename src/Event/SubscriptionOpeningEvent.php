@@ -14,7 +14,7 @@ use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 
-// Dispatched before the checkout of a subscription opens, for a site that already sold time on what it pays for: the subscription then starts, and is first charged, when that time ends. A listener throwing an \InvalidArgumentException refuses the subscription
+// Dispatched before subscription checkout to start after already sold time; an \InvalidArgumentException refuses it
 final class SubscriptionOpeningEvent
 {
     private ?\DateTimeImmutable $startsAt = null;

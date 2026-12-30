@@ -12,7 +12,7 @@ namespace c975L\PaymentBundle\Contract;
 
 use c975L\PaymentBundle\Enum\SubscriptionInterval;
 
-// One subscription a site sells, as its SubscriptionOfferProviderInterface declares it: what it opens is the site's own business, this bundle only charges for it and says whether it is running (see SubscriptionCheckerInterface). Amounts are in cents, VAT included, null for a period not sold; $names and $descriptions are keyed by locale ("fr", "en", "es")
+// A declared subscription offer, site-defined content, amounts in cents with VAT, null for unsold periods, names by locale
 final readonly class SubscriptionOffer
 {
     // What an id may be, carried in the provider's metadata and in a url, so kept to what both take as it is

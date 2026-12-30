@@ -30,7 +30,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// A member's subscriptions: taking one out from the form a site places beside its offers (see @c975LPayment/subscription/_subscribe_form.html.twig), and on their own page reading them, stopping the renewal in one click and reaching the provider's page for their card. Answered 404 on a site selling none
+// Subscribing from site forms and managing own subscriptions, stopping renewal or updating card, 404 if the site sells none
 #[IsGranted('IS_AUTHENTICATED_FULLY')]
 class SubscriptionController extends AbstractController
 {

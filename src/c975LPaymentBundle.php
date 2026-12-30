@@ -50,7 +50,7 @@ class c975LPaymentBundle extends AbstractBundle
                     __DIR__ . '/../assets' => '@c975l/payment-bundle',
                 ],
             ],
-            // The codes typed in the basket (see BasketController::applyCode()), per caller, declared here so no site has to: a gift card's code is money, and guessing one must not be free. An app declaring its own "payment_code" still decides, its config being merged over this one
+            // Per-caller rate limit on typed codes (BasketController::applyCode()) since guessing is money, apps may override
             'rate_limiter' => [
                 'payment_code' => [
                     'policy' => $testEnvironment ? 'no_limit' : 'sliding_window',

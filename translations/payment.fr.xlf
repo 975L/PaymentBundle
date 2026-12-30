@@ -2690,6 +2690,10 @@
                 <source>text.subscription_change_from_date</source>
                 <target>Possible à partir du %date%, à la fin des jours déjà payés.</target>
             </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>Changement possible une fois votre paiement en retard réglé.</target>
+            </trans-unit>
             <trans-unit id="sno.sRO">
                 <source>text.subscription_change_prepaid</source>
                 <target>Rien n'est débité aujourd'hui : vos jours déjà payés sont repris au prix de la nouvelle offre, et le prochain débit a lieu le %date%.</target>

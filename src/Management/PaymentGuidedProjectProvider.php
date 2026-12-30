@@ -29,7 +29,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Form\Type\ComparisonType;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// This bundle's guided projects, running the 7000 block GuidedProjectProviderInterface reserves them - the same docblock stating every other bundle's, so a range is read there rather than recopied here. Only the opening step of each carries an url: from there the parcours walks the screen the user has been sent to, highlighting the button or the field they are meant to use next - one they click themselves, which brings the panel back on that very step (see ConfigBundle's assets/js/guided-project.js)
+// Guided projects in the 7000 block reserved by GuidedProjectProviderInterface, only the first step carrying a url
 class PaymentGuidedProjectProvider extends AbstractGuidedProjectProvider
 {
     protected const string TRANSLATION_DOMAIN = 'payment';
@@ -90,7 +90,7 @@ class PaymentGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // Selling inside the mobile app: Apple and Google take the money, so there is no gateway here, only their keys - among the payment group's sensitive entries, as the gateway's are - the url each store announces a refund to, and the catalogue the console writes for them
+    // In-app selling setup: no gateway, only store keys in sensitive entries, refund url per store and console catalogue
     private function inAppSetupProject(): array
     {
         // Next to the gateway's keys, the other way the site gets paid, ahead of the shop's identity
@@ -119,7 +119,7 @@ class PaymentGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // Who the order emails come from: the sender is required for any of them to leave, and it sits among the non-sensitive entries of the payment group, which the keys' parcours only opens with the sensitive ones showing
+    // Order email sender, required, in non-sensitive entries shown only with sensitive ones in the keys parcours
     private function orderEmailsProject(): array
     {
         // Next to the shop's identity, ahead of the test mode, whose rehearsal order sends its confirmation from this address
@@ -154,7 +154,7 @@ class PaymentGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // A subscription is charged and changed at the provider, mirrored here: reading one answers a member - what they took, how far it is paid, whether it renews - each period paid being an order of its own. Offered only on a site selling subscriptions
+    // Subscription reading tour, offered only on sites selling subscriptions, each paid period being its own order
     /** @return list<array<string, mixed>> */
     private function subscriptionReviewProject(): array
     {
@@ -299,7 +299,7 @@ class PaymentGuidedProjectProvider extends AbstractGuidedProjectProvider
         ]);
     }
 
-    // What the shop charges to post a parcel, written once before the first order rather than discovered on a month of them - and the one screen whose emptiness costs money in silence, an unwritten grid posting everything free
+    // Shipping grid tour before the first order, as an empty grid silently posts everything free
     private function shippingGridProject(): array
     {
         // Just before the parcel round it makes possible: nothing can be posted at a price the grid does not state
@@ -349,7 +349,7 @@ class PaymentGuidedProjectProvider extends AbstractGuidedProjectProvider
             ['key' => 'run', 'highlight' => 'form[action$="/health-check/run"] button'],
             // The table opens on what is left to handle (see ConfigBundle's health-check-table controller), so on a healthy shop every row of this bundle starts hidden
             ['key' => 'status', 'highlight' => '[data-health-check-table-target="status"]'],
-            // The rows carry their kind as a data attribute for the table's own filtering (see ConfigBundle's health-check-table controller), which is what lets a parcours point at this bundle's six among everything else the page lists
+            // Rows carry their kind as data attribute for filtering (health-check-table), letting a parcours point at these six
             ['key' => 'rows', 'highlight' => self::INTEGRITY_ROW],
             // Every row of the page carries these, whatever its kind: scoped to this bundle's visible rows, or the first check of the page would be the one highlighted
             ['key' => 'offenders', 'highlight' => self::INTEGRITY_ROW . ' .health-check-advice-items'],
@@ -391,7 +391,7 @@ class PaymentGuidedProjectProvider extends AbstractGuidedProjectProvider
         return $generator->generateUrl();
     }
 
-    // The role every payment management screen sits behind, the same ConfigBundle entry its controllers read (see PaymentCrudController, BasketCrudController) - a parcours walking screens the user can't open reads as a broken one
+    // Role of payment management screens, the same config entry as its controllers, so tours never hit forbidden screens
     private function roleNeeded(): string
     {
         return (string) $this->configService->get('site-role-admin');

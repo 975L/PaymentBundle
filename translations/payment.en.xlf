@@ -2690,6 +2690,10 @@
                 <source>text.subscription_change_from_date</source>
                 <target>Possible from %date%, once the days already paid have run out.</target>
             </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>Change possible once your overdue payment is settled.</target>
+            </trans-unit>
             <trans-unit id="sno.sRO">
                 <source>text.subscription_change_prepaid</source>
                 <target>Nothing is charged today: the days already paid are carried over at the price of the new offer, and the next charge is on %date%.</target>

@@ -10,7 +10,7 @@
 
 namespace c975L\PaymentBundle\Contract;
 
-// Implemented, on top of SubscriptionGatewayInterface, by a provider able to put off the next charge of a running subscription: time paid otherwise, or given. Optional, like ChangeableSubscriptionGatewayInterface
+// Optional gateway ability to postpone a running subscription's next charge, for time paid otherwise or given
 interface PostponableSubscriptionGatewayInterface extends SubscriptionGatewayInterface
 {
     // The subscription as the provider holds it now
