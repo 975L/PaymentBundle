@@ -10,6 +10,7 @@
 
 namespace c975L\PaymentBundle\Email;
 
+use c975L\ConfigBundle\Service\CatalogueLocalesInterface;
 use c975L\PaymentBundle\Registry\SubscriptionOfferRegistry;
 use c975L\UiBundle\Contract\EmailTemplateProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -17,19 +18,17 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 // Six order emails as admin-editable templates, sentences from translations, computed parts as slot blocks, admin edits kept
 class PaymentEmailTemplateProvider implements EmailTemplateProviderInterface
 {
-    // Languages with a payment catalogue, listed since the translator falls back to default and would seed French as Spanish
-    private const array LOCALES = ['fr', 'en', 'es'];
-
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly SubscriptionOfferRegistry $offerRegistry,
+        private readonly CatalogueLocalesInterface $catalogueLocales,
     ) {
     }
 
     public function getEmailTemplates(): array
     {
         $templates = [];
-        foreach (self::LOCALES as $locale) {
+        foreach ($this->catalogueLocales->shipping('payment') as $locale) {
             foreach ($this->structure($locale) as $name => $blocks) {
                 $templates[$name][$locale] = $blocks;
             }

@@ -579,10 +579,11 @@ which is an integration and not a template.
 
 Six e-mails follow an order: its confirmation, the two shipping notices, the download links, and the two reminders
 for one left unpaid. Every one of them is composed from an `EmailTemplate` an admin edits in the back-office -
-this bundle ships no Twig body beside them. `PaymentEmailTemplateProvider` declares all six in French, English and
-Spanish, reading each sentence from `translations/payment.*.xlf`; `c975l:ui:email-templates:ensure` seeds the ones
-a site does not have yet, and `EmailTemplateRenderer` renders that same declaration if a row is ever deleted, so a
-deleted order confirmation is an uneditable one rather than a missing one.
+this bundle ships no Twig body beside them. `PaymentEmailTemplateProvider` declares all six in each language the site
+offers (`framework.enabled_locales`) that has a `translations/payment.*.xlf` (French, English and Spanish are shipped),
+reading each sentence from it; `c975l:ui:email-templates:ensure` seeds the ones a site does not have yet, and
+`EmailTemplateRenderer` renders that same declaration if a row is ever deleted, so a deleted order confirmation is an
+uneditable one rather than a missing one.
 
 There is therefore exactly one place a sentence lives. Change the default wording in the catalogue and every site
 that has not overridden it follows; change it in the back-office and that site alone does, for good.

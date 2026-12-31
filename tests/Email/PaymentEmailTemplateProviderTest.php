@@ -10,6 +10,8 @@
 
 namespace c975L\PaymentBundle\Tests\Email;
 
+use c975L\ConfigBundle\Service\CatalogueLocales;
+use c975L\ConfigBundle\Service\SiteLocales;
 use c975L\PaymentBundle\Contract\SubscriptionOffer;
 use c975L\PaymentBundle\Contract\SubscriptionOfferProviderInterface;
 use c975L\PaymentBundle\Email\PaymentEmailTemplateProvider;
@@ -50,6 +52,14 @@ class PaymentEmailTemplateProviderTest extends TestCase
         $this->assertCount(7, $templates);
         foreach ($templates as $name => $blocksByLocale) {
             $this->assertSame(['fr', 'en', 'es'], array_keys($blocksByLocale), $name);
+        }
+    }
+
+    // A language the site does not offer is left out, and so is one offered without a payment catalogue, never filled by the fallback
+    public function testEmailsAreDeclaredOnlyInTheLanguagesOfferedAndShipped(): void
+    {
+        foreach ($this->provider([], ['fr', 'en', 'de'])->getEmailTemplates() as $name => $blocksByLocale) {
+            $this->assertSame(['fr', 'en'], array_keys($blocksByLocale), $name);
         }
     }
 
@@ -105,8 +115,11 @@ class PaymentEmailTemplateProviderTest extends TestCase
     }
 
     // Read from translations/, so a catalogue and a declaration cannot drift the way this bundle's Twig bodies had
-    /** @param list<SubscriptionOfferProviderInterface> $offers */
-    private function provider(array $offers = []): PaymentEmailTemplateProvider
+    /**
+     * @param list<SubscriptionOfferProviderInterface> $offers
+     * @param list<string>                             $enabledLocales
+     */
+    private function provider(array $offers = [], array $enabledLocales = ['fr', 'en', 'es']): PaymentEmailTemplateProvider
     {
         $translator = new Translator('fr');
         $translator->addLoader('xlf', new XliffFileLoader());
@@ -114,7 +127,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
             $translator->addResource('xlf', __DIR__ . '/../../translations/payment.' . $locale . '.xlf', $locale, 'payment');
         }
 
-        return new PaymentEmailTemplateProvider($translator, new SubscriptionOfferRegistry($offers));
+        return new PaymentEmailTemplateProvider($translator, new SubscriptionOfferRegistry($offers), new CatalogueLocales($translator, new SiteLocales($enabledLocales, 'fr')));
     }
 
     /** @return string[] */
