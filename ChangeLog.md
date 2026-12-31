@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.46.1
+
+Terms of sales: translations corrected
+
+- Terms of sales in eight languages: wordings brought back to the meaning of the French (31/12/2026)
+
 ## v6.46.0
 
 Interface and stores in Danish and Polish
