@@ -26,6 +26,8 @@ final readonly class InAppProduct
         'sv' => ['apple' => 'sv', 'google' => 'sv-SE'],
         'no' => ['apple' => 'no', 'google' => 'no-NO'],
         'fi' => ['apple' => 'fi', 'google' => 'fi-FI'],
+        'da' => ['apple' => 'da', 'google' => 'da-DK'],
+        'pl' => ['apple' => 'pl', 'google' => 'pl-PL'],
     ];
 
     /**

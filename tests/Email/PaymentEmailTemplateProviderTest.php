@@ -123,7 +123,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
     {
         $translator = new Translator('fr');
         $translator->addLoader('xlf', new XliffFileLoader());
-        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
             $translator->addResource('xlf', __DIR__ . '/../../translations/payment.' . $locale . '.xlf', $locale, 'payment');
         }
 

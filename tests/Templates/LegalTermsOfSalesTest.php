@@ -33,6 +33,8 @@ class LegalTermsOfSalesTest extends TestCase
         yield ['nl', '<h2>Aankopen in de app</h2>'];
         yield ['de', '<h2>Käufe in der App</h2>'];
         yield ['fi', '<h2>Sovellusostot</h2>'];
+        yield ['da', '<h2>Køb i appen</h2>'];
+        yield ['pl', '<h2>Zakupy w aplikacji</h2>'];
     }
 
     #[DataProvider('locales')]
@@ -70,6 +72,8 @@ class LegalTermsOfSalesTest extends TestCase
     #[TestWith(['nl', 'veertien dagen'])]
     #[TestWith(['de', 'vierzehntägig'])]
     #[TestWith(['fi', 'neljäntoista päivän'])]
+    #[TestWith(['da', 'fjorten dage'])]
+    #[TestWith(['pl', 'czternastu dni'])]
     public function testTheTwoStartsAreTold(string $locale, string $period): void
     {
         $html = $this->render($locale, [], true, 'subscriptions');

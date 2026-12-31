@@ -18,7 +18,7 @@ use Twig\Loader\ArrayLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-// The month stands alone in the title: Finnish declines it inside a date, "tammikuuta", and not here
+// The month stands alone in the title: Finnish and Polish decline it inside a date, "tammikuuta", "stycznia", and not here
 class AuthorStatementTitleTest extends TestCase
 {
     private string $locale;
@@ -39,6 +39,8 @@ class AuthorStatementTitleTest extends TestCase
         yield ['en', 'January 2026'];
         yield ['fr', 'janvier 2026'];
         yield ['fi', 'tammikuu 2026'];
+        yield ['da', 'januar 2026'];
+        yield ['pl', 'styczeń 2026'];
     }
 
     #[DataProvider('months')]

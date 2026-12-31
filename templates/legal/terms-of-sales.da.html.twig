@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Køb i appen</h2>
+	<div>
+		Køb foretaget i mobilappen til
+		<strong>{{ legal_var('site-name') }}</strong>
+		betales hos Apple (App Store) eller Google (Google Play), som står for opkrævning og fakturering: en anmodning om refusion af betalingen rettes til den pågældende platform. De lovbestemte overensstemmelsesgarantier for det købte indhold påhviler fortsat os på de betingelser, der fremgår af afsnittet ”Lovbestemte garantier” nedenfor.
+		<br>
+		Det købte indhold stilles til rådighed på brugerens konto, så snart platformen bekræfter købet, og fjernes, hvis den refunderer det. Da indholdet leveres, så snart købet er bekræftet, anmoder brugeren ved at godkende sit køb om denne øjeblikkelige opfyldelse og giver udtrykkeligt afkald på sin fortrydelsesret i henhold til artikel L 221-28 i den franske forbrugerlov (Code de la consommation). I øvrigt gælder disse handelsbetingelser.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abonnementer</h2>
+	<div>
+		Et abonnement tegnet på
+		<strong>{{ legal_var('site-name') }}</strong>
+		giver i hver betalt periode adgang til det indhold, som tilbuddet beskriver, herunder indhold tilføjet efter tegningen. Det betales forud, hver måned eller hvert år afhængigt af den valgte plan, og fornyes automatisk til den pris, der blev vist ved tegningen.
+		<br>
+		For hver betalt periode udstedes en ordre og en faktura, som bekræftes på e-mail. Brugeren vælger ved tegningen, hvornår abonnementet begynder.
+		<br>
+		Ved at sætte flueben i det dertil beregnede felt anmoder brugeren om øjeblikkelig opfyldelse af abonnementet og giver udtrykkeligt afkald på sin fortrydelsesret i henhold til artikel L 221-28 i den franske forbrugerlov (Code de la consommation): adgangen åbnes, og den første periode trækkes allerede ved tegningen. Det samme gælder ved skift af tilbud, som får virkning med det samme.
+		<br>
+		Sættes der ikke flueben i feltet, bevarer brugeren sin fortrydelsesret på fjorten dage: adgangen åbnes, og den første periode trækkes først ved udløbet af denne frist, på den dato, der er angivet på e-mail. Indtil denne dato kan abonnementet annulleres med ét klik fra kontoens side ”Mine abonnementer”, uden begrundelse og uden omkostninger.
+		<br>
+		Brugeren kan til enhver tid stoppe fornyelsen med ét klik fra siden ”Mine abonnementer” på sin konto: adgangen forbliver åben til udløbet af den betalte periode, uden yderligere træk. For et årligt abonnement minder en e-mail, tidligst tre måneder og senest én måned før udløbet, om datoen for fornyelsen og om muligheden for ikke at forlænge det, i henhold til artikel L 215-1 i den franske forbrugerlov (Code de la consommation).
+		<br>
+		Mislykkes et træk, forbliver adgangen åben under betalingsudbyderens nye forsøg og lukkes derefter, hvis ingen af dem lykkes. Sletning af kontoen bringer straks abonnementet til ophør.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Et abonnement tegnet i mobilappen fornyes og faktureres af Apple eller Google, som også minder om det før udløbet: det ændres og stoppes i abonnementsindstillingerne på Apple- eller Google-kontoen, og sletning af kontoen på webstedet bringer det ikke til ophør.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

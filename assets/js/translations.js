@@ -157,5 +157,35 @@ export default {
         "label.free": "Ilmainen",
         "label.pay": "Maksa",
         "product.delete.error": "Tuotetta ei voitu poistaa."
+    },
+    "da": {
+        "basket.add.error": "Der opstod en fejl, da varen skulle lægges i kurven.",
+        "basket.code.error": "Koden kan ikke anvendes.",
+        "basket.discount": "Rabat",
+        "basket.free_shipping_missing": "Du mangler kun %amount% for at få gratis levering",
+        "basket.free_shipping_reached": "Leveringen af denne ordre er gratis",
+        "basket.gift_card": "Gavekort",
+        "basket.delete.error": "Kurven kan ikke slettes.",
+        "basket.load.error": "Kurven kan ikke indlæses.",
+        "basket.offered": "Gratis",
+        "gift_card.reveal.error": "Koden kan ikke vises. Prøv igen.",
+        "label.free": "Gratis",
+        "label.pay": "Betal",
+        "product.delete.error": "Produktet kan ikke slettes."
+    },
+    "pl": {
+        "basket.add.error": "Podczas dodawania do koszyka wystąpił błąd.",
+        "basket.code.error": "Nie można zastosować tego kodu.",
+        "basket.discount": "Rabat",
+        "basket.free_shipping_missing": "Do bezpłatnej dostawy brakuje tylko %amount%",
+        "basket.free_shipping_reached": "Dostawa tego zamówienia jest bezpłatna",
+        "basket.gift_card": "Karta podarunkowa",
+        "basket.delete.error": "Nie można usunąć koszyka.",
+        "basket.load.error": "Nie można wczytać koszyka.",
+        "basket.offered": "W prezencie",
+        "gift_card.reveal.error": "Nie można wyświetlić tego kodu. Spróbuj ponownie.",
+        "label.free": "Bezpłatnie",
+        "label.pay": "Zapłać",
+        "product.delete.error": "Nie można usunąć produktu."
     }
 };

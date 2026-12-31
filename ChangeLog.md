@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.46.0
+
+Interface and stores in Danish and Polish
+
+- Interface in Danish and Polish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Legal texts, procedures and basket messages: in the same languages (31/12/2026)
+- `InAppProduct::STORE_LOCALES`: Danish and Polish, each with its Apple and its Google code (31/12/2026)
+
 ## v6.45.0
 
 Interface and stores in seven more languages

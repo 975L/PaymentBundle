@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 // Guards config/configs.json, the list ConfigBundle seeds the backoffice from for this bundle - an entry whose label/description has no translation shows up there as a raw "label.some_key" string
 class ConfigsJsonTest extends TestCase
 {
-    private const array LOCALES = ['en', 'es', 'fr', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
+    private const array LOCALES = ['en', 'es', 'fr', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'];
 
     /**
      * @return array<int, array<string, mixed>>

@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Zakupy w aplikacji</h2>
+	<div>
+		Za zakupy dokonywane w aplikacji mobilnej witryny
+		<strong>{{ legal_var('site-name') }}</strong>
+		płaci się Apple (App Store) lub Google (Google Play), które pobierają należność i wystawiają rachunek: wniosek o zwrot płatności składa się na danej platformie. Ustawowe gwarancje zgodności należne w odniesieniu do zakupionej treści pozostają po naszej stronie, na warunkach określonych w sekcji „Gwarancje ustawowe” poniżej.
+		<br>
+		Zakupiona treść jest udostępniana na koncie Użytkownika, gdy tylko platforma potwierdzi zakup, i wycofywana, jeśli platforma zwróci za nią środki. Ponieważ treść jest dostarczana natychmiast po potwierdzeniu zakupu, Użytkownik, zatwierdzając zakup, żąda tego natychmiastowego wykonania i wyraźnie zrzeka się prawa odstąpienia od umowy, na podstawie art. L 221-28 francuskiego Kodeksu konsumenckiego (Code de la consommation). W pozostałym zakresie stosuje się niniejsze OWS.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Subskrypcje</h2>
+	<div>
+		Subskrypcja wykupiona w witrynie
+		<strong>{{ legal_var('site-name') }}</strong>
+		daje dostęp, przez każdy opłacony okres, do treści opisanych w jej ofercie, w tym dodanych po wykupieniu. Jest płatna z góry, co miesiąc lub co rok zależnie od wybranego wariantu, i odnawia się automatycznie po cenie podanej w chwili wykupienia.
+		<br>
+		Dla każdego opłaconego okresu powstają zamówienie i faktura, potwierdzane e-mailem. Przy wykupieniu Użytkownik wybiera, kiedy subskrypcja się rozpoczyna.
+		<br>
+		Zaznaczając przewidziane do tego pole, Użytkownik żąda natychmiastowego wykonania subskrypcji i wyraźnie zrzeka się prawa odstąpienia od umowy, na podstawie art. L 221-28 francuskiego Kodeksu konsumenckiego: dostęp zostaje otwarty, a opłata za pierwszy okres pobrana już w chwili wykupienia. To samo dotyczy zmiany oferty, która wchodzi w życie natychmiast.
+		<br>
+		Bez zaznaczenia tego pola Użytkownik zachowuje prawo odstąpienia od umowy w ciągu czternastu dni: dostęp zostaje otwarty, a opłata za pierwszy okres pobrana dopiero po upływie tego terminu, w dniu podanym w e-mailu. Do tego dnia subskrypcję można anulować jednym kliknięciem na stronie „Moje subskrypcje” konta, bez podawania przyczyny i bez kosztów.
+		<br>
+		Użytkownik może w każdej chwili zakończyć odnawianie, jednym kliknięciem, na stronie „Moje subskrypcje” swojego konta: dostęp pozostaje otwarty do końca opłaconego okresu, bez kolejnych opłat. W przypadku subskrypcji rocznej e-mail przypomina, najwcześniej trzy miesiące i najpóźniej miesiąc przed jej upływem, o dacie odnowienia i o możliwości nieprzedłużania subskrypcji, na podstawie art. L 215-1 francuskiego Kodeksu konsumenckiego.
+		<br>
+		Jeśli pobranie opłaty się nie powiedzie, dostęp pozostaje otwarty podczas ponownych prób operatora płatności, a następnie zostaje zamknięty, jeśli żadna z nich się nie uda. Usunięcie konta natychmiast kończy subskrypcję.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Subskrypcję wykupioną w aplikacji mobilnej odnawia i rozlicza Apple lub Google, które także przypomina o niej przed jej upływem: zmienia się ją i kończy w ustawieniach subskrypcji konta Apple lub Google, a usunięcie konta w witrynie jej nie kończy.
+		{% endif %}
+	</div>
+</section>
+{% endif %}
