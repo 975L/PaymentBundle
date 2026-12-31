@@ -26,6 +26,13 @@ class LegalTermsOfSalesTest extends TestCase
         yield ['fr', "<h2>Achats dans l'application</h2>"];
         yield ['en', '<h2>In-app purchases</h2>'];
         yield ['es', '<h2>Compras en la aplicación</h2>'];
+        yield ['it', '<h2>Acquisti nell\'applicazione</h2>'];
+        yield ['no', '<h2>Kjøp i appen</h2>'];
+        yield ['pt', '<h2>Compras na aplicação</h2>'];
+        yield ['sv', '<h2>Köp i appen</h2>'];
+        yield ['nl', '<h2>Aankopen in de app</h2>'];
+        yield ['de', '<h2>Käufe in der App</h2>'];
+        yield ['fi', '<h2>Sovellusostot</h2>'];
     }
 
     #[DataProvider('locales')]
@@ -56,6 +63,13 @@ class LegalTermsOfSalesTest extends TestCase
     #[TestWith(['fr', 'quatorze jours'])]
     #[TestWith(['en', 'fourteen-day'])]
     #[TestWith(['es', 'catorce días'])]
+    #[TestWith(['it', 'quattordici giorni'])]
+    #[TestWith(['no', 'fjorten dager'])]
+    #[TestWith(['pt', 'catorze dias'])]
+    #[TestWith(['sv', 'fjorton dagar'])]
+    #[TestWith(['nl', 'veertien dagen'])]
+    #[TestWith(['de', 'vierzehntägig'])]
+    #[TestWith(['fi', 'neljäntoista päivän'])]
     public function testTheTwoStartsAreTold(string $locale, string $period): void
     {
         $html = $this->render($locale, [], true, 'subscriptions');

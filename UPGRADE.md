@@ -1,5 +1,10 @@
 # UPGRADE
 
+## v6.44 > v6.45
+
+**Products sold in the app.** `InAppProduct::STORE_LOCALES` gives an array per language instead of a string: read
+`STORE_LOCALES[$locale]['apple']` or `STORE_LOCALES[$locale]['google']`. A site using its keys only has nothing to do.
+
 ## v6.40 > v6.41
 
 **Subscriptions.** `payment_subscription` gains a nullable `starts_at` column: generate the migration with

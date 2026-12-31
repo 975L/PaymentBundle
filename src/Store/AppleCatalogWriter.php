@@ -255,7 +255,7 @@ class AppleCatalogWriter
         }
 
         foreach ($names as $locale => $name) {
-            $storeLocale = InAppProduct::STORE_LOCALES[$locale] ?? null;
+            $storeLocale = InAppProduct::STORE_LOCALES[$locale]['apple'] ?? null;
             if (null === $storeLocale) {
                 continue;
             }

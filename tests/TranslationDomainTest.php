@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 // Guards against the old "shop" translation domain that showed raw keys on sites with Payment but no Shop
 class TranslationDomainTest extends TestCase
 {
-    private const array LOCALES = ['en', 'fr', 'es'];
+    private const array LOCALES = ['en', 'fr', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
 
     // "site" is SiteBundle's own, shipped by a bundle every satellite depends on, and stays legitimate
     private const array FOREIGN_DOMAINS = ['shop', 'crowdfunding', 'book', 'gallery', 'social'];

@@ -358,7 +358,7 @@ class PaymentGuidedProjectProviderTest extends TestCase
     // A label or description with no translation reads as its own key in the panel, in whichever locale it is missing from
     public function testEveryLabelAndDescriptionIsTranslatedInEveryLocale(): void
     {
-        foreach (['en', 'fr', 'es'] as $locale) {
+        foreach (['en', 'fr', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
             $translated = $this->translatedKeys($locale);
 
             foreach ($this->createProvider()->getGuidedProjects() as $project) {

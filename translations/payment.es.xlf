@@ -224,7 +224,7 @@
             </trans-unit>
             <trans-unit id="y3PeFng">
                 <source>description.guided_step_payment_gateway_setup_open</source>
-                <target>Las claves y los secretos son ajustes sensibles: la configuración los lista aparte, ocultos, una vez activado el botón «Mostrar los sensibles».</target>
+                <target>Las claves y los secretos son ajustes sensibles: la configuración los lista aparte, ocultos, una vez activado el botón «Ver datos sensibles».</target>
             </trans-unit>
             <trans-unit id="wP0C.Pt">
                 <source>description.guided_step_payment_gateway_setup_value</source>
@@ -284,7 +284,7 @@
             </trans-unit>
             <trans-unit id="DzzlYGm">
                 <source>description.guided_step_payment_in_app_setup_open</source>
-                <target>Las claves de Apple y Google son ajustes sensibles: la configuración las lista aparte, ocultas, una vez activado el botón «Mostrar sensibles».</target>
+                <target>Las claves de Apple y Google son ajustes sensibles: la configuración las lista aparte, ocultas, una vez activado el botón «Ver datos sensibles».</target>
             </trans-unit>
             <trans-unit id="5GMquBf">
                 <source>description.guided_step_payment_in_app_setup_publish</source>
@@ -472,7 +472,7 @@
             </trans-unit>
             <trans-unit id="bedYlU5">
                 <source>description.payment_gateway_unavailable</source>
-                <target>El ajuste «Sistema de pago» está vacío o nombra un proveedor que ningún bundle registra: ninguna cesta puede pagarse.</target>
+                <target>El ajuste «Proveedor de pago» está vacío o nombra un proveedor que ningún bundle registra: ninguna cesta puede pagarse.</target>
             </trans-unit>
             <trans-unit id="YiSizEr">
                 <source>description.payment_keys_missing</source>

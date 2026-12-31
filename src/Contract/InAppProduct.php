@@ -13,8 +13,20 @@ namespace c975L\PaymentBundle\Contract;
 // A product sold in the app for the stores: $consumable fixed at Apple, $price in French euro cents, names by locale, $screenshot
 final readonly class InAppProduct
 {
-    // The store locale each site locale is published as, the same at Apple and at Google
-    public const array STORE_LOCALES = ['fr' => 'fr-FR', 'en' => 'en-US', 'es' => 'es-ES'];
+    // The code each site locale is published under, Apple and Google naming several languages differently
+    /** @var array<string, array{apple: string, google: string}> */
+    public const array STORE_LOCALES = [
+        'fr' => ['apple' => 'fr-FR', 'google' => 'fr-FR'],
+        'en' => ['apple' => 'en-US', 'google' => 'en-US'],
+        'es' => ['apple' => 'es-ES', 'google' => 'es-ES'],
+        'it' => ['apple' => 'it', 'google' => 'it-IT'],
+        'de' => ['apple' => 'de-DE', 'google' => 'de-DE'],
+        'pt' => ['apple' => 'pt-PT', 'google' => 'pt-PT'],
+        'nl' => ['apple' => 'nl-NL', 'google' => 'nl-NL'],
+        'sv' => ['apple' => 'sv', 'google' => 'sv-SE'],
+        'no' => ['apple' => 'no', 'google' => 'no-NO'],
+        'fi' => ['apple' => 'fi', 'google' => 'fi-FI'],
+    ];
 
     /**
      * @param array<string, string> $names

@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/pt-pt/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Pagamento</h3>
+<div>
+	Os pagamentos são tratados pelo nosso prestador de pagamentos{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, com certificação PCI-DSS. Os dados do seu cartão bancário são introduzidos no serviço deste prestador e nunca chegam até nós: recebemos apenas a confirmação do pagamento, com o endereço de email e o nome do pagador. Estes dados são tratados segundo a política de privacidade desse prestador.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Compras na aplicação (Apple, Google)</h3>
+<div>
+	As compras feitas na aplicação móvel são tratadas pela Apple (App Store) ou pela Google (Google Play), junto das quais são pagas. Recebemos delas o identificador da compra, o produto comprado e, se for caso disso, o seu reembolso, associados à sua conta. Estes dados são tratados segundo a <a href="https://www.apple.com/pt/legal/privacy/" target="_blank" rel="noopener">política de privacidade da Apple</a> e a da <a href="https://policies.google.com/privacy?hl=pt-PT" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

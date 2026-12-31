@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 // A locale dropped from translations.js falls back to English, a missing key renders raw to the visitor
 class TranslationsJsTest extends TestCase
 {
-    private const array LOCALES = ['en', 'es', 'fr'];
+    private const array LOCALES = ['en', 'es', 'fr', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
 
     public function testEveryShippedLocaleIsPresent(): void
     {

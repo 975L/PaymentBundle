@@ -1,0 +1,2763 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sv" datatype="plaintext" original="payment.en.xlf">
+        <body>
+            <trans-unit id="tEU63kD">
+                <source>description.charged_undelivered</source>
+                <target>%count% beställning(ar) som kunden har betalat har inte levererats: koden som de använde täcker dem inte längre, eller så misslyckades leveransen. Åtgärda orsaken (kortets saldo, kodens kvot) och starta sedan om leveransen från beställningen, eller återbetala kunden hos betalleverantören.</target>
+            </trans-unit>
+            <trans-unit id="6XZS.VB">
+                <source>description.gift_card_how_to_use</source>
+                <target>Ange presentkortets kod i din varukorg när du bekräftar beställningen. Saldot som är kvar kan användas för en senare beställning.</target>
+            </trans-unit>
+            <trans-unit id="v3WXbYt">
+                <source>description.gift_card_issue</source>
+                <target>Bara för fall där ingen försäljning skapar kortet: en gest till kunden, ett kort som säljs direkt i handen, befintliga kort som förs över. Koden slumpas fram, visas när du bekräftar och går sedan att läsa i listan över kort.</target>
+            </trans-unit>
+            <trans-unit id="K8fkUSx">
+                <source>description.gift_card_pdf</source>
+                <target>Skriv ut sidan och klipp ut kortet längs de streckade linjerna: först framsidan, sedan baksidan.</target>
+            </trans-unit>
+            <trans-unit id="GznHAbM">
+                <source>description.gift_card_recipient_email</source>
+                <target>Valfritt. Kortet skickas direkt till mottagaren. Lämna tomt för att få det själv och ge det vidare själv.</target>
+            </trans-unit>
+            <trans-unit id="4eRk939">
+                <source>description.guided_project_payment_archived_invoice</source>
+                <target>Ta fram en arkiverad beställning två år senare för att ge kunden fakturan igen</target>
+            </trans-unit>
+            <trans-unit id="lwVC22A">
+                <source>description.guided_project_payment_author_statement</source>
+                <target>Se vad varje författare ska få för en månad, innan du betalar enligt författarens faktura.</target>
+            </trans-unit>
+            <trans-unit id="ZqyUp7y">
+                <source>description.guided_project_payment_basket_integrity</source>
+                <target>Ta för vana att läsa vad den veckovisa kontrollen har hittat och att öppna beställningarna det gäller</target>
+            </trans-unit>
+            <trans-unit id="I8FvyoB">
+                <source>description.guided_project_payment_charged_undelivered</source>
+                <target>Lös en beställning som kunden har betalat men inte fått: leverera den igen eller återbetala kunden</target>
+            </trans-unit>
+            <trans-unit id="XBBuu0j">
+                <source>description.guided_project_payment_discount_code</source>
+                <target>Dra av en procentsats eller ett fast belopp från en beställning, inom gränserna som koden själv har</target>
+            </trans-unit>
+            <trans-unit id="gTxUji1">
+                <source>description.guided_project_payment_export</source>
+                <target>Ta ut webbplatsens beställningar som en tabell, till bokföraren eller ett annat verktyg</target>
+            </trans-unit>
+            <trans-unit id="QI_5IB6">
+                <source>description.guided_project_payment_gateway_setup</source>
+                <target>Spara nycklarna från Stripe eller Revolut, utan dem tas ingen betalning emot</target>
+            </trans-unit>
+            <trans-unit id="3KSFe5s">
+                <source>description.guided_project_payment_gift_card_issue</source>
+                <target>Skapa ett kort som ingen försäljning har gett upphov till: en gest till kunden, ett kort som säljs direkt i handen, befintliga kort som förs över</target>
+            </trans-unit>
+            <trans-unit id="PY60uBn">
+                <source>description.guided_project_payment_in_app_setup</source>
+                <target>Spara nycklarna från Apple och Google, ange vart de ska meddela en återbetalning och publicera produkterna</target>
+            </trans-unit>
+            <trans-unit id="gFRB9ZQ">
+                <source>description.guided_project_payment_order_emails</source>
+                <target>Välj adressen som beställningsmejlen skickas från, den som tar emot svaren och den som får en kopia</target>
+            </trans-unit>
+            <trans-unit id="u3MnZZK">
+                <source>description.guided_project_payment_payment_link</source>
+                <target>Skriv en beställning för en handpenning, en reparation eller en faktura, och ge adressen till den som ska betala</target>
+            </trans-unit>
+            <trans-unit id="WBV5mik">
+                <source>description.guided_project_payment_refund_check</source>
+                <target>Förstå vad webbplatsen gör med en återbetalning eller en förlorad tvist som har registrerats hos leverantören</target>
+            </trans-unit>
+            <trans-unit id="bDkghSo">
+                <source>description.guided_project_payment_shipping</source>
+                <target>Från beställningarna som ska skickas till e-postmeddelandet som talar om för varje kund att paketet är på väg</target>
+            </trans-unit>
+            <trans-unit id="feX2U_F">
+                <source>description.guided_project_payment_shipping_grid</source>
+                <target>Ange vad det kostar att skicka ett paket, zon för zon och viktsteg för viktsteg. Så länge ingenting är angivet är alla leveranser gratis.</target>
+            </trans-unit>
+            <trans-unit id="ZVhKaMB">
+                <source>description.guided_project_payment_shop_identity</source>
+                <target>Ge butiken ett namn, välj dess valuta och skriv det som ska stå på fakturorna, före den första beställningen</target>
+            </trans-unit>
+            <trans-unit id="YCCCDRX">
+                <source>description.guided_project_payment_subscription_review</source>
+                <target>Se vad en medlem prenumererar på, hur länge det är betalt och om det förnyas.</target>
+            </trans-unit>
+            <trans-unit id="wpVNuWZ">
+                <source>description.guided_project_payment_test_mode</source>
+                <target>Kontrollera hela köpflödet utan att dra pengar från en riktig kund</target>
+            </trans-unit>
+            <trans-unit id="20v9CiO">
+                <source>description.guided_project_payment_transaction_review</source>
+                <target>Stäm av en betalning som har registrerats här mot den verkliga posten hos Stripe eller en annan leverantör</target>
+            </trans-unit>
+            <trans-unit id="i6Hno6p">
+                <source>description.guided_step_payment_archived_invoice_filter</source>
+                <target>Bara den här knappen visar de arkiverade beställningarna. De andra filtren gäller bara de aktuella beställningarna.</target>
+            </trans-unit>
+            <trans-unit id="D10EUwv">
+                <source>description.guided_step_payment_archived_invoice_invoice</source>
+                <target>Samma PDF som kunden laddar ner. Knappen visas bara på en beställning som har fått ett fakturanummer.</target>
+            </trans-unit>
+            <trans-unit id="5ktjblP">
+                <source>description.guided_step_payment_archived_invoice_open</source>
+                <target>En betald eller skickad beställning lämnar den här listan efter två år, när den lagstadgade garantin går ut. Den sparas ändå i tio år.</target>
+            </trans-unit>
+            <trans-unit id="iOb_Ujr">
+                <source>description.guided_step_payment_archived_invoice_search</source>
+                <target>Skriv dess nummer eller kundens e-postadress: sökningen håller sig till de arkiverade.</target>
+            </trans-unit>
+            <trans-unit id="jEOw3H_">
+                <source>description.guided_step_payment_author_statement_month</source>
+                <target>Knapparna ”Föregående månad” och ”Nästa månad” går från en månad till en annan. Vanligen betalar man en författare för den gångna månaden.</target>
+            </trans-unit>
+            <trans-unit id="9mrGjLW">
+                <source>description.guided_step_payment_author_statement_open</source>
+                <target>Redovisningen öppnas på innevarande månad: en rad per verk av en författare i varje betald beställning.</target>
+            </trans-unit>
+            <trans-unit id="fCDJyQi">
+                <source>description.guided_step_payment_author_statement_totals</source>
+                <target>Summorna per författare, längst ner, visar beloppet exklusive moms och andelen som ska betalas ut. Procentsatsen ställs in i betalningskonfigurationen.</target>
+            </trans-unit>
+            <trans-unit id="0n9FexF">
+                <source>description.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>När beställningen är åtgärdad markerar du raden i stället för att köra om hela kontrollen: den försvinner från standardvyn och kommer tillbaka av sig själv om problemet dyker upp igen.</target>
+            </trans-unit>
+            <trans-unit id="oi3uhvy">
+                <source>description.guided_step_payment_basket_integrity_done</source>
+                <target>Inget av detta utlöser någon varning på egen hand: en beställning som har betalats men aldrig levererats visar sig varken på en felsida eller i ett e-postmeddelande. Den här skärmen är det enda stället där den syns, och den är bara till nytta om du öppnar den.</target>
+            </trans-unit>
+            <trans-unit id="GSYB1xh">
+                <source>description.guided_step_payment_basket_integrity_offenders</source>
+                <target>Ett antal säger inte vad som ska göras: under varje rad anger listan beställningarna bakom det, var och en med en länk för att öppna den i administrationen. Det är där arbetet börjar.</target>
+            </trans-unit>
+            <trans-unit id="eiduuiL">
+                <source>description.guided_step_payment_basket_integrity_open</source>
+                <target>Skärmen samlar allt som webbplatsen kontrollerar av sig själv. Sex av raderna gäller dina beställningar: en mottagen betalning vars beställning aldrig har gått iväg, en levererad beställning utan motsvarande betalning, ett belopp eller en valuta som inte stämmer, en levererad beställning utan fakturanummer, rader som inte går ihop, en varukorg med en artikel som har tagits bort ur sortimentet.</target>
+            </trans-unit>
+            <trans-unit id="bWJwjeF">
+                <source>description.guided_step_payment_basket_integrity_rows</source>
+                <target>De har typen ”basket-integrity” och anger var och en hur många beställningar de har hittat. Beställningar som har gjorts i testläge räknas inte med: en butik som provkör sin försäljning skriver beställningar som ingen betalar eller levererar, och alla skulle se ut som fel här.</target>
+            </trans-unit>
+            <trans-unit id="Qqh3X78">
+                <source>description.guided_step_payment_basket_integrity_run</source>
+                <target>De sex kontrollerna körs av sig själva varje vecka. Knappen kör om dem genast, om sidan är tom eller om du nyss har rättat något.</target>
+            </trans-unit>
+            <trans-unit id="YQe2I9y">
+                <source>description.guided_step_payment_basket_integrity_status</source>
+                <target>Tabellen öppnas på det som återstår att åtgärda: välj ”Alla statusar” för att också se kontrollerna som inte har hittat något.</target>
+            </trans-unit>
+            <trans-unit id="GVdEsxs">
+                <source>description.guided_step_payment_charged_undelivered_open</source>
+                <target>En beställning som är betald men inte levererad står kvar som bekräftad, och bara den har knappen i nästa steg. Åtgärda först orsaken som loggen anger: kortets saldo, kodens kvot eller ett leveransfel.</target>
+            </trans-unit>
+            <trans-unit id="aHWiDoj">
+                <source>description.guided_step_payment_charged_undelivered_refund</source>
+                <target>Om den inte kan levereras återbetalar du kunden hos betalleverantören: dess webhook markerar beställningen som återbetald och ger presentkortet tillbaka det som beställningen hade tagit från det.</target>
+            </trans-unit>
+            <trans-unit id="ZADZ.pE">
+                <source>description.guided_step_payment_charged_undelivered_retry</source>
+                <target>Klicket gör om hela leveransen och anger om den lyckades. Inga pengar dras en andra gång.</target>
+            </trans-unit>
+            <trans-unit id="oJE4bm6">
+                <source>description.guided_step_payment_discount_code_active</source>
+                <target>När rutan inte är förbockad pausas koden utan att den raderas eller att dess räknare nollställs.</target>
+            </trans-unit>
+            <trans-unit id="849UuDC">
+                <source>description.guided_step_payment_discount_code_code</source>
+                <target>Det som kunden skriver i sin varukorg. Den ska gå att läsa upp och skriva av: håll den kort och utan tecken som kan läsas på två sätt.</target>
+            </trans-unit>
+            <trans-unit id="3DEfG44">
+                <source>description.guided_step_payment_discount_code_kind</source>
+                <target>Procent eller fast belopp. Valet avgör vad nästa fält betyder, eftersom de två delar en enda kolumn.</target>
+            </trans-unit>
+            <trans-unit id="DpPVuQw">
+                <source>description.guided_step_payment_discount_code_limits</source>
+                <target>Hur många beställningar som får använda den som mest, bredvid minimibeloppet som en beställning måste nå och de två datumen som avgränsar den: var och en av dem kan neka koden, i det ögonblick då beställningen låses.</target>
+            </trans-unit>
+            <trans-unit id="JGtcCMX">
+                <source>description.guided_step_payment_discount_code_live</source>
+                <target>Räknaren ökar bara med betalda beställningar, och kolumnen Testläge anger i vilket läge butiken tog betalt den dag då koden skrevs: en kod som skapats vid ett test kan aldrig användas på riktigt.</target>
+            </trans-unit>
+            <trans-unit id="Dr3uDcp">
+                <source>description.guided_step_payment_discount_code_new</source>
+                <target>Den vanliga knappen Ny: till skillnad från ett presentkort innehåller en kod inga pengar och skrivs direkt i formuläret.</target>
+            </trans-unit>
+            <trans-unit id="paLRBJR">
+                <source>description.guided_step_payment_discount_code_open</source>
+                <target>Alla koder som butiken har skrivit finns i listan, med vad de drar av och hur många gånger de har använts.</target>
+            </trans-unit>
+            <trans-unit id="wnKo.BR">
+                <source>description.guided_step_payment_discount_code_save</source>
+                <target>Koden kan användas så snart den är sparad, inom gränserna som anges ovan.</target>
+            </trans-unit>
+            <trans-unit id="kvKGuT6">
+                <source>description.guided_step_payment_discount_code_value</source>
+                <target>Läses som procent för den första typen och i cent för den andra: 10 betyder antingen en tiondel av beställningen eller tio cent mindre.</target>
+            </trans-unit>
+            <trans-unit id="_U.pt07">
+                <source>description.guided_step_payment_export_format</source>
+                <target>CSV för ett kalkylprogram eller bokföraren, JSON för ett annat verktyg, SQL för att läsa in en databas på nytt. Beställningarnas åtkomsttokens finns aldrig med.</target>
+            </trans-unit>
+            <trans-unit id="4mR90Wq">
+                <source>description.guided_step_payment_export_open</source>
+                <target>Exporten tar med alla beställningar i tabellen, även arkiverade, oavsett vilket filter som visas.</target>
+            </trans-unit>
+            <trans-unit id="6N_bGCl">
+                <source>description.guided_step_payment_export_payments</source>
+                <target>Skärmen för betalningar har samma knapp: den ger beloppen som verkligen har tagits emot, leverantör för leverantör.</target>
+            </trans-unit>
+            <trans-unit id="Vc7NPEr">
+                <source>description.guided_step_payment_gateway_setup_check</source>
+                <target>På skärmen för kontroller anger varje leverantörs rad om dess nycklar verkligen godkänns: en återkallad eller felkopierad nyckel ser ut som en giltig fram till den första kunden som betalar.</target>
+            </trans-unit>
+            <trans-unit id="huatacW">
+                <source>description.guided_step_payment_gateway_setup_default</source>
+                <target>Varje leverantör vars nycklar är sparade erbjuds kunden. ”Betalleverantör”, bland gruppens inställningar som inte är känsliga, anger bara vilken som är förvald i varukorgen.</target>
+            </trans-unit>
+            <trans-unit id=".RLNiBx">
+                <source>description.guided_step_payment_gateway_setup_key</source>
+                <target>Välj din leverantörs hemliga nyckel, Stripe eller Revolut: båda har en riktig och en för test. Du hämtar dem i leverantörens kontrollpanel, och Revolut-guiden beskriver var.</target>
+            </trans-unit>
+            <trans-unit id="y3PeFng">
+                <source>description.guided_step_payment_gateway_setup_open</source>
+                <target>Nycklarna och hemligheterna är känsliga inställningar: konfigurationen listar dem för sig, dolda, när knappen ”Visa känsliga uppgifter” är påslagen.</target>
+            </trans-unit>
+            <trans-unit id="wP0C.Pt">
+                <source>description.guided_step_payment_gateway_setup_value</source>
+                <target>Klistra in den precis som leverantören anger den, utan mellanslag runt om, och spara. Gör samma sak för testnyckeln: det är den som testläget använder.</target>
+            </trans-unit>
+            <trans-unit id="NCe._ZM">
+                <source>description.guided_step_payment_gateway_setup_webhook</source>
+                <target>Utan den avvisar webbplatsen leverantörens aviseringar och ingen beställning markeras som betald. Stripe ger den när webhooken skapas i dess kontrollpanel, där du ska bocka för checkout.session.completed, charge.refunded och charge.dispute.closed. På en webbplats som säljer prenumerationer ska du också bocka för customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid och invoice.payment_failed. För Revolut finns ett kommando som registrerar den med ORDER_COMPLETED och DISPUTE_LOST och sparar den (se dess guide).</target>
+            </trans-unit>
+            <trans-unit id="pMNxMMT">
+                <source>description.guided_step_payment_gift_card_issue_amount</source>
+                <target>Det anges i butikens valuta och blir kortets hela saldo, som innehavaren använder på så många beställningar som behövs.</target>
+            </trans-unit>
+            <trans-unit id="MV_WBZ1">
+                <source>description.guided_step_payment_gift_card_issue_code</source>
+                <target>Den visas i meddelandet ovanför listan som du kommer tillbaka till och går sedan att läsa i listan över kort: ge den till den som kortet är avsett för.</target>
+            </trans-unit>
+            <trans-unit id=".kCwiia">
+                <source>description.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Koden slumpas fram när du bekräftar, på samma sätt som vid ett köp: den skrivs inte in någonstans.</target>
+            </trans-unit>
+            <trans-unit id="Zbn3t9N">
+                <source>description.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Bocka av Aktivt: kortet nekas i varukorgen, men dess återstående saldo är orört. Samma reglage finns också i listan.</target>
+            </trans-unit>
+            <trans-unit id="7YRGF83">
+                <source>description.guided_step_payment_gift_card_issue_edit</source>
+                <target>Den dag då ett kort anmäls som förlorat eller stulet letar du upp det i listan med dess kod och öppnar det för att ändra det.</target>
+            </trans-unit>
+            <trans-unit id="hTHiGYg">
+                <source>description.guided_step_payment_gift_card_issue_link</source>
+                <target>Visningsknappen visar kortets adress, den som mottagaren har fått: det är den du skickar på nytt till kunden som har tappat bort sitt meddelande.</target>
+            </trans-unit>
+            <trans-unit id="bR0j8lt">
+                <source>description.guided_step_payment_gift_card_issue_open</source>
+                <target>Alla kort finns i listan, sålda eller utfärdade för hand: de som har skrivits här känns igen på att de inte anger någon beställning.</target>
+            </trans-unit>
+            <trans-unit id="BCtiTRp">
+                <source>description.guided_step_payment_gift_card_issue_save</source>
+                <target>Om du bockar för det igen senare fortsätter kortet där det var, med samma kod och samma saldo.</target>
+            </trans-unit>
+            <trans-unit id="3Uhjrrk">
+                <source>description.guided_step_payment_gift_card_issue_start</source>
+                <target>Knappen Utfärda, ovanför listan, och ingen knapp Ny: saldot bestäms av beloppet i stället för att skrivas in, och kan inte ändras efteråt.</target>
+            </trans-unit>
+            <trans-unit id="tOpIhxB">
+                <source>description.guided_step_payment_gift_card_issue_validity</source>
+                <target>Om fältet lämnas tomt går kortet aldrig ut. Om det är ifyllt slutar kortet att gälla den dagen, oavsett vilket saldo som är kvar.</target>
+            </trans-unit>
+            <trans-unit id="UVQR2oQ">
+                <source>description.guided_step_payment_in_app_setup_key</source>
+                <target>Apple kräver två nycklar: ”In-App Purchase” (apple-iap-key-id, apple-iap-private-key) kontrollerar köpen, teamets nyckel (apple-key-id, apple-private-key) skriver katalogen, tillsammans med apple-issuer-id, apple-bundle-id och apple-app-id. Google kräver bara en: tjänstekontots JSON-fil, tillsammans med google-play-package-name. Guiden ”Sälja i mobilappen” beskriver var du hittar dem.</target>
+            </trans-unit>
+            <trans-unit id="Z6TXewN">
+                <source>description.guided_step_payment_in_app_setup_notifications</source>
+                <target>I App Store Connect, serveraviseringar från App Store, version 2: https://din-webbplats/payment/store/apple. Hos Google, en push-prenumeration i Pub/Sub till https://din-webbplats/payment/store/google?token=…, med samma token inklistrad i google-play-notification-token. Utan dem tar en återbetalning ingenting tillbaka, och en prenumeration som har avslutats i appbutiken förblir öppen.</target>
+            </trans-unit>
+            <trans-unit id="DzzlYGm">
+                <source>description.guided_step_payment_in_app_setup_open</source>
+                <target>Nycklarna från Apple och Google är känsliga inställningar: konfigurationen listar dem för sig, dolda, när knappen ”Visa känsliga uppgifter” är påslagen.</target>
+            </trans-unit>
+            <trans-unit id="5GMquBf">
+                <source>description.guided_step_payment_in_app_setup_publish</source>
+                <target>Kommandot php bin/console c975l:payment:store:publish skapar eller uppdaterar varje dag, av sig självt, det som webbplatsen säljer hos Apple och Google, även prenumerationer (en produkt per erbjudande och period): ingenting behöver skrivas in för hand i konsolerna. Varje köp visas sedan i Betalning › Köp i appen.</target>
+            </trans-unit>
+            <trans-unit id="fxtwo4m">
+                <source>description.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Ett testköp i appbutikerna levereras bara till en innehavare som finns i payment-store-sandbox-holders, avgränsade med kommatecken, bland gruppens inställningar som inte är känsliga. Ange kontot som lämnas till Apples granskning innan du skickar in appen, och dina testare: en app vars köp misslyckas vid granskningen avvisas.</target>
+            </trans-unit>
+            <trans-unit id="DILkIxt">
+                <source>description.guided_step_payment_in_app_setup_value</source>
+                <target>Klistra in hela innehållet i Apples .p8-fil eller Googles JSON-fil, precis som det är, och spara. Gör samma sak för varje inställning för den butik som du säljer i.</target>
+            </trans-unit>
+            <trans-unit id="D9HAEMH">
+                <source>description.guided_step_payment_order_emails_done</source>
+                <target>Nästa orderbekräftelse skickas från den här adressen, och kundens svar kommer till den som du har valt.</target>
+            </trans-unit>
+            <trans-unit id="_oh2Ttp">
+                <source>description.guided_step_payment_order_emails_key</source>
+                <target>Utan den skickas inga beställningsmejl: det är den enda av de här inställningarna som är obligatorisk.</target>
+            </trans-unit>
+            <trans-unit id="WM7T53v">
+                <source>description.guided_step_payment_order_emails_open</source>
+                <target>Gruppens inställningar som inte är känsliga: e-postens avsändare finns där, bredvid leverantören som föreslås som standard.</target>
+            </trans-unit>
+            <trans-unit id="DlnJWWF">
+                <source>description.guided_step_payment_order_emails_value</source>
+                <target>En adress på webbplatsens domän som dess e-postserver får använda, och spara sedan. Namnet som visas, svarsadressen och den dolda kopian ställs in på samma sätt.</target>
+            </trans-unit>
+            <trans-unit id="AN5Mf_f">
+                <source>description.guided_step_payment_payment_link_amount</source>
+                <target>Det anges i butikens valuta och inklusive moms, som alla priser här. Momsen räknas ut ur beloppet enligt satsen i inställningen payment-link-vat-rate.</target>
+            </trans-unit>
+            <trans-unit id="U5x.XNY">
+                <source>description.guided_step_payment_payment_link_create</source>
+                <target>Beställningen låses direkt och dess korta adress visas ovanför formuläret: skicka den med sms eller e-post, den betalas på nätet som vilken beställning som helst.</target>
+            </trans-unit>
+            <trans-unit id="uzYpq.J">
+                <source>description.guided_step_payment_payment_link_description</source>
+                <target>Valfritt: några rader som kunden läser på sin beställning. Donovan kan omformulera dem åt dig.</target>
+            </trans-unit>
+            <trans-unit id="xIPcgv8">
+                <source>description.guided_step_payment_payment_link_email</source>
+                <target>Dit skickas bekräftelsen när beställningen är betald, och det är adressen som knyter beställningen till kundens konto om ett sådant skapas.</target>
+            </trans-unit>
+            <trans-unit id="GryGAL7">
+                <source>description.guided_step_payment_payment_link_label</source>
+                <target>Det som kunden läser på sin beställning, på sin faktura och i sin bekräftelse: ”Handpenning parkettläggning”, ”Cykelreparation”.</target>
+            </trans-unit>
+            <trans-unit id="MTKQxdm">
+                <source>description.guided_step_payment_payment_link_open</source>
+                <target>Betallänken skrivs från listan över beställningar, där beställningen som den skapar också hamnar.</target>
+            </trans-unit>
+            <trans-unit id="DSDBs8F">
+                <source>description.guided_step_payment_payment_link_start</source>
+                <target>Knappen Betallänk, ovanför listan: du behöver inte välja någon rad, beställningen skrivs av formuläret som knappen öppnar.</target>
+            </trans-unit>
+            <trans-unit id="f4r_z3e">
+                <source>description.guided_step_payment_refund_check_detail</source>
+                <target>Status, datum och återbetalt belopp visas där.</target>
+            </trans-unit>
+            <trans-unit id="nxynZ8C">
+                <source>description.guided_step_payment_refund_check_fields</source>
+                <target>Återbetalningen görs hos leverantören, och webbplatsen läser den via dess webhook. Hel återbetalning eller förlorad tvist: beställningen blir Återbetald, det som den sålde lämnas inte längre ut och ett eventuellt använt presentkort får tillbaka sitt belopp. Delvis: beställningen förblir betald och kontrollpanelen påpekar det i 30 dagar. Om åtkomsten ska upphöra återbetalar du resten hos leverantören.</target>
+            </trans-unit>
+            <trans-unit id="0VqV3Yl">
+                <source>description.guided_step_payment_refund_check_open</source>
+                <target>Listan är filtrerad på beställningar där minst en del har betalats tillbaka till kunden.</target>
+            </trans-unit>
+            <trans-unit id="SR8LZlo">
+                <source>description.guided_step_payment_shipping_done</source>
+                <target>En markerad beställning lämnar beställningarna som väntar på att skickas: morgondagens ark innehåller bara det som återstår. En belöning skickas för sig, med knappen bredvid.</target>
+            </trans-unit>
+            <trans-unit id="DdgTkfk">
+                <source>description.guided_step_payment_shipping_filter</source>
+                <target>Betald är det enda läget då ett paket skickas: en beställning som bara är bekräftad har inte betalats, och ingenting skickas för den.</target>
+            </trans-unit>
+            <trans-unit id="ojd4DBv">
+                <source>description.guided_step_payment_shipping_grid_active</source>
+                <target>Bara en aktiv zon används vid betalningen. Spara och skriv sedan nästa zon på samma sätt.</target>
+            </trans-unit>
+            <trans-unit id="EFVqAIn">
+                <source>description.guided_step_payment_shipping_grid_check</source>
+                <target>Skärmen för hälsokontroll påpekar det som frakttabellen inte säger: ingen zon trots att butiken säljer paket, ingen eller flera standardzoner, en zon utan viktsteg, en zon utan ett steg utan övre gräns. Läs den när tabellen är skriven, hellre än i en månads beställningar.</target>
+            </trans-unit>
+            <trans-unit id="dPyH5v5">
+                <source>description.guided_step_payment_shipping_grid_countries</source>
+                <target>Länderna som levereras till det här priset. Lämna tomt för standardzonen, dit ett land hör som inte nämns någon annanstans – skriv den också, annars nekas en sådan beställning.</target>
+            </trans-unit>
+            <trans-unit id="ebRCRvl">
+                <source>description.guided_step_payment_shipping_grid_name</source>
+                <target>Namnet är bara till för dig: ”Frankrike”, ”Europeiska unionen”, ”Resten av världen”. Kunden ser det aldrig.</target>
+            </trans-unit>
+            <trans-unit id="AzxIXBG">
+                <source>description.guided_step_payment_shipping_grid_new</source>
+                <target>En zon samlar länderna som du levererar till samma pris, och har sina egna viktsteg.</target>
+            </trans-unit>
+            <trans-unit id="GTiaNuM">
+                <source>description.guided_step_payment_shipping_grid_open</source>
+                <target>Skärmen listar zonerna som redan är skrivna. En tom lista betyder en butik som skickar allt gratis.</target>
+            </trans-unit>
+            <trans-unit id="Q1Hw.jN">
+                <source>description.guided_step_payment_shipping_grid_rates</source>
+                <target>Ett pris per viktsteg. Paketet debiteras enligt det första steget som det ryms i. Avsluta med ett steg utan övre gräns, annars går det inte att beställa ett paket som är tyngre än alla andra.</target>
+            </trans-unit>
+            <trans-unit id="m6GSizM">
+                <source>description.guided_step_payment_shipping_labels</source>
+                <target>Ett ark för hela utskicket, som öppnas i en annan flik: det samlar beställningarna som väntar på att skickas och har en adress, och säger till när det inte finns någon.</target>
+            </trans-unit>
+            <trans-unit id="XNcRLfX">
+                <source>description.guided_step_payment_shipping_open</source>
+                <target>Alla beställningar finns där, oavsett status, vilket är mer än vad som behövs för ett utskick.</target>
+            </trans-unit>
+            <trans-unit id="yH9irXB">
+                <source>description.guided_step_payment_shipping_send</source>
+                <target>På raden för beställningen som du nyss har packat. Den visas bara på en betald beställning med något att posta och som ännu inte är markerad. Klicket öppnar en bekräftelse, som registrerar utskicket och meddelar kunden med e-post.</target>
+            </trans-unit>
+            <trans-unit id="FS8I.i.">
+                <source>description.guided_step_payment_shop_identity_invoice</source>
+                <target>Prefixet står före året och löpnumret i varje nummer, till exempel FA2026-0001. Uppgifterna trycks längst ner på varje faktura: SIREN, momsnummer eller uppgift om momsbefrielse. Så länge de är tomma ska du inte bocka för fakturan i mallarna för beställningsmejl.</target>
+            </trans-unit>
+            <trans-unit id="g5O.uL4">
+                <source>description.guided_step_payment_shop_identity_key</source>
+                <target>Börja med namnet och valutan: namnet visas i e-postmeddelandena till kunden, och valutan, en kod med tre bokstäver som EUR, är den som varje beställning skrivs i.</target>
+            </trans-unit>
+            <trans-unit id="6eG0g0F">
+                <source>description.guided_step_payment_shop_identity_open</source>
+                <target>Namn, valuta, land för uppskattning av frakten, gräns för fri frakt, returtid, prefix och uppgifter på fakturorna: allt som presenterar butiken för kunden ställs in här.</target>
+            </trans-unit>
+            <trans-unit id="jEIxymA">
+                <source>description.guided_step_payment_shop_identity_value</source>
+                <target>Skriv värdet och spara. Belopp, som gränsen för fri frakt, skrivs i cent.</target>
+            </trans-unit>
+            <trans-unit id="M87C7i9">
+                <source>description.guided_step_payment_subscription_review_detail</source>
+                <target>Erbjudandet, perioden, priset, slutet på den betalda perioden, om förnyelsen är stoppad, och antingen datumet då ångerrätten avstods eller prenumerationens startdatum efter de 14 dagarna.</target>
+            </trans-unit>
+            <trans-unit id="OAU50fq">
+                <source>description.guided_step_payment_subscription_review_open</source>
+                <target>Listan hålls uppdaterad av betalleverantören: ingenting skapas eller ändras här för hand.</target>
+            </trans-unit>
+            <trans-unit id="btj2amS">
+                <source>description.guided_step_payment_subscription_review_orders</source>
+                <target>Varje betald period är en beställning, med sin faktura, på skärmen för beställningar: en återbetalning syns där som för vilken beställning som helst.</target>
+            </trans-unit>
+            <trans-unit id="LQKFQtI">
+                <source>description.guided_step_payment_test_mode_check</source>
+                <target>Varukorgen visar sin banderoll om testbetalning. Gör en fullständig betalning för att kontrollera att beställningen verkligen blir betald.</target>
+            </trans-unit>
+            <trans-unit id="5fp.gYP">
+                <source>description.guided_step_payment_test_mode_disable</source>
+                <target>Samma genväg, med ändrad etikett, växlar tillbaka butiken till de riktiga nycklarna.</target>
+            </trans-unit>
+            <trans-unit id="D03l6hW">
+                <source>description.guided_step_payment_test_mode_done</source>
+                <target>Testbetalningen finns kvar bland betalningarna och känns igen på att dess beställning saknar faktura: ett test påverkar aldrig fakturornas nummerserie.</target>
+            </trans-unit>
+            <trans-unit id="b.OhtKa">
+                <source>description.guided_step_payment_test_mode_enable</source>
+                <target>Butiken växlar till den aktiva leverantörens testnycklar. Ingen debiteras så länge läget är påslaget.</target>
+            </trans-unit>
+            <trans-unit id="VGy3T5j">
+                <source>description.guided_step_payment_test_mode_open</source>
+                <target>Genvägen för testbetalningar finns där, bredvid den för underhållsläge.</target>
+            </trans-unit>
+            <trans-unit id="phQo4Nv">
+                <source>description.guided_step_payment_transaction_review_basket</source>
+                <target>Fältet Varukorg leder till beställningen, med adress, innehåll och status.</target>
+            </trans-unit>
+            <trans-unit id="jAHoQn_">
+                <source>description.guided_step_payment_transaction_review_detail</source>
+                <target>Den ursprungliga varukorgen, valutan och transaktionens identifierare är samlade där.</target>
+            </trans-unit>
+            <trans-unit id="dCEEEkE">
+                <source>description.guided_step_payment_transaction_review_open</source>
+                <target>Varje betalning finns i listan med leverantör, belopp och status.</target>
+            </trans-unit>
+            <trans-unit id="BkNaLjq">
+                <source>description.guided_step_payment_transaction_review_provider</source>
+                <target>Transaktionens identifierare är själv länken till Stripes kontrollpanel, när den har registrerats. Revolut har ingen fast adress för en beställning, så där visas bara identifieraren.</target>
+            </trans-unit>
+            <trans-unit id="50K91Az">
+                <source>description.partial_refunds</source>
+                <target>%count% beställning(ar) som har återbetalats delvis de senaste 30 dagarna ger fortfarande tillgång till det som de sålde. Kontrollera hos din betalleverantör att det är avsiktligt: bara en hel återbetalning tar bort tillgången.</target>
+            </trans-unit>
+            <trans-unit id="bedYlU5">
+                <source>description.payment_gateway_unavailable</source>
+                <target>Inställningen ”Betalleverantör” är tom eller anger en leverantör som inget bundle registrerar: ingen varukorg kan betalas.</target>
+            </trans-unit>
+            <trans-unit id="YiSizEr">
+                <source>description.payment_keys_missing</source>
+                <target>De riktiga nycklarna för %gateway% är inte ifyllda eller går inte att läsa: varukorgen kan inte bekräftas.</target>
+            </trans-unit>
+            <trans-unit id="w24YblQ">
+                <source>description.payment_keys_missing_test</source>
+                <target>Testbetalningar är påslagna och testnycklarna för %gateway% är inte ifyllda eller går inte att läsa: varukorgen kan inte bekräftas.</target>
+            </trans-unit>
+            <trans-unit id="pxD19ev">
+                <source>description.payment_link</source>
+                <target>Ta betalt för det som katalogen inte säljer: en handpenning, en reparation, en faktura. Beställningen skrivs låst, och dess länk betalas på nätet som vilken beställning som helst.</target>
+            </trans-unit>
+            <trans-unit id="L1QL409">
+                <source>description.shop_email_bcc_missing</source>
+                <target>”Butikens e-postadress (dold kopia)” är tom: ingen kopia av orderbekräftelserna och nedladdningslänkarna sparas. Ange en adress för att ha dem kvar.</target>
+            </trans-unit>
+            <trans-unit id="Fh4ZLEx">
+                <source>description.vat_number</source>
+                <target>Momsregistreringsnummer för EU-handel, trycks på fakturan (FR12345678901)</target>
+            </trans-unit>
+            <trans-unit id="QtEQVTk">
+                <source>error.already_ordered</source>
+                <target>Beställningen är redan registrerad: din varukorg börjar om från noll</target>
+            </trans-unit>
+            <trans-unit id="rbixXQO">
+                <source>error.checkout_other_mode</source>
+                <target>Beställningen gjordes i det andra betalningsläget: din varukorg börjar om från noll</target>
+            </trans-unit>
+            <trans-unit id="3CzEeUY">
+                <source>error.code_changed</source>
+                <target>Koden är inte längre den som gällde för beställningen: priset har uppdaterats</target>
+            </trans-unit>
+            <trans-unit id="h4gxgNh">
+                <source>error.code_exhausted</source>
+                <target>Koden har redan använts så många gånger som tillåts</target>
+            </trans-unit>
+            <trans-unit id="Zw68nMH">
+                <source>error.code_expired</source>
+                <target>Koden gäller inte längre</target>
+            </trans-unit>
+            <trans-unit id="vZgknjQ">
+                <source>error.code_live_in_test_mode</source>
+                <target>Det här är en riktig kod: butiken är i testläge och godtar bara koder som har skapats i testläge</target>
+            </trans-unit>
+            <trans-unit id="SKCoANx">
+                <source>error.code_minimum</source>
+                <target>Koden kräver en varukorg på minst %amount% €</target>
+            </trans-unit>
+            <trans-unit id="RsoK3pS">
+                <source>error.code_no_balance</source>
+                <target>Presentkortet är förbrukat</target>
+            </trans-unit>
+            <trans-unit id="j49DYb3">
+                <source>error.code_nothing_to_discount</source>
+                <target>Det finns ingenting att dra av på den här varukorgen</target>
+            </trans-unit>
+            <trans-unit id="5uJUWl6">
+                <source>error.code_too_many_attempts</source>
+                <target>Du har provat för många koder: vänta några minuter innan du provar en till</target>
+            </trans-unit>
+            <trans-unit id="lkpD2cn">
+                <source>error.code_unknown</source>
+                <target>Koden finns inte</target>
+            </trans-unit>
+            <trans-unit id="b1C5KYM">
+                <source>error.code_wrong_currency</source>
+                <target>Presentkortet är i en annan valuta än varukorgen</target>
+            </trans-unit>
+            <trans-unit id="3gxyS_O">
+                <source>error.payment_link_not_addable</source>
+                <target>En betallänk kan inte läggas i varukorgen.</target>
+            </trans-unit>
+            <trans-unit id="CLPNUH3">
+                <source>error.quantity_invalid</source>
+                <target>Antalet är inte giltigt: ta bort raden från varukorgen eller lägg till minst en</target>
+            </trans-unit>
+            <trans-unit id="9Aypio_">
+                <source>error.shipping_changed</source>
+                <target>Leveransen till den angivna adressen kostar inte det som varukorgen uppskattade: priset har uppdaterats</target>
+            </trans-unit>
+            <trans-unit id="z1oPU0i">
+                <source>error.shipping_too_heavy</source>
+                <target>Paketet överskrider vikten som butiken skickar till det här landet: kontakta oss för att slutföra beställningen</target>
+            </trans-unit>
+            <trans-unit id="YohpwqS">
+                <source>error.shipping_unavailable</source>
+                <target>Butiken skickar inte till det här landet: kontakta oss för att slutföra beställningen</target>
+            </trans-unit>
+            <trans-unit id="gpfPxFn">
+                <source>error.subscription_not_addable</source>
+                <target>En prenumeration tecknas från sitt erbjudande, inte från varukorgen.</target>
+            </trans-unit>
+            <trans-unit id="V4BfzVa">
+                <source>flash.age_verification_required</source>
+                <target>Din varukorg innehåller en artikel som bara är för vuxna: bekräfta din ålder innan du betalar.</target>
+            </trans-unit>
+            <trans-unit id="9l6W7jL">
+                <source>flash.basket_kept_paid</source>
+                <target>Varukorgen har inte tagits bort: betalningen visade sig ha gått igenom, och den sparas som en beställning</target>
+            </trans-unit>
+            <trans-unit id="VQae9u1">
+                <source>flash.delivery_retried</source>
+                <target>Beställningen har levererats</target>
+            </trans-unit>
+            <trans-unit id="fGDV01D">
+                <source>flash.delivery_still_held</source>
+                <target>Beställningen kunde fortfarande inte levereras: koden täcker den inte, eller så misslyckas leveransen igen (se loggen)</target>
+            </trans-unit>
+            <trans-unit id="KVIUnzj">
+                <source>flash.gift_card_issued</source>
+                <target>Presentkortet är utfärdat. Dess kod är %code%.</target>
+            </trans-unit>
+            <trans-unit id="FoMAdAa">
+                <source>flash.no_shipping_labels</source>
+                <target>Ingen beställning med en adress att skriva ut väntar på att skickas.</target>
+            </trans-unit>
+            <trans-unit id="AZ4HA_b">
+                <source>flash.order_not_deletable</source>
+                <target>En beställning, en faktura och dess betalning är bokföringsunderlag: de kan inte tas bort</target>
+            </trans-unit>
+            <trans-unit id="dvhXWqe">
+                <source>flash.payment_link_created</source>
+                <target>Betallänken har skapats.</target>
+            </trans-unit>
+            <trans-unit id="tKqVN0W">
+                <source>flash.payment_test_mode_disabled</source>
+                <target>Testbetalningar är avstängda: butiken tar betalt på riktigt igen.</target>
+            </trans-unit>
+            <trans-unit id="j7S84W9">
+                <source>flash.payment_test_mode_enabled</source>
+                <target>Testbetalningar är påslagna: testnycklarna används och ingen debiteras.</target>
+            </trans-unit>
+            <trans-unit id="g9gMGrm">
+                <source>flash.payment_unavailable</source>
+                <target>Det går tillfälligt inte att betala, men din varukorg är sparad. Försök igen senare eller kontakta oss.</target>
+            </trans-unit>
+            <trans-unit id="PDyehaa">
+                <source>flash.sign_in_to_order</source>
+                <target>Logga in eller skapa ett konto för att slutföra beställningen, din varukorg är sparad.</target>
+            </trans-unit>
+            <trans-unit id="Ck8jCCG">
+                <source>flash.subscription_cancel_failed</source>
+                <target>Förnyelsen kunde inte stoppas, försök igen eller kontakta oss.</target>
+            </trans-unit>
+            <trans-unit id="EoTVyhU">
+                <source>flash.subscription_canceled</source>
+                <target>Förnyelsen är stoppad: din prenumeration är öppen till slutet av den betalda perioden.</target>
+            </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>Bytet kunde inte göras och din prenumeration är oförändrad. Om din bank nekade betalningen, byt kort och försök igen.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Din prenumeration är bytt, från och med nu.</target>
+            </trans-unit>
+            <trans-unit id="TS_GxnT">
+                <source>flash.subscription_expired</source>
+                <target>Formulärets giltighetstid har gått ut, försök igen.</target>
+            </trans-unit>
+            <trans-unit id="_ju.jak">
+                <source>flash.subscription_manage_failed</source>
+                <target>Sidan för att hantera ditt betalningssätt kunde inte öppnas, försök igen.</target>
+            </trans-unit>
+            <trans-unit id="BYkskh8">
+                <source>flash.subscription_not_available</source>
+                <target>Det går inte att teckna den här prenumerationen just nu.</target>
+            </trans-unit>
+            <trans-unit id="KqrR67J">
+                <source>flash.subscription_waiver_required</source>
+                <target>Bocka för begäran om omedelbar åtkomst och att du avstår från ångerrätten för att byta prenumeration.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>Din prenumeration har avbrutits innan den började: ingenting debiteras.</target>
+            </trans-unit>
+            <trans-unit id="HeErg7y">
+                <source>flash.withdrawal_waiver_required</source>
+                <target><![CDATA[Bocka för att du avstår från ångerrätten för att betala beställningen.]]></target>
+            </trans-unit>
+            <trans-unit id="PoSrlv.">
+                <source>help.code_test_mode</source>
+                <target>Skapad medan butiken var i testläge: kan bara användas i testläge, aldrig för en riktig beställning</target>
+            </trans-unit>
+            <trans-unit id="wsMISUb">
+                <source>help.discount_code</source>
+                <target>Det som kunden skriver i varukorgen, med versaler</target>
+            </trans-unit>
+            <trans-unit id="rxM3zqG">
+                <source>help.discount_currency</source>
+                <target>Lämna tomt för att koden ska gälla oavsett varukorgens valuta</target>
+            </trans-unit>
+            <trans-unit id="it3aDu8">
+                <source>help.discount_max_uses</source>
+                <target>0 för ett obegränsat antal användningar</target>
+            </trans-unit>
+            <trans-unit id="bRAdeUt">
+                <source>help.discount_minimum</source>
+                <target>Jämförs med artiklarna före rabatt, exklusive frakt</target>
+            </trans-unit>
+            <trans-unit id="buDuG.H">
+                <source>help.discount_value</source>
+                <target>Beroende på den valda typen: en procentsats (10 för 10 %) eller ett belopp i cent (500 för 5 €) – samma kolumn används för båda, så värdet anges alltid som ett heltal</target>
+            </trans-unit>
+            <trans-unit id="lz.QKvF">
+                <source>help.gift_card_amount</source>
+                <target>Vad kortet är värt för sin innehavare</target>
+            </trans-unit>
+            <trans-unit id="WekZCcz">
+                <source>help.gift_card_valid_until</source>
+                <target>Lämna tomt för giltighetstiden i inställningarna (som standard ett år från i dag)</target>
+            </trans-unit>
+            <trans-unit id="sBgTOyN">
+                <source>help.payment_link_amount</source>
+                <target>Inklusive moms. Momsen räknas av enligt satsen i konfigurationen.</target>
+            </trans-unit>
+            <trans-unit id="zQgRYkD">
+                <source>help.payment_link_email</source>
+                <target>Adressen som betalningsbekräftelsen skickas till.</target>
+            </trans-unit>
+            <trans-unit id="qP_w3U6">
+                <source>help.payment_link_label</source>
+                <target>Det som kunden läser på sin betalningssida och på sitt kvitto.</target>
+            </trans-unit>
+            <trans-unit id="u9p6rCY">
+                <source>help.shipping_countries</source>
+                <target>Länderna som levereras till det här priset. Lämna tomt för standardzonen, dit ett land hör som inte nämns i någon annan.</target>
+            </trans-unit>
+            <trans-unit id="N2PtoAX">
+                <source>help.shipping_rates</source>
+                <target>Ett pris per viktsteg. Paketet debiteras enligt det första steget som det ryms i. Om inget steg täcker dess vikt nekas beställningen: avsluta med ett steg utan övre gräns.</target>
+            </trans-unit>
+            <trans-unit id="e4OF92e">
+                <source>help.shipping_zone_name</source>
+                <target>Namnet som du ger den: ”Frankrike”, ”Europeiska unionen”, ”Resten av världen”. Kunden ser det inte.</target>
+            </trans-unit>
+            <trans-unit id="iMFHcrw">
+                <source>label.account_invitation</source>
+                <target>Skapa ett konto för att när som helst hitta dina beställningar och nedladdningar.</target>
+            </trans-unit>
+            <trans-unit id="bjeFftJ">
+                <source>label.account_invitation_link</source>
+                <target>Skapa mitt konto från sidan för den här beställningen</target>
+            </trans-unit>
+            <trans-unit id="6xRnWtC">
+                <source>label.active</source>
+                <target>Aktivt</target>
+            </trans-unit>
+            <trans-unit id="4jca4DY">
+                <source>label.added</source>
+                <target>har lagts till!</target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Adress</target>
+            </trans-unit>
+            <trans-unit id="5Pwts.H">
+                <source>label.all_orders</source>
+                <target>Alla mina beställningar</target>
+            </trans-unit>
+            <trans-unit id="tz_0QiL">
+                <source>label.amount</source>
+                <target>Belopp</target>
+            </trans-unit>
+            <trans-unit id="aOXKnhI">
+                <source>label.amount_due</source>
+                <target>Att betala</target>
+            </trans-unit>
+            <trans-unit id="NMKPjze">
+                <source>label.archived</source>
+                <target>Arkiverad</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Artikel</target>
+            </trans-unit>
+            <trans-unit id="y2lMvO3">
+                <source>label.author_statement</source>
+                <target>Författarredovisning</target>
+            </trans-unit>
+            <trans-unit id="OCMHtSZ">
+                <source>label.author_statement_author</source>
+                <target>Författare</target>
+            </trans-unit>
+            <trans-unit id="I4QtYnz">
+                <source>label.author_statement_collected</source>
+                <target>Mottaget</target>
+            </trans-unit>
+            <trans-unit id="oZcFxuO">
+                <source>label.author_statement_date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="fHHkUbE">
+                <source>label.author_statement_empty</source>
+                <target>Inget verk av en författare har sålts den här månaden.</target>
+            </trans-unit>
+            <trans-unit id="5_7xJhU">
+                <source>label.author_statement_net</source>
+                <target>Exklusive moms</target>
+            </trans-unit>
+            <trans-unit id="no1zJ84">
+                <source>label.author_statement_next</source>
+                <target>Nästa månad</target>
+            </trans-unit>
+            <trans-unit id="J5rtKcr">
+                <source>label.author_statement_order</source>
+                <target>Beställning</target>
+            </trans-unit>
+            <trans-unit id="3fJ2TGO">
+                <source>label.author_statement_previous</source>
+                <target>Föregående månad</target>
+            </trans-unit>
+            <trans-unit id="ExgMSXE">
+                <source>label.author_statement_share</source>
+                <target>Författarens andel</target>
+            </trans-unit>
+            <trans-unit id="vqupOnf">
+                <source>label.author_statement_title</source>
+                <target>Författarredovisning, %month%</target>
+            </trans-unit>
+            <trans-unit id="zz8fXsM">
+                <source>label.author_statement_totals</source>
+                <target>Summor per författare</target>
+            </trans-unit>
+            <trans-unit id="cOQz4QL">
+                <source>label.author_statement_work</source>
+                <target>Verk</target>
+            </trans-unit>
+            <trans-unit id="ILp1c_1">
+                <source>label.back_to_orders</source>
+                <target>Tillbaka till mina beställningar</target>
+            </trans-unit>
+            <trans-unit id="T8.rAB6">
+                <source>label.balance</source>
+                <target>Saldo</target>
+            </trans-unit>
+            <trans-unit id="56tqkOW">
+                <source>label.basket</source>
+                <target>Varukorg</target>
+            </trans-unit>
+            <trans-unit id="sYCgnMW">
+                <source>label.basket_counterparts_reminder</source>
+                <target>Dina beställda belöningar:</target>
+            </trans-unit>
+            <trans-unit id="0PeYSNW">
+                <source>label.basket_delivered</source>
+                <target>Din beställning har skickats till adressen:</target>
+            </trans-unit>
+            <trans-unit id="mkcfkL6">
+                <source>label.basket_delivery</source>
+                <target>Din beställning kommer att skickas till adressen:</target>
+            </trans-unit>
+            <trans-unit id="kWNz7g9">
+                <source>label.basket_download</source>
+                <target>Du har köpt digitala produkter. Ett e-postmeddelande med nedladdningsinstruktioner har skickats till dig.</target>
+            </trans-unit>
+            <trans-unit id="HVTPZS0">
+                <source>label.basket_empty</source>
+                <target>Din varukorg är tom</target>
+            </trans-unit>
+            <trans-unit id="KqxCJzy">
+                <source>label.basket_products_reminder</source>
+                <target>Dina beställda produkter:</target>
+            </trans-unit>
+            <trans-unit id="ASotSRN">
+                <source>label.basket_reminder</source>
+                <target>Din beställning väntar på dig</target>
+            </trans-unit>
+            <trans-unit id="H34EUHn">
+                <source>label.basket_reminder_first</source>
+                <target>Du har bekräftat beställningen utan att betala den. Du kan betala med ett klick, utan att fylla i något igen.</target>
+            </trans-unit>
+            <trans-unit id="VQXo.tb">
+                <source>label.basket_reminder_ignore</source>
+                <target>Om du har ändrat dig behöver du inte göra något: beställningen tas bort automatiskt efter %days% dagar, tillsammans med uppgifterna som du har fyllt i.</target>
+            </trans-unit>
+            <trans-unit id=".jDW_P9">
+                <source>label.basket_reminder_pay</source>
+                <target>Betala min beställning</target>
+            </trans-unit>
+            <trans-unit id="CHw4Ao0">
+                <source>label.basket_reminder_second</source>
+                <target>Din beställning är fortfarande inte betald. Det här är det sista meddelandet som vi skickar om den.</target>
+            </trans-unit>
+            <trans-unit id="2k6GVfP">
+                <source>label.basket_reminder_unsubscribe</source>
+                <target>Du får det här meddelandet eftersom du har gjort beställningen utan att betala den. Om du inte vill få fler påminnelser: %url%</target>
+            </trans-unit>
+            <trans-unit id="LD7JcTE">
+                <source>label.basket_reminder_unsubscribe_button</source>
+                <target>Få inga fler påminnelser</target>
+            </trans-unit>
+            <trans-unit id="GilkGBL">
+                <source>label.basket_reminder_unsubscribe_confirm</source>
+                <target>Stoppa påminnelserna</target>
+            </trans-unit>
+            <trans-unit id="PlWktlj">
+                <source>label.basket_reminder_unsubscribed</source>
+                <target>Påminnelserna är stoppade</target>
+            </trans-unit>
+            <trans-unit id="smYk0AL">
+                <source>label.basket_status_new</source>
+                <target>Ny</target>
+            </trans-unit>
+            <trans-unit id="QvVraMh">
+                <source>label.basket_status_paid</source>
+                <target>Betald</target>
+            </trans-unit>
+            <trans-unit id="s27dSTq">
+                <source>label.basket_status_refunded</source>
+                <target>Återbetald</target>
+            </trans-unit>
+            <trans-unit id="tFsSVGR">
+                <source>label.basket_status_shipped</source>
+                <target>Skickad</target>
+            </trans-unit>
+            <trans-unit id="lM7WrUI">
+                <source>label.basket_status_validated</source>
+                <target>Bekräftad</target>
+            </trans-unit>
+            <trans-unit id="XC.lbLS">
+                <source>label.basket_thanks</source>
+                <target>Tack för din beställning och ditt förtroende!</target>
+            </trans-unit>
+            <trans-unit id="WpVvGrq">
+                <source>label.baskets</source>
+                <target>Varukorgar</target>
+            </trans-unit>
+            <trans-unit id="4wcJtt6">
+                <source>label.billed_to</source>
+                <target>Faktureras till</target>
+            </trans-unit>
+            <trans-unit id="ZfMfjHp">
+                <source>label.block_shipping</source>
+                <target>Fraktkostnad</target>
+            </trans-unit>
+            <trans-unit id="9A7z8zX">
+                <source>label.block_shipping_description</source>
+                <target>Anger vad leveransen kostar. Beloppet läses från frakttabellen och gränsen för fri frakt från butikens konfiguration</target>
+            </trans-unit>
+            <trans-unit id="0pV09w2">
+                <source>label.block_shipping_note</source>
+                <target>Förtydligande (valfritt)</target>
+            </trans-unit>
+            <trans-unit id="yB865Qi">
+                <source>label.block_subscription_offers</source>
+                <target>Prenumerationserbjudanden</target>
+            </trans-unit>
+            <trans-unit id="FZBxsZX">
+                <source>label.block_subscription_offers_cta_help</source>
+                <target>Visas bara för besökare, under erbjudandena, och adressen gäller också för knappen på varje erbjudande. Utan text eller adress leder knapparna till inloggningen.</target>
+            </trans-unit>
+            <trans-unit id="aYBHmtn">
+                <source>label.block_subscription_offers_cta_label</source>
+                <target>Knappens text</target>
+            </trans-unit>
+            <trans-unit id="wPSpRvj">
+                <source>label.block_subscription_offers_description</source>
+                <target>Prenumerationerna som säljs, sida vid sida, per månad eller per år, med hur mycket året sparar och vad var och en omfattar</target>
+            </trans-unit>
+            <trans-unit id="t9d9.Qz">
+                <source>label.block_title</source>
+                <target>Rubrik (valfri)</target>
+            </trans-unit>
+            <trans-unit id="Dvjcu4f">
+                <source>label.business_invoice</source>
+                <target>Faktura till ett företag (valfritt)</target>
+            </trans-unit>
+            <trans-unit id="pVZ2WV6">
+                <source>label.category_shop</source>
+                <target>Butik</target>
+            </trans-unit>
+            <trans-unit id="fYt2G8k">
+                <source>label.charged_undelivered</source>
+                <target>Betalda beställningar som inte har levererats</target>
+            </trans-unit>
+            <trans-unit id="rMc4Pre">
+                <source>label.choose_gateway</source>
+                <target>Hur vill du betala?</target>
+            </trans-unit>
+            <trans-unit id="MXpeMi7">
+                <source>label.city</source>
+                <target>Ort</target>
+            </trans-unit>
+            <trans-unit id="iNYYeH9">
+                <source>label.code</source>
+                <target>Rabattkod eller presentkort</target>
+            </trans-unit>
+            <trans-unit id="ZFGlPbC">
+                <source>label.code_apply</source>
+                <target>Använd</target>
+            </trans-unit>
+            <trans-unit id="TTURsI7">
+                <source>label.code_placeholder</source>
+                <target>Skriv din kod</target>
+            </trans-unit>
+            <trans-unit id="QwIPz_y">
+                <source>label.code_promotional</source>
+                <target>Kod</target>
+            </trans-unit>
+            <trans-unit id="bvur5RG">
+                <source>label.company</source>
+                <target>Företagsnamn</target>
+            </trans-unit>
+            <trans-unit id="soKgtX1">
+                <source>label.confirm_order</source>
+                <target>Bekräftelse på din beställning</target>
+            </trans-unit>
+            <trans-unit id="LtIzslW">
+                <source>label.confirmation_email_sent</source>
+                <target>En bekräftelse har skickats till dig med e-post.</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Innehåll</target>
+            </trans-unit>
+            <trans-unit id="O1_33s2">
+                <source>label.continue_shopping</source>
+                <target>Fortsätt handla</target>
+            </trans-unit>
+            <trans-unit id="fEZoz_Y">
+                <source>label.contributor_help</source>
+                <target>Lämna gärna ett stödmeddelande om du vill, det visas på webbplatsen. Signaturen används om meddelandet publiceras.</target>
+            </trans-unit>
+            <trans-unit id="FpV5TI4">
+                <source>label.contributor_message</source>
+                <target>Bidragsgivarens meddelande</target>
+            </trans-unit>
+            <trans-unit id="0oDXXjE">
+                <source>label.counterpart_with_shipping</source>
+                <target>Belöning som ska skickas</target>
+            </trans-unit>
+            <trans-unit id="ntZF4vd">
+                <source>label.counterpart_without_shipping</source>
+                <target>Belöning utan frakt</target>
+            </trans-unit>
+            <trans-unit id="UID7nSb">
+                <source>label.counterparts_shipped</source>
+                <target>De beställda belöningarna har skickats</target>
+            </trans-unit>
+            <trans-unit id="dVpp9GV">
+                <source>label.country</source>
+                <target>Land</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Skapande</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Kreditfaktura</target>
+            </trans-unit>
+            <trans-unit id="5rtvyyn">
+                <source>label.crowdfunding_information</source>
+                <target>Du har bidragit till en gräsrotsfinansiering. Ett e-postmeddelande med informationen har skickats till dig.</target>
+            </trans-unit>
+            <trans-unit id="AdZ6CDL">
+                <source>label.currency</source>
+                <target>Valuta</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="VAiO2A1">
+                <source>label.days</source>
+                <target>dagar</target>
+            </trans-unit>
+            <trans-unit id="FgT.mx7">
+                <source>label.decrease_quantity</source>
+                <target>Minska antalet</target>
+            </trans-unit>
+            <trans-unit id="uoyeLTR">
+                <source>label.delivery</source>
+                <target>Leverans</target>
+            </trans-unit>
+            <trans-unit id="Zb4xuOb">
+                <source>label.description</source>
+                <target>Beskrivning</target>
+            </trans-unit>
+            <trans-unit id="BzQ0sE9">
+                <source>label.digital_item</source>
+                <target>Digital artikel</target>
+            </trans-unit>
+            <trans-unit id="zmXwlJ5">
+                <source>label.digital_items</source>
+                <target>Digitala produkter</target>
+            </trans-unit>
+            <trans-unit id="SEjSKCY">
+                <source>label.discount</source>
+                <target>Rabatt</target>
+            </trans-unit>
+            <trans-unit id="VMB8nVD">
+                <source>label.discount_amount</source>
+                <target>Fast belopp</target>
+            </trans-unit>
+            <trans-unit id="K4.slkF">
+                <source>label.discount_kind</source>
+                <target>Typ</target>
+            </trans-unit>
+            <trans-unit id="JKqmM3E">
+                <source>label.discount_percentage</source>
+                <target>Procent</target>
+            </trans-unit>
+            <trans-unit id="Ot56xRJ">
+                <source>label.discount_value</source>
+                <target>Värde</target>
+            </trans-unit>
+            <trans-unit id=".QEn94j">
+                <source>label.discounts</source>
+                <target>Rabattkoder</target>
+            </trans-unit>
+            <trans-unit id="tLGn0en">
+                <source>label.download</source>
+                <target>Ladda ner</target>
+            </trans-unit>
+            <trans-unit id="rC5b8sL">
+                <source>label.download_credit_note</source>
+                <target>Ladda ner kreditfakturan</target>
+            </trans-unit>
+            <trans-unit id="_Z0psnt">
+                <source>label.download_information</source>
+                <target>Nedladdningsinformation</target>
+            </trans-unit>
+            <trans-unit id="0sJ4CoA">
+                <source>label.download_instructions</source>
+                <target>Använd länkarna nedan för att ladda ner dina filer. Länkarna slutar gälla om %days% dagar.</target>
+            </trans-unit>
+            <trans-unit id="cgEq.1G">
+                <source>label.download_invoice</source>
+                <target>Ladda ner fakturan</target>
+            </trans-unit>
+            <trans-unit id="vg1gH_I">
+                <source>label.downloads_available</source>
+                <target>Dina digitala köp är tillgängliga.</target>
+            </trans-unit>
+            <trans-unit id="ykW6lkh">
+                <source>label.email</source>
+                <target>E-post</target>
+            </trans-unit>
+            <trans-unit id="Vp2aRbL">
+                <source>label.empty_basket</source>
+                <target>Töm varukorgen</target>
+            </trans-unit>
+            <trans-unit id="qYYYhPT">
+                <source>label.environment</source>
+                <target>Miljö</target>
+            </trans-unit>
+            <trans-unit id="7YIlu03">
+                <source>label.expected_delivery</source>
+                <target>Beräknad leverans</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Exportera</target>
+            </trans-unit>
+            <trans-unit id="07UesxF">
+                <source>label.filter_archived</source>
+                <target>Arkiverade</target>
+            </trans-unit>
+            <trans-unit id="bVJj2UV">
+                <source>label.filter_new</source>
+                <target>Nya</target>
+            </trans-unit>
+            <trans-unit id="r.Ka0OJ">
+                <source>label.filter_paid</source>
+                <target>Betalda</target>
+            </trans-unit>
+            <trans-unit id="G_hENuH">
+                <source>label.filter_validated</source>
+                <target>Bekräftade</target>
+            </trans-unit>
+            <trans-unit id="DCH0Xrv">
+                <source>label.follow_up</source>
+                <target>Vi återkommer mycket snart.</target>
+            </trans-unit>
+            <trans-unit id="LZ7Ha2O">
+                <source>label.free</source>
+                <target>Gratis</target>
+            </trans-unit>
+            <trans-unit id="gQa2T9R">
+                <source>label.gateway</source>
+                <target>Betalleverantör</target>
+            </trans-unit>
+            <trans-unit id="bHNHwZ9">
+                <source>label.gateway_revolut</source>
+                <target>Revolut</target>
+            </trans-unit>
+            <trans-unit id="ZPvwBwo">
+                <source>label.gateway_stripe</source>
+                <target>Betalkort (Stripe)</target>
+            </trans-unit>
+            <trans-unit id="o4Orjtc">
+                <source>label.gift_card</source>
+                <target>Presentkort</target>
+            </trans-unit>
+            <trans-unit id="6wmo4jc">
+                <source>label.gift_card_back</source>
+                <target>Baksida</target>
+            </trans-unit>
+            <trans-unit id="FCszOOZ">
+                <source>label.gift_card_balance</source>
+                <target>Saldo</target>
+            </trans-unit>
+            <trans-unit id="ybKisP8">
+                <source>label.gift_card_code</source>
+                <target>Kod</target>
+            </trans-unit>
+            <trans-unit id="NOdGSCy">
+                <source>label.gift_card_code_after_payment</source>
+                <target>Din kod visas här efter betalningen</target>
+            </trans-unit>
+            <trans-unit id="oLJlmHU">
+                <source>label.gift_card_download</source>
+                <target>Skriv ut kortet</target>
+            </trans-unit>
+            <trans-unit id="LI3ltsC">
+                <source>label.gift_card_expired</source>
+                <target>Kortets giltighetstid har gått ut.</target>
+            </trans-unit>
+            <trans-unit id="ue9XrCZ">
+                <source>label.gift_card_inactive</source>
+                <target>Kortet har inaktiverats. Kontakta oss om du tror att det är ett misstag.</target>
+            </trans-unit>
+            <trans-unit id="kXlvk3Z">
+                <source>label.gift_card_issue</source>
+                <target>Utfärda ett kort</target>
+            </trans-unit>
+            <trans-unit id="p6WpIqm">
+                <source>label.gift_card_no_expiry</source>
+                <target>Utan slutdatum</target>
+            </trans-unit>
+            <trans-unit id="rCzuwhA">
+                <source>label.gift_card_open</source>
+                <target>Öppna kortet</target>
+            </trans-unit>
+            <trans-unit id="Iyk3yrn">
+                <source>label.gift_card_recipient</source>
+                <target>Ett presentkort väntar på dig</target>
+            </trans-unit>
+            <trans-unit id="EVCb5Rm">
+                <source>label.gift_card_recipient_email</source>
+                <target>Mottagarens e-postadress</target>
+            </trans-unit>
+            <trans-unit id="y4sX4oD">
+                <source>label.gift_card_recipient_how</source>
+                <target>&lt;p&gt;Öppna kortet för att se dess motiv och få fram koden som du använder när du beställer. Spara länken: med den kan du komma tillbaka till ditt kort och följa det återstående saldot.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="bKWkMY8">
+                <source>label.gift_card_recipient_intro</source>
+                <target>&lt;p&gt;Goda nyheter: någon har gett dig ett presentkort.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="nwgaGkr">
+                <source>label.gift_card_recipient_message</source>
+                <target>Några ord till mottagaren</target>
+            </trans-unit>
+            <trans-unit id="QCYOQab">
+                <source>label.gift_card_scratch_it</source>
+                <target>Skrapa för att se koden</target>
+            </trans-unit>
+            <trans-unit id="wCTbnoG">
+                <source>label.gift_card_share</source>
+                <target>Adress att ge till mottagaren:</target>
+            </trans-unit>
+            <trans-unit id="7KhNN1q">
+                <source>label.gift_card_share_url</source>
+                <target>Kortets adress</target>
+            </trans-unit>
+            <trans-unit id="wtztRwz">
+                <source>label.gift_card_show_back</source>
+                <target>Visa kortets baksida</target>
+            </trans-unit>
+            <trans-unit id="LiBkJyY">
+                <source>label.gift_card_show_front</source>
+                <target>Visa kortets framsida</target>
+            </trans-unit>
+            <trans-unit id="beBngi3">
+                <source>label.gift_card_spent</source>
+                <target>Hela kortets saldo har använts.</target>
+            </trans-unit>
+            <trans-unit id="0jGo8cU">
+                <source>label.gift_card_test_mode</source>
+                <target>Kortet skapades under ett test av butiken: det är inte värt några riktiga pengar.</target>
+            </trans-unit>
+            <trans-unit id="GQfA1k1">
+                <source>label.gift_card_valid_until</source>
+                <target>Giltigt till och med</target>
+            </trans-unit>
+            <trans-unit id="njyVaZp">
+                <source>label.gift_cards</source>
+                <target>Presentkort</target>
+            </trans-unit>
+            <trans-unit id="2tIhBz8">
+                <source>label.gift_cards_bought</source>
+                <target>Dina presentkort</target>
+            </trans-unit>
+            <trans-unit id="k4WpwOT">
+                <source>label.guided_project_payment_archived_invoice</source>
+                <target>Hitta en gammal beställning och dess faktura</target>
+            </trans-unit>
+            <trans-unit id="6CFbMit">
+                <source>label.guided_project_payment_author_statement</source>
+                <target>Läs författarredovisningen</target>
+            </trans-unit>
+            <trans-unit id="uDn2cDu">
+                <source>label.guided_project_payment_basket_integrity</source>
+                <target>Läs kontrollen av beställningarna</target>
+            </trans-unit>
+            <trans-unit id="Mo8tihS">
+                <source>label.guided_project_payment_charged_undelivered</source>
+                <target>Lös en beställning som är betald men inte levererad</target>
+            </trans-unit>
+            <trans-unit id="oO8CncP">
+                <source>label.guided_project_payment_discount_code</source>
+                <target>Skriv en rabattkod</target>
+            </trans-unit>
+            <trans-unit id="MzgGLAW">
+                <source>label.guided_project_payment_export</source>
+                <target>Exportera beställningarna</target>
+            </trans-unit>
+            <trans-unit id="FV6Btn0">
+                <source>label.guided_project_payment_gateway_setup</source>
+                <target>Anslut betalleverantören</target>
+            </trans-unit>
+            <trans-unit id="mXJ10rx">
+                <source>label.guided_project_payment_gift_card_issue</source>
+                <target>Utfärda ett presentkort för hand</target>
+            </trans-unit>
+            <trans-unit id="tIExq3k">
+                <source>label.guided_project_payment_in_app_setup</source>
+                <target>Sälj i mobilappen</target>
+            </trans-unit>
+            <trans-unit id="WrdSa1C">
+                <source>label.guided_project_payment_order_emails</source>
+                <target>Välj avsändare för beställningsmejlen</target>
+            </trans-unit>
+            <trans-unit id="svPZPHX">
+                <source>label.guided_project_payment_payment_link</source>
+                <target>Ta betalt för något utanför katalogen</target>
+            </trans-unit>
+            <trans-unit id="wdxstec">
+                <source>label.guided_project_payment_refund_check</source>
+                <target>Följ en återbetalning</target>
+            </trans-unit>
+            <trans-unit id="eVqjepW">
+                <source>label.guided_project_payment_shipping</source>
+                <target>Skicka dagens paket</target>
+            </trans-unit>
+            <trans-unit id="t0aGm66">
+                <source>label.guided_project_payment_shipping_grid</source>
+                <target>Skriv frakttabellen</target>
+            </trans-unit>
+            <trans-unit id="lPGr4yv">
+                <source>label.guided_project_payment_shop_identity</source>
+                <target>Presentera butiken och dess fakturor</target>
+            </trans-unit>
+            <trans-unit id="WqwyS0r">
+                <source>label.guided_project_payment_subscription_review</source>
+                <target>Läs en medlems prenumeration</target>
+            </trans-unit>
+            <trans-unit id="j0f9aZ6">
+                <source>label.guided_project_payment_test_mode</source>
+                <target>Slå på testbetalningar</target>
+            </trans-unit>
+            <trans-unit id="FZYAus7">
+                <source>label.guided_project_payment_transaction_review</source>
+                <target>Hitta en transaktion hos dess leverantör</target>
+            </trans-unit>
+            <trans-unit id=".C8dpnr">
+                <source>label.guided_step_payment_archived_invoice_filter</source>
+                <target>Visa de arkiverade</target>
+            </trans-unit>
+            <trans-unit id="WWjGhAh">
+                <source>label.guided_step_payment_archived_invoice_invoice</source>
+                <target>Öppna fakturan</target>
+            </trans-unit>
+            <trans-unit id="25c9MCP">
+                <source>label.guided_step_payment_archived_invoice_open</source>
+                <target>Öppna varukorgarna</target>
+            </trans-unit>
+            <trans-unit id="n3nGlfH">
+                <source>label.guided_step_payment_archived_invoice_search</source>
+                <target>Sök efter beställningen</target>
+            </trans-unit>
+            <trans-unit id="HNetWxt">
+                <source>label.guided_step_payment_author_statement_month</source>
+                <target>Välj månad</target>
+            </trans-unit>
+            <trans-unit id="ItgjS6i">
+                <source>label.guided_step_payment_author_statement_open</source>
+                <target>Öppna författarredovisningen</target>
+            </trans-unit>
+            <trans-unit id="crOk3eP">
+                <source>label.guided_step_payment_author_statement_totals</source>
+                <target>Läs varje författares andel</target>
+            </trans-unit>
+            <trans-unit id="xppHcLR">
+                <source>label.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Markera en rad som åtgärdad</target>
+            </trans-unit>
+            <trans-unit id="bN8mDzz">
+                <source>label.guided_step_payment_basket_integrity_done</source>
+                <target>Kontrollen är läst</target>
+            </trans-unit>
+            <trans-unit id="YiZA_an">
+                <source>label.guided_step_payment_basket_integrity_offenders</source>
+                <target>Läs listan över beställningar</target>
+            </trans-unit>
+            <trans-unit id="jgAek_O">
+                <source>label.guided_step_payment_basket_integrity_open</source>
+                <target>Öppna hälsokontrollen</target>
+            </trans-unit>
+            <trans-unit id="E1SLFxP">
+                <source>label.guided_step_payment_basket_integrity_rows</source>
+                <target>Hitta raderna om beställningar</target>
+            </trans-unit>
+            <trans-unit id="LqLmmZT">
+                <source>label.guided_step_payment_basket_integrity_run</source>
+                <target>Kör kontrollen igen</target>
+            </trans-unit>
+            <trans-unit id="DJ0QFB2">
+                <source>label.guided_step_payment_basket_integrity_status</source>
+                <target>Visa alla rader</target>
+            </trans-unit>
+            <trans-unit id="jmqTHvd">
+                <source>label.guided_step_payment_charged_undelivered_open</source>
+                <target>Öppna de bekräftade beställningarna</target>
+            </trans-unit>
+            <trans-unit id="iGQ4b2w">
+                <source>label.guided_step_payment_charged_undelivered_refund</source>
+                <target>Eller återbetala den</target>
+            </trans-unit>
+            <trans-unit id="u05Z0ay">
+                <source>label.guided_step_payment_charged_undelivered_retry</source>
+                <target>Leverera igen</target>
+            </trans-unit>
+            <trans-unit id="liDibkq">
+                <source>label.guided_step_payment_discount_code_active</source>
+                <target>Låt den vara aktiv</target>
+            </trans-unit>
+            <trans-unit id="UfV9AOP">
+                <source>label.guided_step_payment_discount_code_code</source>
+                <target>Välj själva koden</target>
+            </trans-unit>
+            <trans-unit id="_OowT0t">
+                <source>label.guided_step_payment_discount_code_kind</source>
+                <target>Välj typ</target>
+            </trans-unit>
+            <trans-unit id="AQB3XTL">
+                <source>label.guided_step_payment_discount_code_limits</source>
+                <target>Begränsa vad den får göra</target>
+            </trans-unit>
+            <trans-unit id="G1LJ7Ko">
+                <source>label.guided_step_payment_discount_code_live</source>
+                <target>Koden är i bruk</target>
+            </trans-unit>
+            <trans-unit id="1.0YuXf">
+                <source>label.guided_step_payment_discount_code_new</source>
+                <target>Lägg till en kod</target>
+            </trans-unit>
+            <trans-unit id="bNC5f.Z">
+                <source>label.guided_step_payment_discount_code_open</source>
+                <target>Öppna rabattkoderna</target>
+            </trans-unit>
+            <trans-unit id="s3NTGko">
+                <source>label.guided_step_payment_discount_code_save</source>
+                <target>Spara</target>
+            </trans-unit>
+            <trans-unit id="QUv74i3">
+                <source>label.guided_step_payment_discount_code_value</source>
+                <target>Ange vad som dras av</target>
+            </trans-unit>
+            <trans-unit id="fZraFlM">
+                <source>label.guided_step_payment_export_format</source>
+                <target>Välj format</target>
+            </trans-unit>
+            <trans-unit id="d1IQ_I5">
+                <source>label.guided_step_payment_export_open</source>
+                <target>Öppna varukorgarna</target>
+            </trans-unit>
+            <trans-unit id="Q82Y98D">
+                <source>label.guided_step_payment_export_payments</source>
+                <target>Betalningarna också</target>
+            </trans-unit>
+            <trans-unit id="26tqXwn">
+                <source>label.guided_step_payment_gateway_setup_check</source>
+                <target>Kontrollera att nycklarna svarar</target>
+            </trans-unit>
+            <trans-unit id="6w8mo5W">
+                <source>label.guided_step_payment_gateway_setup_default</source>
+                <target>Välj leverantören som föreslås först</target>
+            </trans-unit>
+            <trans-unit id="eWJ7500">
+                <source>label.guided_step_payment_gateway_setup_key</source>
+                <target>Ändra den hemliga nyckeln</target>
+            </trans-unit>
+            <trans-unit id="oZdzY_i">
+                <source>label.guided_step_payment_gateway_setup_open</source>
+                <target>Öppna nycklarna i gruppen Betalning</target>
+            </trans-unit>
+            <trans-unit id="jmrL0Z4">
+                <source>label.guided_step_payment_gateway_setup_value</source>
+                <target>Klistra in nyckeln</target>
+            </trans-unit>
+            <trans-unit id="mgS4mHP">
+                <source>label.guided_step_payment_gateway_setup_webhook</source>
+                <target>Spara webhookens hemlighet</target>
+            </trans-unit>
+            <trans-unit id="RTgQnIQ">
+                <source>label.guided_step_payment_gift_card_issue_amount</source>
+                <target>Ange beloppet</target>
+            </trans-unit>
+            <trans-unit id="R2NKjvo">
+                <source>label.guided_step_payment_gift_card_issue_code</source>
+                <target>Skriv av koden</target>
+            </trans-unit>
+            <trans-unit id="B88BVbS">
+                <source>label.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Utfärda kortet</target>
+            </trans-unit>
+            <trans-unit id="TDAYJJM">
+                <source>label.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Inaktivera det</target>
+            </trans-unit>
+            <trans-unit id="IPVJL.w">
+                <source>label.guided_step_payment_gift_card_issue_edit</source>
+                <target>Hitta ett förlorat eller stulet kort</target>
+            </trans-unit>
+            <trans-unit id="3y0wVwC">
+                <source>label.guided_step_payment_gift_card_issue_link</source>
+                <target>Hitta kortets länk</target>
+            </trans-unit>
+            <trans-unit id="yKwKXwN">
+                <source>label.guided_step_payment_gift_card_issue_open</source>
+                <target>Öppna presentkorten</target>
+            </trans-unit>
+            <trans-unit id="v82mhFM">
+                <source>label.guided_step_payment_gift_card_issue_save</source>
+                <target>Spara</target>
+            </trans-unit>
+            <trans-unit id="P1ibJDX">
+                <source>label.guided_step_payment_gift_card_issue_start</source>
+                <target>Öppna formuläret för att utfärda</target>
+            </trans-unit>
+            <trans-unit id="_bNlvel">
+                <source>label.guided_step_payment_gift_card_issue_validity</source>
+                <target>Ange ett slutdatum, eller inget</target>
+            </trans-unit>
+            <trans-unit id="YAizedz">
+                <source>label.guided_step_payment_in_app_setup_key</source>
+                <target>Ändra en inställning för appbutiken</target>
+            </trans-unit>
+            <trans-unit id="0TFp0_L">
+                <source>label.guided_step_payment_in_app_setup_notifications</source>
+                <target>Ange adresserna för återbetalningar</target>
+            </trans-unit>
+            <trans-unit id="8egMkCy">
+                <source>label.guided_step_payment_in_app_setup_open</source>
+                <target>Öppna nycklarna i gruppen Betalning</target>
+            </trans-unit>
+            <trans-unit id="AETAB6H">
+                <source>label.guided_step_payment_in_app_setup_publish</source>
+                <target>Publicera produkterna</target>
+            </trans-unit>
+            <trans-unit id="RUf_4vn">
+                <source>label.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Ange dina testkonton</target>
+            </trans-unit>
+            <trans-unit id="0PdPhme">
+                <source>label.guided_step_payment_in_app_setup_value</source>
+                <target>Klistra in värdet</target>
+            </trans-unit>
+            <trans-unit id="TgrvbnF">
+                <source>label.guided_step_payment_order_emails_done</source>
+                <target>E-postmeddelandena har rätt avsändare</target>
+            </trans-unit>
+            <trans-unit id="itqMApB">
+                <source>label.guided_step_payment_order_emails_key</source>
+                <target>Ändra avsändaradressen</target>
+            </trans-unit>
+            <trans-unit id="a58rpcv">
+                <source>label.guided_step_payment_order_emails_open</source>
+                <target>Öppna inställningarna i gruppen Betalning</target>
+            </trans-unit>
+            <trans-unit id="mnPLB2e">
+                <source>label.guided_step_payment_order_emails_value</source>
+                <target>Ange adressen</target>
+            </trans-unit>
+            <trans-unit id="_7abQeC">
+                <source>label.guided_step_payment_payment_link_amount</source>
+                <target>Ange beloppet</target>
+            </trans-unit>
+            <trans-unit id="Cb1Sl7_">
+                <source>label.guided_step_payment_payment_link_create</source>
+                <target>Skriv beställningen</target>
+            </trans-unit>
+            <trans-unit id="kjy71J_">
+                <source>label.guided_step_payment_payment_link_description</source>
+                <target>Förtydliga vad som betalas</target>
+            </trans-unit>
+            <trans-unit id="Ba3GYYX">
+                <source>label.guided_step_payment_payment_link_email</source>
+                <target>Ange kundens adress</target>
+            </trans-unit>
+            <trans-unit id="iGosKEr">
+                <source>label.guided_step_payment_payment_link_label</source>
+                <target>Ange vad du tar betalt för</target>
+            </trans-unit>
+            <trans-unit id="V1e73rr">
+                <source>label.guided_step_payment_payment_link_open</source>
+                <target>Öppna varukorgarna</target>
+            </trans-unit>
+            <trans-unit id="DLUGUip">
+                <source>label.guided_step_payment_payment_link_start</source>
+                <target>Öppna formuläret</target>
+            </trans-unit>
+            <trans-unit id="xhwf0i6">
+                <source>label.guided_step_payment_refund_check_detail</source>
+                <target>Öppna en återbetald beställning</target>
+            </trans-unit>
+            <trans-unit id="rx88bG5">
+                <source>label.guided_step_payment_refund_check_fields</source>
+                <target>Läs vad återbetalningen har ändrat</target>
+            </trans-unit>
+            <trans-unit id="ZTHgJYl">
+                <source>label.guided_step_payment_refund_check_open</source>
+                <target>Öppna de återbetalda beställningarna</target>
+            </trans-unit>
+            <trans-unit id="01Ctvcm">
+                <source>label.guided_step_payment_shipping_done</source>
+                <target>Utskicket är klart</target>
+            </trans-unit>
+            <trans-unit id="BqrDqDa">
+                <source>label.guided_step_payment_shipping_filter</source>
+                <target>Visa bara de betalda beställningarna</target>
+            </trans-unit>
+            <trans-unit id="zR9aQoA">
+                <source>label.guided_step_payment_shipping_grid_active</source>
+                <target>Ta zonen i bruk</target>
+            </trans-unit>
+            <trans-unit id="E_gPp.0">
+                <source>label.guided_step_payment_shipping_grid_check</source>
+                <target>Låt tabellen kontrolleras</target>
+            </trans-unit>
+            <trans-unit id="q1DMjxd">
+                <source>label.guided_step_payment_shipping_grid_countries</source>
+                <target>Välj länder</target>
+            </trans-unit>
+            <trans-unit id="mDsY7oh">
+                <source>label.guided_step_payment_shipping_grid_name</source>
+                <target>Ge zonen ett namn</target>
+            </trans-unit>
+            <trans-unit id="7VU5DT9">
+                <source>label.guided_step_payment_shipping_grid_new</source>
+                <target>Lägg till en zon</target>
+            </trans-unit>
+            <trans-unit id="MjvWvyX">
+                <source>label.guided_step_payment_shipping_grid_open</source>
+                <target>Öppna fraktzonerna</target>
+            </trans-unit>
+            <trans-unit id="Mwe6hZg">
+                <source>label.guided_step_payment_shipping_grid_rates</source>
+                <target>Skriv viktstegen</target>
+            </trans-unit>
+            <trans-unit id="R6wrbyF">
+                <source>label.guided_step_payment_shipping_labels</source>
+                <target>Skriv ut etiketterna</target>
+            </trans-unit>
+            <trans-unit id="wXO0d7J">
+                <source>label.guided_step_payment_shipping_open</source>
+                <target>Öppna varukorgarna</target>
+            </trans-unit>
+            <trans-unit id="LAsA5aU">
+                <source>label.guided_step_payment_shipping_send</source>
+                <target>Markera en beställning som skickad</target>
+            </trans-unit>
+            <trans-unit id="44Wiu9j">
+                <source>label.guided_step_payment_shop_identity_invoice</source>
+                <target>Skriv uppgifterna på fakturorna</target>
+            </trans-unit>
+            <trans-unit id="2BnWpMa">
+                <source>label.guided_step_payment_shop_identity_key</source>
+                <target>Ändra en inställning</target>
+            </trans-unit>
+            <trans-unit id="kkZT_vt">
+                <source>label.guided_step_payment_shop_identity_open</source>
+                <target>Öppna inställningarna i gruppen Butik</target>
+            </trans-unit>
+            <trans-unit id="WpbIKDN">
+                <source>label.guided_step_payment_shop_identity_value</source>
+                <target>Ange värdet</target>
+            </trans-unit>
+            <trans-unit id="FZlNi0R">
+                <source>label.guided_step_payment_subscription_review_detail</source>
+                <target>Öppna en prenumerations detaljer</target>
+            </trans-unit>
+            <trans-unit id="V8dUZ1N">
+                <source>label.guided_step_payment_subscription_review_open</source>
+                <target>Öppna prenumerationerna</target>
+            </trans-unit>
+            <trans-unit id="KtXTmMs">
+                <source>label.guided_step_payment_subscription_review_orders</source>
+                <target>Hitta dess beställningar</target>
+            </trans-unit>
+            <trans-unit id="CxOYCi2">
+                <source>label.guided_step_payment_test_mode_check</source>
+                <target>Kontrollera köpflödet som kund</target>
+            </trans-unit>
+            <trans-unit id="EihjDK5">
+                <source>label.guided_step_payment_test_mode_disable</source>
+                <target>Stäng av testläget</target>
+            </trans-unit>
+            <trans-unit id="8NbSp7o">
+                <source>label.guided_step_payment_test_mode_done</source>
+                <target>De riktiga betalningarna är igång igen</target>
+            </trans-unit>
+            <trans-unit id="OMVnO0q">
+                <source>label.guided_step_payment_test_mode_enable</source>
+                <target>Slå på testläget</target>
+            </trans-unit>
+            <trans-unit id="4HfWh43">
+                <source>label.guided_step_payment_test_mode_open</source>
+                <target>Öppna kontrollpanelen</target>
+            </trans-unit>
+            <trans-unit id="7_lnp86">
+                <source>label.guided_step_payment_transaction_review_basket</source>
+                <target>Hitta hela beställningen</target>
+            </trans-unit>
+            <trans-unit id="Igcyc2l">
+                <source>label.guided_step_payment_transaction_review_detail</source>
+                <target>Öppna en betalnings detaljer</target>
+            </trans-unit>
+            <trans-unit id="aIyR0Sb">
+                <source>label.guided_step_payment_transaction_review_open</source>
+                <target>Öppna betalningarna</target>
+            </trans-unit>
+            <trans-unit id="wCMXSgW">
+                <source>label.guided_step_payment_transaction_review_provider</source>
+                <target>Se transaktionen hos leverantören</target>
+            </trans-unit>
+            <trans-unit id="aXCv0Nx">
+                <source>label.health_check_advice_basket_offender</source>
+                <target>%order% – %info%</target>
+            </trans-unit>
+            <trans-unit id="xuhM4fV">
+                <source>label.health_check_advice_basket_offenders</source>
+                <target>Beställningar som berörs: %count%</target>
+            </trans-unit>
+            <trans-unit id="PHRD_Hz">
+                <source>label.health_check_basket_amount_mismatch</source>
+                <target>Mottagna belopp jämförda med beställningarna</target>
+            </trans-unit>
+            <trans-unit id="p.EnhFk">
+                <source>label.health_check_basket_amount_mismatch_ko</source>
+                <target>Beställningar betalda med fel belopp eller i fel valuta: %count%</target>
+            </trans-unit>
+            <trans-unit id="T.Trifm">
+                <source>label.health_check_basket_amount_mismatch_ok</source>
+                <target>Varje betalning stämmer med beloppet på sin beställning</target>
+            </trans-unit>
+            <trans-unit id=".zDZQfQ">
+                <source>label.health_check_basket_charged_not_delivered</source>
+                <target>Mottagna betalningar utan levererad beställning</target>
+            </trans-unit>
+            <trans-unit id="DLHie5D">
+                <source>label.health_check_basket_charged_not_delivered_ko</source>
+                <target>Betalningar bekräftade av leverantören vars beställning aldrig har levererats: %count%</target>
+            </trans-unit>
+            <trans-unit id="pcrDQgN">
+                <source>label.health_check_basket_charged_not_delivered_ok</source>
+                <target>Varje bekräftad betalning har sin levererade beställning</target>
+            </trans-unit>
+            <trans-unit id="Mh90rI6">
+                <source>label.health_check_basket_check_failed</source>
+                <target>Kontrollen kunde inte köras: %message%</target>
+            </trans-unit>
+            <trans-unit id="oZFEUwz">
+                <source>label.health_check_basket_delivered_unpaid</source>
+                <target>Levererade beställningar utan bekräftad betalning</target>
+            </trans-unit>
+            <trans-unit id="ahowYx5">
+                <source>label.health_check_basket_delivered_unpaid_ko</source>
+                <target>Levererade beställningar utan motsvarande betalning: %count%</target>
+            </trans-unit>
+            <trans-unit id="_5pVPLf">
+                <source>label.health_check_basket_delivered_unpaid_ok</source>
+                <target>Varje levererad beställning har sin bekräftade betalning</target>
+            </trans-unit>
+            <trans-unit id="bQ.4H.f">
+                <source>label.health_check_basket_missing_number</source>
+                <target>Levererade beställningar utan fakturanummer</target>
+            </trans-unit>
+            <trans-unit id="fmXOfTK">
+                <source>label.health_check_basket_missing_number_ko</source>
+                <target>Levererade beställningar som ingen faktura kan skapas för: %count%</target>
+            </trans-unit>
+            <trans-unit id="00.FtKA">
+                <source>label.health_check_basket_missing_number_ok</source>
+                <target>Varje levererad beställning har sitt fakturanummer</target>
+            </trans-unit>
+            <trans-unit id="YGCzg0m">
+                <source>label.health_check_basket_total_mismatch</source>
+                <target>Orderrader jämförda med de sparade summorna</target>
+            </trans-unit>
+            <trans-unit id="2qtG5lP">
+                <source>label.health_check_basket_total_mismatch_ko</source>
+                <target>Beställningar vars rader inte stämmer med deras egen summa: %count%</target>
+            </trans-unit>
+            <trans-unit id="zp1pp2z">
+                <source>label.health_check_basket_total_mismatch_ok</source>
+                <target>Varje beställning stämmer med summan som är sparad intill den</target>
+            </trans-unit>
+            <trans-unit id="FvQFIBO">
+                <source>label.health_check_basket_unresolvable_items</source>
+                <target>Varukorgar med en artikel som inte längre finns</target>
+            </trans-unit>
+            <trans-unit id="qLWPvaq">
+                <source>label.health_check_basket_unresolvable_items_ko</source>
+                <target>Varukorgar som kassan kommer att neka utan att någon får veta det: %count%</target>
+            </trans-unit>
+            <trans-unit id="zdD8LGj">
+                <source>label.health_check_basket_unresolvable_items_ok</source>
+                <target>Varje varukorg som väntar på betalning kan fortfarande beställas</target>
+            </trans-unit>
+            <trans-unit id="gJn3sOU">
+                <source>label.health_check_shipping_default_zone</source>
+                <target>Standardzon för frakt</target>
+            </trans-unit>
+            <trans-unit id="aq3sSYY">
+                <source>label.health_check_shipping_default_zone_none</source>
+                <target>Ingen standardzon: en beställning till ett land som inte nämns i någon zon nekas</target>
+            </trans-unit>
+            <trans-unit id="Uh8crwT">
+                <source>label.health_check_shipping_default_zone_ok</source>
+                <target>Standardzonen är ”%zone%”</target>
+            </trans-unit>
+            <trans-unit id="gmd8MM4">
+                <source>label.health_check_shipping_default_zone_several</source>
+                <target>Flera standardzoner (%zones%): den som läses först avgör</target>
+            </trans-unit>
+            <trans-unit id="R4wAKkG">
+                <source>label.health_check_shipping_grid</source>
+                <target>Frakttabell</target>
+            </trans-unit>
+            <trans-unit id="6dcoFSH">
+                <source>label.health_check_shipping_grid_empty</source>
+                <target>Ingen aktiv fraktzon: alla paket skickas fraktfritt</target>
+            </trans-unit>
+            <trans-unit id="1pUxt_T">
+                <source>label.health_check_shipping_grid_unneeded</source>
+                <target>Ingen fraktzon, eftersom inget som skickas är till salu</target>
+            </trans-unit>
+            <trans-unit id="hS9TSSs">
+                <source>label.health_check_shipping_zones</source>
+                <target>Fraktzoner jämförda med vad de täcker</target>
+            </trans-unit>
+            <trans-unit id="yTZr5Yt">
+                <source>label.health_check_shipping_zones_empty</source>
+                <target>Fraktzoner utan pris</target>
+            </trans-unit>
+            <trans-unit id="g_tfMtU">
+                <source>label.health_check_shipping_zones_empty_ko</source>
+                <target>Zoner utan något viktsteg, varifrån alla paket skickas fraktfritt: %count% (%names%)</target>
+            </trans-unit>
+            <trans-unit id="94Ci8Jn">
+                <source>label.health_check_shipping_zones_empty_ok</source>
+                <target>Zoner: %count%, var och en med minst ett viktsteg</target>
+            </trans-unit>
+            <trans-unit id="yHTHjr8">
+                <source>label.health_check_shipping_zones_ko</source>
+                <target>Zoner som nekar ett paket som är tyngre än deras sista viktsteg: %count% (%names%)</target>
+            </trans-unit>
+            <trans-unit id="MDuGLOR">
+                <source>label.health_check_shipping_zones_ok</source>
+                <target>Zoner: %count%, även det tyngsta paketet täcks i var och en</target>
+            </trans-unit>
+            <trans-unit id="ZS2Jcue">
+                <source>label.holder</source>
+                <target>Innehavare</target>
+            </trans-unit>
+            <trans-unit id="x86UrIw">
+                <source>label.including_vat</source>
+                <target>varav moms</target>
+            </trans-unit>
+            <trans-unit id="C2O5zPE">
+                <source>label.including_vat_rate</source>
+                <target>varav moms %rate% %</target>
+            </trans-unit>
+            <trans-unit id="MG2va5T">
+                <source>label.increase_quantity</source>
+                <target>Öka antalet</target>
+            </trans-unit>
+            <trans-unit id="W7c5xwF">
+                <source>label.info_author_statement</source>
+                <target>Vad varje författares verk har dragit in under en månad och den andel som författaren ska ha. En författare ser bara sina egna rader.</target>
+            </trans-unit>
+            <trans-unit id="pP.iGmX">
+                <source>label.info_basket</source>
+                <target>Alla varukorgar som en kund har bekräftat, vare sig betalningen gick igenom eller inte.</target>
+            </trans-unit>
+            <trans-unit id="Lt_mG9O">
+                <source>label.info_discount</source>
+                <target>Rabattkoderna som butiken skriver och delar ut, med vad var och en drar av och hur många gånger den kan användas till.</target>
+            </trans-unit>
+            <trans-unit id="JS_tnVE">
+                <source>label.info_gift_card</source>
+                <target>De sålda presentkorten, deras återstående saldo och beställningen som gav upphov till dem, eller kort som har utfärdats för hand från den här skärmen.</target>
+            </trans-unit>
+            <trans-unit id="V9kI0CJ">
+                <source>label.info_payment</source>
+                <target>Alla mottagna betalningar, med transaktionens referens hos leverantören.</target>
+            </trans-unit>
+            <trans-unit id="vfgwC1x">
+                <source>label.info_shipping_zone</source>
+                <target>Fraktzonerna och deras viktbaserade priser, som läses vid betalningen för varje paket.</target>
+            </trans-unit>
+            <trans-unit id="be.BENV">
+                <source>label.info_store_purchase</source>
+                <target>Köpen i mobilappen, som registreras när Apple eller Google bekräftar dem, med kontot som har fått dem och en eventuell återbetalning.</target>
+            </trans-unit>
+            <trans-unit id="O2e9IcL">
+                <source>label.info_subscription</source>
+                <target>Medlemmarnas prenumerationer, som hålls uppdaterade av betalleverantören. Varje betald period är en beställning, med sin faktura.</target>
+            </trans-unit>
+            <trans-unit id="xsfKfLg">
+                <source>label.initial_amount</source>
+                <target>Ursprungligt belopp</target>
+            </trans-unit>
+            <trans-unit id="pEhmg5z">
+                <source>label.invoice</source>
+                <target>Faktura</target>
+            </trans-unit>
+            <trans-unit id="UuHdw7y">
+                <source>label.is_finished</source>
+                <target>Avslutad?</target>
+            </trans-unit>
+            <trans-unit id="1fYA19F">
+                <source>label.is_refunded</source>
+                <target>Återbetald</target>
+            </trans-unit>
+            <trans-unit id="6PGWM7c">
+                <source>label.items_shipped</source>
+                <target>De beställda artiklarna har skickats</target>
+            </trans-unit>
+            <trans-unit id="d9tKXhO">
+                <source>label.limited_quantity</source>
+                <target>Begränsat antal</target>
+            </trans-unit>
+            <trans-unit id="NEGWKgh">
+                <source>label.max_uses</source>
+                <target>Högsta antal användningar</target>
+            </trans-unit>
+            <trans-unit id="Qogqhpo">
+                <source>label.message</source>
+                <target>Meddelande</target>
+            </trans-unit>
+            <trans-unit id="rEc5p7e">
+                <source>label.message_user</source>
+                <target>Användarens meddelande</target>
+            </trans-unit>
+            <trans-unit id="C5gGlKy">
+                <source>label.minimum_total</source>
+                <target>Lägsta belopp för varukorgen</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Ändring</target>
+            </trans-unit>
+            <trans-unit id="pFQB72.">
+                <source>label.my_downloads</source>
+                <target>Mina nedladdningar</target>
+            </trans-unit>
+            <trans-unit id="unxSlSL">
+                <source>label.my_orders</source>
+                <target>Mina beställningar</target>
+            </trans-unit>
+            <trans-unit id="KdgCmKd">
+                <source>label.my_subscriptions</source>
+                <target>Mina prenumerationer</target>
+            </trans-unit>
+            <trans-unit id="aSiMEIt">
+                <source>label.name</source>
+                <target>Namn</target>
+            </trans-unit>
+            <trans-unit id="JPMryxf">
+                <source>label.offered</source>
+                <target>Bjuds på</target>
+            </trans-unit>
+            <trans-unit id="MJmeESi">
+                <source>label.order</source>
+                <target>Beställning</target>
+            </trans-unit>
+            <trans-unit id="csQwlhc">
+                <source>label.order_number</source>
+                <target>Ordernummer</target>
+            </trans-unit>
+            <trans-unit id="ZF1Zu4q">
+                <source>label.ordered_items</source>
+                <target>Beställda artiklar</target>
+            </trans-unit>
+            <trans-unit id="foQphvR">
+                <source>label.partial_refunds</source>
+                <target>Delvis återbetalda beställningar</target>
+            </trans-unit>
+            <trans-unit id="CtBIYWp">
+                <source>label.pay</source>
+                <target>Betala</target>
+            </trans-unit>
+            <trans-unit id="miwkZr5">
+                <source>label.pay_for_someone</source>
+                <target>Betala en beställning</target>
+            </trans-unit>
+            <trans-unit id="rqgdhN4">
+                <source>label.payment</source>
+                <target>Betalning</target>
+            </trans-unit>
+            <trans-unit id="oBMb_V0">
+                <source>label.payment_confirming</source>
+                <target>Betalningen håller på att bekräftas</target>
+            </trans-unit>
+            <trans-unit id="QqBUjYP">
+                <source>label.payment_confirming_info</source>
+                <target>Din betalning kontrolleras hos vår betalleverantör. Så snart den är bekräftad registreras din beställning och du får en bekräftelse med e-post. Du behöver inte göra något mer.</target>
+            </trans-unit>
+            <trans-unit id="ma8Bmbh">
+                <source>label.payment_gateway_unavailable</source>
+                <target>Inget aktivt betalningssystem</target>
+            </trans-unit>
+            <trans-unit id="w..v0cE">
+                <source>label.payment_keys_missing</source>
+                <target>Betalningsnycklar saknas</target>
+            </trans-unit>
+            <trans-unit id="wk9vvea">
+                <source>label.payment_link</source>
+                <target>Betallänk</target>
+            </trans-unit>
+            <trans-unit id="8ezv3M_">
+                <source>label.payment_link_amount</source>
+                <target>Belopp inkl. moms</target>
+            </trans-unit>
+            <trans-unit id="8KQNOvt">
+                <source>label.payment_link_create</source>
+                <target>Skapa länken</target>
+            </trans-unit>
+            <trans-unit id="HDY6aUt">
+                <source>label.payment_link_label</source>
+                <target>Etikett</target>
+            </trans-unit>
+            <trans-unit id="LDnlUox">
+                <source>label.payment_link_url</source>
+                <target>Länk att skicka till kunden:</target>
+            </trans-unit>
+            <trans-unit id="VEkPA.t">
+                <source>label.payment_method</source>
+                <target>Betalningssätt</target>
+            </trans-unit>
+            <trans-unit id="w7ZbnjG">
+                <source>label.payment_sample_zone_around</source>
+                <target>Europeiska unionen och Schweiz</target>
+            </trans-unit>
+            <trans-unit id="Mn09sfP">
+                <source>label.payment_sample_zone_elsewhere</source>
+                <target>Resten av världen</target>
+            </trans-unit>
+            <trans-unit id="lVHkErE">
+                <source>label.payment_sample_zone_home</source>
+                <target>Franska fastlandet</target>
+            </trans-unit>
+            <trans-unit id="huCp9xV">
+                <source>label.payment_test_mode_disable</source>
+                <target>Stäng av testbetalningar</target>
+            </trans-unit>
+            <trans-unit id="bBeQB6T">
+                <source>label.payment_test_mode_enable</source>
+                <target>Slå på testbetalningar</target>
+            </trans-unit>
+            <trans-unit id="qLtY6uL">
+                <source>label.payments</source>
+                <target>Betalningar</target>
+            </trans-unit>
+            <trans-unit id="rnEujBk">
+                <source>label.physical_item</source>
+                <target>Fysisk artikel</target>
+            </trans-unit>
+            <trans-unit id="kSelYYT">
+                <source>label.product_id</source>
+                <target>Produkt</target>
+            </trans-unit>
+            <trans-unit id="SxGGYuv">
+                <source>label.quantity</source>
+                <target>Antal</target>
+            </trans-unit>
+            <trans-unit id="jcTWDZj">
+                <source>label.refunded_amount</source>
+                <target>Återbetalt belopp</target>
+            </trans-unit>
+            <trans-unit id="J6P7XKV">
+                <source>label.refunded_at</source>
+                <target>Återbetald den</target>
+            </trans-unit>
+            <trans-unit id="nS4remy">
+                <source>label.reminder_pay_explanation</source>
+                <target>Din beställning %number% är inte betald ännu. Det här innehåller den.</target>
+            </trans-unit>
+            <trans-unit id="MggZq2i">
+                <source>label.remove</source>
+                <target>Ta bort</target>
+            </trans-unit>
+            <trans-unit id="GSgbn5M">
+                <source>label.remove_item</source>
+                <target>Ta bort från varukorgen</target>
+            </trans-unit>
+            <trans-unit id="5oDnRpD">
+                <source>label.removed</source>
+                <target>har tagits bort!</target>
+            </trans-unit>
+            <trans-unit id="_KOpSTe">
+                <source>label.retry_delivery</source>
+                <target>Leverera igen</target>
+            </trans-unit>
+            <trans-unit id="j5BWOdj">
+                <source>label.secure_payments_stripe</source>
+                <target>Säkra betalningar via Stripe</target>
+            </trans-unit>
+            <trans-unit id="I1PqyPP">
+                <source>label.see_basket</source>
+                <target>Visa varukorgen</target>
+            </trans-unit>
+            <trans-unit id="Mjc72S3">
+                <source>label.seller</source>
+                <target>Säljare</target>
+            </trans-unit>
+            <trans-unit id="uHUsYOm">
+                <source>label.send_counterparts</source>
+                <target>Skicka belöningarna</target>
+            </trans-unit>
+            <trans-unit id="yTT6m4W">
+                <source>label.send_items</source>
+                <target>Skicka artiklarna</target>
+            </trans-unit>
+            <trans-unit id="H9wi_u.">
+                <source>label.service</source>
+                <target>Tjänst</target>
+            </trans-unit>
+            <trans-unit id="Wn.V2pl">
+                <source>label.share_already_paid</source>
+                <target>Beställningen är redan betald. Tack!</target>
+            </trans-unit>
+            <trans-unit id="WPw2fwX">
+                <source>label.share_explanation</source>
+                <target>Din beställning är reserverad. Skicka länken nedan till personen som bjuder dig på den: hen ser artiklarna och beloppet, men aldrig din adress. Leveransen går hem till dig.</target>
+            </trans-unit>
+            <trans-unit id="HCyYbuW">
+                <source>label.share_link</source>
+                <target>Länk att skicka</target>
+            </trans-unit>
+            <trans-unit id="8vv41QL">
+                <source>label.share_order</source>
+                <target>Få beställningen i present</target>
+            </trans-unit>
+            <trans-unit id="o_BITv_">
+                <source>label.share_order_help</source>
+                <target>Din beställning reserveras i %days% dagar och du får en länk att skicka till personen som vill bjuda dig på den</target>
+            </trans-unit>
+            <trans-unit id="iEGmGsX">
+                <source>label.share_paid_explanation</source>
+                <target>Betalningen för beställningen %number% är registrerad. Personen som gjorde beställningen har meddelats och får sin leverans.</target>
+            </trans-unit>
+            <trans-unit id="KgdfGFq">
+                <source>label.share_pay_explanation</source>
+                <target>Du har blivit ombedd att betala beställningen %number%. Det här innehåller den.</target>
+            </trans-unit>
+            <trans-unit id="AS4poMM">
+                <source>label.share_pending</source>
+                <target>Din betalning registreras. Du kan stänga den här sidan.</target>
+            </trans-unit>
+            <trans-unit id="PVQF9Ak">
+                <source>label.share_unavailable</source>
+                <target>Beställningen väntar inte längre på betalning.</target>
+            </trans-unit>
+            <trans-unit id="UrYhtmD">
+                <source>label.shipping</source>
+                <target>Fraktkostnad</target>
+            </trans-unit>
+            <trans-unit id="W8TGL8H">
+                <source>label.shipping_countries</source>
+                <target>Länder dit vi levererar</target>
+            </trans-unit>
+            <trans-unit id="8HAH_FY">
+                <source>label.shipping_free</source>
+                <target>Fri frakt</target>
+            </trans-unit>
+            <trans-unit id="kOCB1Dk">
+                <source>label.shipping_free_from</source>
+                <target>Fri frakt från %amount%</target>
+            </trans-unit>
+            <trans-unit id="iYdA640">
+                <source>label.shipping_free_missing</source>
+                <target>Bara %amount% kvar till fri frakt</target>
+            </trans-unit>
+            <trans-unit id="8y0K.sW">
+                <source>label.shipping_free_reached</source>
+                <target>Frakten är gratis för den här beställningen</target>
+            </trans-unit>
+            <trans-unit id="bKzc6sh">
+                <source>label.shipping_from</source>
+                <target>Frakt från %amount%</target>
+            </trans-unit>
+            <trans-unit id="RvRgAhf">
+                <source>label.shipping_labels</source>
+                <target>Adressetiketter</target>
+            </trans-unit>
+            <trans-unit id="xHs80sb">
+                <source>label.shipping_max_weight</source>
+                <target>Upp till (g)</target>
+            </trans-unit>
+            <trans-unit id="5qOnsm.">
+                <source>label.shipping_max_weight_help</source>
+                <target>Den högsta vikt som steget täcker, i gram, inklusive gränsen. Lämna tomt för steget utan övre gräns, det som tar allt som överskrider de andra.</target>
+            </trans-unit>
+            <trans-unit id="P.pCXIM">
+                <source>label.shipping_price</source>
+                <target>Pris</target>
+            </trans-unit>
+            <trans-unit id="NidmWUY">
+                <source>label.shipping_price_help</source>
+                <target>Vad frakten kostar för det här steget. Noll är ett giltigt pris: så levererar man lätta paket gratis.</target>
+            </trans-unit>
+            <trans-unit id="QZT.0y3">
+                <source>label.shipping_rates</source>
+                <target>Viktbaserade priser</target>
+            </trans-unit>
+            <trans-unit id="BuXlpBI">
+                <source>label.shipping_zone</source>
+                <target>Fraktzon</target>
+            </trans-unit>
+            <trans-unit id="W8g6hwA">
+                <source>label.shipping_zone_name</source>
+                <target>Zonens namn</target>
+            </trans-unit>
+            <trans-unit id="VcxciRk">
+                <source>label.shipping_zones</source>
+                <target>Fraktzoner</target>
+            </trans-unit>
+            <trans-unit id="VB8ZpHn">
+                <source>label.shop</source>
+                <target>Butik</target>
+            </trans-unit>
+            <trans-unit id="92Luq2f">
+                <source>label.shop_email_bcc_missing</source>
+                <target>Beställningsmejl arkiveras inte</target>
+            </trans-unit>
+            <trans-unit id="Q41GLOL">
+                <source>label.shop_order_paid</source>
+                <target>Beställning betald</target>
+            </trans-unit>
+            <trans-unit id="c_AZF8Q">
+                <source>label.shop_store_purchase</source>
+                <target>Köp i appen</target>
+            </trans-unit>
+            <trans-unit id="ugdWaGC">
+                <source>label.shop_subscription_taken</source>
+                <target>Ny prenumeration</target>
+            </trans-unit>
+            <trans-unit id="iRN1Pg4">
+                <source>label.signature</source>
+                <target>Signatur</target>
+            </trans-unit>
+            <trans-unit id="8nXIScQ">
+                <source>label.status</source>
+                <target>Status</target>
+            </trans-unit>
+            <trans-unit id="J30TiPN">
+                <source>label.store</source>
+                <target>Appbutik</target>
+            </trans-unit>
+            <trans-unit id="hEzv4K2">
+                <source>label.store_purchases</source>
+                <target>Köp i appen</target>
+            </trans-unit>
+            <trans-unit id="rJ3OAKB">
+                <source>label.subscribe</source>
+                <target>Prenumerera</target>
+            </trans-unit>
+            <trans-unit id="DE5fPN3">
+                <source>label.subscription_cancel</source>
+                <target>Stoppa förnyelsen</target>
+            </trans-unit>
+            <trans-unit id="0yrJaXQ">
+                <source>label.subscription_cancel_at_period_end</source>
+                <target>Förnyelsen stoppad</target>
+            </trans-unit>
+            <trans-unit id="kDOcdlI">
+                <source>label.subscription_canceled</source>
+                <target>Din prenumeration ”%offer%” har upphört. Tack för att du har varit med oss, du kan prenumerera igen när du vill.</target>
+            </trans-unit>
+            <trans-unit id="xqGWM9C">
+                <source>label.subscription_canceled_subject</source>
+                <target>%site% – Din prenumeration har upphört</target>
+            </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Byt prenumeration</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Bekräfta bytet</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Byt och betala %amount%</target>
+            </trans-unit>
+            <trans-unit id="DACgcNb">
+                <source>label.subscription_change_to</source>
+                <target>Byt till %offer%</target>
+            </trans-unit>
+            <trans-unit id="sLz1OSF">
+                <source>label.subscription_change_to_month</source>
+                <target>Byt till månadsbetalning</target>
+            </trans-unit>
+            <trans-unit id="n5IFirS">
+                <source>label.subscription_change_to_year</source>
+                <target>Byt till årsbetalning</target>
+            </trans-unit>
+            <trans-unit id="yuQEQQy">
+                <source>label.subscription_choose</source>
+                <target>Välj %offer%</target>
+            </trans-unit>
+            <trans-unit id="mrsPm9b">
+                <source>label.subscription_current</source>
+                <target>Ditt erbjudande</target>
+            </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>Din prenumeration ”%offer%” är registrerad: den börjar den %date%, och %amount% dras från och med det datumet. Inget dras dessförinnan.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>Om du ändrar dig avbryter du den med ett klick före det datumet, från sidan ”Mina prenumerationer” i ditt konto: du behöver inte betala något.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% – Din prenumeration är registrerad</target>
+            </trans-unit>
+            <trans-unit id="dqmM7jK">
+                <source>label.subscription_interval</source>
+                <target>Period</target>
+            </trans-unit>
+            <trans-unit id="djUzB57">
+                <source>label.subscription_manage</source>
+                <target>Betalningssätt och fakturor</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Hantera i App Store</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Hantera i Google Play</target>
+            </trans-unit>
+            <trans-unit id="06vxw45">
+                <source>label.subscription_offer</source>
+                <target>Erbjudande</target>
+            </trans-unit>
+            <trans-unit id="aXIM3Mw">
+                <source>label.subscription_payment_failed</source>
+                <target>Betalningen för förnyelsen av din prenumeration ”%offer%” nekades. Ett nytt försök görs under de närmaste dagarna. Du kan uppdatera ditt betalningssätt från ditt konto.</target>
+            </trans-unit>
+            <trans-unit id=".qWxZz8">
+                <source>label.subscription_payment_failed_subject</source>
+                <target>%site% – Betalningen för din prenumeration nekades</target>
+            </trans-unit>
+            <trans-unit id="Mv.xBxN">
+                <source>label.subscription_per_month</source>
+                <target>månad</target>
+            </trans-unit>
+            <trans-unit id="swGRjmm">
+                <source>label.subscription_per_year</source>
+                <target>år</target>
+            </trans-unit>
+            <trans-unit id="QlRL4tN">
+                <source>label.subscription_period_end</source>
+                <target>Den betalda periodens slut</target>
+            </trans-unit>
+            <trans-unit id="RbP67X9">
+                <source>label.subscription_period_month</source>
+                <target>Per månad</target>
+            </trans-unit>
+            <trans-unit id="_uGQkWh">
+                <source>label.subscription_period_saving</source>
+                <target>upp till −%percent% %</target>
+            </trans-unit>
+            <trans-unit id="7AXC8fI">
+                <source>label.subscription_period_year</source>
+                <target>Per år</target>
+            </trans-unit>
+            <trans-unit id="wOrw5vW">
+                <source>label.subscription_recommended</source>
+                <target>Rekommenderas</target>
+            </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>För</target>
+            </trans-unit>
+            <trans-unit id="q4dUvXR">
+                <source>label.subscription_renewal_how_to_stop</source>
+                <target>Om du inte vill förnya den stoppar du förnyelsen med ett klick från sidan ”Mina prenumerationer” i ditt konto före det datumet: inget dras och tillgången är öppen till slutet av den betalda perioden.</target>
+            </trans-unit>
+            <trans-unit id="ZABzVOu">
+                <source>label.subscription_renewal_notice</source>
+                <target>Din prenumeration ”%offer%” förnyas den %date% för %amount%.</target>
+            </trans-unit>
+            <trans-unit id="4A_QUdT">
+                <source>label.subscription_renewal_notice_subject</source>
+                <target>%site% – Förnyelse av din prenumeration</target>
+            </trans-unit>
+            <trans-unit id="f27SRrY">
+                <source>label.subscription_sign_in</source>
+                <target>Logga in för att prenumerera</target>
+            </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>När börjar din prenumeration?</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Prenumerationens början</target>
+            </trans-unit>
+            <trans-unit id="IGcVW9y">
+                <source>label.subscription_status_active</source>
+                <target>aktiv</target>
+            </trans-unit>
+            <trans-unit id="k1GBZ_M">
+                <source>label.subscription_status_canceled</source>
+                <target>avslutad</target>
+            </trans-unit>
+            <trans-unit id="yqdrkwb">
+                <source>label.subscription_status_incomplete</source>
+                <target>väntar på den första betalningen</target>
+            </trans-unit>
+            <trans-unit id="6WhnpbG">
+                <source>label.subscription_status_past_due</source>
+                <target>försenad betalning</target>
+            </trans-unit>
+            <trans-unit id="nJMQi5c">
+                <source>label.subscription_status_paused</source>
+                <target>pausad</target>
+            </trans-unit>
+            <trans-unit id="NKHwhYm">
+                <source>label.subscription_status_trialing</source>
+                <target>provperiod</target>
+            </trans-unit>
+            <trans-unit id=".WE8SWo">
+                <source>label.subscription_status_unpaid</source>
+                <target>obetald</target>
+            </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>inte börjat ännu</target>
+            </trans-unit>
+            <trans-unit id="RDn9OEp">
+                <source>label.subscription_terms</source>
+                <target>Genom att prenumerera godkänner du de allmänna försäljningsvillkoren, inklusive villkoren för prenumerationer.</target>
+            </trans-unit>
+            <trans-unit id="jbRSn7Z">
+                <source>label.subscription_terms_link</source>
+                <target>Läs de allmänna försäljningsvillkoren</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Avbryt prenumerationen</target>
+            </trans-unit>
+            <trans-unit id="QVi79Oe">
+                <source>label.subscription_withdrawal_waiver</source>
+                <target>Jag begär omedelbar åtkomst till prenumerationens innehåll och avstår från min ångerrätt.</target>
+            </trans-unit>
+            <trans-unit id="pxiEA2Y">
+                <source>label.subscriptions</source>
+                <target>Prenumerationer</target>
+            </trans-unit>
+            <trans-unit id="o3mFitM">
+                <source>label.subtotal</source>
+                <target>Delsumma</target>
+            </trans-unit>
+            <trans-unit id="4gqsO4y">
+                <source>label.support_message</source>
+                <target>Stödmeddelande</target>
+            </trans-unit>
+            <trans-unit id="UnIjb60">
+                <source>label.test</source>
+                <target>Test</target>
+            </trans-unit>
+            <trans-unit id="2nMDj1i">
+                <source>label.test_mode</source>
+                <target>Betalningen är i testläge, inga riktiga pengar dras.</target>
+            </trans-unit>
+            <trans-unit id="AiUSzYd">
+                <source>label.test_mode_revolut_card</source>
+                <target>Testkort: 4929 4205 7359 5709, med ett framtida utgångsdatum och valfri säkerhetskod.</target>
+            </trans-unit>
+            <trans-unit id="i_z0Dw6">
+                <source>label.test_mode_stripe_card</source>
+                <target>Testkort: 4242 4242 4242 4242, med ett framtida utgångsdatum och valfri säkerhetskod.</target>
+            </trans-unit>
+            <trans-unit id="3B2nxZf">
+                <source>label.thanks_shopping</source>
+                <target>Tack för ditt köp!</target>
+            </trans-unit>
+            <trans-unit id="wPJiQJ5">
+                <source>label.total</source>
+                <target>Totalt</target>
+            </trans-unit>
+            <trans-unit id="sRAdQrE">
+                <source>label.total_incl_vat</source>
+                <target>Totalt inkl. moms</target>
+            </trans-unit>
+            <trans-unit id="Bsu6ghK">
+                <source>label.track_order</source>
+                <target>Följ beställningen</target>
+            </trans-unit>
+            <trans-unit id="NY6LtFI">
+                <source>label.track_order_information</source>
+                <target>Kom tillbaka till den här sidan för att följa din beställning.</target>
+            </trans-unit>
+            <trans-unit id="zbz7WMY">
+                <source>label.transaction</source>
+                <target>Transaktion</target>
+            </trans-unit>
+            <trans-unit id="hOpDGnW">
+                <source>label.transaction_id</source>
+                <target>Transaktion</target>
+            </trans-unit>
+            <trans-unit id="TCWL3G2">
+                <source>label.unit_price</source>
+                <target>Pris per styck</target>
+            </trans-unit>
+            <trans-unit id="rkIvgaD">
+                <source>label.used_count</source>
+                <target>Användningar</target>
+            </trans-unit>
+            <trans-unit id="FtObEqz">
+                <source>label.valid_from</source>
+                <target>Giltig från och med</target>
+            </trans-unit>
+            <trans-unit id="xyxHcrH">
+                <source>label.valid_until</source>
+                <target>Gäller till</target>
+            </trans-unit>
+            <trans-unit id="M2GHic6">
+                <source>label.validate</source>
+                <target>Bekräfta</target>
+            </trans-unit>
+            <trans-unit id="2h_NOJ_">
+                <source>label.validate_basket</source>
+                <target>Bekräfta varukorgen</target>
+            </trans-unit>
+            <trans-unit id="6ebrco4">
+                <source>label.vat</source>
+                <target>Moms</target>
+            </trans-unit>
+            <trans-unit id="PBZG1Ru">
+                <source>label.vat_number</source>
+                <target>Momsnummer</target>
+            </trans-unit>
+            <trans-unit id="wjSED6i">
+                <source>label.vat_rate</source>
+                <target>Moms %rate% %</target>
+            </trans-unit>
+            <trans-unit id="KZSx1Gj">
+                <source>label.view_order</source>
+                <target>Visa</target>
+            </trans-unit>
+            <trans-unit id="aqt19oY">
+                <source>label.withdrawal_waived_at</source>
+                <target>Avstående från ångerrätten</target>
+            </trans-unit>
+            <trans-unit id="qiwMN2y">
+                <source>label.withdrawal_waiver</source>
+                <target><![CDATA[Jag begär att min beställning (digitalt innehåll eller tjänst) utförs omedelbart och avstår från min ångerrätt för det som levereras till mig innan ångerfristen på 14 dagar har löpt ut.]]></target>
+            </trans-unit>
+            <trans-unit id="8Inlz5r">
+                <source>label.zip</source>
+                <target>Postnummer</target>
+            </trans-unit>
+            <trans-unit id="EwJwspd">
+                <source>text.author_statement_intro</source>
+                <target>För varje beställning som har betalats under månaden: det mottagna beloppet för varje verk av en författare (rabattkoden fördelad på raderna, återbetalningar avdragna), beloppet exklusive moms och författarens andel, %share% % av beloppet exklusive moms. Ett paket delas lika mellan sina verk. Husets egna verk finns inte med.</target>
+            </trans-unit>
+            <trans-unit id="rA8h07l">
+                <source>text.basket_reminder_unsubscribe_confirm</source>
+                <target>Vill du inte få fler påminnelser om beställningen %number%? Bekräfta nedan.</target>
+            </trans-unit>
+            <trans-unit id="BY7BrsF">
+                <source>text.basket_reminder_unsubscribed</source>
+                <target>Klart: vi hör inte av oss mer om den här beställningen. Du kan fortfarande betala den via länken som du har fått tidigare.</target>
+            </trans-unit>
+            <trans-unit id="SSNnMcY">
+                <source>text.company_address_required</source>
+                <target>En faktura till ett företag måste ha företagets fullständiga adress</target>
+            </trans-unit>
+            <trans-unit id="_vo3.81">
+                <source>text.counterparts_not_shipped</source>
+                <target>Belöningarna har inte skickats ännu.</target>
+            </trans-unit>
+            <trans-unit id="ImaAV0Y">
+                <source>text.counterparts_shipped</source>
+                <target>Belöningarna skickades den </target>
+            </trans-unit>
+            <trans-unit id="1NHAIWI">
+                <source>text.credit_note_cancels</source>
+                <target>Upphäver fakturan %number% av den %date%.</target>
+            </trans-unit>
+            <trans-unit id="8ra5UK.">
+                <source>text.discount_dates_reversed</source>
+                <target>Slutdatumet måste komma efter startdatumet</target>
+            </trans-unit>
+            <trans-unit id="QStWAeS">
+                <source>text.discount_percentage_too_high</source>
+                <target>En procentsats kan inte vara högre än 100</target>
+            </trans-unit>
+            <trans-unit id="1BIdF4I">
+                <source>text.download_expires_on</source>
+                <target>– länken gäller till och med %date%</target>
+            </trans-unit>
+            <trans-unit id="qj.dUzn">
+                <source>text.downloads_same_as_email</source>
+                <target>Länkarna är exakt samma som i din bekräftelse med e-post, och slutar gälla samtidigt.</target>
+            </trans-unit>
+            <trans-unit id="Ynv7N3b">
+                <source>text.items_downloaded</source>
+                <target>Filerna laddades ner den </target>
+            </trans-unit>
+            <trans-unit id="_74iTp6">
+                <source>text.items_not_downloaded</source>
+                <target>Artiklarna har inte laddats ner ännu.</target>
+            </trans-unit>
+            <trans-unit id="j4u70Wh">
+                <source>text.items_not_shipped</source>
+                <target>Artiklarna har inte skickats ännu.</target>
+            </trans-unit>
+            <trans-unit id="uN4m0QB">
+                <source>text.items_shipped</source>
+                <target>Artiklarna skickades den </target>
+            </trans-unit>
+            <trans-unit id="V0KGz2a">
+                <source>text.no_order_yet</source>
+                <target>Du har inte gjort någon beställning ännu.</target>
+            </trans-unit>
+            <trans-unit id="CD1nrka">
+                <source>text.no_subscription_yet</source>
+                <target>Du har ingen prenumeration ännu.</target>
+            </trans-unit>
+            <trans-unit id="7jXivXQ">
+                <source>text.order_refunded</source>
+                <target>Beställningen återbetalades den %date%: dess innehåll är inte längre tillgängligt.</target>
+            </trans-unit>
+            <trans-unit id="HbJiMe3">
+                <source>text.order_registered</source>
+                <target>Beställningen registrerades den </target>
+            </trans-unit>
+            <trans-unit id="DemHmlA">
+                <source>text.ship_counterparts_confirm</source>
+                <target>Vill du markera belöningarna i den här beställningen som skickade och meddela kunden med e-post?</target>
+            </trans-unit>
+            <trans-unit id="rmYUj9r">
+                <source>text.ship_items_confirm</source>
+                <target>Vill du markera artiklarna i den här beställningen som skickade och meddela kunden med e-post?</target>
+            </trans-unit>
+            <trans-unit id="mXilR.K">
+                <source>text.shop_order_paid</source>
+                <target>Beställningen %number% på %amount% har just betalats av %customer%.</target>
+            </trans-unit>
+            <trans-unit id="xx4BuWw">
+                <source>text.shop_sale_test</source>
+                <target>Testförsäljning: inga pengar har tagits emot.</target>
+            </trans-unit>
+            <trans-unit id="oj9.jde">
+                <source>text.shop_store_purchase</source>
+                <target>%holder% har just köpt ”%product%” i appen (%origin%).</target>
+            </trans-unit>
+            <trans-unit id=".WsjY5I">
+                <source>text.shop_subscription_reference</source>
+                <target>Betalningen gäller: %reference%.</target>
+            </trans-unit>
+            <trans-unit id="VGnowcW">
+                <source>text.shop_subscription_starts</source>
+                <target>Den börjar, och debiteras, den %date%.</target>
+            </trans-unit>
+            <trans-unit id="f5Qi3VC">
+                <source>text.shop_subscription_taken</source>
+                <target>%customer% har just tecknat prenumerationen ”%offer%” för %amount% (%origin%).</target>
+            </trans-unit>
+            <trans-unit id="BaFIzGP">
+                <source>text.subscription_billed_month</source>
+                <target>Betalas varje månad</target>
+            </trans-unit>
+            <trans-unit id="UiY1xQl">
+                <source>text.subscription_billed_year</source>
+                <target>Det vill säga %price% per år, som betalas på en gång</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Inget debiteras i dag: %amount% dras av från dina kommande betalningar.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>%amount% debiteras i dag, med avdrag för den tid som redan är betald men inte använd.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>I dag: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Möjligt från och med den %date%, när de redan betalda dagarna är slut.</target>
+            </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>Du kan byta när din försenade betalning är reglerad.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Inget debiteras i dag: dina redan betalda dagar räknas om till det nya erbjudandets pris, och nästa debitering sker den %date%.</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>Förnyelsen, som du hade stoppat, startar igen med det här bytet.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>Från och med nu: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="nZ56hoU">
+                <source>text.subscription_ends_on</source>
+                <target>Öppen till och med den %date%, utan förnyelse.</target>
+            </trans-unit>
+            <trans-unit id="83OR56p">
+                <source>text.subscription_free</source>
+                <target>För alltid, utan betalkort</target>
+            </trans-unit>
+            <trans-unit id="nhx3ITn">
+                <source>text.subscription_includes</source>
+                <target>Allt som ingår i %offer%, plus:</target>
+            </trans-unit>
+            <trans-unit id="Ch2t0.8">
+                <source>text.subscription_on_its_way</source>
+                <target>Tack! Din prenumeration visas här så snart betalleverantören bekräftar den, vanligtvis inom några sekunder.</target>
+            </trans-unit>
+            <trans-unit id="LgBoEBd">
+                <source>text.subscription_renews_on</source>
+                <target>Förnyas den %date%.</target>
+            </trans-unit>
+            <trans-unit id="xUtdc7L">
+                <source>text.subscription_saving_month</source>
+                <target>%amount% mindre på ett år med årsbetalning</target>
+            </trans-unit>
+            <trans-unit id="QAbb056">
+                <source>text.subscription_saving_year</source>
+                <target>Du sparar %amount% (−%percent% %)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Om rutan inte är förbockad: den börjar efter de 14 dagarna då du har ångerrätt. Inget dras dessförinnan, och du kan avbryta den utan kostnad fram till dess.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Om rutan är förbockad: den börjar och debiteras redan i dag, och du avstår från din ångerrätt.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Börjar den %date%: inget dras dessförinnan.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>Avbruten innan den började: inget kommer att dras.</target>
+            </trans-unit>
+            <trans-unit id="F_L9_hM">
+                <source>text.vat_number_invalid</source>
+                <target>Momsnumret är inte giltigt: två bokstäver för landet, sedan numret</target>
+            </trans-unit>
+            <trans-unit id="HAZ.iPX">
+                <source>text.withdrawal_waived</source>
+                <target><![CDATA[Du begärde den %date% att din beställning (digitalt innehåll eller tjänst) skulle utföras omedelbart och avstod från din ångerrätt för det som levereras till dig innan ångerfristen på 14 dagar har löpt ut.]]></target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -224,7 +224,7 @@
             </trans-unit>
             <trans-unit id="y3PeFng">
                 <source>description.guided_step_payment_gateway_setup_open</source>
-                <target>Keys and secrets are sensitive settings: the configuration lists them apart, masked, once the "Show sensitive" button is on.</target>
+                <target>Keys and secrets are sensitive settings: the configuration lists them apart, masked, once the "Show sensitive data" button is on.</target>
             </trans-unit>
             <trans-unit id="wP0C.Pt">
                 <source>description.guided_step_payment_gateway_setup_value</source>
@@ -284,7 +284,7 @@
             </trans-unit>
             <trans-unit id="DzzlYGm">
                 <source>description.guided_step_payment_in_app_setup_open</source>
-                <target>Apple's and Google's keys are sensitive settings: the configuration lists them apart, masked, once the "Show sensitive" button is on.</target>
+                <target>Apple's and Google's keys are sensitive settings: the configuration lists them apart, masked, once the "Show sensitive data" button is on.</target>
             </trans-unit>
             <trans-unit id="5GMquBf">
                 <source>description.guided_step_payment_in_app_setup_publish</source>
@@ -472,7 +472,7 @@
             </trans-unit>
             <trans-unit id="bedYlU5">
                 <source>description.payment_gateway_unavailable</source>
-                <target>The "Payment system" setting is empty or names a provider no bundle registers: no basket can be paid.</target>
+                <target>The "Payment provider" setting is empty or names a provider no bundle registers: no basket can be paid.</target>
             </trans-unit>
             <trans-unit id="YiSizEr">
                 <source>description.payment_keys_missing</source>
@@ -488,7 +488,7 @@
             </trans-unit>
             <trans-unit id="L1QL409">
                 <source>description.shop_email_bcc_missing</source>
-                <target>"Shop email (blind copy)" is empty: no copy of the order confirmations and download links is kept. Fill in an address to keep a record of them.</target>
+                <target>"Shop email (bcc)" is empty: no copy of the order confirmations and download links is kept. Fill in an address to keep a record of them.</target>
             </trans-unit>
             <trans-unit id="Fh4ZLEx">
                 <source>description.vat_number</source>
@@ -2608,7 +2608,7 @@
             </trans-unit>
             <trans-unit id="_74iTp6">
                 <source>text.items_not_downloaded</source>
-                <target>The items have not been uploaded yet.</target>
+                <target>The items have not been downloaded yet.</target>
             </trans-unit>
             <trans-unit id="j4u70Wh">
                 <source>text.items_not_shipped</source>

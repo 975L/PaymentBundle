@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Kjøp i appen</h2>
+	<div>
+		Kjøp som gjøres i mobilappen til
+		<strong>{{ legal_var('site-name') }}</strong>,
+		betales til Apple (App Store) eller Google (Google Play), som står for innkreving og fakturering: en forespørsel om refusjon av betalingen rettes til den aktuelle plattformen. De lovbestemte samsvarsgarantiene for det kjøpte innholdet er fortsatt vårt ansvar, på vilkårene i delen «Lovbestemte garantier» nedenfor.
+		<br>
+		Det kjøpte innholdet gjøres tilgjengelig på brukerens konto så snart plattformen bekrefter kjøpet, og fjernes hvis plattformen refunderer det. Siden innholdet leveres så snart kjøpet er bekreftet, ber brukeren ved å bekrefte kjøpet om denne umiddelbare leveringen og frafaller uttrykkelig angreretten, i henhold til artikkel L 221-28 i Code de la consommation (den franske forbrukerloven). For øvrig gjelder disse salgsvilkårene.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abonnementer</h2>
+	<div>
+		Et abonnement tegnet på
+		<strong>{{ legal_var('site-name') }}</strong>
+		gir i hver betalte periode tilgang til innholdet som er beskrevet i tilbudet, også innhold som legges til etter at abonnementet er tegnet. Det betales på forskudd, hver måned eller hvert år avhengig av valgt ordning, og fornyes automatisk til prisen som ble vist da abonnementet ble tegnet.
+		<br>
+		For hver betalte periode opprettes det en bestilling og en faktura, som bekreftes på e-post. Brukeren velger når abonnementet skal begynne, når det tegnes.
+		<br>
+		Ved å krysse av i boksen beregnet på dette ber brukeren om at abonnementet iverksettes umiddelbart, og frafaller uttrykkelig angreretten, i henhold til artikkel L 221-28 i Code de la consommation: tilgangen åpnes og den første perioden belastes så snart abonnementet er tegnet. Det samme gjelder ved bytte av tilbud, som får virkning straks.
+		<br>
+		Uten å krysse av i denne boksen beholder brukeren angreretten på fjorten dager: tilgangen åpnes og den første perioden belastes først når denne fristen er ute, på datoen som er oppgitt i e-posten. Frem til denne datoen kan abonnementet avbestilles med ett klikk fra siden «Abonnementene mine» på kontoen, uten begrunnelse og uten kostnader.
+		<br>
+		Brukeren kan når som helst stoppe fornyelsen, med ett klikk, fra siden «Abonnementene mine» på kontoen sin: tilgangen er åpen til den betalte perioden er slutt, uten flere belastninger. For et årlig abonnement minner en e-post, tidligst tre måneder og senest én måned før utløpet, om datoen for fornyelsen og om muligheten til ikke å fornye, i henhold til artikkel L 215-1 i Code de la consommation.
+		<br>
+		Mislykkes en belastning, er tilgangen fortsatt åpen mens betalingsleverandøren prøver på nytt, og stenges deretter hvis ingen av forsøkene lykkes. Slettes kontoen, opphører abonnementet umiddelbart.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Et abonnement tegnet i mobilappen fornyes og faktureres av Apple eller Google, som også sender påminnelse før utløpet: det endres og stoppes i abonnementsinnstillingene for Apple- eller Google-kontoen, og sletting av kontoen på nettstedet avslutter det ikke.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

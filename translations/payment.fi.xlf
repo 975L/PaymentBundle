@@ -1,0 +1,2763 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="payment.en.xlf">
+        <body>
+            <trans-unit id="tEU63kD">
+                <source>description.charged_undelivered</source>
+                <target>Asiakkaan maksamia mutta toimittamatta jääneitä tilauksia: %count%. Niissä käytetty koodi ei enää kata niitä, tai toimitus epäonnistui. Korjaa syy (kortin saldo, koodin käyttökiintiö) ja käynnistä toimitus uudelleen tilauksesta, tai hyvitä asiakkaalle maksupalveluntarjoajan kautta.</target>
+            </trans-unit>
+            <trans-unit id="6XZS.VB">
+                <source>description.gift_card_how_to_use</source>
+                <target>Syötä tämän kortin koodi ostoskorissasi, kun vahvistat tilauksesi. Jäljelle jäävän saldon voi käyttää seuraavaan tilaukseen.</target>
+            </trans-unit>
+            <trans-unit id="v3WXbYt">
+                <source>description.gift_card_issue</source>
+                <target>Vain tilanteisiin, joissa mikään myynti ei luo korttia: hyvän tahdon ele, kädestä käteen myyty kortti, vanhojen korttien siirto. Koodi arvotaan, näytetään vahvistuksen yhteydessä ja säilyy sen jälkeen luettavissa korttien luettelossa.</target>
+            </trans-unit>
+            <trans-unit id="K8fkUSx">
+                <source>description.gift_card_pdf</source>
+                <target>Tulosta tämä sivu ja leikkaa kortti irti katkoviivaa pitkin: ensin etupuoli, sitten kääntöpuoli.</target>
+            </trans-unit>
+            <trans-unit id="GznHAbM">
+                <source>description.gift_card_recipient_email</source>
+                <target>Valinnainen. Kortti lähetetään suoraan saajalle; jätä tyhjäksi, jos haluat saada sen itse ja välittää sen eteenpäin.</target>
+            </trans-unit>
+            <trans-unit id="4eRk939">
+                <source>description.guided_project_payment_archived_invoice</source>
+                <target>Etsi arkistoitu tilaus vielä kahden vuoden päästä ja anna asiakkaalle sen lasku uudelleen</target>
+            </trans-unit>
+            <trans-unit id="lwVC22A">
+                <source>description.guided_project_payment_author_statement</source>
+                <target>Katso, mitä kunkin tekijän kuuluu saada kuukaudelta, ennen kuin maksat sen hänen laskuaan vastaan.</target>
+            </trans-unit>
+            <trans-unit id="ZqyUp7y">
+                <source>description.guided_project_payment_basket_integrity</source>
+                <target>Ota tavaksi lukea, mitä viikoittainen tarkastus on löytänyt, ja avata kyseiset tilaukset</target>
+            </trans-unit>
+            <trans-unit id="I8FvyoB">
+                <source>description.guided_project_payment_charged_undelivered</source>
+                <target>Selvitä tilaus, jonka asiakas on maksanut mutta jota hän ei ole saanut: toimita se uudelleen tai hyvitä se</target>
+            </trans-unit>
+            <trans-unit id="XBBuu0j">
+                <source>description.guided_project_payment_discount_code</source>
+                <target>Vähennä tilauksesta prosenttiosuus tai kiinteä summa koodiin itseensä merkityissä rajoissa</target>
+            </trans-unit>
+            <trans-unit id="gTxUji1">
+                <source>description.guided_project_payment_export</source>
+                <target>Vie sivuston tilaukset taulukkona kirjanpitäjälle tai toiseen työkaluun</target>
+            </trans-unit>
+            <trans-unit id="QI_5IB6">
+                <source>description.guided_project_payment_gateway_setup</source>
+                <target>Tallenna Stripen tai Revolutin avaimet, joita ilman yhtäkään tilausta ei voi veloittaa</target>
+            </trans-unit>
+            <trans-unit id="3KSFe5s">
+                <source>description.guided_project_payment_gift_card_issue</source>
+                <target>Luo kortti, jota mikään myynti ei ole synnyttänyt: hyvän tahdon ele, kädestä käteen myyty kortti, vanhojen korttien siirto</target>
+            </trans-unit>
+            <trans-unit id="PY60uBn">
+                <source>description.guided_project_payment_in_app_setup</source>
+                <target>Tallenna Applen ja Googlen avaimet, määritä, minne ne ilmoittavat hyvityksistä, ja julkaise tuotteet</target>
+            </trans-unit>
+            <trans-unit id="gFRB9ZQ">
+                <source>description.guided_project_payment_order_emails</source>
+                <target>Valitse osoite, josta tilausviestit lähtevät, osoite, johon vastaukset tulevat, ja osoite, johon jää kopio</target>
+            </trans-unit>
+            <trans-unit id="u3MnZZK">
+                <source>description.guided_project_payment_payment_link</source>
+                <target>Kirjoita tilaus ennakkomaksua, korjausta tai laskua varten ja anna sen osoite maksajalle</target>
+            </trans-unit>
+            <trans-unit id="WBV5mik">
+                <source>description.guided_project_payment_refund_check</source>
+                <target>Opi, mitä sivusto tekee palveluntarjoajan kirjaamalle hyvitykselle tai hävitylle riitautukselle</target>
+            </trans-unit>
+            <trans-unit id="bDkghSo">
+                <source>description.guided_project_payment_shipping</source>
+                <target>Etene pakettia odottavista tilauksista sähköpostiin, joka kertoo kullekin asiakkaalle paketin lähteneen</target>
+            </trans-unit>
+            <trans-unit id="feX2U_F">
+                <source>description.guided_project_payment_shipping_grid</source>
+                <target>Määritä, mitä paketin lähettäminen maksaa, vyöhyke ja painoporras kerrallaan. Niin kauan kuin mitään ei ole kirjoitettu, kaikki toimitukset ovat ilmaisia.</target>
+            </trans-unit>
+            <trans-unit id="ZVhKaMB">
+                <source>description.guided_project_payment_shop_identity</source>
+                <target>Anna kaupalle nimi, valitse sen valuutta ja kirjoita laskuihin tulevat tiedot ennen ensimmäistä tilausta</target>
+            </trans-unit>
+            <trans-unit id="YCCCDRX">
+                <source>description.guided_project_payment_subscription_review</source>
+                <target>Katso, mitä jäsen on tilannut, mihin asti se on maksettu ja uusiutuuko se.</target>
+            </trans-unit>
+            <trans-unit id="wpVNuWZ">
+                <source>description.guided_project_payment_test_mode</source>
+                <target>Tarkista koko maksupolku veloittamatta oikeaa asiakasta</target>
+            </trans-unit>
+            <trans-unit id="20v9CiO">
+                <source>description.guided_project_payment_transaction_review</source>
+                <target>Täsmäytä täällä kirjattu maksu sen todelliseen tapahtumaan Stripessä tai muulla palveluntarjoajalla</target>
+            </trans-unit>
+            <trans-unit id="i6Hno6p">
+                <source>description.guided_step_payment_archived_invoice_filter</source>
+                <target>Vain tämä painike näyttää arkistoidut tilaukset; muut suodattimet koskevat ainoastaan nykyisiä tilauksia.</target>
+            </trans-unit>
+            <trans-unit id="D10EUwv">
+                <source>description.guided_step_payment_archived_invoice_invoice</source>
+                <target>Sama PDF, jonka asiakas lataa. Painike näkyy vain tilauksessa, joka on saanut laskunumeron.</target>
+            </trans-unit>
+            <trans-unit id="5ktjblP">
+                <source>description.guided_step_payment_archived_invoice_open</source>
+                <target>Maksettu tai lähetetty tilaus poistuu tästä luettelosta kahden vuoden kuluttua, kun lakisääteinen virhevastuu päättyy. Se säilytetään silti kymmenen vuotta.</target>
+            </trans-unit>
+            <trans-unit id="iOb_Ujr">
+                <source>description.guided_step_payment_archived_invoice_search</source>
+                <target>Kirjoita tilauksen numero tai asiakkaan sähköpostiosoite: haku kohdistuu edelleen arkistoituihin.</target>
+            </trans-unit>
+            <trans-unit id="jEOw3H_">
+                <source>description.guided_step_payment_author_statement_month</source>
+                <target>Painikkeilla ”Edellinen kuukausi” ja ”Seuraava kuukausi” siirryt kuukaudesta toiseen; tekijälle maksetaan yleensä päättyneeltä kuukaudelta.</target>
+            </trans-unit>
+            <trans-unit id="9mrGjLW">
+                <source>description.guided_step_payment_author_statement_open</source>
+                <target>Erittely avautuu kuluvan kuukauden kohdalta: yksi rivi jokaista tekijän teosta kohti kussakin maksetussa tilauksessa.</target>
+            </trans-unit>
+            <trans-unit id="fCDJyQi">
+                <source>description.guided_step_payment_author_statement_totals</source>
+                <target>Alareunan tekijäkohtaiset summat kertovat arvonlisäverottoman määrän ja maksettavan osuuden; prosentti asetetaan maksujen määrityksissä.</target>
+            </trans-unit>
+            <trans-unit id="0n9FexF">
+                <source>description.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Kun tilaus on käsitelty, merkitse rivi sen sijaan, että ajaisit koko tarkastuksen uudelleen: se poistuu oletusnäkymästä ja palaa itsestään, jos ongelma ilmenee uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="oi3uhvy">
+                <source>description.guided_step_payment_basket_integrity_done</source>
+                <target>Mikään tästä ei hälytä itsestään: veloitettu mutta koskaan toimittamaton tilaus ei tuota virhesivua eikä sähköpostia, joka kertoisi siitä. Se näkyy vain tässä näkymässä, josta on hyötyä vain, jos sen avaa.</target>
+            </trans-unit>
+            <trans-unit id="GSYB1xh">
+                <source>description.guided_step_payment_basket_integrity_offenders</source>
+                <target>Pelkkä lukumäärä ei kerro, mitä tehdä: jokaisen rivin alla luetellaan sen takana olevat tilaukset, kukin linkkinä, joka avaa sen ylläpidossa. Siitä työ alkaa.</target>
+            </trans-unit>
+            <trans-unit id="eiduuiL">
+                <source>description.guided_step_payment_basket_integrity_open</source>
+                <target>Näkymään on koottu kaikki, minkä sivusto tarkistaa itse. Kuusi riviä koskee tilauksiasi: veloitettu maksu, jonka tilaus ei koskaan lähtenyt, toimitettu tilaus ilman vastaavaa maksua, täsmäämätön summa tai valuutta, toimitettu tilaus ilman laskunumeroa, rivit, joiden summa ei täsmää, ja ostoskori, jossa on valikoimasta poistettu tuote.</target>
+            </trans-unit>
+            <trans-unit id="bWJwjeF">
+                <source>description.guided_step_payment_basket_integrity_rows</source>
+                <target>Niiden tyyppi on ”basket-integrity”, ja kukin kertoo, montako tilausta se löysi. Testitilassa tehdyt tilaukset jätetään pois: myyntiään harjoitteleva kauppa synnyttää tilauksia, joita kukaan ei maksa eikä toimita, ja ne kaikki näyttäisivät tässä virheiltä.</target>
+            </trans-unit>
+            <trans-unit id="Qqh3X78">
+                <source>description.guided_step_payment_basket_integrity_run</source>
+                <target>Kuusi tarkastusta ajetaan automaattisesti joka viikko. Tämä painike ajaa ne heti, jos sivu on tyhjä tai olet juuri korjannut jotain.</target>
+            </trans-unit>
+            <trans-unit id="YQe2I9y">
+                <source>description.guided_step_payment_basket_integrity_status</source>
+                <target>Taulukossa näkyy aluksi se, mikä on vielä käsittelemättä: valitse ”Kaikki tilat”, niin näet myös tarkastukset, jotka eivät löytäneet mitään.</target>
+            </trans-unit>
+            <trans-unit id="GVdEsxs">
+                <source>description.guided_step_payment_charged_undelivered_open</source>
+                <target>Veloitettu mutta toimittamaton tilaus jää vahvistettuun tilaan, ja vain siinä on seuraavan vaiheen painike. Korjaa ensin lokin ilmoittama syy: kortin saldo, koodin käyttökiintiö tai toimitusvirhe.</target>
+            </trans-unit>
+            <trans-unit id="aHWiDoj">
+                <source>description.guided_step_payment_charged_undelivered_refund</source>
+                <target>Jos tilausta ei voi toimittaa, hyvitä asiakkaalle maksupalveluntarjoajan kautta: sen webhook merkitsee tilauksen hyvitetyksi ja palauttaa lahjakortille sen, minkä tilaus oli siltä ottanut.</target>
+            </trans-unit>
+            <trans-unit id="ZADZ.pE">
+                <source>description.guided_step_payment_charged_undelivered_retry</source>
+                <target>Napsautus ajaa koko toimituksen uudelleen ja kertoo, onnistuiko se. Mitään ei veloiteta toista kertaa.</target>
+            </trans-unit>
+            <trans-unit id="oJE4bm6">
+                <source>description.guided_step_payment_discount_code_active</source>
+                <target>Kun ruutu ei ole valittuna, koodi on pois käytöstä, mutta sitä ei poisteta eikä sen laskuria nollata.</target>
+            </trans-unit>
+            <trans-unit id="849UuDC">
+                <source>description.guided_step_payment_discount_code_code</source>
+                <target>Tämän asiakas syöttää ostoskoriinsa. Koodi sanellaan ja kirjoitetaan uudelleen: pidä se lyhyenä ja vältä merkkejä, jotka voi lukea kahdella tavalla.</target>
+            </trans-unit>
+            <trans-unit id="3DEfG44">
+                <source>description.guided_step_payment_discount_code_kind</source>
+                <target>Prosentti tai kiinteä summa. Tämä valinta antaa merkityksen seuraavalle kentälle, sillä molemmat käyttävät samaa saraketta.</target>
+            </trans-unit>
+            <trans-unit id="DpPVuQw">
+                <source>description.guided_step_payment_discount_code_limits</source>
+                <target>Kuinka monessa tilauksessa koodia voi enintään käyttää; vieressä ovat tilauksen vähimmäissumma sekä alku- ja loppupäivä. Kukin näistä hylkää koodin erikseen sillä hetkellä, kun tilaus lukitaan.</target>
+            </trans-unit>
+            <trans-unit id="JGtcCMX">
+                <source>description.guided_step_payment_discount_code_live</source>
+                <target>Laskuria kasvattavat vain maksetut tilaukset, ja sarake ”Testitila” kertoo, missä tilassa kauppa veloitti sinä päivänä, kun koodi kirjoitettiin: kokeilussa syntynyttä koodia ei koskaan voi käyttää oikeasti.</target>
+            </trans-unit>
+            <trans-unit id="Dr3uDcp">
+                <source>description.guided_step_payment_discount_code_new</source>
+                <target>Tavallinen Uusi-painike: toisin kuin lahjakortilla, koodilla ei ole saldoa, ja se kirjoitetaan suoraan lomakkeeseen.</target>
+            </trans-unit>
+            <trans-unit id="paLRBJR">
+                <source>description.guided_step_payment_discount_code_open</source>
+                <target>Tässä ovat kaikki kaupan kirjoittamat koodit, niiden antama alennus ja käyttökertojen määrä.</target>
+            </trans-unit>
+            <trans-unit id="wnKo.BR">
+                <source>description.guided_step_payment_discount_code_save</source>
+                <target>Koodi on käytettävissä heti tallennuksen jälkeen edellä asetetuissa rajoissa.</target>
+            </trans-unit>
+            <trans-unit id="kvKGuT6">
+                <source>description.guided_step_payment_discount_code_value</source>
+                <target>Ensimmäisessä tyypissä arvo on prosentti, toisessa senttejä: 10 tarkoittaa joko kymmenesosaa tilauksesta tai kymmenen sentin alennusta.</target>
+            </trans-unit>
+            <trans-unit id="_U.pt07">
+                <source>description.guided_step_payment_export_format</source>
+                <target>CSV taulukkolaskentaan tai kirjanpitäjälle, JSON toiseen työkaluun, SQL tietokannan palauttamiseen. Tilausten pääsytunnisteet eivät koskaan ole mukana.</target>
+            </trans-unit>
+            <trans-unit id="4mR90Wq">
+                <source>description.guided_step_payment_export_open</source>
+                <target>Vienti sisältää taulun kaikki tilaukset, myös arkistoidut, näkyvästä suodattimesta riippumatta.</target>
+            </trans-unit>
+            <trans-unit id="6N_bGCl">
+                <source>description.guided_step_payment_export_payments</source>
+                <target>Maksujen näkymässä on sama painike: sieltä saat todella veloitetut summat palveluntarjoajittain.</target>
+            </trans-unit>
+            <trans-unit id="Vc7NPEr">
+                <source>description.guided_step_payment_gateway_setup_check</source>
+                <target>Tarkastusten näkymässä kunkin palveluntarjoajan rivi kertoo, toimiiko avaimilla tunnistautuminen todella: mitätöity tai väärin kopioitu avain näyttää kelvolliselta, kunnes ensimmäinen asiakas maksaa.</target>
+            </trans-unit>
+            <trans-unit id="huatacW">
+                <source>description.guided_step_payment_gateway_setup_default</source>
+                <target>Asiakkaalle tarjotaan jokaista palveluntarjoajaa, jonka avaimet on tallennettu. Saman ryhmän tavallisiin asetuksiin kuuluva ”Maksupalveluntarjoaja” määrää vain sen, mikä niistä on ostoskorissa valmiiksi valittuna.</target>
+            </trans-unit>
+            <trans-unit id=".RLNiBx">
+                <source>description.guided_step_payment_gateway_setup_key</source>
+                <target>Valitse palveluntarjoajasi, Stripen tai Revolutin, salainen avain: kummallakin on oikea avain ja testiavain. Ne löytyvät palveluntarjoajan koontinäytöstä; Revolutin ohjeessa kerrotaan tarkka paikka.</target>
+            </trans-unit>
+            <trans-unit id="y3PeFng">
+                <source>description.guided_step_payment_gateway_setup_open</source>
+                <target>Avaimet ja salaisuudet ovat arkaluonteisia asetuksia: määrityksissä ne luetellaan erikseen peitettyinä, kun painike ”Näytä arkaluonteiset tiedot” on käytössä.</target>
+            </trans-unit>
+            <trans-unit id="wP0C.Pt">
+                <source>description.guided_step_payment_gateway_setup_value</source>
+                <target>Liitä avain täsmälleen sellaisena kuin palveluntarjoaja sen antaa, ilman välilyöntejä ympärillä, ja tallenna. Tee sama testiavaimelle: testitila käyttää sitä.</target>
+            </trans-unit>
+            <trans-unit id="NCe._ZM">
+                <source>description.guided_step_payment_gateway_setup_webhook</source>
+                <target>Ilman sitä sivusto hylkää palveluntarjoajan ilmoitukset, eikä yhtäkään tilausta merkitä maksetuksi. Stripe antaa sen, kun webhook luodaan sen koontinäytössä; valitse siellä checkout.session.completed, charge.refunded ja charge.dispute.closed; jos sivusto myy kestotilauksia, valitse myös customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid ja invoice.payment_failed. Revolutille komento ilmoittaa webhookin tapahtumilla ORDER_COMPLETED ja DISPUTE_LOST ja tallentaa sen (katso ohje).</target>
+            </trans-unit>
+            <trans-unit id="pMNxMMT">
+                <source>description.guided_step_payment_gift_card_issue_amount</source>
+                <target>Summa annetaan kaupan valuutassa, ja siitä tulee kortin koko saldo, jonka haltija käyttää niin moneen tilaukseen kuin tarvitaan.</target>
+            </trans-unit>
+            <trans-unit id="MV_WBZ1">
+                <source>description.guided_step_payment_gift_card_issue_code</source>
+                <target>Koodi näkyy viestissä sen luettelon yläpuolella, johon palaat, ja säilyy sen jälkeen luettavissa korttien luettelossa: välitä se kortin saajalle.</target>
+            </trans-unit>
+            <trans-unit id=".kCwiia">
+                <source>description.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Koodi arvotaan vahvistettaessa samalla tavalla kuin ostossa: sitä ei syötetä itse.</target>
+            </trans-unit>
+            <trans-unit id="Zbn3t9N">
+                <source>description.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Poista valinta kohdasta Käytössä: kortti hylätään ostoskorissa, mutta sen saldo säilyy ennallaan. Sama kytkin on myös luettelossa.</target>
+            </trans-unit>
+            <trans-unit id="7YRGF83">
+                <source>description.guided_step_payment_gift_card_issue_edit</source>
+                <target>Kun kortti ilmoitetaan kadonneeksi tai varastetuksi, etsi se luettelosta koodin perusteella ja avaa se muokattavaksi.</target>
+            </trans-unit>
+            <trans-unit id="hTHiGYg">
+                <source>description.guided_step_payment_gift_card_issue_link</source>
+                <target>Näytä-painike avaa kortin osoitteen, saman, jonka saaja on saanut: lähetä se uudelleen asiakkaalle, joka on hukannut viestinsä.</target>
+            </trans-unit>
+            <trans-unit id="bR0j8lt">
+                <source>description.guided_step_payment_gift_card_issue_open</source>
+                <target>Tässä luetellaan kaikki kortit, niin myydyt kuin käsin luodutkin: täällä luodut tunnistaa siitä, ettei niissä mainita tilausta.</target>
+            </trans-unit>
+            <trans-unit id="BCtiTRp">
+                <source>description.guided_step_payment_gift_card_issue_save</source>
+                <target>Kun ruutu valitaan myöhemmin uudelleen, kortti jatkaa siitä, mihin se jäi, samalla koodilla ja saldolla.</target>
+            </trans-unit>
+            <trans-unit id="3Uhjrrk">
+                <source>description.guided_step_payment_gift_card_issue_start</source>
+                <target>Luettelon yläpuolella on painike ”Luo kortti” eikä Uusi-painiketta: saldo syntyy annetusta summasta, eikä sitä voi muuttaa jälkikäteen.</target>
+            </trans-unit>
+            <trans-unit id="tOpIhxB">
+                <source>description.guided_step_payment_gift_card_issue_validity</source>
+                <target>Jos kenttä jätetään tyhjäksi, kortti ei vanhene koskaan. Jos päivä on annettu, korttia ei voi enää käyttää siitä päivästä lähtien, olipa saldoa jäljellä kuinka paljon tahansa.</target>
+            </trans-unit>
+            <trans-unit id="UVQR2oQ">
+                <source>description.guided_step_payment_in_app_setup_key</source>
+                <target>Apple vaatii kaksi avainta: ”In-App Purchase” (apple-iap-key-id, apple-iap-private-key) tarkistaa ostot ja tiimin avain (apple-key-id, apple-private-key) kirjoittaa tuotevalikoiman; lisäksi tarvitaan apple-issuer-id, apple-bundle-id ja apple-app-id. Google vaatii vain yhden: palvelutilin JSON-tiedoston sekä asetuksen google-play-package-name. Ohjeessa ”Myy mobiilisovelluksessa” kerrotaan, mistä ne löytyvät.</target>
+            </trans-unit>
+            <trans-unit id="Z6TXewN">
+                <source>description.guided_step_payment_in_app_setup_notifications</source>
+                <target>App Store Connectissa App Store -palvelimen ilmoitukset, versio 2: https://oma-sivusto/payment/store/apple. Googlella Pub/Subin push-tilaus osoitteeseen https://oma-sivusto/payment/store/google?token=…; kopioi tunniste asetukseen google-play-notification-token. Ilman niitä hyvitys ei peruuta mitään, ja sovelluskaupassa lopetettu kestotilaus jää voimaan.</target>
+            </trans-unit>
+            <trans-unit id="DzzlYGm">
+                <source>description.guided_step_payment_in_app_setup_open</source>
+                <target>Applen ja Googlen avaimet ovat arkaluonteisia asetuksia: määrityksissä ne luetellaan erikseen peitettyinä, kun painike ”Näytä arkaluonteiset tiedot” on käytössä.</target>
+            </trans-unit>
+            <trans-unit id="5GMquBf">
+                <source>description.guided_step_payment_in_app_setup_publish</source>
+                <target>Komento php bin/console c975l:payment:store:publish luo tai päivittää Applelle ja Googlelle joka päivä itsestään sen, mitä sivusto myy, myös kestotilaukset (yksi tuote tarjousta ja jaksoa kohti): konsoleihin ei syötetä mitään käsin. Jokainen osto näkyy sen jälkeen kohdassa Maksaminen › Sovellusostot.</target>
+            </trans-unit>
+            <trans-unit id="fxtwo4m">
+                <source>description.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Sovelluskauppojen testiosto toimitetaan vain haltijalle, joka on lueteltu asetuksessa payment-store-sandbox-holders (pilkuilla erotettuina), ryhmän tavallisten asetusten joukossa. Lisää Applen tarkastajille annettu tili ja testaajasi ennen sovelluksen lähettämistä: sovellus, jonka ostot epäonnistuvat tarkastuksessa, hylätään.</target>
+            </trans-unit>
+            <trans-unit id="DILkIxt">
+                <source>description.guided_step_payment_in_app_setup_value</source>
+                <target>Liitä Applen .p8-tiedoston tai Googlen JSON-tiedoston koko sisältö sellaisenaan ja tallenna. Toista jokaiselle sen sovelluskaupan asetukselle, jossa myyt.</target>
+            </trans-unit>
+            <trans-unit id="D9HAEMH">
+                <source>description.guided_step_payment_order_emails_done</source>
+                <target>Seuraava tilausvahvistus lähtee tästä osoitteesta, ja asiakkaan vastaukset tulevat valittuun osoitteeseen.</target>
+            </trans-unit>
+            <trans-unit id="_oh2Ttp">
+                <source>description.guided_step_payment_order_emails_key</source>
+                <target>Ilman sitä yhtäkään tilausviestiä ei lähde: se on näistä asetuksista ainoa pakollinen.</target>
+            </trans-unit>
+            <trans-unit id="WM7T53v">
+                <source>description.guided_step_payment_order_emails_open</source>
+                <target>Ryhmän tavalliset asetukset: sähköpostien lähettäjä on siellä oletuksena tarjottavan maksupalveluntarjoajan vieressä.</target>
+            </trans-unit>
+            <trans-unit id="DlnJWWF">
+                <source>description.guided_step_payment_order_emails_value</source>
+                <target>Anna sivuston verkkotunnuksen osoite, jota sen lähetyspalvelimella on lupa käyttää, ja tallenna. Näkyvä nimi, vastausosoite ja piilokopio asetetaan samalla tavalla.</target>
+            </trans-unit>
+            <trans-unit id="AN5Mf_f">
+                <source>description.guided_step_payment_payment_link_amount</source>
+                <target>Summa annetaan kaupan valuutassa ja verollisena, kuten kaikki hinnat täällä; arvonlisävero erotetaan siitä asetuksen payment-link-vat-rate verokannalla.</target>
+            </trans-unit>
+            <trans-unit id="U5x.XNY">
+                <source>description.guided_step_payment_payment_link_create</source>
+                <target>Tilaus lukitaan heti, ja sen lyhyt osoite näkyy lomakkeen yläpuolella: lähetä se tekstiviestillä tai sähköpostilla, niin tilaus maksetaan verkossa kuten mikä tahansa muukin.</target>
+            </trans-unit>
+            <trans-unit id="uzYpq.J">
+                <source>description.guided_step_payment_payment_link_description</source>
+                <target>Valinnainen: muutama rivi, jotka asiakas näkee tilauksessaan. Donovan voi muotoilla ne puolestasi.</target>
+            </trans-unit>
+            <trans-unit id="xIPcgv8">
+                <source>description.guided_step_payment_payment_link_email</source>
+                <target>Vahvistus lähetetään tähän osoitteeseen, kun tilaus on maksettu, ja sen avulla tilaus liitetään asiakkaan tiliin, jos hän avaa sellaisen.</target>
+            </trans-unit>
+            <trans-unit id="GryGAL7">
+                <source>description.guided_step_payment_payment_link_label</source>
+                <target>Tämän asiakas näkee tilauksessaan, laskussaan ja vahvistusviestissään: ”Ennakkomaksu, parketin asennus”, ”Polkupyörän korjaus”.</target>
+            </trans-unit>
+            <trans-unit id="MTKQxdm">
+                <source>description.guided_step_payment_payment_link_open</source>
+                <target>Maksulinkki kirjoitetaan tilausten luettelosta, johon myös sen luoma tilaus tulee.</target>
+            </trans-unit>
+            <trans-unit id="DSDBs8F">
+                <source>description.guided_step_payment_payment_link_start</source>
+                <target>Painike ”Maksulinkki” luettelon yläpuolella: mitään riviä ei tarvitse valita, sillä tilaus kirjoitetaan avautuvalla lomakkeella.</target>
+            </trans-unit>
+            <trans-unit id="f4r_z3e">
+                <source>description.guided_step_payment_refund_check_detail</source>
+                <target>Siinä näkyvät hyvityksen tila, päivä ja summa.</target>
+            </trans-unit>
+            <trans-unit id="nxynZ8C">
+                <source>description.guided_step_payment_refund_check_fields</source>
+                <target>Hyvitys tehdään palveluntarjoajan puolella, ja sivusto lukee sen webhookista. Kokonaan hyvitetty tai hävitty riitautus: tilauksen tilaksi tulee ”Hyvitetty”, sen myymää sisältöä ei enää toimiteta ja mahdollisesti käytetty lahjakortti saa saldonsa takaisin. Osittain hyvitetty: tilaus pysyy maksettuna, ja koontinäyttö ilmoittaa siitä 30 päivän ajan; jos pääsyn pitää päättyä, hyvitä loput palveluntarjoajan puolella.</target>
+            </trans-unit>
+            <trans-unit id="0VqV3Yl">
+                <source>description.guided_step_payment_refund_check_open</source>
+                <target>Luettelo on suodatettu tilauksiin, joista on palautettu asiakkaalle ainakin osa.</target>
+            </trans-unit>
+            <trans-unit id="SR8LZlo">
+                <source>description.guided_step_payment_shipping_done</source>
+                <target>Merkitty tilaus poistuu lähetystä odottavista tilauksista: huomisen arkilla on vain se, mikä on vielä lähettämättä. Vastike merkitään lähetetyksi erikseen viereisellä painikkeella.</target>
+            </trans-unit>
+            <trans-unit id="DdgTkfk">
+                <source>description.guided_step_payment_shipping_filter</source>
+                <target>Paketti lähtee vain, kun tilauksen tila on ”Maksettu”: pelkästään vahvistettua tilausta ei ole maksettu, eikä sen perusteella lähetetä mitään.</target>
+            </trans-unit>
+            <trans-unit id="ojd4DBv">
+                <source>description.guided_step_payment_shipping_grid_active</source>
+                <target>Maksuhetkellä luetaan vain käytössä oleva vyöhyke. Tallenna ja kirjoita seuraava vyöhyke samalla tavalla.</target>
+            </trans-unit>
+            <trans-unit id="EFVqAIn">
+                <source>description.guided_step_payment_shipping_grid_check</source>
+                <target>Kuntotarkastuksen näkymä kertoo, mitä taulukosta puuttuu: vyöhykkeitä ei ole, vaikka kauppa myy paketteja, oletusvyöhykkeitä ei ole tai niitä on useita, vyöhykkeellä ei ole portaita tai sillä ei ole portaita ilman ylärajaa. Lue se heti, kun taulukko on valmis, eikä vasta kuukauden tilausten jälkeen.</target>
+            </trans-unit>
+            <trans-unit id="dPyH5v5">
+                <source>description.guided_step_payment_shipping_grid_countries</source>
+                <target>Maat, joihin toimitetaan tällä hinnalla. Jätä tyhjäksi oletusvyöhykkeellä, johon päätyy maa, jota ei mainita missään muualla — kirjoita myös se, muuten tällainen tilaus hylätään.</target>
+            </trans-unit>
+            <trans-unit id="ebRCRvl">
+                <source>description.guided_step_payment_shipping_grid_name</source>
+                <target>Nimi on vain sinua varten: ”Ranska”, ”Euroopan unioni”, ”Muu maailma”. Asiakas ei koskaan näe sitä.</target>
+            </trans-unit>
+            <trans-unit id="AzxIXBG">
+                <source>description.guided_step_payment_shipping_grid_new</source>
+                <target>Vyöhyke kokoaa maat, joihin toimitat samalla hinnalla, ja sisältää omat painoportaansa.</target>
+            </trans-unit>
+            <trans-unit id="GTiaNuM">
+                <source>description.guided_step_payment_shipping_grid_open</source>
+                <target>Näkymässä luetellaan jo kirjoitetut vyöhykkeet. Tyhjä luettelo tarkoittaa kauppaa, joka toimittaa kaiken ilmaiseksi.</target>
+            </trans-unit>
+            <trans-unit id="Q1Hw.jN">
+                <source>description.guided_step_payment_shipping_grid_rates</source>
+                <target>Yksi hinta painoporrasta kohti; paketti laskutetaan ensimmäisen portaan mukaan, johon se mahtuu. Päätä luettelo portaaseen, jolla ei ole ylärajaa, muuten muita raskaampaa pakettia ei voi tilata.</target>
+            </trans-unit>
+            <trans-unit id="m6GSizM">
+                <source>description.guided_step_payment_shipping_labels</source>
+                <target>Yksi arkki koko lähetyskierrokselle, avautuu toiseen välilehteen: siihen kootaan lähetystä odottavat tilaukset, joissa on osoite, ja se kertoo, jos sellaisia ei ole.</target>
+            </trans-unit>
+            <trans-unit id="XNcRLfX">
+                <source>description.guided_step_payment_shipping_open</source>
+                <target>Tässä luetellaan kaikki tilaukset niiden tilasta riippumatta, mikä on enemmän kuin lähetyskierros vaatii.</target>
+            </trans-unit>
+            <trans-unit id="yH9irXB">
+                <source>description.guided_step_payment_shipping_send</source>
+                <target>Juuri pakkaamasi tilauksen rivillä. Painike näkyy vain maksetussa tilauksessa, jossa on postitettavaa ja jota ei ole vielä merkitty; napsautus avaa vahvistuksen, joka kirjaa lähetyksen ja ilmoittaa siitä asiakkaalle sähköpostilla.</target>
+            </trans-unit>
+            <trans-unit id="FS8I.i.">
+                <source>description.guided_step_payment_shop_identity_invoice</source>
+                <target>Etuliite tulee jokaisessa numerossa ennen vuotta ja järjestysnumeroa, esimerkiksi FA2026-0001. Maininnat tulostuvat jokaisen laskun alareunaan: SIREN-tunnus, arvonlisäverotunniste tai maininta verovapaudesta. Niin kauan kuin ne ovat tyhjiä, älä valitse laskua tilausten sähköpostimalleissa.</target>
+            </trans-unit>
+            <trans-unit id="g5O.uL4">
+                <source>description.guided_step_payment_shop_identity_key</source>
+                <target>Aloita nimestä ja valuutasta: nimi näkyy asiakkaalle lähetettävissä sähköposteissa, ja valuutta, kolmikirjaiminen koodi kuten EUR, on se, jossa jokainen tilaus kirjataan.</target>
+            </trans-unit>
+            <trans-unit id="6eG0g0F">
+                <source>description.guided_step_payment_shop_identity_open</source>
+                <target>Nimi, valuutta, maa toimituskulujen arviointia varten, ilmaisen toimituksen raja, palautusaika, laskujen etuliite ja maininnat: kaikki, mikä esittelee kaupan asiakkaalle, asetetaan täällä.</target>
+            </trans-unit>
+            <trans-unit id="jEIxymA">
+                <source>description.guided_step_payment_shop_identity_value</source>
+                <target>Kirjoita arvo ja tallenna. Summat, kuten ilmaisen toimituksen raja, kirjoitetaan sentteinä.</target>
+            </trans-unit>
+            <trans-unit id="M87C7i9">
+                <source>description.guided_step_payment_subscription_review_detail</source>
+                <target>Tarjous, jakso, hinta, maksetun jakson loppu, uusiutumisen lopettaminen sekä joko päivä, jona peruuttamisoikeudesta luovuttiin, tai 14 päivän jälkeen siirretty kestotilauksen alku.</target>
+            </trans-unit>
+            <trans-unit id="OAU50fq">
+                <source>description.guided_step_payment_subscription_review_open</source>
+                <target>Maksupalveluntarjoaja pitää luettelon ajan tasalla: täällä ei luoda eikä muuteta mitään käsin.</target>
+            </trans-unit>
+            <trans-unit id="btj2amS">
+                <source>description.guided_step_payment_subscription_review_orders</source>
+                <target>Jokainen maksettu jakso on tilaus laskuineen tilausten näkymässä: hyvitys näkyy siellä kuten missä tahansa tilauksessa.</target>
+            </trans-unit>
+            <trans-unit id="LQKFQtI">
+                <source>description.guided_step_payment_test_mode_check</source>
+                <target>Ostoskorissa näkyy testimaksun palkki; tee yksi täydellinen maksu ja varmista, että tilaus todella siirtyy maksetuksi.</target>
+            </trans-unit>
+            <trans-unit id="5fp.gYP">
+                <source>description.guided_step_payment_test_mode_disable</source>
+                <target>Sama pikatoiminto, jonka teksti on nyt toinen, palauttaa kaupan käyttämään oikeita avaimia.</target>
+            </trans-unit>
+            <trans-unit id="D03l6hW">
+                <source>description.guided_step_payment_test_mode_done</source>
+                <target>Testimaksu jää maksujen joukkoon; sen tunnistaa siitä, ettei tilauksella ole laskua: harjoittelu ei koskaan vaikuta laskujen numerointiin.</target>
+            </trans-unit>
+            <trans-unit id="b.OhtKa">
+                <source>description.guided_step_payment_test_mode_enable</source>
+                <target>Kauppa siirtyy käyttämään käytössä olevan palveluntarjoajan testiavaimia; ketään ei veloiteta niin kauan kuin tila on päällä.</target>
+            </trans-unit>
+            <trans-unit id="VGy3T5j">
+                <source>description.guided_step_payment_test_mode_open</source>
+                <target>Testimaksujen pikatoiminto on siellä huoltotilan pikatoiminnon vieressä.</target>
+            </trans-unit>
+            <trans-unit id="phQo4Nv">
+                <source>description.guided_step_payment_transaction_review_basket</source>
+                <target>Kenttä ”Ostoskori” vie tilaukseen, jossa ovat osoite, sisältö ja tila.</target>
+            </trans-unit>
+            <trans-unit id="jAHoQn_">
+                <source>description.guided_step_payment_transaction_review_detail</source>
+                <target>Alkuperäinen ostoskori, valuutta ja maksutapahtuman tunniste on koottu tänne.</target>
+            </trans-unit>
+            <trans-unit id="dCEEEkE">
+                <source>description.guided_step_payment_transaction_review_open</source>
+                <target>Jokainen maksu luetellaan tässä palveluntarjoajineen, summineen ja tiloineen.</target>
+            </trans-unit>
+            <trans-unit id="BkNaLjq">
+                <source>description.guided_step_payment_transaction_review_provider</source>
+                <target>Maksutapahtuman tunniste on itsessään linkki Stripen koontinäyttöön, kun se on tallennettu. Koska Revolut ei julkaise tilaukselle pysyvää osoitetta, siitä näkyy vain tunniste.</target>
+            </trans-unit>
+            <trans-unit id="50K91Az">
+                <source>description.partial_refunds</source>
+                <target>Viimeisten 30 päivän aikana osittain hyvitettyjä tilauksia, jotka antavat yhä pääsyn myymäänsä sisältöön: %count%. Tarkista maksupalveluntarjoajaltasi, että näin on tarkoitus: vain täysi hyvitys poistaa pääsyn.</target>
+            </trans-unit>
+            <trans-unit id="bedYlU5">
+                <source>description.payment_gateway_unavailable</source>
+                <target>Asetus ”Maksupalveluntarjoaja” on tyhjä tai siinä on palveluntarjoaja, jota mikään bundle ei rekisteröi: yhtäkään ostoskoria ei voi maksaa.</target>
+            </trans-unit>
+            <trans-unit id="YiSizEr">
+                <source>description.payment_keys_missing</source>
+                <target>Palveluntarjoajan %gateway% oikeita avaimia ei ole annettu tai niitä ei voi lukea: ostoskorin vahvistaminen epäonnistuu.</target>
+            </trans-unit>
+            <trans-unit id="w24YblQ">
+                <source>description.payment_keys_missing_test</source>
+                <target>Testimaksut ovat käytössä, mutta palveluntarjoajan %gateway% testiavaimia ei ole annettu tai niitä ei voi lukea: ostoskorin vahvistaminen epäonnistuu.</target>
+            </trans-unit>
+            <trans-unit id="pxD19ev">
+                <source>description.payment_link</source>
+                <target>Veloita se, mitä valikoima ei myy: ennakkomaksu, korjaus tai lasku. Tilaus kirjoitetaan lukittuna, ja sen linkki maksetaan verkossa kuten mikä tahansa muukin tilaus.</target>
+            </trans-unit>
+            <trans-unit id="L1QL409">
+                <source>description.shop_email_bcc_missing</source>
+                <target>”Kaupan sähköposti (piilokopio)” on tyhjä: tilausvahvistuksista ja latauslinkeistä ei säily yhtään kopiota. Anna osoite, jotta niistä jää jälki.</target>
+            </trans-unit>
+            <trans-unit id="Fh4ZLEx">
+                <source>description.vat_number</source>
+                <target>EU-arvonlisäverotunniste, tulostetaan laskuun (FR12345678901)</target>
+            </trans-unit>
+            <trans-unit id="QtEQVTk">
+                <source>error.already_ordered</source>
+                <target>Tämä tilaus on jo tallennettu: ostoskorisi alkaa alusta</target>
+            </trans-unit>
+            <trans-unit id="rbixXQO">
+                <source>error.checkout_other_mode</source>
+                <target>Tämä tilaus tehtiin toisessa maksutilassa: ostoskorisi alkaa alusta</target>
+            </trans-unit>
+            <trans-unit id="3CzEeUY">
+                <source>error.code_changed</source>
+                <target>Tämä koodi ei ole enää sama, jota tähän tilaukseen sovellettiin: hinta on päivitetty</target>
+            </trans-unit>
+            <trans-unit id="h4gxgNh">
+                <source>error.code_exhausted</source>
+                <target>Tämä koodi on jo käytetty sallitun määrän verran</target>
+            </trans-unit>
+            <trans-unit id="Zw68nMH">
+                <source>error.code_expired</source>
+                <target>Tämä koodi ei ole enää voimassa</target>
+            </trans-unit>
+            <trans-unit id="vZgknjQ">
+                <source>error.code_live_in_test_mode</source>
+                <target>Tämä on tuotantokoodi: kauppa on testitilassa ja hyväksyy vain testitilassa luodut koodit</target>
+            </trans-unit>
+            <trans-unit id="SKCoANx">
+                <source>error.code_minimum</source>
+                <target>Tämä koodi edellyttää ostoskoria, jonka summa on vähintään %amount% €</target>
+            </trans-unit>
+            <trans-unit id="RsoK3pS">
+                <source>error.code_no_balance</source>
+                <target>Tämän lahjakortin saldo on käytetty loppuun</target>
+            </trans-unit>
+            <trans-unit id="j49DYb3">
+                <source>error.code_nothing_to_discount</source>
+                <target>Tässä ostoskorissa ei ole mitään vähennettävää</target>
+            </trans-unit>
+            <trans-unit id="5uJUWl6">
+                <source>error.code_too_many_attempts</source>
+                <target>Liian monta koodia kokeiltu: odota muutama minuutti ennen seuraavaa yritystä</target>
+            </trans-unit>
+            <trans-unit id="lkpD2cn">
+                <source>error.code_unknown</source>
+                <target>Tätä koodia ei ole olemassa</target>
+            </trans-unit>
+            <trans-unit id="b1C5KYM">
+                <source>error.code_wrong_currency</source>
+                <target>Tämä lahjakortti on eri valuutassa kuin ostoskori</target>
+            </trans-unit>
+            <trans-unit id="3gxyS_O">
+                <source>error.payment_link_not_addable</source>
+                <target>Maksulinkkiä ei voi lisätä ostoskoriin.</target>
+            </trans-unit>
+            <trans-unit id="CLPNUH3">
+                <source>error.quantity_invalid</source>
+                <target>Tämä määrä ei kelpaa: poista rivi ostoskorista tai lisää vähintään yksi</target>
+            </trans-unit>
+            <trans-unit id="9Aypio_">
+                <source>error.shipping_changed</source>
+                <target>Toimitus annettuun osoitteeseen ei maksa sitä, mitä ostoskori arvioi: hinta on päivitetty</target>
+            </trans-unit>
+            <trans-unit id="z1oPU0i">
+                <source>error.shipping_too_heavy</source>
+                <target>Tämä paketti ylittää painon, jonka kauppa lähettää tähän kohteeseen: ota yhteyttä, niin viimeistelemme tilauksen</target>
+            </trans-unit>
+            <trans-unit id="YohpwqS">
+                <source>error.shipping_unavailable</source>
+                <target>Kauppa ei toimita tähän maahan: ota yhteyttä, niin viimeistelemme tilauksen</target>
+            </trans-unit>
+            <trans-unit id="gpfPxFn">
+                <source>error.subscription_not_addable</source>
+                <target>Kestotilaus tehdään sen tarjouksesta, ei ostoskorista.</target>
+            </trans-unit>
+            <trans-unit id="V4BfzVa">
+                <source>flash.age_verification_required</source>
+                <target>Ostoskorissasi on tuote, joka on tarkoitettu vain täysi-ikäisille: vahvista ikäsi ennen maksamista.</target>
+            </trans-unit>
+            <trans-unit id="9l6W7jL">
+                <source>flash.basket_kept_paid</source>
+                <target>Tätä ostoskoria ei poistettu: sen maksu onkin onnistunut, joten se säilytetään tilauksena</target>
+            </trans-unit>
+            <trans-unit id="VQae9u1">
+                <source>flash.delivery_retried</source>
+                <target>Tilaus on toimitettu</target>
+            </trans-unit>
+            <trans-unit id="fGDV01D">
+                <source>flash.delivery_still_held</source>
+                <target>Tilausta ei vieläkään voitu toimittaa: koodi ei kata sitä tai toimitus epäonnistuu edelleen (katso loki)</target>
+            </trans-unit>
+            <trans-unit id="KVIUnzj">
+                <source>flash.gift_card_issued</source>
+                <target>Lahjakortti on luotu. Sen koodi on %code%.</target>
+            </trans-unit>
+            <trans-unit id="FoMAdAa">
+                <source>flash.no_shipping_labels</source>
+                <target>Yhdelläkään lähetystä odottavalla tilauksella ei ole tulostettavaa osoitetta.</target>
+            </trans-unit>
+            <trans-unit id="AZ4HA_b">
+                <source>flash.order_not_deletable</source>
+                <target>Tilaus, lasku ja sen maksu ovat kirjanpitoaineistoa: niitä ei voi poistaa</target>
+            </trans-unit>
+            <trans-unit id="dvhXWqe">
+                <source>flash.payment_link_created</source>
+                <target>Maksulinkki on luotu.</target>
+            </trans-unit>
+            <trans-unit id="tKqVN0W">
+                <source>flash.payment_test_mode_disabled</source>
+                <target>Testimaksut on poistettu käytöstä: kauppa veloittaa jälleen oikeasti.</target>
+            </trans-unit>
+            <trans-unit id="j7S84W9">
+                <source>flash.payment_test_mode_enabled</source>
+                <target>Testimaksut ovat käytössä: kauppa käyttää testiavaimia, eikä ketään veloiteta.</target>
+            </trans-unit>
+            <trans-unit id="g9gMGrm">
+                <source>flash.payment_unavailable</source>
+                <target>Maksaminen ei ole juuri nyt mahdollista, mutta ostoskorisi säilyy. Yritä myöhemmin uudelleen tai ota yhteyttä.</target>
+            </trans-unit>
+            <trans-unit id="PDyehaa">
+                <source>flash.sign_in_to_order</source>
+                <target>Kirjaudu sisään tai luo tili, niin voit viimeistellä tilauksesi. Ostoskorisi säilyy.</target>
+            </trans-unit>
+            <trans-unit id="Ck8jCCG">
+                <source>flash.subscription_cancel_failed</source>
+                <target>Uusiutumista ei voitu lopettaa. Yritä uudelleen tai ota yhteyttä.</target>
+            </trans-unit>
+            <trans-unit id="EoTVyhU">
+                <source>flash.subscription_canceled</source>
+                <target>Uusiutuminen on lopetettu: kestotilauksesi on voimassa maksetun jakson loppuun.</target>
+            </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>Vaihtoa ei voitu tehdä, ja kestotilauksesi pysyy ennallaan. Jos pankkisi hylkäsi maksun, vaihda korttia ja yritä uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Kestotilauksesi on vaihdettu, ja muutos on voimassa heti.</target>
+            </trans-unit>
+            <trans-unit id="TS_GxnT">
+                <source>flash.subscription_expired</source>
+                <target>Lomake on vanhentunut, aloita alusta.</target>
+            </trans-unit>
+            <trans-unit id="_ju.jak">
+                <source>flash.subscription_manage_failed</source>
+                <target>Maksutavan hallintasivua ei voitu avata, yritä uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="BYkskh8">
+                <source>flash.subscription_not_available</source>
+                <target>Tätä kestotilausta ei voi tällä hetkellä tilata.</target>
+            </trans-unit>
+            <trans-unit id="KqrR67J">
+                <source>flash.subscription_waiver_required</source>
+                <target>Vaihtaaksesi kestotilausta valitse pyyntö välittömästä käytöstä ja luopuminen peruuttamisoikeudesta.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>Kestotilauksesi on peruttu ennen sen alkamista: sinulta ei veloiteta mitään.</target>
+            </trans-unit>
+            <trans-unit id="HeErg7y">
+                <source>flash.withdrawal_waiver_required</source>
+                <target><![CDATA[Valitse luopuminen peruuttamisoikeudesta, jotta voit maksaa tämän tilauksen.]]></target>
+            </trans-unit>
+            <trans-unit id="PoSrlv.">
+                <source>help.code_test_mode</source>
+                <target>Luotu kaupan ollessa testitilassa: käytettävissä vain testitilassa, ei koskaan oikeassa tilauksessa</target>
+            </trans-unit>
+            <trans-unit id="wsMISUb">
+                <source>help.discount_code</source>
+                <target>Tämän asiakas syöttää ostoskoriin, isoilla kirjaimilla</target>
+            </trans-unit>
+            <trans-unit id="rxM3zqG">
+                <source>help.discount_currency</source>
+                <target>Jätä tyhjäksi, jos koodi koskee kaikkia ostoskorin valuuttoja</target>
+            </trans-unit>
+            <trans-unit id="it3aDu8">
+                <source>help.discount_max_uses</source>
+                <target>0 = rajaton määrä käyttökertoja</target>
+            </trans-unit>
+            <trans-unit id="bRAdeUt">
+                <source>help.discount_minimum</source>
+                <target>Verrataan tuotteiden summaan ennen alennusta, ilman toimituskuluja</target>
+            </trans-unit>
+            <trans-unit id="buDuG.H">
+                <source>help.discount_value</source>
+                <target>Valitun tyypin mukaan: prosentti (10 = 10 %) tai summa sentteinä (500 = 5 €) — koska sama sarake sisältää molemmat, arvo annetaan kokonaislukuna</target>
+            </trans-unit>
+            <trans-unit id="lz.QKvF">
+                <source>help.gift_card_amount</source>
+                <target>Kortin arvo sen haltijalle</target>
+            </trans-unit>
+            <trans-unit id="WekZCcz">
+                <source>help.gift_card_valid_until</source>
+                <target>Jätä tyhjäksi, niin käytetään asetuksissa määrättyä kestoa (oletuksena yksi vuosi tästä päivästä)</target>
+            </trans-unit>
+            <trans-unit id="sBgTOyN">
+                <source>help.payment_link_amount</source>
+                <target>Verollinen summa. Arvonlisävero erotetaan siitä määrityksissä asetetulla verokannalla.</target>
+            </trans-unit>
+            <trans-unit id="zQgRYkD">
+                <source>help.payment_link_email</source>
+                <target>Osoite, johon maksuvahvistus lähetetään.</target>
+            </trans-unit>
+            <trans-unit id="qP_w3U6">
+                <source>help.payment_link_label</source>
+                <target>Tämän asiakas näkee maksusivullaan ja kuitissaan.</target>
+            </trans-unit>
+            <trans-unit id="u9p6rCY">
+                <source>help.shipping_countries</source>
+                <target>Maat, joihin toimitetaan tällä hinnalla. Jätä tyhjäksi oletusvyöhykkeellä, johon päätyy maa, jota ei mainita missään muussa vyöhykkeessä.</target>
+            </trans-unit>
+            <trans-unit id="N2PtoAX">
+                <source>help.shipping_rates</source>
+                <target>Yksi hinta painoporrasta kohti. Paketti laskutetaan ensimmäisen portaan mukaan, johon se mahtuu. Jos mikään porras ei kata sen painoa, tilaus hylätään: päätä luettelo portaaseen, jolla ei ole ylärajaa.</target>
+            </trans-unit>
+            <trans-unit id="e4OF92e">
+                <source>help.shipping_zone_name</source>
+                <target>Vyöhykkeelle antamasi nimi: ”Ranska”, ”Euroopan unioni”, ”Muu maailma”. Se ei näy asiakkaalle.</target>
+            </trans-unit>
+            <trans-unit id="iMFHcrw">
+                <source>label.account_invitation</source>
+                <target>Luo tili, niin löydät tilauksesi ja latauksesi milloin tahansa.</target>
+            </trans-unit>
+            <trans-unit id="bjeFftJ">
+                <source>label.account_invitation_link</source>
+                <target>Luo tili tämän tilauksen sivulta</target>
+            </trans-unit>
+            <trans-unit id="6xRnWtC">
+                <source>label.active</source>
+                <target>Käytössä</target>
+            </trans-unit>
+            <trans-unit id="4jca4DY">
+                <source>label.added</source>
+                <target>lisätty!</target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Osoite</target>
+            </trans-unit>
+            <trans-unit id="5Pwts.H">
+                <source>label.all_orders</source>
+                <target>Kaikki tilaukseni</target>
+            </trans-unit>
+            <trans-unit id="tz_0QiL">
+                <source>label.amount</source>
+                <target>Summa</target>
+            </trans-unit>
+            <trans-unit id="aOXKnhI">
+                <source>label.amount_due</source>
+                <target>Maksettava yhteensä</target>
+            </trans-unit>
+            <trans-unit id="NMKPjze">
+                <source>label.archived</source>
+                <target>Arkistoitu</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Tuote</target>
+            </trans-unit>
+            <trans-unit id="y2lMvO3">
+                <source>label.author_statement</source>
+                <target>Tekijöiden tilitys</target>
+            </trans-unit>
+            <trans-unit id="OCMHtSZ">
+                <source>label.author_statement_author</source>
+                <target>Tekijä</target>
+            </trans-unit>
+            <trans-unit id="I4QtYnz">
+                <source>label.author_statement_collected</source>
+                <target>Veloitettu</target>
+            </trans-unit>
+            <trans-unit id="oZcFxuO">
+                <source>label.author_statement_date</source>
+                <target>Päivämäärä</target>
+            </trans-unit>
+            <trans-unit id="fHHkUbE">
+                <source>label.author_statement_empty</source>
+                <target>Tekijöiden teoksia ei myyty tässä kuussa.</target>
+            </trans-unit>
+            <trans-unit id="5_7xJhU">
+                <source>label.author_statement_net</source>
+                <target>Ilman ALV:tä</target>
+            </trans-unit>
+            <trans-unit id="no1zJ84">
+                <source>label.author_statement_next</source>
+                <target>Seuraava kuukausi</target>
+            </trans-unit>
+            <trans-unit id="J5rtKcr">
+                <source>label.author_statement_order</source>
+                <target>Tilaus</target>
+            </trans-unit>
+            <trans-unit id="3fJ2TGO">
+                <source>label.author_statement_previous</source>
+                <target>Edellinen kuukausi</target>
+            </trans-unit>
+            <trans-unit id="ExgMSXE">
+                <source>label.author_statement_share</source>
+                <target>Tekijän osuus</target>
+            </trans-unit>
+            <trans-unit id="vqupOnf">
+                <source>label.author_statement_title</source>
+                <target>Tekijöiden tilitys, %month%</target>
+            </trans-unit>
+            <trans-unit id="zz8fXsM">
+                <source>label.author_statement_totals</source>
+                <target>Summat tekijöittäin</target>
+            </trans-unit>
+            <trans-unit id="cOQz4QL">
+                <source>label.author_statement_work</source>
+                <target>Teos</target>
+            </trans-unit>
+            <trans-unit id="ILp1c_1">
+                <source>label.back_to_orders</source>
+                <target>Takaisin tilauksiini</target>
+            </trans-unit>
+            <trans-unit id="T8.rAB6">
+                <source>label.balance</source>
+                <target>Saldo</target>
+            </trans-unit>
+            <trans-unit id="56tqkOW">
+                <source>label.basket</source>
+                <target>Ostoskori</target>
+            </trans-unit>
+            <trans-unit id="sYCgnMW">
+                <source>label.basket_counterparts_reminder</source>
+                <target>Muistutus tilatuista vastikkeista:</target>
+            </trans-unit>
+            <trans-unit id="0PeYSNW">
+                <source>label.basket_delivered</source>
+                <target>Tilauksesi on lähetetty osoitteeseen:</target>
+            </trans-unit>
+            <trans-unit id="mkcfkL6">
+                <source>label.basket_delivery</source>
+                <target>Tilauksesi lähetetään osoitteeseen:</target>
+            </trans-unit>
+            <trans-unit id="kWNz7g9">
+                <source>label.basket_download</source>
+                <target>Ostit digitaalisia tuotteita. Sinulle on lähetetty sähköposti, jossa on latausohjeet.</target>
+            </trans-unit>
+            <trans-unit id="HVTPZS0">
+                <source>label.basket_empty</source>
+                <target>Ostoskorisi on tyhjä</target>
+            </trans-unit>
+            <trans-unit id="KqxCJzy">
+                <source>label.basket_products_reminder</source>
+                <target>Muistutus tilatuista tuotteista:</target>
+            </trans-unit>
+            <trans-unit id="ASotSRN">
+                <source>label.basket_reminder</source>
+                <target>Tilauksesi odottaa sinua</target>
+            </trans-unit>
+            <trans-unit id="H34EUHn">
+                <source>label.basket_reminder_first</source>
+                <target>Vahvistit tämän tilauksen, mutta et maksanut sitä. Voit maksaa sen yhdellä napsautuksella syöttämättä mitään uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="VQXo.tb">
+                <source>label.basket_reminder_ignore</source>
+                <target>Jos olet muuttanut mieltäsi, sinun ei tarvitse tehdä mitään: tämä tilaus ja siihen syöttämäsi tiedot poistetaan automaattisesti. Päiviä poistoon: %days%.</target>
+            </trans-unit>
+            <trans-unit id=".jDW_P9">
+                <source>label.basket_reminder_pay</source>
+                <target>Maksa tilaus</target>
+            </trans-unit>
+            <trans-unit id="CHw4Ao0">
+                <source>label.basket_reminder_second</source>
+                <target>Tilaustasi ei ole vieläkään maksettu. Tämä on viimeinen viesti, jonka lähetämme siitä.</target>
+            </trans-unit>
+            <trans-unit id="2k6GVfP">
+                <source>label.basket_reminder_unsubscribe</source>
+                <target>Saat tämän viestin, koska teit tämän tilauksen maksamatta sitä. Jos et halua enää muistutuksia: %url%</target>
+            </trans-unit>
+            <trans-unit id="LD7JcTE">
+                <source>label.basket_reminder_unsubscribe_button</source>
+                <target>En halua enää muistutuksia</target>
+            </trans-unit>
+            <trans-unit id="GilkGBL">
+                <source>label.basket_reminder_unsubscribe_confirm</source>
+                <target>Lopeta muistutukset</target>
+            </trans-unit>
+            <trans-unit id="PlWktlj">
+                <source>label.basket_reminder_unsubscribed</source>
+                <target>Muistutukset lopetettu</target>
+            </trans-unit>
+            <trans-unit id="smYk0AL">
+                <source>label.basket_status_new</source>
+                <target>Uusi</target>
+            </trans-unit>
+            <trans-unit id="QvVraMh">
+                <source>label.basket_status_paid</source>
+                <target>Maksettu</target>
+            </trans-unit>
+            <trans-unit id="s27dSTq">
+                <source>label.basket_status_refunded</source>
+                <target>Hyvitetty</target>
+            </trans-unit>
+            <trans-unit id="tFsSVGR">
+                <source>label.basket_status_shipped</source>
+                <target>Lähetetty</target>
+            </trans-unit>
+            <trans-unit id="lM7WrUI">
+                <source>label.basket_status_validated</source>
+                <target>Vahvistettu</target>
+            </trans-unit>
+            <trans-unit id="XC.lbLS">
+                <source>label.basket_thanks</source>
+                <target>Kiitos tilauksestasi ja luottamuksestasi!</target>
+            </trans-unit>
+            <trans-unit id="WpVvGrq">
+                <source>label.baskets</source>
+                <target>Ostoskorit</target>
+            </trans-unit>
+            <trans-unit id="4wcJtt6">
+                <source>label.billed_to</source>
+                <target>Laskutusosoite</target>
+            </trans-unit>
+            <trans-unit id="ZfMfjHp">
+                <source>label.block_shipping</source>
+                <target>Toimituskulut</target>
+            </trans-unit>
+            <trans-unit id="9A7z8zX">
+                <source>label.block_shipping_description</source>
+                <target>Kertoo, mitä toimitus maksaa; summa luetaan toimitushinnastosta ja ilmaisen toimituksen raja kaupan määrityksistä</target>
+            </trans-unit>
+            <trans-unit id="0pV09w2">
+                <source>label.block_shipping_note</source>
+                <target>Lisätieto (valinnainen)</target>
+            </trans-unit>
+            <trans-unit id="yB865Qi">
+                <source>label.block_subscription_offers</source>
+                <target>Kestotilaustarjoukset</target>
+            </trans-unit>
+            <trans-unit id="FZBxsZX">
+                <source>label.block_subscription_offers_cta_help</source>
+                <target>Näkyy vain vierailijoille tarjousten alla; myös kunkin tarjouksen painike vie samaan osoitteeseen. Ilman tekstiä tai osoitetta painikkeet vievät kirjautumiseen.</target>
+            </trans-unit>
+            <trans-unit id="aYBHmtn">
+                <source>label.block_subscription_offers_cta_label</source>
+                <target>Painikkeen teksti</target>
+            </trans-unit>
+            <trans-unit id="wPSpRvj">
+                <source>label.block_subscription_offers_description</source>
+                <target>Myynnissä olevat kestotilaukset rinnakkain kuukausi- tai vuosihintaan sekä tieto siitä, mitä vuositilaus säästää ja mitä kuhunkin sisältyy</target>
+            </trans-unit>
+            <trans-unit id="t9d9.Qz">
+                <source>label.block_title</source>
+                <target>Otsikko (valinnainen)</target>
+            </trans-unit>
+            <trans-unit id="Dvjcu4f">
+                <source>label.business_invoice</source>
+                <target>Lasku yrityksen nimellä (valinnainen)</target>
+            </trans-unit>
+            <trans-unit id="pVZ2WV6">
+                <source>label.category_shop</source>
+                <target>Kauppa</target>
+            </trans-unit>
+            <trans-unit id="fYt2G8k">
+                <source>label.charged_undelivered</source>
+                <target>Veloitetut mutta toimittamattomat tilaukset</target>
+            </trans-unit>
+            <trans-unit id="rMc4Pre">
+                <source>label.choose_gateway</source>
+                <target>Miten haluat maksaa?</target>
+            </trans-unit>
+            <trans-unit id="MXpeMi7">
+                <source>label.city</source>
+                <target>Kaupunki</target>
+            </trans-unit>
+            <trans-unit id="iNYYeH9">
+                <source>label.code</source>
+                <target>Alennuskoodi tai lahjakortti</target>
+            </trans-unit>
+            <trans-unit id="ZFGlPbC">
+                <source>label.code_apply</source>
+                <target>Käytä</target>
+            </trans-unit>
+            <trans-unit id="TTURsI7">
+                <source>label.code_placeholder</source>
+                <target>Syötä koodisi</target>
+            </trans-unit>
+            <trans-unit id="QwIPz_y">
+                <source>label.code_promotional</source>
+                <target>Koodi</target>
+            </trans-unit>
+            <trans-unit id="bvur5RG">
+                <source>label.company</source>
+                <target>Yrityksen nimi</target>
+            </trans-unit>
+            <trans-unit id="soKgtX1">
+                <source>label.confirm_order</source>
+                <target>Tilauksesi vahvistus</target>
+            </trans-unit>
+            <trans-unit id="LtIzslW">
+                <source>label.confirmation_email_sent</source>
+                <target>Sinulle on lähetetty vahvistus sähköpostitse.</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Sisältö</target>
+            </trans-unit>
+            <trans-unit id="O1_33s2">
+                <source>label.continue_shopping</source>
+                <target>Jatka ostoksia</target>
+            </trans-unit>
+            <trans-unit id="fEZoz_Y">
+                <source>label.contributor_help</source>
+                <target>Voit halutessasi jättää kannustusviestin, joka näkyy verkkosivustolla. Allekirjoitusta käytetään, jos viesti julkaistaan.</target>
+            </trans-unit>
+            <trans-unit id="FpV5TI4">
+                <source>label.contributor_message</source>
+                <target>Tukijan viesti</target>
+            </trans-unit>
+            <trans-unit id="0oDXXjE">
+                <source>label.counterpart_with_shipping</source>
+                <target>Lähetettävä vastike</target>
+            </trans-unit>
+            <trans-unit id="ntZF4vd">
+                <source>label.counterpart_without_shipping</source>
+                <target>Vastike ilman lähetystä</target>
+            </trans-unit>
+            <trans-unit id="UID7nSb">
+                <source>label.counterparts_shipped</source>
+                <target>Tilattujen vastikkeiden lähetys</target>
+            </trans-unit>
+            <trans-unit id="dVpp9GV">
+                <source>label.country</source>
+                <target>Maa</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Luonti</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Hyvityslasku</target>
+            </trans-unit>
+            <trans-unit id="5rtvyyn">
+                <source>label.crowdfunding_information</source>
+                <target>Osallistuit joukkorahoitukseen. Sinulle on lähetetty tiedot sähköpostitse.</target>
+            </trans-unit>
+            <trans-unit id="AdZ6CDL">
+                <source>label.currency</source>
+                <target>Valuutta</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Päivämäärä</target>
+            </trans-unit>
+            <trans-unit id="VAiO2A1">
+                <source>label.days</source>
+                <target>päivää</target>
+            </trans-unit>
+            <trans-unit id="FgT.mx7">
+                <source>label.decrease_quantity</source>
+                <target>Vähennä määrää</target>
+            </trans-unit>
+            <trans-unit id="uoyeLTR">
+                <source>label.delivery</source>
+                <target>Toimitus</target>
+            </trans-unit>
+            <trans-unit id="Zb4xuOb">
+                <source>label.description</source>
+                <target>Kuvaus</target>
+            </trans-unit>
+            <trans-unit id="BzQ0sE9">
+                <source>label.digital_item</source>
+                <target>Digitaalinen tuote</target>
+            </trans-unit>
+            <trans-unit id="zmXwlJ5">
+                <source>label.digital_items</source>
+                <target>Digitaaliset tuotteet</target>
+            </trans-unit>
+            <trans-unit id="SEjSKCY">
+                <source>label.discount</source>
+                <target>Alennus</target>
+            </trans-unit>
+            <trans-unit id="VMB8nVD">
+                <source>label.discount_amount</source>
+                <target>Kiinteä summa</target>
+            </trans-unit>
+            <trans-unit id="K4.slkF">
+                <source>label.discount_kind</source>
+                <target>Tyyppi</target>
+            </trans-unit>
+            <trans-unit id="JKqmM3E">
+                <source>label.discount_percentage</source>
+                <target>Prosenttiosuus</target>
+            </trans-unit>
+            <trans-unit id="Ot56xRJ">
+                <source>label.discount_value</source>
+                <target>Arvo</target>
+            </trans-unit>
+            <trans-unit id=".QEn94j">
+                <source>label.discounts</source>
+                <target>Alennuskoodit</target>
+            </trans-unit>
+            <trans-unit id="tLGn0en">
+                <source>label.download</source>
+                <target>Lataa</target>
+            </trans-unit>
+            <trans-unit id="rC5b8sL">
+                <source>label.download_credit_note</source>
+                <target>Lataa hyvityslasku</target>
+            </trans-unit>
+            <trans-unit id="_Z0psnt">
+                <source>label.download_information</source>
+                <target>Lataustiedot</target>
+            </trans-unit>
+            <trans-unit id="0sJ4CoA">
+                <source>label.download_instructions</source>
+                <target>Lataa tiedostosi alla olevista linkeistä. Päiviä linkkien vanhenemiseen: %days%.</target>
+            </trans-unit>
+            <trans-unit id="cgEq.1G">
+                <source>label.download_invoice</source>
+                <target>Lataa lasku</target>
+            </trans-unit>
+            <trans-unit id="vg1gH_I">
+                <source>label.downloads_available</source>
+                <target>Digitaaliset ostoksesi ovat saatavilla.</target>
+            </trans-unit>
+            <trans-unit id="ykW6lkh">
+                <source>label.email</source>
+                <target>Sähköposti</target>
+            </trans-unit>
+            <trans-unit id="Vp2aRbL">
+                <source>label.empty_basket</source>
+                <target>Tyhjennä ostoskori</target>
+            </trans-unit>
+            <trans-unit id="qYYYhPT">
+                <source>label.environment</source>
+                <target>Ympäristö</target>
+            </trans-unit>
+            <trans-unit id="7YIlu03">
+                <source>label.expected_delivery</source>
+                <target>Arvioitu toimitus</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Vie</target>
+            </trans-unit>
+            <trans-unit id="07UesxF">
+                <source>label.filter_archived</source>
+                <target>Arkistoidut</target>
+            </trans-unit>
+            <trans-unit id="bVJj2UV">
+                <source>label.filter_new</source>
+                <target>Uudet</target>
+            </trans-unit>
+            <trans-unit id="r.Ka0OJ">
+                <source>label.filter_paid</source>
+                <target>Maksetut</target>
+            </trans-unit>
+            <trans-unit id="G_hENuH">
+                <source>label.filter_validated</source>
+                <target>Vahvistetut</target>
+            </trans-unit>
+            <trans-unit id="DCH0Xrv">
+                <source>label.follow_up</source>
+                <target>Käsittelemme asian hyvin pian.</target>
+            </trans-unit>
+            <trans-unit id="LZ7Ha2O">
+                <source>label.free</source>
+                <target>Ilmainen</target>
+            </trans-unit>
+            <trans-unit id="gQa2T9R">
+                <source>label.gateway</source>
+                <target>Maksupalveluntarjoaja</target>
+            </trans-unit>
+            <trans-unit id="bHNHwZ9">
+                <source>label.gateway_revolut</source>
+                <target>Revolut</target>
+            </trans-unit>
+            <trans-unit id="ZPvwBwo">
+                <source>label.gateway_stripe</source>
+                <target>Pankkikortti (Stripe)</target>
+            </trans-unit>
+            <trans-unit id="o4Orjtc">
+                <source>label.gift_card</source>
+                <target>Lahjakortti</target>
+            </trans-unit>
+            <trans-unit id="6wmo4jc">
+                <source>label.gift_card_back</source>
+                <target>Kääntöpuoli</target>
+            </trans-unit>
+            <trans-unit id="FCszOOZ">
+                <source>label.gift_card_balance</source>
+                <target>Saldo</target>
+            </trans-unit>
+            <trans-unit id="ybKisP8">
+                <source>label.gift_card_code</source>
+                <target>Koodi</target>
+            </trans-unit>
+            <trans-unit id="NOdGSCy">
+                <source>label.gift_card_code_after_payment</source>
+                <target>Koodisi näkyy tässä maksun jälkeen</target>
+            </trans-unit>
+            <trans-unit id="oLJlmHU">
+                <source>label.gift_card_download</source>
+                <target>Tulosta kortti</target>
+            </trans-unit>
+            <trans-unit id="LI3ltsC">
+                <source>label.gift_card_expired</source>
+                <target>Tämän kortin voimassaolo on päättynyt.</target>
+            </trans-unit>
+            <trans-unit id="ue9XrCZ">
+                <source>label.gift_card_inactive</source>
+                <target>Tämä kortti on poistettu käytöstä. Ota yhteyttä, jos epäilet virhettä.</target>
+            </trans-unit>
+            <trans-unit id="kXlvk3Z">
+                <source>label.gift_card_issue</source>
+                <target>Luo kortti</target>
+            </trans-unit>
+            <trans-unit id="p6WpIqm">
+                <source>label.gift_card_no_expiry</source>
+                <target>Ei viimeistä käyttöpäivää</target>
+            </trans-unit>
+            <trans-unit id="rCzuwhA">
+                <source>label.gift_card_open</source>
+                <target>Avaa kortti</target>
+            </trans-unit>
+            <trans-unit id="Iyk3yrn">
+                <source>label.gift_card_recipient</source>
+                <target>Lahjakortti odottaa sinua</target>
+            </trans-unit>
+            <trans-unit id="EVCb5Rm">
+                <source>label.gift_card_recipient_email</source>
+                <target>Saajan sähköposti</target>
+            </trans-unit>
+            <trans-unit id="y4sX4oD">
+                <source>label.gift_card_recipient_how</source>
+                <target>&lt;p&gt;Avaa kortti, niin näet sen kuvan ja voit paljastaa koodin, jota käytät tilauksessasi. Säilytä tämä linkki: sen avulla pääset takaisin korttiisi ja voit seurata jäljellä olevaa saldoa.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="bKWkMY8">
+                <source>label.gift_card_recipient_intro</source>
+                <target>&lt;p&gt;Hyviä uutisia: joku on antanut sinulle lahjakortin.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="nwgaGkr">
+                <source>label.gift_card_recipient_message</source>
+                <target>Viesti saajalle</target>
+            </trans-unit>
+            <trans-unit id="QCYOQab">
+                <source>label.gift_card_scratch_it</source>
+                <target>Raaputa koodi esiin</target>
+            </trans-unit>
+            <trans-unit id="wCTbnoG">
+                <source>label.gift_card_share</source>
+                <target>Saajalle välitettävä osoite:</target>
+            </trans-unit>
+            <trans-unit id="7KhNN1q">
+                <source>label.gift_card_share_url</source>
+                <target>Kortin osoite</target>
+            </trans-unit>
+            <trans-unit id="wtztRwz">
+                <source>label.gift_card_show_back</source>
+                <target>Näytä kortin kääntöpuoli</target>
+            </trans-unit>
+            <trans-unit id="LiBkJyY">
+                <source>label.gift_card_show_front</source>
+                <target>Näytä kortin etupuoli</target>
+            </trans-unit>
+            <trans-unit id="beBngi3">
+                <source>label.gift_card_spent</source>
+                <target>Tämä kortti on käytetty kokonaan.</target>
+            </trans-unit>
+            <trans-unit id="0jGo8cU">
+                <source>label.gift_card_test_mode</source>
+                <target>Tämä kortti on luotu kauppaa kokeiltaessa: sillä ei ole oikeaa rahallista arvoa.</target>
+            </trans-unit>
+            <trans-unit id="GQfA1k1">
+                <source>label.gift_card_valid_until</source>
+                <target>Viimeinen voimassaolopäivä</target>
+            </trans-unit>
+            <trans-unit id="njyVaZp">
+                <source>label.gift_cards</source>
+                <target>Lahjakortit</target>
+            </trans-unit>
+            <trans-unit id="2tIhBz8">
+                <source>label.gift_cards_bought</source>
+                <target>Lahjakorttisi</target>
+            </trans-unit>
+            <trans-unit id="k4WpwOT">
+                <source>label.guided_project_payment_archived_invoice</source>
+                <target>Etsi vanha tilaus ja sen lasku</target>
+            </trans-unit>
+            <trans-unit id="6CFbMit">
+                <source>label.guided_project_payment_author_statement</source>
+                <target>Lue tekijöiden tilitys</target>
+            </trans-unit>
+            <trans-unit id="uDn2cDu">
+                <source>label.guided_project_payment_basket_integrity</source>
+                <target>Lue tilausten tarkastus</target>
+            </trans-unit>
+            <trans-unit id="Mo8tihS">
+                <source>label.guided_project_payment_charged_undelivered</source>
+                <target>Selvitä veloitettu mutta toimittamaton tilaus</target>
+            </trans-unit>
+            <trans-unit id="oO8CncP">
+                <source>label.guided_project_payment_discount_code</source>
+                <target>Kirjoita alennuskoodi</target>
+            </trans-unit>
+            <trans-unit id="MzgGLAW">
+                <source>label.guided_project_payment_export</source>
+                <target>Vie tilaukset</target>
+            </trans-unit>
+            <trans-unit id="FV6Btn0">
+                <source>label.guided_project_payment_gateway_setup</source>
+                <target>Yhdistä maksupalveluntarjoaja</target>
+            </trans-unit>
+            <trans-unit id="mXJ10rx">
+                <source>label.guided_project_payment_gift_card_issue</source>
+                <target>Luo lahjakortti käsin</target>
+            </trans-unit>
+            <trans-unit id="tIExq3k">
+                <source>label.guided_project_payment_in_app_setup</source>
+                <target>Myy mobiilisovelluksessa</target>
+            </trans-unit>
+            <trans-unit id="WrdSa1C">
+                <source>label.guided_project_payment_order_emails</source>
+                <target>Määritä tilausviestien lähettäjä</target>
+            </trans-unit>
+            <trans-unit id="svPZPHX">
+                <source>label.guided_project_payment_payment_link</source>
+                <target>Veloita valikoiman ulkopuolella</target>
+            </trans-unit>
+            <trans-unit id="wdxstec">
+                <source>label.guided_project_payment_refund_check</source>
+                <target>Seuraa hyvitystä</target>
+            </trans-unit>
+            <trans-unit id="eVqjepW">
+                <source>label.guided_project_payment_shipping</source>
+                <target>Lähetä päivän paketit</target>
+            </trans-unit>
+            <trans-unit id="t0aGm66">
+                <source>label.guided_project_payment_shipping_grid</source>
+                <target>Kirjoita toimitushinnasto</target>
+            </trans-unit>
+            <trans-unit id="lPGr4yv">
+                <source>label.guided_project_payment_shop_identity</source>
+                <target>Esittele kauppa ja sen laskut</target>
+            </trans-unit>
+            <trans-unit id="WqwyS0r">
+                <source>label.guided_project_payment_subscription_review</source>
+                <target>Tarkastele jäsenen kestotilausta</target>
+            </trans-unit>
+            <trans-unit id="j0f9aZ6">
+                <source>label.guided_project_payment_test_mode</source>
+                <target>Ota testimaksut käyttöön</target>
+            </trans-unit>
+            <trans-unit id="FZYAus7">
+                <source>label.guided_project_payment_transaction_review</source>
+                <target>Etsi maksutapahtuma palveluntarjoajalta</target>
+            </trans-unit>
+            <trans-unit id=".C8dpnr">
+                <source>label.guided_step_payment_archived_invoice_filter</source>
+                <target>Näytä arkistoidut</target>
+            </trans-unit>
+            <trans-unit id="WWjGhAh">
+                <source>label.guided_step_payment_archived_invoice_invoice</source>
+                <target>Avaa lasku</target>
+            </trans-unit>
+            <trans-unit id="25c9MCP">
+                <source>label.guided_step_payment_archived_invoice_open</source>
+                <target>Avaa ostoskorit</target>
+            </trans-unit>
+            <trans-unit id="n3nGlfH">
+                <source>label.guided_step_payment_archived_invoice_search</source>
+                <target>Hae tilaus</target>
+            </trans-unit>
+            <trans-unit id="HNetWxt">
+                <source>label.guided_step_payment_author_statement_month</source>
+                <target>Valitse kuukausi</target>
+            </trans-unit>
+            <trans-unit id="ItgjS6i">
+                <source>label.guided_step_payment_author_statement_open</source>
+                <target>Avaa tekijöiden tilitys</target>
+            </trans-unit>
+            <trans-unit id="crOk3eP">
+                <source>label.guided_step_payment_author_statement_totals</source>
+                <target>Lue kunkin tekijän osuus</target>
+            </trans-unit>
+            <trans-unit id="xppHcLR">
+                <source>label.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Merkitse rivi selvitetyksi</target>
+            </trans-unit>
+            <trans-unit id="bN8mDzz">
+                <source>label.guided_step_payment_basket_integrity_done</source>
+                <target>Tarkastus on luettu</target>
+            </trans-unit>
+            <trans-unit id="YiZA_an">
+                <source>label.guided_step_payment_basket_integrity_offenders</source>
+                <target>Lue tilausten luettelo</target>
+            </trans-unit>
+            <trans-unit id="jgAek_O">
+                <source>label.guided_step_payment_basket_integrity_open</source>
+                <target>Avaa kuntotarkastus</target>
+            </trans-unit>
+            <trans-unit id="E1SLFxP">
+                <source>label.guided_step_payment_basket_integrity_rows</source>
+                <target>Etsi tilauksia koskevat rivit</target>
+            </trans-unit>
+            <trans-unit id="LqLmmZT">
+                <source>label.guided_step_payment_basket_integrity_run</source>
+                <target>Aja tarkastus uudelleen</target>
+            </trans-unit>
+            <trans-unit id="DJ0QFB2">
+                <source>label.guided_step_payment_basket_integrity_status</source>
+                <target>Näytä kaikki rivit</target>
+            </trans-unit>
+            <trans-unit id="jmqTHvd">
+                <source>label.guided_step_payment_charged_undelivered_open</source>
+                <target>Avaa vahvistetut tilaukset</target>
+            </trans-unit>
+            <trans-unit id="iGQ4b2w">
+                <source>label.guided_step_payment_charged_undelivered_refund</source>
+                <target>Tai hyvitä se</target>
+            </trans-unit>
+            <trans-unit id="u05Z0ay">
+                <source>label.guided_step_payment_charged_undelivered_retry</source>
+                <target>Käynnistä toimitus uudelleen</target>
+            </trans-unit>
+            <trans-unit id="liDibkq">
+                <source>label.guided_step_payment_discount_code_active</source>
+                <target>Jätä se käyttöön</target>
+            </trans-unit>
+            <trans-unit id="UfV9AOP">
+                <source>label.guided_step_payment_discount_code_code</source>
+                <target>Valitse itse koodi</target>
+            </trans-unit>
+            <trans-unit id="_OowT0t">
+                <source>label.guided_step_payment_discount_code_kind</source>
+                <target>Valitse tyyppi</target>
+            </trans-unit>
+            <trans-unit id="AQB3XTL">
+                <source>label.guided_step_payment_discount_code_limits</source>
+                <target>Rajaa sen käyttöä</target>
+            </trans-unit>
+            <trans-unit id="G1LJ7Ko">
+                <source>label.guided_step_payment_discount_code_live</source>
+                <target>Koodi on käytössä</target>
+            </trans-unit>
+            <trans-unit id="1.0YuXf">
+                <source>label.guided_step_payment_discount_code_new</source>
+                <target>Lisää koodi</target>
+            </trans-unit>
+            <trans-unit id="bNC5f.Z">
+                <source>label.guided_step_payment_discount_code_open</source>
+                <target>Avaa alennuskoodit</target>
+            </trans-unit>
+            <trans-unit id="s3NTGko">
+                <source>label.guided_step_payment_discount_code_save</source>
+                <target>Tallenna</target>
+            </trans-unit>
+            <trans-unit id="QUv74i3">
+                <source>label.guided_step_payment_discount_code_value</source>
+                <target>Määritä vähennys</target>
+            </trans-unit>
+            <trans-unit id="fZraFlM">
+                <source>label.guided_step_payment_export_format</source>
+                <target>Valitse muoto</target>
+            </trans-unit>
+            <trans-unit id="d1IQ_I5">
+                <source>label.guided_step_payment_export_open</source>
+                <target>Avaa ostoskorit</target>
+            </trans-unit>
+            <trans-unit id="Q82Y98D">
+                <source>label.guided_step_payment_export_payments</source>
+                <target>Myös maksut</target>
+            </trans-unit>
+            <trans-unit id="26tqXwn">
+                <source>label.guided_step_payment_gateway_setup_check</source>
+                <target>Tarkista, että avaimet toimivat</target>
+            </trans-unit>
+            <trans-unit id="6w8mo5W">
+                <source>label.guided_step_payment_gateway_setup_default</source>
+                <target>Valitse ensin tarjottava palveluntarjoaja</target>
+            </trans-unit>
+            <trans-unit id="eWJ7500">
+                <source>label.guided_step_payment_gateway_setup_key</source>
+                <target>Muokkaa salaista avainta</target>
+            </trans-unit>
+            <trans-unit id="oZdzY_i">
+                <source>label.guided_step_payment_gateway_setup_open</source>
+                <target>Avaa ryhmän Maksaminen avaimet</target>
+            </trans-unit>
+            <trans-unit id="jmrL0Z4">
+                <source>label.guided_step_payment_gateway_setup_value</source>
+                <target>Liitä avain</target>
+            </trans-unit>
+            <trans-unit id="mgS4mHP">
+                <source>label.guided_step_payment_gateway_setup_webhook</source>
+                <target>Tallenna webhookin salaisuus</target>
+            </trans-unit>
+            <trans-unit id="RTgQnIQ">
+                <source>label.guided_step_payment_gift_card_issue_amount</source>
+                <target>Määritä summa</target>
+            </trans-unit>
+            <trans-unit id="R2NKjvo">
+                <source>label.guided_step_payment_gift_card_issue_code</source>
+                <target>Kopioi koodi</target>
+            </trans-unit>
+            <trans-unit id="B88BVbS">
+                <source>label.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Luo kortti</target>
+            </trans-unit>
+            <trans-unit id="TDAYJJM">
+                <source>label.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Poista se käytöstä</target>
+            </trans-unit>
+            <trans-unit id="IPVJL.w">
+                <source>label.guided_step_payment_gift_card_issue_edit</source>
+                <target>Etsi kadonnut tai varastettu kortti</target>
+            </trans-unit>
+            <trans-unit id="3y0wVwC">
+                <source>label.guided_step_payment_gift_card_issue_link</source>
+                <target>Etsi kortin linkki</target>
+            </trans-unit>
+            <trans-unit id="yKwKXwN">
+                <source>label.guided_step_payment_gift_card_issue_open</source>
+                <target>Avaa lahjakortit</target>
+            </trans-unit>
+            <trans-unit id="v82mhFM">
+                <source>label.guided_step_payment_gift_card_issue_save</source>
+                <target>Tallenna</target>
+            </trans-unit>
+            <trans-unit id="P1ibJDX">
+                <source>label.guided_step_payment_gift_card_issue_start</source>
+                <target>Avaa luontilomake</target>
+            </trans-unit>
+            <trans-unit id="_bNlvel">
+                <source>label.guided_step_payment_gift_card_issue_validity</source>
+                <target>Aseta päättymispäivä tai jätä pois</target>
+            </trans-unit>
+            <trans-unit id="YAizedz">
+                <source>label.guided_step_payment_in_app_setup_key</source>
+                <target>Muokkaa sovelluskaupan asetusta</target>
+            </trans-unit>
+            <trans-unit id="0TFp0_L">
+                <source>label.guided_step_payment_in_app_setup_notifications</source>
+                <target>Ilmoita hyvitysten osoitteet</target>
+            </trans-unit>
+            <trans-unit id="8egMkCy">
+                <source>label.guided_step_payment_in_app_setup_open</source>
+                <target>Avaa ryhmän Maksaminen avaimet</target>
+            </trans-unit>
+            <trans-unit id="AETAB6H">
+                <source>label.guided_step_payment_in_app_setup_publish</source>
+                <target>Julkaise tuotteet</target>
+            </trans-unit>
+            <trans-unit id="RUf_4vn">
+                <source>label.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Nimeä testitilisi</target>
+            </trans-unit>
+            <trans-unit id="0PdPhme">
+                <source>label.guided_step_payment_in_app_setup_value</source>
+                <target>Liitä arvo</target>
+            </trans-unit>
+            <trans-unit id="TgrvbnF">
+                <source>label.guided_step_payment_order_emails_done</source>
+                <target>Sähköposteilla on lähettäjä</target>
+            </trans-unit>
+            <trans-unit id="itqMApB">
+                <source>label.guided_step_payment_order_emails_key</source>
+                <target>Muokkaa lähettäjän osoitetta</target>
+            </trans-unit>
+            <trans-unit id="a58rpcv">
+                <source>label.guided_step_payment_order_emails_open</source>
+                <target>Avaa ryhmän Maksaminen asetukset</target>
+            </trans-unit>
+            <trans-unit id="mnPLB2e">
+                <source>label.guided_step_payment_order_emails_value</source>
+                <target>Anna osoite</target>
+            </trans-unit>
+            <trans-unit id="_7abQeC">
+                <source>label.guided_step_payment_payment_link_amount</source>
+                <target>Määritä summa</target>
+            </trans-unit>
+            <trans-unit id="Cb1Sl7_">
+                <source>label.guided_step_payment_payment_link_create</source>
+                <target>Kirjoita tilaus</target>
+            </trans-unit>
+            <trans-unit id="kjy71J_">
+                <source>label.guided_step_payment_payment_link_description</source>
+                <target>Tarkenna, mitä maksetaan</target>
+            </trans-unit>
+            <trans-unit id="Ba3GYYX">
+                <source>label.guided_step_payment_payment_link_email</source>
+                <target>Anna asiakkaan osoite</target>
+            </trans-unit>
+            <trans-unit id="iGosKEr">
+                <source>label.guided_step_payment_payment_link_label</source>
+                <target>Nimeä, mitä veloitetaan</target>
+            </trans-unit>
+            <trans-unit id="V1e73rr">
+                <source>label.guided_step_payment_payment_link_open</source>
+                <target>Avaa ostoskorit</target>
+            </trans-unit>
+            <trans-unit id="DLUGUip">
+                <source>label.guided_step_payment_payment_link_start</source>
+                <target>Avaa lomake</target>
+            </trans-unit>
+            <trans-unit id="xhwf0i6">
+                <source>label.guided_step_payment_refund_check_detail</source>
+                <target>Avaa hyvitetty tilaus</target>
+            </trans-unit>
+            <trans-unit id="rx88bG5">
+                <source>label.guided_step_payment_refund_check_fields</source>
+                <target>Lue, mitä hyvitys muutti</target>
+            </trans-unit>
+            <trans-unit id="ZTHgJYl">
+                <source>label.guided_step_payment_refund_check_open</source>
+                <target>Avaa hyvitetyt tilaukset</target>
+            </trans-unit>
+            <trans-unit id="01Ctvcm">
+                <source>label.guided_step_payment_shipping_done</source>
+                <target>Lähetyskierros on valmis</target>
+            </trans-unit>
+            <trans-unit id="BqrDqDa">
+                <source>label.guided_step_payment_shipping_filter</source>
+                <target>Rajaa maksettuihin tilauksiin</target>
+            </trans-unit>
+            <trans-unit id="zR9aQoA">
+                <source>label.guided_step_payment_shipping_grid_active</source>
+                <target>Ota vyöhyke käyttöön</target>
+            </trans-unit>
+            <trans-unit id="E_gPp.0">
+                <source>label.guided_step_payment_shipping_grid_check</source>
+                <target>Tarkistuta hinnasto</target>
+            </trans-unit>
+            <trans-unit id="q1DMjxd">
+                <source>label.guided_step_payment_shipping_grid_countries</source>
+                <target>Valitse maat</target>
+            </trans-unit>
+            <trans-unit id="mDsY7oh">
+                <source>label.guided_step_payment_shipping_grid_name</source>
+                <target>Nimeä vyöhyke</target>
+            </trans-unit>
+            <trans-unit id="7VU5DT9">
+                <source>label.guided_step_payment_shipping_grid_new</source>
+                <target>Lisää vyöhyke</target>
+            </trans-unit>
+            <trans-unit id="MjvWvyX">
+                <source>label.guided_step_payment_shipping_grid_open</source>
+                <target>Avaa toimitusvyöhykkeet</target>
+            </trans-unit>
+            <trans-unit id="Mwe6hZg">
+                <source>label.guided_step_payment_shipping_grid_rates</source>
+                <target>Kirjoita painoportaat</target>
+            </trans-unit>
+            <trans-unit id="R6wrbyF">
+                <source>label.guided_step_payment_shipping_labels</source>
+                <target>Tulosta osoitetarrat</target>
+            </trans-unit>
+            <trans-unit id="wXO0d7J">
+                <source>label.guided_step_payment_shipping_open</source>
+                <target>Avaa ostoskorit</target>
+            </trans-unit>
+            <trans-unit id="LAsA5aU">
+                <source>label.guided_step_payment_shipping_send</source>
+                <target>Merkitse tilaus lähetetyksi</target>
+            </trans-unit>
+            <trans-unit id="44Wiu9j">
+                <source>label.guided_step_payment_shop_identity_invoice</source>
+                <target>Kirjoita laskujen maininnat</target>
+            </trans-unit>
+            <trans-unit id="2BnWpMa">
+                <source>label.guided_step_payment_shop_identity_key</source>
+                <target>Muokkaa asetusta</target>
+            </trans-unit>
+            <trans-unit id="kkZT_vt">
+                <source>label.guided_step_payment_shop_identity_open</source>
+                <target>Avaa ryhmän Kauppa asetukset</target>
+            </trans-unit>
+            <trans-unit id="WpbIKDN">
+                <source>label.guided_step_payment_shop_identity_value</source>
+                <target>Anna arvo</target>
+            </trans-unit>
+            <trans-unit id="FZlNi0R">
+                <source>label.guided_step_payment_subscription_review_detail</source>
+                <target>Avaa kestotilauksen tiedot</target>
+            </trans-unit>
+            <trans-unit id="V8dUZ1N">
+                <source>label.guided_step_payment_subscription_review_open</source>
+                <target>Avaa kestotilaukset</target>
+            </trans-unit>
+            <trans-unit id="KtXTmMs">
+                <source>label.guided_step_payment_subscription_review_orders</source>
+                <target>Etsi sen tilaukset</target>
+            </trans-unit>
+            <trans-unit id="CxOYCi2">
+                <source>label.guided_step_payment_test_mode_check</source>
+                <target>Tarkista maksupolku asiakkaan näkökulmasta</target>
+            </trans-unit>
+            <trans-unit id="EihjDK5">
+                <source>label.guided_step_payment_test_mode_disable</source>
+                <target>Poista testitila käytöstä</target>
+            </trans-unit>
+            <trans-unit id="8NbSp7o">
+                <source>label.guided_step_payment_test_mode_done</source>
+                <target>Oikeat maksut jatkuvat</target>
+            </trans-unit>
+            <trans-unit id="OMVnO0q">
+                <source>label.guided_step_payment_test_mode_enable</source>
+                <target>Ota testitila käyttöön</target>
+            </trans-unit>
+            <trans-unit id="4HfWh43">
+                <source>label.guided_step_payment_test_mode_open</source>
+                <target>Avaa koontinäyttö</target>
+            </trans-unit>
+            <trans-unit id="7_lnp86">
+                <source>label.guided_step_payment_transaction_review_basket</source>
+                <target>Etsi koko tilaus</target>
+            </trans-unit>
+            <trans-unit id="Igcyc2l">
+                <source>label.guided_step_payment_transaction_review_detail</source>
+                <target>Avaa maksun tiedot</target>
+            </trans-unit>
+            <trans-unit id="aIyR0Sb">
+                <source>label.guided_step_payment_transaction_review_open</source>
+                <target>Avaa maksut</target>
+            </trans-unit>
+            <trans-unit id="wCMXSgW">
+                <source>label.guided_step_payment_transaction_review_provider</source>
+                <target>Katso maksutapahtuma palveluntarjoajalla</target>
+            </trans-unit>
+            <trans-unit id="aXCv0Nx">
+                <source>label.health_check_advice_basket_offender</source>
+                <target>%order% - %info%</target>
+            </trans-unit>
+            <trans-unit id="xuhM4fV">
+                <source>label.health_check_advice_basket_offenders</source>
+                <target>Kyseiset tilaukset: %count%</target>
+            </trans-unit>
+            <trans-unit id="PHRD_Hz">
+                <source>label.health_check_basket_amount_mismatch</source>
+                <target>Veloitetut summat verrattuna tilauksiin</target>
+            </trans-unit>
+            <trans-unit id="p.EnhFk">
+                <source>label.health_check_basket_amount_mismatch_ko</source>
+                <target>Tilauksia, joiden veloitettu summa tai valuutta ei ole oikea: %count%</target>
+            </trans-unit>
+            <trans-unit id="T.Trifm">
+                <source>label.health_check_basket_amount_mismatch_ok</source>
+                <target>Jokainen maksu vastaa tilauksensa summaa</target>
+            </trans-unit>
+            <trans-unit id=".zDZQfQ">
+                <source>label.health_check_basket_charged_not_delivered</source>
+                <target>Veloitetut maksut ilman toimitettua tilausta</target>
+            </trans-unit>
+            <trans-unit id="DLHie5D">
+                <source>label.health_check_basket_charged_not_delivered_ko</source>
+                <target>Palveluntarjoajan vahvistamia maksuja, joiden tilausta ei koskaan toimitettu: %count%</target>
+            </trans-unit>
+            <trans-unit id="pcrDQgN">
+                <source>label.health_check_basket_charged_not_delivered_ok</source>
+                <target>Jokaista vahvistettua maksua vastaa toimitettu tilaus</target>
+            </trans-unit>
+            <trans-unit id="Mh90rI6">
+                <source>label.health_check_basket_check_failed</source>
+                <target>Tarkastusta ei voitu ajaa: %message%</target>
+            </trans-unit>
+            <trans-unit id="oZFEUwz">
+                <source>label.health_check_basket_delivered_unpaid</source>
+                <target>Toimitetut tilaukset ilman vahvistettua maksua</target>
+            </trans-unit>
+            <trans-unit id="ahowYx5">
+                <source>label.health_check_basket_delivered_unpaid_ko</source>
+                <target>Toimitettuja tilauksia ilman vastaavaa maksua: %count%</target>
+            </trans-unit>
+            <trans-unit id="_5pVPLf">
+                <source>label.health_check_basket_delivered_unpaid_ok</source>
+                <target>Jokaista toimitettua tilausta vastaa vahvistettu maksu</target>
+            </trans-unit>
+            <trans-unit id="bQ.4H.f">
+                <source>label.health_check_basket_missing_number</source>
+                <target>Toimitetut tilaukset ilman laskunumeroa</target>
+            </trans-unit>
+            <trans-unit id="fmXOfTK">
+                <source>label.health_check_basket_missing_number_ko</source>
+                <target>Toimitettuja tilauksia, joista ei voi laatia laskua: %count%</target>
+            </trans-unit>
+            <trans-unit id="00.FtKA">
+                <source>label.health_check_basket_missing_number_ok</source>
+                <target>Jokaisella toimitetulla tilauksella on laskunumero</target>
+            </trans-unit>
+            <trans-unit id="YGCzg0m">
+                <source>label.health_check_basket_total_mismatch</source>
+                <target>Tilausrivit verrattuna tallennettuihin loppusummiin</target>
+            </trans-unit>
+            <trans-unit id="2qtG5lP">
+                <source>label.health_check_basket_total_mismatch_ko</source>
+                <target>Tilauksia, joiden rivit eivät vastaa niiden omaa loppusummaa: %count%</target>
+            </trans-unit>
+            <trans-unit id="zp1pp2z">
+                <source>label.health_check_basket_total_mismatch_ok</source>
+                <target>Jokainen tilaus vastaa sen vieressä olevaa tallennettua loppusummaa</target>
+            </trans-unit>
+            <trans-unit id="FvQFIBO">
+                <source>label.health_check_basket_unresolvable_items</source>
+                <target>Ostoskorit, joissa on tuote, jota ei enää ole</target>
+            </trans-unit>
+            <trans-unit id="qLWPvaq">
+                <source>label.health_check_basket_unresolvable_items_ko</source>
+                <target>Ostoskoreja, jotka tilaus hylkää kenenkään saamatta siitä tietoa: %count%</target>
+            </trans-unit>
+            <trans-unit id="zdD8LGj">
+                <source>label.health_check_basket_unresolvable_items_ok</source>
+                <target>Jokaisen maksua odottavan ostoskorin voi yhä tilata</target>
+            </trans-unit>
+            <trans-unit id="gJn3sOU">
+                <source>label.health_check_shipping_default_zone</source>
+                <target>Oletustoimitusvyöhyke</target>
+            </trans-unit>
+            <trans-unit id="aq3sSYY">
+                <source>label.health_check_shipping_default_zone_none</source>
+                <target>Oletusvyöhykettä ei ole: tilaus maahan, jota mikään vyöhyke ei mainitse, hylätään</target>
+            </trans-unit>
+            <trans-unit id="Uh8crwT">
+                <source>label.health_check_shipping_default_zone_ok</source>
+                <target>Oletusvyöhyke on ”%zone%”</target>
+            </trans-unit>
+            <trans-unit id="gmd8MM4">
+                <source>label.health_check_shipping_default_zone_several</source>
+                <target>Oletusvyöhykkeitä on useita (%zones%): ensimmäisenä luettu ratkaisee</target>
+            </trans-unit>
+            <trans-unit id="R4wAKkG">
+                <source>label.health_check_shipping_grid</source>
+                <target>Toimitushinnasto</target>
+            </trans-unit>
+            <trans-unit id="6dcoFSH">
+                <source>label.health_check_shipping_grid_empty</source>
+                <target>Yhtään toimitusvyöhykettä ei ole käytössä: kaikki paketit lähtevät ilman toimituskuluja</target>
+            </trans-unit>
+            <trans-unit id="1pUxt_T">
+                <source>label.health_check_shipping_grid_unneeded</source>
+                <target>Toimitusvyöhykkeitä ei ole, sillä myynnissä ei ole mitään lähetettävää</target>
+            </trans-unit>
+            <trans-unit id="hS9TSSs">
+                <source>label.health_check_shipping_zones</source>
+                <target>Toimitusvyöhykkeet verrattuna siihen, mitä ne kattavat</target>
+            </trans-unit>
+            <trans-unit id="yTZr5Yt">
+                <source>label.health_check_shipping_zones_empty</source>
+                <target>Toimitusvyöhykkeet ilman hintaa</target>
+            </trans-unit>
+            <trans-unit id="g_tfMtU">
+                <source>label.health_check_shipping_zones_empty_ko</source>
+                <target>Vyöhykkeitä ilman yhtään porrasta: %count%. Niihin kaikki paketit lähtevät ilman toimituskuluja: %names%</target>
+            </trans-unit>
+            <trans-unit id="94Ci8Jn">
+                <source>label.health_check_shipping_zones_empty_ok</source>
+                <target>Vyöhykkeitä, joista jokaisella on vähintään yksi porras: %count%</target>
+            </trans-unit>
+            <trans-unit id="yHTHjr8">
+                <source>label.health_check_shipping_zones_ko</source>
+                <target>Vyöhykkeitä, jotka hylkäävät viimeistä porrastaan raskaamman paketin: %count%. Vyöhykkeet: %names%</target>
+            </trans-unit>
+            <trans-unit id="MDuGLOR">
+                <source>label.health_check_shipping_zones_ok</source>
+                <target>Vyöhykkeitä, joista jokainen kattaa raskaimmankin paketin: %count%</target>
+            </trans-unit>
+            <trans-unit id="ZS2Jcue">
+                <source>label.holder</source>
+                <target>Haltija</target>
+            </trans-unit>
+            <trans-unit id="x86UrIw">
+                <source>label.including_vat</source>
+                <target>sis. ALV</target>
+            </trans-unit>
+            <trans-unit id="C2O5zPE">
+                <source>label.including_vat_rate</source>
+                <target>sis. ALV %rate% %</target>
+            </trans-unit>
+            <trans-unit id="MG2va5T">
+                <source>label.increase_quantity</source>
+                <target>Lisää määrää</target>
+            </trans-unit>
+            <trans-unit id="W7c5xwF">
+                <source>label.info_author_statement</source>
+                <target>Mitä kunkin tekijän teokset ovat tuottaneet kuukaudessa ja mikä osuus hänelle kuuluu. Tekijä näkee vain omat rivinsä.</target>
+            </trans-unit>
+            <trans-unit id="pP.iGmX">
+                <source>label.info_basket</source>
+                <target>Kaikki asiakkaiden vahvistamat ostoskorit, olipa maksu onnistunut tai ei.</target>
+            </trans-unit>
+            <trans-unit id="Lt_mG9O">
+                <source>label.info_discount</source>
+                <target>Kaupan kirjoittamat ja jakamat alennuskoodit, kunkin antama alennus ja jäljellä olevat käyttökerrat.</target>
+            </trans-unit>
+            <trans-unit id="JS_tnVE">
+                <source>label.info_gift_card</source>
+                <target>Myydyt lahjakortit, niiden jäljellä oleva saldo ja tilaus, josta ne syntyivät, sekä tässä näkymässä käsin luodut kortit.</target>
+            </trans-unit>
+            <trans-unit id="V9kI0CJ">
+                <source>label.info_payment</source>
+                <target>Kaikki veloitetut maksut ja maksutapahtuman viite palveluntarjoajalla.</target>
+            </trans-unit>
+            <trans-unit id="vfgwC1x">
+                <source>label.info_shipping_zone</source>
+                <target>Toimitusvyöhykkeet ja niiden painoperusteiset hinnat, jotka luetaan maksuhetkellä jokaiselle paketille.</target>
+            </trans-unit>
+            <trans-unit id="be.BENV">
+                <source>label.info_store_purchase</source>
+                <target>Mobiilisovelluksessa tehdyt ostot, jotka kirjataan, kun Apple tai Google vahvistaa ne, sekä tili, jolle ne tulivat, ja mahdollinen hyvitys.</target>
+            </trans-unit>
+            <trans-unit id="O2e9IcL">
+                <source>label.info_subscription</source>
+                <target>Jäsenten kestotilaukset, jotka maksupalveluntarjoaja pitää ajan tasalla. Jokainen maksettu jakso on tilaus laskuineen.</target>
+            </trans-unit>
+            <trans-unit id="xsfKfLg">
+                <source>label.initial_amount</source>
+                <target>Alkuperäinen summa</target>
+            </trans-unit>
+            <trans-unit id="pEhmg5z">
+                <source>label.invoice</source>
+                <target>Lasku</target>
+            </trans-unit>
+            <trans-unit id="UuHdw7y">
+                <source>label.is_finished</source>
+                <target>Valmis?</target>
+            </trans-unit>
+            <trans-unit id="1fYA19F">
+                <source>label.is_refunded</source>
+                <target>Hyvitetty</target>
+            </trans-unit>
+            <trans-unit id="6PGWM7c">
+                <source>label.items_shipped</source>
+                <target>Tilattujen tuotteiden lähetys</target>
+            </trans-unit>
+            <trans-unit id="d9tKXhO">
+                <source>label.limited_quantity</source>
+                <target>Rajoitettu määrä</target>
+            </trans-unit>
+            <trans-unit id="NEGWKgh">
+                <source>label.max_uses</source>
+                <target>Käyttökertoja enintään</target>
+            </trans-unit>
+            <trans-unit id="Qogqhpo">
+                <source>label.message</source>
+                <target>Viesti</target>
+            </trans-unit>
+            <trans-unit id="rEc5p7e">
+                <source>label.message_user</source>
+                <target>Käyttäjän viesti</target>
+            </trans-unit>
+            <trans-unit id="C5gGlKy">
+                <source>label.minimum_total</source>
+                <target>Ostoskorin vähimmäissumma</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Muokkaus</target>
+            </trans-unit>
+            <trans-unit id="pFQB72.">
+                <source>label.my_downloads</source>
+                <target>Omat lataukset</target>
+            </trans-unit>
+            <trans-unit id="unxSlSL">
+                <source>label.my_orders</source>
+                <target>Omat tilaukset</target>
+            </trans-unit>
+            <trans-unit id="KdgCmKd">
+                <source>label.my_subscriptions</source>
+                <target>Omat kestotilaukset</target>
+            </trans-unit>
+            <trans-unit id="aSiMEIt">
+                <source>label.name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="JPMryxf">
+                <source>label.offered</source>
+                <target>Ilmaiseksi</target>
+            </trans-unit>
+            <trans-unit id="MJmeESi">
+                <source>label.order</source>
+                <target>Tilaus</target>
+            </trans-unit>
+            <trans-unit id="csQwlhc">
+                <source>label.order_number</source>
+                <target>Tilausnumero</target>
+            </trans-unit>
+            <trans-unit id="ZF1Zu4q">
+                <source>label.ordered_items</source>
+                <target>Tilatut tuotteet</target>
+            </trans-unit>
+            <trans-unit id="foQphvR">
+                <source>label.partial_refunds</source>
+                <target>Osittain hyvitetyt tilaukset</target>
+            </trans-unit>
+            <trans-unit id="CtBIYWp">
+                <source>label.pay</source>
+                <target>Maksa</target>
+            </trans-unit>
+            <trans-unit id="miwkZr5">
+                <source>label.pay_for_someone</source>
+                <target>Maksa tilaus</target>
+            </trans-unit>
+            <trans-unit id="rqgdhN4">
+                <source>label.payment</source>
+                <target>Maksaminen</target>
+            </trans-unit>
+            <trans-unit id="oBMb_V0">
+                <source>label.payment_confirming</source>
+                <target>Maksua vahvistetaan</target>
+            </trans-unit>
+            <trans-unit id="QqBUjYP">
+                <source>label.payment_confirming_info</source>
+                <target>Maksupalveluntarjoajamme tarkistaa parhaillaan maksuasi. Heti kun se on vahvistettu, tilauksesi tallennetaan ja saat vahvistuksen sähköpostitse. Sinun ei tarvitse tehdä muuta.</target>
+            </trans-unit>
+            <trans-unit id="ma8Bmbh">
+                <source>label.payment_gateway_unavailable</source>
+                <target>Aktiivista maksujärjestelmää ei ole</target>
+            </trans-unit>
+            <trans-unit id="w..v0cE">
+                <source>label.payment_keys_missing</source>
+                <target>Maksuavaimet puuttuvat</target>
+            </trans-unit>
+            <trans-unit id="wk9vvea">
+                <source>label.payment_link</source>
+                <target>Maksulinkki</target>
+            </trans-unit>
+            <trans-unit id="8ezv3M_">
+                <source>label.payment_link_amount</source>
+                <target>Verollinen summa</target>
+            </trans-unit>
+            <trans-unit id="8KQNOvt">
+                <source>label.payment_link_create</source>
+                <target>Luo linkki</target>
+            </trans-unit>
+            <trans-unit id="HDY6aUt">
+                <source>label.payment_link_label</source>
+                <target>Teksti</target>
+            </trans-unit>
+            <trans-unit id="LDnlUox">
+                <source>label.payment_link_url</source>
+                <target>Asiakkaalle lähetettävä linkki:</target>
+            </trans-unit>
+            <trans-unit id="VEkPA.t">
+                <source>label.payment_method</source>
+                <target>Maksutapa</target>
+            </trans-unit>
+            <trans-unit id="w7ZbnjG">
+                <source>label.payment_sample_zone_around</source>
+                <target>Euroopan unioni ja Sveitsi</target>
+            </trans-unit>
+            <trans-unit id="Mn09sfP">
+                <source>label.payment_sample_zone_elsewhere</source>
+                <target>Muu maailma</target>
+            </trans-unit>
+            <trans-unit id="lVHkErE">
+                <source>label.payment_sample_zone_home</source>
+                <target>Manner-Ranska</target>
+            </trans-unit>
+            <trans-unit id="huCp9xV">
+                <source>label.payment_test_mode_disable</source>
+                <target>Poista testimaksut käytöstä</target>
+            </trans-unit>
+            <trans-unit id="bBeQB6T">
+                <source>label.payment_test_mode_enable</source>
+                <target>Ota testimaksut käyttöön</target>
+            </trans-unit>
+            <trans-unit id="qLtY6uL">
+                <source>label.payments</source>
+                <target>Maksut</target>
+            </trans-unit>
+            <trans-unit id="rnEujBk">
+                <source>label.physical_item</source>
+                <target>Fyysinen tuote</target>
+            </trans-unit>
+            <trans-unit id="kSelYYT">
+                <source>label.product_id</source>
+                <target>Tuote</target>
+            </trans-unit>
+            <trans-unit id="SxGGYuv">
+                <source>label.quantity</source>
+                <target>Määrä</target>
+            </trans-unit>
+            <trans-unit id="jcTWDZj">
+                <source>label.refunded_amount</source>
+                <target>Hyvitetty summa</target>
+            </trans-unit>
+            <trans-unit id="J6P7XKV">
+                <source>label.refunded_at</source>
+                <target>Hyvityspäivä</target>
+            </trans-unit>
+            <trans-unit id="nS4remy">
+                <source>label.reminder_pay_explanation</source>
+                <target>Tilaustasi %number% ei ole vielä maksettu. Se sisältää seuraavat tuotteet.</target>
+            </trans-unit>
+            <trans-unit id="MggZq2i">
+                <source>label.remove</source>
+                <target>Poista tililtä</target>
+            </trans-unit>
+            <trans-unit id="GSgbn5M">
+                <source>label.remove_item</source>
+                <target>Poista ostoskorista</target>
+            </trans-unit>
+            <trans-unit id="5oDnRpD">
+                <source>label.removed</source>
+                <target>poistettu!</target>
+            </trans-unit>
+            <trans-unit id="_KOpSTe">
+                <source>label.retry_delivery</source>
+                <target>Käynnistä toimitus uudelleen</target>
+            </trans-unit>
+            <trans-unit id="j5BWOdj">
+                <source>label.secure_payments_stripe</source>
+                <target>Turvalliset maksut Stripen kautta</target>
+            </trans-unit>
+            <trans-unit id="I1PqyPP">
+                <source>label.see_basket</source>
+                <target>Näytä ostoskori</target>
+            </trans-unit>
+            <trans-unit id="Mjc72S3">
+                <source>label.seller</source>
+                <target>Myyjä</target>
+            </trans-unit>
+            <trans-unit id="uHUsYOm">
+                <source>label.send_counterparts</source>
+                <target>Lähetä vastikkeet</target>
+            </trans-unit>
+            <trans-unit id="yTT6m4W">
+                <source>label.send_items</source>
+                <target>Lähetä tuotteet</target>
+            </trans-unit>
+            <trans-unit id="H9wi_u.">
+                <source>label.service</source>
+                <target>Palvelu</target>
+            </trans-unit>
+            <trans-unit id="Wn.V2pl">
+                <source>label.share_already_paid</source>
+                <target>Tämä tilaus on jo maksettu. Kiitos!</target>
+            </trans-unit>
+            <trans-unit id="WPw2fwX">
+                <source>label.share_explanation</source>
+                <target>Tilauksesi on laitettu sivuun. Lähetä alla oleva linkki henkilölle, joka antaa sen sinulle lahjaksi: hän näkee tuotteet ja summan, mutta ei koskaan osoitettasi. Toimitus tulee sinulle kotiin.</target>
+            </trans-unit>
+            <trans-unit id="HCyYbuW">
+                <source>label.share_link</source>
+                <target>Lähetettävä linkki</target>
+            </trans-unit>
+            <trans-unit id="8vv41QL">
+                <source>label.share_order</source>
+                <target>Pyydä tämä tilaus lahjaksi</target>
+            </trans-unit>
+            <trans-unit id="o_BITv_">
+                <source>label.share_order_help</source>
+                <target>Tilauksesi laitetaan sivuun (päiviä: %days%), ja saat linkin, jonka voit lähettää henkilölle, joka haluaa antaa sen sinulle lahjaksi</target>
+            </trans-unit>
+            <trans-unit id="iEGmGsX">
+                <source>label.share_paid_explanation</source>
+                <target>Tilauksen %number% maksu on tallennettu. Tilaajalle on ilmoitettu, ja toimitus tulee hänelle.</target>
+            </trans-unit>
+            <trans-unit id="KgdfGFq">
+                <source>label.share_pay_explanation</source>
+                <target>Sinua pyydetään maksamaan tilaus %number%. Se sisältää seuraavat tuotteet.</target>
+            </trans-unit>
+            <trans-unit id="AS4poMM">
+                <source>label.share_pending</source>
+                <target>Maksuasi kirjataan parhaillaan. Voit sulkea tämän sivun.</target>
+            </trans-unit>
+            <trans-unit id="PVQF9Ak">
+                <source>label.share_unavailable</source>
+                <target>Tämä tilaus ei enää odota maksua.</target>
+            </trans-unit>
+            <trans-unit id="UrYhtmD">
+                <source>label.shipping</source>
+                <target>Toimituskulut</target>
+            </trans-unit>
+            <trans-unit id="W8TGL8H">
+                <source>label.shipping_countries</source>
+                <target>Toimitusmaat</target>
+            </trans-unit>
+            <trans-unit id="8HAH_FY">
+                <source>label.shipping_free</source>
+                <target>Ilmainen toimitus</target>
+            </trans-unit>
+            <trans-unit id="kOCB1Dk">
+                <source>label.shipping_free_from</source>
+                <target>Ilmainen toimitus, kun tilaus on vähintään %amount%</target>
+            </trans-unit>
+            <trans-unit id="iYdA640">
+                <source>label.shipping_free_missing</source>
+                <target>Ilmaisesta toimituksesta puuttuu enää %amount%</target>
+            </trans-unit>
+            <trans-unit id="8y0K.sW">
+                <source>label.shipping_free_reached</source>
+                <target>Tämän tilauksen toimitus on ilmainen</target>
+            </trans-unit>
+            <trans-unit id="bKzc6sh">
+                <source>label.shipping_from</source>
+                <target>Toimitus alkaen %amount%</target>
+            </trans-unit>
+            <trans-unit id="RvRgAhf">
+                <source>label.shipping_labels</source>
+                <target>Osoitetarrat</target>
+            </trans-unit>
+            <trans-unit id="xHs80sb">
+                <source>label.shipping_max_weight</source>
+                <target>Enintään (g)</target>
+            </trans-unit>
+            <trans-unit id="5qOnsm.">
+                <source>label.shipping_max_weight_help</source>
+                <target>Tämän portaan kattama enimmäispaino grammoina, raja mukaan lukien. Jätä tyhjäksi portaassa, jolla ei ole ylärajaa ja johon päätyy kaikki muut ylittävä.</target>
+            </trans-unit>
+            <trans-unit id="P.pCXIM">
+                <source>label.shipping_price</source>
+                <target>Hinta</target>
+            </trans-unit>
+            <trans-unit id="NidmWUY">
+                <source>label.shipping_price_help</source>
+                <target>Toimituksen hinta tässä portaassa. Nolla on kelvollinen hinta: näin kevyet paketit toimitetaan ilmaiseksi.</target>
+            </trans-unit>
+            <trans-unit id="QZT.0y3">
+                <source>label.shipping_rates</source>
+                <target>Painoperusteiset hinnat</target>
+            </trans-unit>
+            <trans-unit id="BuXlpBI">
+                <source>label.shipping_zone</source>
+                <target>Toimitusvyöhyke</target>
+            </trans-unit>
+            <trans-unit id="W8g6hwA">
+                <source>label.shipping_zone_name</source>
+                <target>Vyöhykkeen nimi</target>
+            </trans-unit>
+            <trans-unit id="VcxciRk">
+                <source>label.shipping_zones</source>
+                <target>Toimitusvyöhykkeet</target>
+            </trans-unit>
+            <trans-unit id="VB8ZpHn">
+                <source>label.shop</source>
+                <target>Kauppa</target>
+            </trans-unit>
+            <trans-unit id="92Luq2f">
+                <source>label.shop_email_bcc_missing</source>
+                <target>Tilausviestejä ei arkistoida</target>
+            </trans-unit>
+            <trans-unit id="Q41GLOL">
+                <source>label.shop_order_paid</source>
+                <target>Tilaus maksettu</target>
+            </trans-unit>
+            <trans-unit id="c_AZF8Q">
+                <source>label.shop_store_purchase</source>
+                <target>Osto sovelluksessa</target>
+            </trans-unit>
+            <trans-unit id="ugdWaGC">
+                <source>label.shop_subscription_taken</source>
+                <target>Uusi kestotilaus</target>
+            </trans-unit>
+            <trans-unit id="iRN1Pg4">
+                <source>label.signature</source>
+                <target>Allekirjoitus</target>
+            </trans-unit>
+            <trans-unit id="8nXIScQ">
+                <source>label.status</source>
+                <target>Tila</target>
+            </trans-unit>
+            <trans-unit id="J30TiPN">
+                <source>label.store</source>
+                <target>Sovelluskauppa</target>
+            </trans-unit>
+            <trans-unit id="hEzv4K2">
+                <source>label.store_purchases</source>
+                <target>Sovellusostot</target>
+            </trans-unit>
+            <trans-unit id="rJ3OAKB">
+                <source>label.subscribe</source>
+                <target>Tilaa</target>
+            </trans-unit>
+            <trans-unit id="DE5fPN3">
+                <source>label.subscription_cancel</source>
+                <target>Lopeta uusiutuminen</target>
+            </trans-unit>
+            <trans-unit id="0yrJaXQ">
+                <source>label.subscription_cancel_at_period_end</source>
+                <target>Uusiutuminen lopetettu</target>
+            </trans-unit>
+            <trans-unit id="kDOcdlI">
+                <source>label.subscription_canceled</source>
+                <target>Kestotilauksesi ”%offer%” on päättynyt. Kiitos, että olit mukana. Voit tilata uudelleen milloin tahansa.</target>
+            </trans-unit>
+            <trans-unit id="xqGWM9C">
+                <source>label.subscription_canceled_subject</source>
+                <target>%site% - Kestotilauksesi on päättynyt</target>
+            </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Vaihda kestotilausta</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Vahvista vaihto</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Vaihda ja maksa %amount%</target>
+            </trans-unit>
+            <trans-unit id="DACgcNb">
+                <source>label.subscription_change_to</source>
+                <target>Vaihda tarjoukseen %offer%</target>
+            </trans-unit>
+            <trans-unit id="sLz1OSF">
+                <source>label.subscription_change_to_month</source>
+                <target>Vaihda kuukausittaiseen</target>
+            </trans-unit>
+            <trans-unit id="n5IFirS">
+                <source>label.subscription_change_to_year</source>
+                <target>Vaihda vuosittaiseen</target>
+            </trans-unit>
+            <trans-unit id="yuQEQQy">
+                <source>label.subscription_choose</source>
+                <target>Valitse %offer%</target>
+            </trans-unit>
+            <trans-unit id="mrsPm9b">
+                <source>label.subscription_current</source>
+                <target>Nykyinen tarjouksesi</target>
+            </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>Kestotilauksesi ”%offer%” on tallennettu. Se alkaa %date%, ja siitä päivästä lähtien veloitetaan %amount%. Sitä ennen sinulta ei veloiteta mitään.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>Jos muutat mielesi, peru se yhdellä napsautuksella ennen tätä päivää tilisi sivulla ”Omat kestotilaukset”: sinun ei tarvitse maksaa mitään.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% - Kestotilauksesi on tallennettu</target>
+            </trans-unit>
+            <trans-unit id="dqmM7jK">
+                <source>label.subscription_interval</source>
+                <target>Jakso</target>
+            </trans-unit>
+            <trans-unit id="djUzB57">
+                <source>label.subscription_manage</source>
+                <target>Maksutapa ja laskut</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Hallinnoi App Storessa</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Hallinnoi Google Playssa</target>
+            </trans-unit>
+            <trans-unit id="06vxw45">
+                <source>label.subscription_offer</source>
+                <target>Tarjous</target>
+            </trans-unit>
+            <trans-unit id="aXIM3Mw">
+                <source>label.subscription_payment_failed</source>
+                <target>Kestotilauksesi ”%offer%” uusimismaksu hylättiin. Sitä yritetään uudelleen lähipäivinä; voit päivittää maksutapasi tililläsi.</target>
+            </trans-unit>
+            <trans-unit id=".qWxZz8">
+                <source>label.subscription_payment_failed_subject</source>
+                <target>%site% - Kestotilauksesi maksu hylättiin</target>
+            </trans-unit>
+            <trans-unit id="Mv.xBxN">
+                <source>label.subscription_per_month</source>
+                <target>kuukausi</target>
+            </trans-unit>
+            <trans-unit id="swGRjmm">
+                <source>label.subscription_per_year</source>
+                <target>vuosi</target>
+            </trans-unit>
+            <trans-unit id="QlRL4tN">
+                <source>label.subscription_period_end</source>
+                <target>Maksetun jakson loppu</target>
+            </trans-unit>
+            <trans-unit id="RbP67X9">
+                <source>label.subscription_period_month</source>
+                <target>Kuukausittain</target>
+            </trans-unit>
+            <trans-unit id="_uGQkWh">
+                <source>label.subscription_period_saving</source>
+                <target>jopa −%percent% %</target>
+            </trans-unit>
+            <trans-unit id="7AXC8fI">
+                <source>label.subscription_period_year</source>
+                <target>Vuosittain</target>
+            </trans-unit>
+            <trans-unit id="wOrw5vW">
+                <source>label.subscription_recommended</source>
+                <target>Suositeltu</target>
+            </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>Vastaanottaja</target>
+            </trans-unit>
+            <trans-unit id="q4dUvXR">
+                <source>label.subscription_renewal_how_to_stop</source>
+                <target>Jos et halua jatkaa sitä, lopeta uusiutuminen yhdellä napsautuksella tilisi sivulla ”Omat kestotilaukset” ennen tätä päivää: mitään ei veloiteta, ja käyttöoikeus säilyy maksetun jakson loppuun.</target>
+            </trans-unit>
+            <trans-unit id="ZABzVOu">
+                <source>label.subscription_renewal_notice</source>
+                <target>Kestotilauksesi ”%offer%” uusiutuu %date%. Hinta: %amount%.</target>
+            </trans-unit>
+            <trans-unit id="4A_QUdT">
+                <source>label.subscription_renewal_notice_subject</source>
+                <target>%site% - Kestotilauksesi uusiutuminen</target>
+            </trans-unit>
+            <trans-unit id="f27SRrY">
+                <source>label.subscription_sign_in</source>
+                <target>Kirjaudu sisään ja tilaa</target>
+            </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>Milloin kestotilauksesi alkaa?</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Kestotilauksen alku</target>
+            </trans-unit>
+            <trans-unit id="IGcVW9y">
+                <source>label.subscription_status_active</source>
+                <target>voimassa</target>
+            </trans-unit>
+            <trans-unit id="k1GBZ_M">
+                <source>label.subscription_status_canceled</source>
+                <target>päättynyt</target>
+            </trans-unit>
+            <trans-unit id="yqdrkwb">
+                <source>label.subscription_status_incomplete</source>
+                <target>odottaa ensimmäistä maksua</target>
+            </trans-unit>
+            <trans-unit id="6WhnpbG">
+                <source>label.subscription_status_past_due</source>
+                <target>maksu myöhässä</target>
+            </trans-unit>
+            <trans-unit id="nJMQi5c">
+                <source>label.subscription_status_paused</source>
+                <target>tauolla</target>
+            </trans-unit>
+            <trans-unit id="NKHwhYm">
+                <source>label.subscription_status_trialing</source>
+                <target>kokeilussa</target>
+            </trans-unit>
+            <trans-unit id=".WE8SWo">
+                <source>label.subscription_status_unpaid</source>
+                <target>maksamatta</target>
+            </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>ei vielä alkanut</target>
+            </trans-unit>
+            <trans-unit id="RDn9OEp">
+                <source>label.subscription_terms</source>
+                <target>Tilaamalla hyväksyt yleiset myyntiehdot, myös kestotilausten osalta.</target>
+            </trans-unit>
+            <trans-unit id="jbRSn7Z">
+                <source>label.subscription_terms_link</source>
+                <target>Lue yleiset myyntiehdot</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Peru kestotilaus</target>
+            </trans-unit>
+            <trans-unit id="QVi79Oe">
+                <source>label.subscription_withdrawal_waiver</source>
+                <target>Pyydän kestotilauksen sisällön käyttöön välittömästi ja luovun peruuttamisoikeudestani.</target>
+            </trans-unit>
+            <trans-unit id="pxiEA2Y">
+                <source>label.subscriptions</source>
+                <target>Kestotilaukset</target>
+            </trans-unit>
+            <trans-unit id="o3mFitM">
+                <source>label.subtotal</source>
+                <target>Välisumma</target>
+            </trans-unit>
+            <trans-unit id="4gqsO4y">
+                <source>label.support_message</source>
+                <target>Kannustusviesti</target>
+            </trans-unit>
+            <trans-unit id="UnIjb60">
+                <source>label.test</source>
+                <target>Testi</target>
+            </trans-unit>
+            <trans-unit id="2nMDj1i">
+                <source>label.test_mode</source>
+                <target>Maksaminen on testitilassa, oikeaa veloitusta ei tehdä.</target>
+            </trans-unit>
+            <trans-unit id="AiUSzYd">
+                <source>label.test_mode_revolut_card</source>
+                <target>Testikortti: 4929 4205 7359 5709, tuleva vanhenemispäivä ja mikä tahansa turvakoodi.</target>
+            </trans-unit>
+            <trans-unit id="i_z0Dw6">
+                <source>label.test_mode_stripe_card</source>
+                <target>Testikortti: 4242 4242 4242 4242, tuleva vanhenemispäivä ja mikä tahansa turvakoodi.</target>
+            </trans-unit>
+            <trans-unit id="3B2nxZf">
+                <source>label.thanks_shopping</source>
+                <target>Kiitos ostoksistasi!</target>
+            </trans-unit>
+            <trans-unit id="wPJiQJ5">
+                <source>label.total</source>
+                <target>Yhteensä</target>
+            </trans-unit>
+            <trans-unit id="sRAdQrE">
+                <source>label.total_incl_vat</source>
+                <target>Yhteensä sis. ALV</target>
+            </trans-unit>
+            <trans-unit id="Bsu6ghK">
+                <source>label.track_order</source>
+                <target>Tilauksen seuranta</target>
+            </trans-unit>
+            <trans-unit id="NY6LtFI">
+                <source>label.track_order_information</source>
+                <target>Palaa tälle sivulle seuraamaan tilaustasi.</target>
+            </trans-unit>
+            <trans-unit id="zbz7WMY">
+                <source>label.transaction</source>
+                <target>Maksutapahtuma</target>
+            </trans-unit>
+            <trans-unit id="hOpDGnW">
+                <source>label.transaction_id</source>
+                <target>Maksutapahtuma</target>
+            </trans-unit>
+            <trans-unit id="TCWL3G2">
+                <source>label.unit_price</source>
+                <target>Yksikköhinta</target>
+            </trans-unit>
+            <trans-unit id="rkIvgaD">
+                <source>label.used_count</source>
+                <target>Käyttökohteet</target>
+            </trans-unit>
+            <trans-unit id="FtObEqz">
+                <source>label.valid_from</source>
+                <target>Voimassaolon alku</target>
+            </trans-unit>
+            <trans-unit id="xyxHcrH">
+                <source>label.valid_until</source>
+                <target>Voimassa asti</target>
+            </trans-unit>
+            <trans-unit id="M2GHic6">
+                <source>label.validate</source>
+                <target>Vahvista</target>
+            </trans-unit>
+            <trans-unit id="2h_NOJ_">
+                <source>label.validate_basket</source>
+                <target>Vahvista ostoskori</target>
+            </trans-unit>
+            <trans-unit id="6ebrco4">
+                <source>label.vat</source>
+                <target>ALV</target>
+            </trans-unit>
+            <trans-unit id="PBZG1Ru">
+                <source>label.vat_number</source>
+                <target>Arvonlisäverotunniste</target>
+            </trans-unit>
+            <trans-unit id="wjSED6i">
+                <source>label.vat_rate</source>
+                <target>ALV %rate% %</target>
+            </trans-unit>
+            <trans-unit id="KZSx1Gj">
+                <source>label.view_order</source>
+                <target>Näytä</target>
+            </trans-unit>
+            <trans-unit id="aqt19oY">
+                <source>label.withdrawal_waived_at</source>
+                <target>Peruuttamisoikeudesta luovuttu</target>
+            </trans-unit>
+            <trans-unit id="qiwMN2y">
+                <source>label.withdrawal_waiver</source>
+                <target><![CDATA[Pyydän tilaukseni (digitaalinen sisältö tai palvelu) välitöntä toteuttamista ja luovun peruuttamisoikeudestani siltä osin kuin minulle toimitetaan jotain ennen 14 päivän määräajan päättymistä.]]></target>
+            </trans-unit>
+            <trans-unit id="8Inlz5r">
+                <source>label.zip</source>
+                <target>Postinumero</target>
+            </trans-unit>
+            <trans-unit id="EwJwspd">
+                <source>text.author_statement_intro</source>
+                <target>Jokaisesta kuukauden maksetusta tilauksesta: tekijän kunkin teoksen veloitettu summa (alennuskoodi jaettuna riveille, hyvitykset vähennettyinä), sen määrä ilman arvonlisäveroa ja tekijän osuus, %share% % verottomasta määrästä. Paketti jaetaan tasan sen teosten kesken; talon omat teokset eivät ole mukana.</target>
+            </trans-unit>
+            <trans-unit id="rA8h07l">
+                <source>text.basket_reminder_unsubscribe_confirm</source>
+                <target>Etkö halua enää muistutuksia tilauksesta %number%? Vahvista alla.</target>
+            </trans-unit>
+            <trans-unit id="BY7BrsF">
+                <source>text.basket_reminder_unsubscribed</source>
+                <target>Valmista: emme enää lähetä viestejä tästä tilauksesta. Voit silti maksaa sen aiemmin saamastasi linkistä.</target>
+            </trans-unit>
+            <trans-unit id="SSNnMcY">
+                <source>text.company_address_required</source>
+                <target>Yrityslaskussa on oltava yrityksen täydellinen osoite</target>
+            </trans-unit>
+            <trans-unit id="_vo3.81">
+                <source>text.counterparts_not_shipped</source>
+                <target>Vastikkeita ei ole vielä lähetetty.</target>
+            </trans-unit>
+            <trans-unit id="ImaAV0Y">
+                <source>text.counterparts_shipped</source>
+                <target>Vastikkeet on lähetetty </target>
+            </trans-unit>
+            <trans-unit id="1NHAIWI">
+                <source>text.credit_note_cancels</source>
+                <target>Kumoaa laskun %number%, päivätty %date%.</target>
+            </trans-unit>
+            <trans-unit id="8ra5UK.">
+                <source>text.discount_dates_reversed</source>
+                <target>Loppupäivän on oltava alkupäivän jälkeen</target>
+            </trans-unit>
+            <trans-unit id="QStWAeS">
+                <source>text.discount_percentage_too_high</source>
+                <target>Prosentti ei voi olla yli 100</target>
+            </trans-unit>
+            <trans-unit id="1BIdF4I">
+                <source>text.download_expires_on</source>
+                <target>— linkin viimeinen voimassaolopäivä: %date%</target>
+            </trans-unit>
+            <trans-unit id="qj.dUzn">
+                <source>text.downloads_same_as_email</source>
+                <target>Nämä linkit ovat täsmälleen samat kuin vahvistusviestissäsi, ja ne vanhenevat samaan aikaan.</target>
+            </trans-unit>
+            <trans-unit id="Ynv7N3b">
+                <source>text.items_downloaded</source>
+                <target>Tiedostot on ladattu </target>
+            </trans-unit>
+            <trans-unit id="_74iTp6">
+                <source>text.items_not_downloaded</source>
+                <target>Tuotteita ei ole vielä ladattu.</target>
+            </trans-unit>
+            <trans-unit id="j4u70Wh">
+                <source>text.items_not_shipped</source>
+                <target>Tuotteita ei ole vielä lähetetty.</target>
+            </trans-unit>
+            <trans-unit id="uN4m0QB">
+                <source>text.items_shipped</source>
+                <target>Tuotteet on lähetetty </target>
+            </trans-unit>
+            <trans-unit id="V0KGz2a">
+                <source>text.no_order_yet</source>
+                <target>Et ole vielä tehnyt yhtään tilausta.</target>
+            </trans-unit>
+            <trans-unit id="CD1nrka">
+                <source>text.no_subscription_yet</source>
+                <target>Sinulla ei ole vielä kestotilausta.</target>
+            </trans-unit>
+            <trans-unit id="7jXivXQ">
+                <source>text.order_refunded</source>
+                <target>Tämä tilaus on hyvitetty %date%: sen sisältö ei ole enää käytettävissä.</target>
+            </trans-unit>
+            <trans-unit id="HbJiMe3">
+                <source>text.order_registered</source>
+                <target>Tilaus tallennettu </target>
+            </trans-unit>
+            <trans-unit id="DemHmlA">
+                <source>text.ship_counterparts_confirm</source>
+                <target>Merkitäänkö tämän tilauksen vastikkeet lähetetyiksi ja ilmoitetaanko siitä asiakkaalle sähköpostitse?</target>
+            </trans-unit>
+            <trans-unit id="rmYUj9r">
+                <source>text.ship_items_confirm</source>
+                <target>Merkitäänkö tämän tilauksen tuotteet lähetetyiksi ja ilmoitetaanko siitä asiakkaalle sähköpostitse?</target>
+            </trans-unit>
+            <trans-unit id="mXilR.K">
+                <source>text.shop_order_paid</source>
+                <target>Tilaus %number% on juuri maksettu. Summa: %amount%, asiakas: %customer%.</target>
+            </trans-unit>
+            <trans-unit id="xx4BuWw">
+                <source>text.shop_sale_test</source>
+                <target>Testimyynti: mitään ei ole veloitettu.</target>
+            </trans-unit>
+            <trans-unit id="oj9.jde">
+                <source>text.shop_store_purchase</source>
+                <target>%holder% osti juuri sovelluksessa tuotteen ”%product%” (%origin%).</target>
+            </trans-unit>
+            <trans-unit id=".WsjY5I">
+                <source>text.shop_subscription_reference</source>
+                <target>Maksu koskee: %reference%.</target>
+            </trans-unit>
+            <trans-unit id="VGnowcW">
+                <source>text.shop_subscription_starts</source>
+                <target>Se alkaa ja veloitetaan %date%.</target>
+            </trans-unit>
+            <trans-unit id="f5Qi3VC">
+                <source>text.shop_subscription_taken</source>
+                <target>%customer% teki juuri kestotilauksen ”%offer%”, hinta %amount% (%origin%).</target>
+            </trans-unit>
+            <trans-unit id="BaFIzGP">
+                <source>text.subscription_billed_month</source>
+                <target>Maksetaan joka kuukausi</target>
+            </trans-unit>
+            <trans-unit id="UiY1xQl">
+                <source>text.subscription_billed_year</source>
+                <target>Eli %price% vuodessa, maksetaan kerralla</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Tänään ei veloiteta mitään: tulevista maksuistasi vähennetään %amount%.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>Tänään veloitetaan %amount%; jo maksettu käyttämätön aika on vähennetty.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Tänään: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Mahdollista %date% alkaen, jo maksettujen päivien päätyttyä.</target>
+            </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>Vaihto on mahdollinen, kun myöhässä oleva maksusi on suoritettu.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Tänään ei veloiteta mitään: jo maksamasi päivät hyvitetään uuden tarjouksen hinnalla, ja seuraava veloitus on %date%.</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>Lopettamasi uusiutuminen jatkuu tämän vaihdon myötä.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>Jatkossa: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="nZ56hoU">
+                <source>text.subscription_ends_on</source>
+                <target>Viimeinen voimassaolopäivä %date%, ei uusiudu.</target>
+            </trans-unit>
+            <trans-unit id="83OR56p">
+                <source>text.subscription_free</source>
+                <target>Ikuisesti, ilman pankkikorttia</target>
+            </trans-unit>
+            <trans-unit id="nhx3ITn">
+                <source>text.subscription_includes</source>
+                <target>Kaikki, mitä sisältyy tarjoukseen %offer%, ja lisäksi:</target>
+            </trans-unit>
+            <trans-unit id="Ch2t0.8">
+                <source>text.subscription_on_its_way</source>
+                <target>Kiitos! Kestotilauksesi näkyy tässä heti, kun maksupalveluntarjoaja vahvistaa sen, yleensä muutamassa sekunnissa.</target>
+            </trans-unit>
+            <trans-unit id="LgBoEBd">
+                <source>text.subscription_renews_on</source>
+                <target>Uusiutuu %date%.</target>
+            </trans-unit>
+            <trans-unit id="xUtdc7L">
+                <source>text.subscription_saving_month</source>
+                <target>Vuosittain maksettuna säästö vuodessa: %amount%</target>
+            </trans-unit>
+            <trans-unit id="QAbb056">
+                <source>text.subscription_saving_year</source>
+                <target>Säästät %amount% (−%percent% %)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Ruutu ei valittuna: se alkaa 14 päivän peruuttamisoikeutesi jälkeen. Sitä ennen ei veloiteta mitään, ja voit perua sen siihen asti maksutta.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Ruutu valittuna: se alkaa ja veloitetaan jo tänään, ja luovut peruuttamisoikeudestasi.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Alkaa %date%: sitä ennen ei veloiteta mitään.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>Peruttu ennen alkamista: mitään ei veloiteta.</target>
+            </trans-unit>
+            <trans-unit id="F_L9_hM">
+                <source>text.vat_number_invalid</source>
+                <target>Tämä arvonlisäverotunniste ei kelpaa: kaksi kirjainta maalle ja sitten numero</target>
+            </trans-unit>
+            <trans-unit id="HAZ.iPX">
+                <source>text.withdrawal_waived</source>
+                <target><![CDATA[Pyysit tilauksesi (digitaalinen sisältö tai palvelu) välitöntä toteuttamista ja luovuit peruuttamisoikeudestasi siltä osin kuin sinulle toimitetaan jotain ennen 14 päivän määräajan päättymistä. Päivä: %date%.]]></target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

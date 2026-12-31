@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Aankopen in de app</h2>
+	<div>
+		Aankopen in de mobiele app van
+		<strong>{{ legal_var('site-name') }}</strong>
+		worden betaald bij Apple (App Store) of Google (Google Play), die de inning en de facturering verzorgen: een verzoek om terugbetaling dient u in bij het betreffende platform. De wettelijke conformiteitsgaranties op de gekochte inhoud blijven voor onze rekening, onder de voorwaarden van het onderdeel “Wettelijke garanties” hieronder.
+		<br>
+		De gekochte inhoud wordt op het account van de gebruiker beschikbaar gesteld zodra het platform de aankoop bevestigt, en weggenomen als het platform de aankoop terugbetaalt. Omdat de inhoud wordt geleverd zodra de aankoop is bevestigd, vraagt de gebruiker bij het bevestigen van de aankoop om deze onmiddellijke uitvoering en ziet hij uitdrukkelijk af van zijn herroepingsrecht, op grond van artikel L 221-28 van het Franse consumentenwetboek (Code de la consommation). Voor het overige zijn deze algemene verkoopvoorwaarden van toepassing.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abonnementen</h2>
+	<div>
+		Een abonnement dat wordt afgesloten op
+		<strong>{{ legal_var('site-name') }}</strong>
+		geeft tijdens elke betaalde periode toegang tot de inhoud die in het aanbod is beschreven, met inbegrip van inhoud die na het afsluiten wordt toegevoegd. Het wordt vooraf betaald, elke maand of elk jaar afhankelijk van de gekozen formule, en wordt stilzwijgend verlengd tegen de prijs die bij het afsluiten is vermeld.
+		<br>
+		Voor elke betaalde periode worden een bestelling en een factuur opgemaakt, die per e-mail worden bevestigd. De gebruiker kiest bij het afsluiten wanneer het abonnement begint.
+		<br>
+		Door het daarvoor bestemde vakje aan te vinken, vraagt de gebruiker om onmiddellijke uitvoering van het abonnement en ziet hij uitdrukkelijk af van zijn herroepingsrecht, op grond van artikel L 221-28 van het Franse consumentenwetboek (Code de la consommation): de toegang wordt geopend en de eerste periode wordt afgeschreven zodra het abonnement is afgesloten. Hetzelfde geldt bij een wijziging van abonnement, die onmiddellijk ingaat.
+		<br>
+		Vinkt de gebruiker dit vakje niet aan, dan behoudt hij zijn herroepingsrecht van veertien dagen: de toegang wordt pas na afloop van deze termijn geopend en de eerste periode wordt pas dan afgeschreven, op de datum die per e-mail is meegedeeld. Tot die datum kan het abonnement met één klik worden geannuleerd op de pagina “Mijn abonnementen” van het account, zonder opgave van reden en zonder kosten.
+		<br>
+		De gebruiker kan de verlenging op elk moment met één klik stopzetten op de pagina “Mijn abonnementen” van zijn account: de toegang blijft open tot het einde van de betaalde periode, zonder verdere afschrijving. Bij een jaarabonnement herinnert een e-mail, op zijn vroegst drie maanden en uiterlijk één maand voor de vervaldatum, aan de datum van de verlenging en aan de mogelijkheid om het abonnement niet te verlengen, op grond van artikel L 215-1 van het Franse consumentenwetboek (Code de la consommation).
+		<br>
+		Mislukt een afschrijving, dan blijft de toegang open tijdens de nieuwe pogingen van de betaalaanbieder, en wordt hij gesloten als geen daarvan slaagt. Het verwijderen van het account beëindigt het abonnement onmiddellijk.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Een abonnement dat in de mobiele app is afgesloten, wordt door Apple of Google verlengd, gefactureerd en vóór de vervaldatum in herinnering gebracht: het wordt gewijzigd en stopgezet via de abonnementsinstellingen van het Apple- of Google-account, en het verwijderen van het account op de site beëindigt het niet.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

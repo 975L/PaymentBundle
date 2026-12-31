@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Compras na aplicação</h2>
+	<div>
+		As compras feitas na aplicação móvel de
+		<strong>{{ legal_var('site-name') }}</strong>
+		são pagas à Apple (App Store) ou à Google (Google Play), que asseguram a respetiva cobrança e faturação: um pedido de reembolso do pagamento faz-se junto da plataforma em causa. As garantias legais de conformidade devidas pelo conteúdo comprado continuam a nosso cargo, nas condições da secção «Garantias legais» abaixo.
+		<br>
+		O conteúdo comprado é disponibilizado na conta do/a utilizador/a assim que a plataforma confirma a compra, e retirado se esta a reembolsar. Sendo o conteúdo fornecido logo após a confirmação da compra, o/a utilizador/a solicita, ao validar a sua compra, esta execução imediata e renuncia expressamente ao seu direito de livre resolução, nos termos do artigo L 221-28 do Code de la consommation (Código do Consumo francês). As presentes CGV aplicam-se a tudo o resto.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Subscrições</h2>
+	<div>
+		Uma subscrição feita em
+		<strong>{{ legal_var('site-name') }}</strong>
+		dá acesso, durante cada período pago, ao conteúdo que a respetiva oferta descreve, incluindo o que for acrescentado depois da subscrição. É paga antecipadamente, todos os meses ou todos os anos, consoante a modalidade escolhida, e renova-se tacitamente ao preço indicado no momento da subscrição.
+		<br>
+		Cada período pago dá origem a uma encomenda e a uma fatura, confirmadas por email. O/A utilizador/a escolhe, ao subscrever, quando a subscrição começa.
+		<br>
+		Ao assinalar a caixa prevista para o efeito, o/a utilizador/a solicita a execução imediata da subscrição e renuncia expressamente ao seu direito de livre resolução, nos termos do artigo L 221-28 do Code de la consommation: o acesso é aberto e o primeiro período cobrado logo no momento da subscrição. O mesmo se aplica a uma mudança de oferta, que produz efeitos de imediato.
+		<br>
+		Se não assinalar esta caixa, o/a utilizador/a conserva o seu direito de livre resolução de catorze dias: o acesso é aberto e o primeiro período cobrado apenas no termo desse prazo, na data indicada por email. Até essa data, a subscrição anula-se com um clique a partir da página «As minhas subscrições» da conta, sem justificação e sem custos.
+		<br>
+		O/A utilizador/a pode pôr termo à renovação a qualquer momento, com um clique, a partir da página «As minhas subscrições» da sua conta: o acesso continua aberto até ao fim do período pago, sem mais nenhuma cobrança. No caso de uma subscrição anual, um email recorda, no mínimo um mês e no máximo três meses antes do seu termo, a data da renovação e a faculdade de não a renovar, nos termos do artigo L 215-1 do Code de la consommation.
+		<br>
+		Em caso de falha de uma cobrança, o acesso continua aberto durante as novas tentativas do prestador de pagamentos e fecha-se depois se nenhuma for bem-sucedida. A eliminação da conta põe imediatamente termo à subscrição.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Uma subscrição feita na aplicação móvel é renovada, faturada e recordada antes do seu termo pela Apple ou pela Google: altera-se e termina-se a partir das definições de subscrição da conta Apple ou Google, e a eliminação da conta no site não lhe põe termo.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

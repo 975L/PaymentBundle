@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/no/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Betaling</h3>
+<div>
+	Betalingene behandles av betalingsleverandøren vår{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, som er PCI-DSS-sertifisert. Kortopplysningene dine legges inn hos leverandøren og når aldri frem til oss: vi mottar bare bekreftelsen på betalingen, med betalerens e-postadresse og navn. Disse opplysningene behandles etter leverandørens personvernerklæring.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Kjøp i appen (Apple, Google)</h3>
+<div>
+	Kjøp som gjøres i mobilappen, behandles av Apple (App Store) eller Google (Google Play), der de også betales. Vi mottar fra dem identifikatoren for kjøpet, produktet som er kjøpt, og eventuell refusjon, knyttet til kontoen din. Disse opplysningene behandles etter <a href="https://www.apple.com/no/legal/privacy/" target="_blank" rel="noopener">personvernerklæringen til Apple</a> og den til <a href="https://policies.google.com/privacy?hl=no" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

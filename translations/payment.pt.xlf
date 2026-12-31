@@ -1,0 +1,2763 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pt" datatype="plaintext" original="payment.en.xlf">
+        <body>
+            <trans-unit id="tEU63kD">
+                <source>description.charged_undelivered</source>
+                <target>Encomendas pagas pelo cliente mas não entregues: %count%. O código que utilizavam já não as cobre, ou a entrega falhou. Resolva a causa (saldo do cartão, quota do código) e depois repita a entrega a partir da encomenda, ou reembolse o cliente no prestador de pagamento.</target>
+            </trans-unit>
+            <trans-unit id="6XZS.VB">
+                <source>description.gift_card_how_to_use</source>
+                <target>Introduza o código deste cartão no seu carrinho, no momento de validar a encomenda. O saldo restante continua a poder ser utilizado numa encomenda seguinte.</target>
+            </trans-unit>
+            <trans-unit id="v3WXbYt">
+                <source>description.gift_card_issue</source>
+                <target>A reservar para os casos em que nenhuma venda cria o cartão: gesto comercial, cartão vendido em mão, retoma de cartões existentes. O código é sorteado, apresentado na validação e fica depois legível na lista dos cartões.</target>
+            </trans-unit>
+            <trans-unit id="K8fkUSx">
+                <source>description.gift_card_pdf</source>
+                <target>Imprima esta página e recorte o cartão pelo tracejado: primeiro a frente, depois o verso.</target>
+            </trans-unit>
+            <trans-unit id="GznHAbM">
+                <source>description.gift_card_recipient_email</source>
+                <target>Facultativo. O cartão ser-lhe-á enviado diretamente; deixe vazio para o receber e entregar pessoalmente.</target>
+            </trans-unit>
+            <trans-unit id="4eRk939">
+                <source>description.guided_project_payment_archived_invoice</source>
+                <target>Ir buscar uma encomenda arquivada, dois anos depois, para voltar a dar a fatura ao cliente</target>
+            </trans-unit>
+            <trans-unit id="lwVC22A">
+                <source>description.guided_project_payment_author_statement</source>
+                <target>Encontrar o que cada autor deve receber por um mês, antes de lho pagar mediante a sua fatura.</target>
+            </trans-unit>
+            <trans-unit id="ZqyUp7y">
+                <source>description.guided_project_payment_basket_integrity</source>
+                <target>Ganhar o hábito de ler o que a verificação semanal encontrou e de abrir as encomendas em causa</target>
+            </trans-unit>
+            <trans-unit id="I8FvyoB">
+                <source>description.guided_project_payment_charged_undelivered</source>
+                <target>Resolver uma encomenda paga pelo seu cliente e que ele não recebeu: voltar a entregá-la, ou reembolsá-lo</target>
+            </trans-unit>
+            <trans-unit id="XBBuu0j">
+                <source>description.guided_project_payment_discount_code</source>
+                <target>Retirar uma percentagem ou um valor fixo de uma encomenda, dentro dos limites que o próprio código define</target>
+            </trans-unit>
+            <trans-unit id="gTxUji1">
+                <source>description.guided_project_payment_export</source>
+                <target>Extrair as encomendas do site em tabela, para o contabilista ou outra ferramenta</target>
+            </trans-unit>
+            <trans-unit id="QI_5IB6">
+                <source>description.guided_project_payment_gateway_setup</source>
+                <target>Guardar as chaves da Stripe ou da Revolut, sem as quais nenhuma encomenda é cobrada</target>
+            </trans-unit>
+            <trans-unit id="3KSFe5s">
+                <source>description.guided_project_payment_gift_card_issue</source>
+                <target>Criar um cartão que nenhuma venda gerou: gesto comercial, cartão vendido em mão, retoma de cartões existentes</target>
+            </trans-unit>
+            <trans-unit id="PY60uBn">
+                <source>description.guided_project_payment_in_app_setup</source>
+                <target>Guardar as chaves da Apple e da Google, declarar onde anunciam um reembolso e publicar os produtos</target>
+            </trans-unit>
+            <trans-unit id="gFRB9ZQ">
+                <source>description.guided_project_payment_order_emails</source>
+                <target>Escolher o endereço de onde partem os emails de encomenda, o que recebe as respostas e o que guarda cópia</target>
+            </trans-unit>
+            <trans-unit id="u3MnZZK">
+                <source>description.guided_project_payment_payment_link</source>
+                <target>Escrever uma encomenda para um sinal, uma reparação ou uma fatura, e dar o seu endereço a quem a paga</target>
+            </trans-unit>
+            <trans-unit id="WBV5mik">
+                <source>description.guided_project_payment_refund_check</source>
+                <target>Compreender o que o site faz de um reembolso ou de um litígio perdido registado no prestador</target>
+            </trans-unit>
+            <trans-unit id="bDkghSo">
+                <source>description.guided_project_payment_shipping</source>
+                <target>Ir das encomendas que exigem um envio ao email que anuncia a cada cliente que o seu já partiu</target>
+            </trans-unit>
+            <trans-unit id="feX2U_F">
+                <source>description.guided_project_payment_shipping_grid</source>
+                <target>Dizer quanto custa o envio de um pacote, zona a zona e escalão de peso a escalão de peso. Enquanto nada estiver escrito, todas as entregas são gratuitas.</target>
+            </trans-unit>
+            <trans-unit id="ZVhKaMB">
+                <source>description.guided_project_payment_shop_identity</source>
+                <target>Dar nome à loja, escolher a sua moeda e escrever o que consta das suas faturas, antes da primeira encomenda</target>
+            </trans-unit>
+            <trans-unit id="YCCCDRX">
+                <source>description.guided_project_payment_subscription_review</source>
+                <target>Encontrar o que um membro subscreveu, até quando está pago e se se renova.</target>
+            </trans-unit>
+            <trans-unit id="wpVNuWZ">
+                <source>description.guided_project_payment_test_mode</source>
+                <target>Verificar todo o percurso de pagamento sem cobrar a um cliente real</target>
+            </trans-unit>
+            <trans-unit id="20v9CiO">
+                <source>description.guided_project_payment_transaction_review</source>
+                <target>Conciliar um pagamento aqui registado com o seu movimento real na Stripe ou noutro prestador</target>
+            </trans-unit>
+            <trans-unit id="i6Hno6p">
+                <source>description.guided_step_payment_archived_invoice_filter</source>
+                <target>Este botão é o único que mostra as encomendas arquivadas; os outros filtros só abrangem as encomendas correntes.</target>
+            </trans-unit>
+            <trans-unit id="D10EUwv">
+                <source>description.guided_step_payment_archived_invoice_invoice</source>
+                <target>O mesmo PDF que o cliente transfere. O botão só aparece numa encomenda que tenha recebido um número de fatura.</target>
+            </trans-unit>
+            <trans-unit id="5ktjblP">
+                <source>description.guided_step_payment_archived_invoice_open</source>
+                <target>Uma encomenda paga ou expedida sai desta lista ao fim de dois anos, no termo da garantia legal. No entanto, é conservada durante dez anos.</target>
+            </trans-unit>
+            <trans-unit id="iOb_Ujr">
+                <source>description.guided_step_payment_archived_invoice_search</source>
+                <target>Escreva o seu número ou o endereço de email do cliente: a pesquisa mantém-se nas arquivadas.</target>
+            </trans-unit>
+            <trans-unit id="jEOw3H_">
+                <source>description.guided_step_payment_author_statement_month</source>
+                <target>Os botões «Mês anterior» e «Mês seguinte» passam de um mês para outro; normalmente, paga-se a um autor o mês terminado.</target>
+            </trans-unit>
+            <trans-unit id="9mrGjLW">
+                <source>description.guided_step_payment_author_statement_open</source>
+                <target>O extrato abre-se no mês em curso: uma linha por obra de um autor em cada encomenda paga.</target>
+            </trans-unit>
+            <trans-unit id="fCDJyQi">
+                <source>description.guided_step_payment_author_statement_totals</source>
+                <target>Os totais por autor, em baixo, dão o valor sem IVA e a parte a pagar, sendo a percentagem definida na configuração dos pagamentos.</target>
+            </trans-unit>
+            <trans-unit id="0n9FexF">
+                <source>description.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Tratada a encomenda, marque a linha em vez de repetir toda a verificação: ela sai da vista predefinida e regressa por si só se o problema reaparecer.</target>
+            </trans-unit>
+            <trans-unit id="oi3uhvy">
+                <source>description.guided_step_payment_basket_integrity_done</source>
+                <target>Nada disto dispara um alerta por si: uma encomenda cobrada e nunca entregue não tem nem página de erro nem email que a denuncie. Este ecrã é o único sítio onde se vê, e só serve se o abrirem.</target>
+            </trans-unit>
+            <trans-unit id="GSYB1xh">
+                <source>description.guided_step_payment_basket_integrity_offenders</source>
+                <target>Um número não diz o que fazer: por baixo de cada linha, a lista nomeia as encomendas por detrás dele, cada uma com o seu link para a abrir no back-office. É aí que o trabalho começa.</target>
+            </trans-unit>
+            <trans-unit id="eiduuiL">
+                <source>description.guided_step_payment_basket_integrity_open</source>
+                <target>O ecrã reúne tudo o que o site verifica por si só. Seis destas linhas dizem respeito às suas encomendas: um pagamento cobrado cuja encomenda nunca partiu, uma encomenda entregue sem pagamento correspondente, um montante ou uma moeda que não coincide, uma encomenda entregue sem número de fatura, linhas que não somam certo, um carrinho com um artigo retirado do catálogo.</target>
+            </trans-unit>
+            <trans-unit id="bWJwjeF">
+                <source>description.guided_step_payment_basket_integrity_rows</source>
+                <target>Têm o tipo «basket-integrity» e dizem, cada uma, quantas encomendas encontraram. As encomendas feitas em modo de teste ficam excluídas: uma loja que ensaia a sua venda escreve encomendas que ninguém paga nem entrega, e todas seriam lidas aqui como defeitos.</target>
+            </trans-unit>
+            <trans-unit id="Qqh3X78">
+                <source>description.guided_step_payment_basket_integrity_run</source>
+                <target>As seis verificações são executadas por si só todas as semanas. Este botão repete-as de imediato, se a página estiver vazia ou se acabou de corrigir alguma coisa.</target>
+            </trans-unit>
+            <trans-unit id="YQe2I9y">
+                <source>description.guided_step_payment_basket_integrity_status</source>
+                <target>A tabela abre-se no que falta tratar: escolha «Todos os estados» para ver também as verificações que não encontraram nada.</target>
+            </trans-unit>
+            <trans-unit id="GVdEsxs">
+                <source>description.guided_step_payment_charged_undelivered_open</source>
+                <target>Uma encomenda cobrada mas não entregue permanece validada, e só ela tem o botão do passo seguinte. Resolva primeiro a causa indicada pelo registo: saldo do cartão, quota do código ou erro da entrega.</target>
+            </trans-unit>
+            <trans-unit id="aHWiDoj">
+                <source>description.guided_step_payment_charged_undelivered_refund</source>
+                <target>Se não puder ser entregue, reembolse o cliente no prestador de pagamento: o seu webhook marca a encomenda como reembolsada e devolve ao cartão-presente o que a encomenda lhe tinha retirado.</target>
+            </trans-unit>
+            <trans-unit id="ZADZ.pE">
+                <source>description.guided_step_payment_charged_undelivered_retry</source>
+                <target>O clique repete toda a entrega e indica se teve êxito. Nada é cobrado uma segunda vez.</target>
+            </trans-unit>
+            <trans-unit id="oJE4bm6">
+                <source>description.guided_step_payment_discount_code_active</source>
+                <target>Desmarcada, a caixa suspende o código sem o apagar nem repor o seu contador a zero.</target>
+            </trans-unit>
+            <trans-unit id="849UuDC">
+                <source>description.guided_step_payment_discount_code_code</source>
+                <target>O que o cliente introduz no carrinho. Dita-se e volta a escrever-se: mantenha-o curto e sem caracteres que se leiam de duas maneiras.</target>
+            </trans-unit>
+            <trans-unit id="3DEfG44">
+                <source>description.guided_step_payment_discount_code_kind</source>
+                <target>Percentagem ou montante fixo. É esta escolha que dá sentido ao campo seguinte, pois ambos partilham uma única coluna.</target>
+            </trans-unit>
+            <trans-unit id="DpPVuQw">
+                <source>description.guided_step_payment_discount_code_limits</source>
+                <target>O número máximo de encomendas que o podem utilizar, a par do mínimo que uma encomenda tem de atingir e das duas datas que o delimitam: cada um recusa o código por si, no momento em que a encomenda é fixada.</target>
+            </trans-unit>
+            <trans-unit id="JGtcCMX">
+                <source>description.guided_step_payment_discount_code_live</source>
+                <target>O seu contador só aumenta com as encomendas pagas, e a coluna Modo de teste diz em que modo a loja cobrava no dia em que foi escrito: um código nascido de um ensaio nunca poderá ser gasto a sério.</target>
+            </trans-unit>
+            <trans-unit id="Dr3uDcp">
+                <source>description.guided_step_payment_discount_code_new</source>
+                <target>O botão Novo habitual: ao contrário de um cartão-presente, um código não contém nenhum valor e escreve-se diretamente no formulário.</target>
+            </trans-unit>
+            <trans-unit id="paLRBJR">
+                <source>description.guided_step_payment_discount_code_open</source>
+                <target>Estão aí listados todos os códigos escritos pela loja, com o que descontam e o número de vezes que foram utilizados.</target>
+            </trans-unit>
+            <trans-unit id="wnKo.BR">
+                <source>description.guided_step_payment_discount_code_save</source>
+                <target>O código pode ser utilizado assim que é guardado, dentro dos limites fixados acima.</target>
+            </trans-unit>
+            <trans-unit id="kvKGuT6">
+                <source>description.guided_step_payment_discount_code_value</source>
+                <target>Lido como uma percentagem no primeiro tipo, e em cêntimos no segundo: 10 vale ou um décimo da encomenda, ou dez cêntimos a menos.</target>
+            </trans-unit>
+            <trans-unit id="_U.pt07">
+                <source>description.guided_step_payment_export_format</source>
+                <target>CSV para uma folha de cálculo ou o contabilista, JSON para outra ferramenta, SQL para recarregar uma base de dados. Os tokens de acesso às encomendas nunca são incluídos.</target>
+            </trans-unit>
+            <trans-unit id="4mR90Wq">
+                <source>description.guided_step_payment_export_open</source>
+                <target>A exportação inclui todas as encomendas da tabela, também as arquivadas, seja qual for o filtro apresentado.</target>
+            </trans-unit>
+            <trans-unit id="6N_bGCl">
+                <source>description.guided_step_payment_export_payments</source>
+                <target>O ecrã dos pagamentos tem o mesmo botão: é ele que dá os montantes realmente cobrados, prestador a prestador.</target>
+            </trans-unit>
+            <trans-unit id="Vc7NPEr">
+                <source>description.guided_step_payment_gateway_setup_check</source>
+                <target>No ecrã das verificações, a linha de cada prestador diz se as suas chaves se autenticam de facto: uma chave revogada ou mal copiada parece boa até ao primeiro cliente que paga.</target>
+            </trans-unit>
+            <trans-unit id="huatacW">
+                <source>description.guided_step_payment_gateway_setup_default</source>
+                <target>Cada prestador cujas chaves estejam guardadas é proposto ao cliente. «Prestador de pagamento», entre as definições não sensíveis do mesmo grupo, indica apenas o que o carrinho pré-seleciona.</target>
+            </trans-unit>
+            <trans-unit id=".RLNiBx">
+                <source>description.guided_step_payment_gateway_setup_key</source>
+                <target>Escolha a chave secreta do seu prestador, Stripe ou Revolut: cada um tem uma real e uma de teste. Obtêm-se no respetivo painel; o procedimento Revolut explica onde.</target>
+            </trans-unit>
+            <trans-unit id="y3PeFng">
+                <source>description.guided_step_payment_gateway_setup_open</source>
+                <target>As chaves e os segredos são definições sensíveis: a configuração lista-os à parte, ocultos, depois de ativado o botão «Ver dados sensíveis».</target>
+            </trans-unit>
+            <trans-unit id="wP0C.Pt">
+                <source>description.guided_step_payment_gateway_setup_value</source>
+                <target>Cole-a tal como o prestador a dá, sem espaços à volta, e guarde. Repita para a chave de teste: é ela que o modo de teste utiliza.</target>
+            </trans-unit>
+            <trans-unit id="NCe._ZM">
+                <source>description.guided_step_payment_gateway_setup_webhook</source>
+                <target>Sem ele, o site recusa as notificações do prestador e nenhuma encomenda é marcada como paga. A Stripe dá-o ao criar o webhook no seu painel, onde se deve assinalar checkout.session.completed, charge.refunded e charge.dispute.closed; num site que venda subscrições, assinalar também customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid e invoice.payment_failed; para a Revolut, um comando declara-o com ORDER_COMPLETED e DISPUTE_LOST e guarda-o (ver o respetivo procedimento).</target>
+            </trans-unit>
+            <trans-unit id="pMNxMMT">
+                <source>description.guided_step_payment_gift_card_issue_amount</source>
+                <target>Introduz-se na moeda da loja e torna-se o saldo completo do cartão, que o portador gasta em tantas encomendas quantas forem precisas.</target>
+            </trans-unit>
+            <trans-unit id="MV_WBZ1">
+                <source>description.guided_step_payment_gift_card_issue_code</source>
+                <target>Aparece na mensagem por cima da lista a que regressa e fica depois legível na lista dos cartões: transmita-o à pessoa a quem o cartão se destina.</target>
+            </trans-unit>
+            <trans-unit id=".kCwiia">
+                <source>description.guided_step_payment_gift_card_issue_confirm</source>
+                <target>O código é sorteado na validação, tal como uma compra sorteia um: aí nada se introduz.</target>
+            </trans-unit>
+            <trans-unit id="Zbn3t9N">
+                <source>description.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Desmarque Ativo: o cartão é recusado no carrinho, com o seu saldo restante intacto. O mesmo interruptor também existe na lista.</target>
+            </trans-unit>
+            <trans-unit id="7YRGF83">
+                <source>description.guided_step_payment_gift_card_issue_edit</source>
+                <target>No dia em que um cartão for dado como perdido ou roubado, procure-o na lista pelo código e abra-o para edição.</target>
+            </trans-unit>
+            <trans-unit id="hTHiGYg">
+                <source>description.guided_step_payment_gift_card_issue_link</source>
+                <target>O botão de consulta mostra o endereço do cartão, o que o destinatário recebeu: é esse que volta a enviar ao cliente que perdeu a mensagem.</target>
+            </trans-unit>
+            <trans-unit id="bR0j8lt">
+                <source>description.guided_step_payment_gift_card_issue_open</source>
+                <target>Estão aí listados todos os cartões, vendidos ou emitidos à mão: os que foram escritos aqui reconhecem-se por não nomearem nenhuma encomenda.</target>
+            </trans-unit>
+            <trans-unit id="BCtiTRp">
+                <source>description.guided_step_payment_gift_card_issue_save</source>
+                <target>Quando a voltar a assinalar mais tarde, o cartão retoma onde estava, com o mesmo código e o mesmo saldo.</target>
+            </trans-unit>
+            <trans-unit id="3Uhjrrk">
+                <source>description.guided_step_payment_gift_card_issue_start</source>
+                <target>O botão Emitir, por cima da lista, e nenhum botão Novo: o saldo nasce do montante em vez de ser introduzido, e depois não se altera.</target>
+            </trans-unit>
+            <trans-unit id="tOpIhxB">
+                <source>description.guided_step_payment_gift_card_issue_validity</source>
+                <target>Se ficar vazia, o cartão nunca expira. Se for preenchida, deixa de poder ser utilizado nesse dia, seja qual for o saldo que lhe reste.</target>
+            </trans-unit>
+            <trans-unit id="UVQR2oQ">
+                <source>description.guided_step_payment_in_app_setup_key</source>
+                <target>A Apple pede duas chaves: «In-App Purchase» (apple-iap-key-id, apple-iap-private-key) verifica as compras, a da equipa (apple-key-id, apple-private-key) escreve o catálogo, com apple-issuer-id, apple-bundle-id e apple-app-id. A Google só pede uma: o ficheiro JSON da conta de serviço, com google-play-package-name. O procedimento «Vender na aplicação móvel» explica onde as encontrar.</target>
+            </trans-unit>
+            <trans-unit id="Z6TXewN">
+                <source>description.guided_step_payment_in_app_setup_notifications</source>
+                <target>No App Store Connect, Notificações do servidor App Store, versão 2: https://o-seu-site/payment/store/apple. Na Google, uma subscrição push Pub/Sub para https://o-seu-site/payment/store/google?token=…, com o token copiado para google-play-notification-token. Sem elas, um reembolso não retira nada e uma subscrição cancelada na loja de aplicações continua aberta.</target>
+            </trans-unit>
+            <trans-unit id="DzzlYGm">
+                <source>description.guided_step_payment_in_app_setup_open</source>
+                <target>As chaves da Apple e da Google são definições sensíveis: a configuração lista-as à parte, ocultas, depois de ativado o botão «Ver dados sensíveis».</target>
+            </trans-unit>
+            <trans-unit id="5GMquBf">
+                <source>description.guided_step_payment_in_app_setup_publish</source>
+                <target>O comando php bin/console c975l:payment:store:publish cria ou atualiza todos os dias, sozinho, na Apple e na Google, o que o site vende, incluindo as subscrições (um produto por oferta e por período): nada se introduz à mão nas consolas. Cada compra aparece depois em Pagamento › Compras na aplicação.</target>
+            </trans-unit>
+            <trans-unit id="fxtwo4m">
+                <source>description.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Uma compra de teste das lojas de aplicações só é entregue a um titular listado em payment-store-sandbox-holders, separados por vírgulas, entre as definições não sensíveis do grupo. Indique a conta entregue para a revisão da Apple antes de submeter a aplicação, e os seus testadores: uma aplicação cujas compras falhem na revisão é recusada.</target>
+            </trans-unit>
+            <trans-unit id="DILkIxt">
+                <source>description.guided_step_payment_in_app_setup_value</source>
+                <target>Cole o conteúdo completo do ficheiro .p8 da Apple ou do ficheiro JSON da Google, tal como está, e guarde. Repita para cada definição da loja de aplicações em que vende.</target>
+            </trans-unit>
+            <trans-unit id="D9HAEMH">
+                <source>description.guided_step_payment_order_emails_done</source>
+                <target>A próxima confirmação de encomenda partirá deste endereço, e as respostas do cliente chegarão ao que escolheu.</target>
+            </trans-unit>
+            <trans-unit id="_oh2Ttp">
+                <source>description.guided_step_payment_order_emails_key</source>
+                <target>Sem ele, não parte nenhum email de encomenda: é a única destas definições que é obrigatória.</target>
+            </trans-unit>
+            <trans-unit id="WM7T53v">
+                <source>description.guided_step_payment_order_emails_open</source>
+                <target>As definições não sensíveis do grupo: o remetente dos emails está aí, ao lado do prestador proposto por predefinição.</target>
+            </trans-unit>
+            <trans-unit id="DlnJWWF">
+                <source>description.guided_step_payment_order_emails_value</source>
+                <target>Um endereço do domínio do site, que o seu servidor de envio esteja autorizado a utilizar; depois, guarde. O nome apresentado, a resposta e a cópia oculta definem-se da mesma maneira.</target>
+            </trans-unit>
+            <trans-unit id="AN5Mf_f">
+                <source>description.guided_step_payment_payment_link_amount</source>
+                <target>Introduz-se na moeda da loja e com todos os impostos incluídos, como todos os preços aqui; o IVA é extraído dele à taxa da definição payment-link-vat-rate.</target>
+            </trans-unit>
+            <trans-unit id="U5x.XNY">
+                <source>description.guided_step_payment_payment_link_create</source>
+                <target>A encomenda é fixada de imediato, e o seu endereço curto aparece por cima do formulário: envie-o por SMS ou por email, paga-se online como qualquer outra.</target>
+            </trans-unit>
+            <trans-unit id="uzYpq.J">
+                <source>description.guided_step_payment_payment_link_description</source>
+                <target>Facultativo: algumas linhas que o cliente lerá na sua encomenda. O Donovan pode reformulá-las por si.</target>
+            </trans-unit>
+            <trans-unit id="xIPcgv8">
+                <source>description.guided_step_payment_payment_link_email</source>
+                <target>É para ele que parte a confirmação depois de paga a encomenda, e é ele que associará a encomenda à conta do cliente se este abrir uma.</target>
+            </trans-unit>
+            <trans-unit id="GryGAL7">
+                <source>description.guided_step_payment_payment_link_label</source>
+                <target>O que o cliente lerá na sua encomenda, na sua fatura e no email de confirmação: «Sinal para colocação de soalho», «Reparação de bicicleta».</target>
+            </trans-unit>
+            <trans-unit id="MTKQxdm">
+                <source>description.guided_step_payment_payment_link_open</source>
+                <target>O link de pagamento escreve-se a partir da lista das encomendas, onde a que ele cria vem arrumar-se.</target>
+            </trans-unit>
+            <trans-unit id="DSDBs8F">
+                <source>description.guided_step_payment_payment_link_start</source>
+                <target>O botão Link de pagamento, por cima da lista: não há nenhuma linha a selecionar, a encomenda é escrita pelo formulário que ele abre.</target>
+            </trans-unit>
+            <trans-unit id="f4r_z3e">
+                <source>description.guided_step_payment_refund_check_detail</source>
+                <target>Aí constam o estado, a data e o montante reembolsados.</target>
+            </trans-unit>
+            <trans-unit id="nxynZ8C">
+                <source>description.guided_step_payment_refund_check_fields</source>
+                <target>O reembolso faz-se no prestador, e o site lê-o no seu webhook. Total ou litígio perdido: a encomenda passa a Reembolsada, o que vendeu deixa de ser entregue e o cartão-presente eventualmente utilizado é creditado de novo. Parcial: a encomenda continua paga e o painel assinala-o durante 30 dias; se o acesso tiver de ser retirado, reembolse o resto no prestador.</target>
+            </trans-unit>
+            <trans-unit id="0VqV3Yl">
+                <source>description.guided_step_payment_refund_check_open</source>
+                <target>A lista está filtrada pelas encomendas de que pelo menos uma parte foi devolvida ao cliente.</target>
+            </trans-unit>
+            <trans-unit id="SR8LZlo">
+                <source>description.guided_step_payment_shipping_done</source>
+                <target>Uma encomenda marcada sai das encomendas a aguardar expedição: a folha de amanhã só terá o que falta enviar. Uma recompensa envia-se pelo botão ao lado, à parte.</target>
+            </trans-unit>
+            <trans-unit id="DdgTkfk">
+                <source>description.guided_step_payment_shipping_filter</source>
+                <target>Paga é o único estado em que um pacote parte: uma encomenda apenas validada não foi paga, e nada é expedido por ela.</target>
+            </trans-unit>
+            <trans-unit id="ojd4DBv">
+                <source>description.guided_step_payment_shipping_grid_active</source>
+                <target>Só uma zona ativa é lida no momento de pagar. Guarde e depois escreva a zona seguinte da mesma maneira.</target>
+            </trans-unit>
+            <trans-unit id="EFVqAIn">
+                <source>description.guided_step_payment_shipping_grid_check</source>
+                <target>O ecrã de diagnóstico assinala o que a grelha não diz: nenhuma zona quando a loja vende artigos a enviar, nenhuma zona predefinida ou várias, uma zona sem nenhum escalão, uma zona sem um escalão sem limite. A ler assim que a grelha estiver escrita, e não ao fim de um mês de encomendas.</target>
+            </trans-unit>
+            <trans-unit id="dPyH5v5">
+                <source>description.guided_step_payment_shipping_grid_countries</source>
+                <target>Os países servidos por esta tarifa. A deixar vazio para a zona predefinida, aquela onde cai um país não nomeado em mais lado nenhum — escreva-a também, senão uma encomenda dessas é recusada.</target>
+            </trans-unit>
+            <trans-unit id="ebRCRvl">
+                <source>description.guided_step_payment_shipping_grid_name</source>
+                <target>O nome é só para si: «França», «União Europeia», «Resto do mundo». O cliente nunca o lê.</target>
+            </trans-unit>
+            <trans-unit id="AzxIXBG">
+                <source>description.guided_step_payment_shipping_grid_new</source>
+                <target>Uma zona reúne os países que serve à mesma tarifa e leva consigo os seus escalões de peso.</target>
+            </trans-unit>
+            <trans-unit id="GTiaNuM">
+                <source>description.guided_step_payment_shipping_grid_open</source>
+                <target>O ecrã lista as zonas já escritas. Uma lista vazia é uma loja que expede tudo gratuitamente.</target>
+            </trans-unit>
+            <trans-unit id="Q1Hw.jN">
+                <source>description.guided_step_payment_shipping_grid_rates</source>
+                <target>Um preço por escalão de peso, sendo o pacote cobrado pelo primeiro escalão em que cabe. Termine com um escalão deixado sem limite, senão um pacote mais pesado do que todos os outros não pode ser encomendado.</target>
+            </trans-unit>
+            <trans-unit id="m6GSizM">
+                <source>description.guided_step_payment_shipping_labels</source>
+                <target>Uma folha para toda a ronda, aberta noutro separador: reúne as encomendas a aguardar expedição que têm uma morada, e di-lo quando não há nenhuma.</target>
+            </trans-unit>
+            <trans-unit id="XNcRLfX">
+                <source>description.guided_step_payment_shipping_open</source>
+                <target>Estão aí listadas todas as encomendas, seja qual for o seu estado, o que é mais do que pede uma ronda de expedição.</target>
+            </trans-unit>
+            <trans-unit id="yH9irXB">
+                <source>description.guided_step_payment_shipping_send</source>
+                <target>Na linha da encomenda que acaba de embalar. Só aparece numa encomenda paga com alguma coisa a enviar e ainda não marcada, e o clique abre uma confirmação, que regista a expedição e avisa o cliente por email.</target>
+            </trans-unit>
+            <trans-unit id="FS8I.i.">
+                <source>description.guided_step_payment_shop_identity_invoice</source>
+                <target>O prefixo precede o ano e a posição de cada número, FA2026-0001 por exemplo. As menções imprimem-se no fundo de cada fatura: SIREN, número de IVA ou menção de isenção. Enquanto estiverem vazias, não assinale a fatura nos modelos de email de encomenda.</target>
+            </trans-unit>
+            <trans-unit id="g5O.uL4">
+                <source>description.guided_step_payment_shop_identity_key</source>
+                <target>Comece pelo nome e pela moeda: o nome aparece nos emails enviados ao cliente, e a moeda, um código de três letras como EUR, é aquela em que cada encomenda é escrita.</target>
+            </trans-unit>
+            <trans-unit id="6eG0g0F">
+                <source>description.guided_step_payment_shop_identity_open</source>
+                <target>Nome, moeda, país para estimar os portes, limiar de entrega gratuita, prazo de devolução, prefixo e menções das faturas: tudo o que apresenta a loja ao cliente define-se aqui.</target>
+            </trans-unit>
+            <trans-unit id="jEIxymA">
+                <source>description.guided_step_payment_shop_identity_value</source>
+                <target>Escreva o valor e guarde. Os montantes, como o limiar de entrega gratuita, escrevem-se em cêntimos.</target>
+            </trans-unit>
+            <trans-unit id="M87C7i9">
+                <source>description.guided_step_payment_subscription_review_detail</source>
+                <target>A oferta, o período, o preço, o fim do período pago, a interrupção da renovação, e ou a data de renúncia ao direito de livre resolução, ou o início da subscrição adiado para depois dos 14 dias.</target>
+            </trans-unit>
+            <trans-unit id="OAU50fq">
+                <source>description.guided_step_payment_subscription_review_open</source>
+                <target>A lista é mantida em dia pelo prestador de pagamento: nela nada se cria nem se altera à mão.</target>
+            </trans-unit>
+            <trans-unit id="btj2amS">
+                <source>description.guided_step_payment_subscription_review_orders</source>
+                <target>Cada período pago é uma encomenda, com a sua fatura, no ecrã das encomendas: um reembolso lê-se aí como em qualquer encomenda.</target>
+            </trans-unit>
+            <trans-unit id="LQKFQtI">
+                <source>description.guided_step_payment_test_mode_check</source>
+                <target>O carrinho mostra a sua faixa de pagamento de teste; faça um pagamento completo para verificar que a encomenda passa mesmo a paga.</target>
+            </trans-unit>
+            <trans-unit id="5fp.gYP">
+                <source>description.guided_step_payment_test_mode_disable</source>
+                <target>O mesmo atalho, cuja etiqueta mudou, repõe a loja nas chaves reais.</target>
+            </trans-unit>
+            <trans-unit id="D03l6hW">
+                <source>description.guided_step_payment_test_mode_done</source>
+                <target>O pagamento de teste permanece entre os pagamentos, reconhecível por a sua encomenda não ter nenhuma fatura: um ensaio nunca consome a sequência das faturas.</target>
+            </trans-unit>
+            <trans-unit id="b.OhtKa">
+                <source>description.guided_step_payment_test_mode_enable</source>
+                <target>A loja passa para as chaves de teste do prestador ativo; enquanto o modo estiver ativo, não se cobra a ninguém.</target>
+            </trans-unit>
+            <trans-unit id="VGy3T5j">
+                <source>description.guided_step_payment_test_mode_open</source>
+                <target>É aí que está o atalho dos pagamentos de teste, ao lado do de manutenção.</target>
+            </trans-unit>
+            <trans-unit id="phQo4Nv">
+                <source>description.guided_step_payment_transaction_review_basket</source>
+                <target>O campo Carrinho remete para a encomenda, onde constam a morada, o conteúdo e o estado.</target>
+            </trans-unit>
+            <trans-unit id="jAHoQn_">
+                <source>description.guided_step_payment_transaction_review_detail</source>
+                <target>Aí estão reunidos o carrinho de origem, a moeda e o identificador da transação.</target>
+            </trans-unit>
+            <trans-unit id="dCEEEkE">
+                <source>description.guided_step_payment_transaction_review_open</source>
+                <target>Cada pagamento está aí listado com o seu prestador, o seu montante e o seu estado.</target>
+            </trans-unit>
+            <trans-unit id="BkNaLjq">
+                <source>description.guided_step_payment_transaction_review_provider</source>
+                <target>O próprio identificador da transação é o link para o painel da Stripe, quando foi registado. Como a Revolut não publica nenhum endereço estável para uma encomenda, só é mostrado o identificador.</target>
+            </trans-unit>
+            <trans-unit id="50K91Az">
+                <source>description.partial_refunds</source>
+                <target>Encomendas reembolsadas em parte nos últimos 30 dias que continuam a dar acesso ao que venderam: %count%. Confirme no seu prestador de pagamento que é essa a intenção: só um reembolso total retira o acesso.</target>
+            </trans-unit>
+            <trans-unit id="bedYlU5">
+                <source>description.payment_gateway_unavailable</source>
+                <target>A definição «Prestador de pagamento» está vazia ou indica um prestador que nenhum bundle regista: nenhum carrinho pode ser pago.</target>
+            </trans-unit>
+            <trans-unit id="YiSizEr">
+                <source>description.payment_keys_missing</source>
+                <target>As chaves reais de %gateway% não estão preenchidas, ou são ilegíveis: a validação do carrinho falha.</target>
+            </trans-unit>
+            <trans-unit id="w24YblQ">
+                <source>description.payment_keys_missing_test</source>
+                <target>Os pagamentos de teste estão ativados e as chaves de teste de %gateway% não estão preenchidas, ou são ilegíveis: a validação do carrinho falha.</target>
+            </trans-unit>
+            <trans-unit id="pxD19ev">
+                <source>description.payment_link</source>
+                <target>Cobre o que o catálogo não vende: um sinal, uma reparação, uma fatura. A encomenda é escrita já fixada, e o seu link paga-se online como qualquer outra.</target>
+            </trans-unit>
+            <trans-unit id="L1QL409">
+                <source>description.shop_email_bcc_missing</source>
+                <target>«Email da loja (cópia oculta)» está vazio: não é conservada nenhuma cópia das confirmações de encomenda nem dos links de transferência. Indique um endereço para guardar registo.</target>
+            </trans-unit>
+            <trans-unit id="Fh4ZLEx">
+                <source>description.vat_number</source>
+                <target>Número de IVA intracomunitário, impresso na fatura (FR12345678901)</target>
+            </trans-unit>
+            <trans-unit id="QtEQVTk">
+                <source>error.already_ordered</source>
+                <target>Esta encomenda já está registada: o seu carrinho recomeça do zero</target>
+            </trans-unit>
+            <trans-unit id="rbixXQO">
+                <source>error.checkout_other_mode</source>
+                <target>Esta encomenda foi feita no outro modo de pagamento: o seu carrinho recomeça do zero</target>
+            </trans-unit>
+            <trans-unit id="3CzEeUY">
+                <source>error.code_changed</source>
+                <target>Este código já não é o que se aplicava a esta encomenda: o preço foi atualizado</target>
+            </trans-unit>
+            <trans-unit id="h4gxgNh">
+                <source>error.code_exhausted</source>
+                <target>Este código já foi utilizado o número de vezes previsto</target>
+            </trans-unit>
+            <trans-unit id="Zw68nMH">
+                <source>error.code_expired</source>
+                <target>Este código já não é válido</target>
+            </trans-unit>
+            <trans-unit id="vZgknjQ">
+                <source>error.code_live_in_test_mode</source>
+                <target>Este código é um código de produção: a loja está em modo de teste e só aceita códigos criados em modo de teste</target>
+            </trans-unit>
+            <trans-unit id="SKCoANx">
+                <source>error.code_minimum</source>
+                <target>Este código exige um carrinho de pelo menos %amount% €</target>
+            </trans-unit>
+            <trans-unit id="RsoK3pS">
+                <source>error.code_no_balance</source>
+                <target>Este cartão-presente está esgotado</target>
+            </trans-unit>
+            <trans-unit id="j49DYb3">
+                <source>error.code_nothing_to_discount</source>
+                <target>Não há nada a deduzir neste carrinho</target>
+            </trans-unit>
+            <trans-unit id="5uJUWl6">
+                <source>error.code_too_many_attempts</source>
+                <target>Demasiados códigos experimentados: aguarde alguns minutos antes de tentar outro</target>
+            </trans-unit>
+            <trans-unit id="lkpD2cn">
+                <source>error.code_unknown</source>
+                <target>Este código não existe</target>
+            </trans-unit>
+            <trans-unit id="b1C5KYM">
+                <source>error.code_wrong_currency</source>
+                <target>Este cartão-presente está numa moeda diferente da deste carrinho</target>
+            </trans-unit>
+            <trans-unit id="3gxyS_O">
+                <source>error.payment_link_not_addable</source>
+                <target>Um link de pagamento não se adiciona ao carrinho.</target>
+            </trans-unit>
+            <trans-unit id="CLPNUH3">
+                <source>error.quantity_invalid</source>
+                <target>Esta quantidade não é válida: remova esta linha do carrinho ou adicione pelo menos um</target>
+            </trans-unit>
+            <trans-unit id="9Aypio_">
+                <source>error.shipping_changed</source>
+                <target>A entrega na morada indicada não custa o que o carrinho estimava: o preço foi atualizado</target>
+            </trans-unit>
+            <trans-unit id="z1oPU0i">
+                <source>error.shipping_too_heavy</source>
+                <target>Este pacote ultrapassa o peso que a loja expede para este destino: contacte-nos para concluir a encomenda</target>
+            </trans-unit>
+            <trans-unit id="YohpwqS">
+                <source>error.shipping_unavailable</source>
+                <target>A loja não expede para este país: contacte-nos para concluir a encomenda</target>
+            </trans-unit>
+            <trans-unit id="gpfPxFn">
+                <source>error.subscription_not_addable</source>
+                <target>Uma subscrição faz-se a partir da sua oferta, não a partir do carrinho.</target>
+            </trans-unit>
+            <trans-unit id="V4BfzVa">
+                <source>flash.age_verification_required</source>
+                <target>O seu carrinho contém um artigo reservado a maiores de idade: verifique a sua idade antes de pagar.</target>
+            </trans-unit>
+            <trans-unit id="9l6W7jL">
+                <source>flash.basket_kept_paid</source>
+                <target>Este carrinho não foi eliminado: o seu pagamento foi afinal concluído, pelo que é conservado como encomenda</target>
+            </trans-unit>
+            <trans-unit id="VQae9u1">
+                <source>flash.delivery_retried</source>
+                <target>A encomenda foi entregue</target>
+            </trans-unit>
+            <trans-unit id="fGDV01D">
+                <source>flash.delivery_still_held</source>
+                <target>Ainda não foi possível entregar a encomenda: o código não a cobre, ou a entrega continua a falhar (ver o registo)</target>
+            </trans-unit>
+            <trans-unit id="KVIUnzj">
+                <source>flash.gift_card_issued</source>
+                <target>Cartão-presente emitido. O seu código é %code%.</target>
+            </trans-unit>
+            <trans-unit id="FoMAdAa">
+                <source>flash.no_shipping_labels</source>
+                <target>Nenhuma encomenda a aguardar expedição com uma morada para imprimir.</target>
+            </trans-unit>
+            <trans-unit id="AZ4HA_b">
+                <source>flash.order_not_deletable</source>
+                <target>Uma encomenda, uma fatura ou o seu pagamento é um documento contabilístico: não se elimina</target>
+            </trans-unit>
+            <trans-unit id="dvhXWqe">
+                <source>flash.payment_link_created</source>
+                <target>O link de pagamento foi criado.</target>
+            </trans-unit>
+            <trans-unit id="tKqVN0W">
+                <source>flash.payment_test_mode_disabled</source>
+                <target>Os pagamentos de teste estão desativados: a loja volta a cobrar a sério.</target>
+            </trans-unit>
+            <trans-unit id="j7S84W9">
+                <source>flash.payment_test_mode_enabled</source>
+                <target>Os pagamentos de teste estão ativados: são utilizadas as chaves de teste e não se cobra a ninguém.</target>
+            </trans-unit>
+            <trans-unit id="g9gMGrm">
+                <source>flash.payment_unavailable</source>
+                <target>O pagamento está momentaneamente indisponível, mas o seu carrinho foi conservado. Tente novamente mais tarde ou contacte-nos.</target>
+            </trans-unit>
+            <trans-unit id="PDyehaa">
+                <source>flash.sign_in_to_order</source>
+                <target>Inicie sessão ou crie a sua conta para concluir a encomenda; o seu carrinho foi conservado.</target>
+            </trans-unit>
+            <trans-unit id="Ck8jCCG">
+                <source>flash.subscription_cancel_failed</source>
+                <target>Não foi possível interromper a renovação, tente novamente ou contacte-nos.</target>
+            </trans-unit>
+            <trans-unit id="EoTVyhU">
+                <source>flash.subscription_canceled</source>
+                <target>A renovação foi interrompida: a sua subscrição continua aberta até ao fim do período pago.</target>
+            </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>Não foi possível fazer a mudança e a sua subscrição continua a mesma. Se o seu banco recusou o pagamento, mude de cartão e tente novamente.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>A sua subscrição foi mudada, com efeito imediato.</target>
+            </trans-unit>
+            <trans-unit id="TS_GxnT">
+                <source>flash.subscription_expired</source>
+                <target>O formulário expirou, recomece.</target>
+            </trans-unit>
+            <trans-unit id="_ju.jak">
+                <source>flash.subscription_manage_failed</source>
+                <target>Não foi possível abrir a página de gestão do seu meio de pagamento, tente novamente.</target>
+            </trans-unit>
+            <trans-unit id="BYkskh8">
+                <source>flash.subscription_not_available</source>
+                <target>De momento, não é possível fazer esta subscrição.</target>
+            </trans-unit>
+            <trans-unit id="KqrR67J">
+                <source>flash.subscription_waiver_required</source>
+                <target>Assinale o pedido de acesso imediato e a renúncia ao direito de livre resolução para mudar de subscrição.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>A sua subscrição foi anulada antes de começar: nada lhe é cobrado.</target>
+            </trans-unit>
+            <trans-unit id="HeErg7y">
+                <source>flash.withdrawal_waiver_required</source>
+                <target><![CDATA[Assinale a renúncia ao direito de livre resolução para pagar esta encomenda.]]></target>
+            </trans-unit>
+            <trans-unit id="PoSrlv.">
+                <source>help.code_test_mode</source>
+                <target>Criado quando a loja estava em modo de teste: utilizável apenas em modo de teste, e nunca numa encomenda verdadeira</target>
+            </trans-unit>
+            <trans-unit id="wsMISUb">
+                <source>help.discount_code</source>
+                <target>O que o cliente introduz no carrinho, em maiúsculas</target>
+            </trans-unit>
+            <trans-unit id="rxM3zqG">
+                <source>help.discount_currency</source>
+                <target>Deixar vazio para que o código se aplique seja qual for a moeda do carrinho</target>
+            </trans-unit>
+            <trans-unit id="it3aDu8">
+                <source>help.discount_max_uses</source>
+                <target>0 para um número de utilizações ilimitado</target>
+            </trans-unit>
+            <trans-unit id="bRAdeUt">
+                <source>help.discount_minimum</source>
+                <target>Comparado com os artigos antes do desconto, sem portes de envio</target>
+            </trans-unit>
+            <trans-unit id="buDuG.H">
+                <source>help.discount_value</source>
+                <target>Consoante o tipo escolhido: uma percentagem (10 para 10%) ou um montante em cêntimos (500 para 5 €) — como a mesma coluna guarda ambos, introduz-se sempre como número inteiro</target>
+            </trans-unit>
+            <trans-unit id="lz.QKvF">
+                <source>help.gift_card_amount</source>
+                <target>O que o cartão valerá para o seu portador</target>
+            </trans-unit>
+            <trans-unit id="WekZCcz">
+                <source>help.gift_card_valid_until</source>
+                <target>Deixar vazio para a duração definida nas definições (por predefinição, um ano a contar de hoje)</target>
+            </trans-unit>
+            <trans-unit id="sBgTOyN">
+                <source>help.payment_link_amount</source>
+                <target>Com todos os impostos incluídos. O IVA é deduzido à taxa definida na configuração.</target>
+            </trans-unit>
+            <trans-unit id="zQgRYkD">
+                <source>help.payment_link_email</source>
+                <target>O endereço para o qual será enviada a confirmação de pagamento.</target>
+            </trans-unit>
+            <trans-unit id="qP_w3U6">
+                <source>help.payment_link_label</source>
+                <target>O que o cliente lerá na sua página de pagamento e no seu recibo.</target>
+            </trans-unit>
+            <trans-unit id="u9p6rCY">
+                <source>help.shipping_countries</source>
+                <target>Os países servidos por esta tarifa. A deixar vazio para a zona predefinida, aquela onde cai um país não nomeado em nenhuma outra.</target>
+            </trans-unit>
+            <trans-unit id="N2PtoAX">
+                <source>help.shipping_rates</source>
+                <target>Uma tarifa por escalão de peso. O pacote é cobrado pelo primeiro escalão em que cabe. Sem um escalão que cubra o seu peso, a encomenda é recusada: termine com um escalão sem limite.</target>
+            </trans-unit>
+            <trans-unit id="e4OF92e">
+                <source>help.shipping_zone_name</source>
+                <target>O nome que lhe dá: «França», «União Europeia», «Resto do mundo». Não é mostrado ao cliente.</target>
+            </trans-unit>
+            <trans-unit id="iMFHcrw">
+                <source>label.account_invitation</source>
+                <target>Crie uma conta para encontrar as suas encomendas e as suas transferências em qualquer altura.</target>
+            </trans-unit>
+            <trans-unit id="bjeFftJ">
+                <source>label.account_invitation_link</source>
+                <target>Criar a minha conta a partir da página desta encomenda</target>
+            </trans-unit>
+            <trans-unit id="6xRnWtC">
+                <source>label.active</source>
+                <target>Ativo</target>
+            </trans-unit>
+            <trans-unit id="4jca4DY">
+                <source>label.added</source>
+                <target>adicionado!</target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Morada</target>
+            </trans-unit>
+            <trans-unit id="5Pwts.H">
+                <source>label.all_orders</source>
+                <target>Todas as minhas encomendas</target>
+            </trans-unit>
+            <trans-unit id="tz_0QiL">
+                <source>label.amount</source>
+                <target>Montante</target>
+            </trans-unit>
+            <trans-unit id="aOXKnhI">
+                <source>label.amount_due</source>
+                <target>Total a pagar</target>
+            </trans-unit>
+            <trans-unit id="NMKPjze">
+                <source>label.archived</source>
+                <target>Arquivada</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Artigo</target>
+            </trans-unit>
+            <trans-unit id="y2lMvO3">
+                <source>label.author_statement</source>
+                <target>Extrato dos autores</target>
+            </trans-unit>
+            <trans-unit id="OCMHtSZ">
+                <source>label.author_statement_author</source>
+                <target>Autor</target>
+            </trans-unit>
+            <trans-unit id="I4QtYnz">
+                <source>label.author_statement_collected</source>
+                <target>Cobrado</target>
+            </trans-unit>
+            <trans-unit id="oZcFxuO">
+                <source>label.author_statement_date</source>
+                <target>Data</target>
+            </trans-unit>
+            <trans-unit id="fHHkUbE">
+                <source>label.author_statement_empty</source>
+                <target>Nenhuma venda de obras de autor neste mês.</target>
+            </trans-unit>
+            <trans-unit id="5_7xJhU">
+                <source>label.author_statement_net</source>
+                <target>Sem IVA</target>
+            </trans-unit>
+            <trans-unit id="no1zJ84">
+                <source>label.author_statement_next</source>
+                <target>Mês seguinte</target>
+            </trans-unit>
+            <trans-unit id="J5rtKcr">
+                <source>label.author_statement_order</source>
+                <target>Encomenda</target>
+            </trans-unit>
+            <trans-unit id="3fJ2TGO">
+                <source>label.author_statement_previous</source>
+                <target>Mês anterior</target>
+            </trans-unit>
+            <trans-unit id="ExgMSXE">
+                <source>label.author_statement_share</source>
+                <target>Parte do autor</target>
+            </trans-unit>
+            <trans-unit id="vqupOnf">
+                <source>label.author_statement_title</source>
+                <target>Extrato dos autores, %month%</target>
+            </trans-unit>
+            <trans-unit id="zz8fXsM">
+                <source>label.author_statement_totals</source>
+                <target>Totais por autor</target>
+            </trans-unit>
+            <trans-unit id="cOQz4QL">
+                <source>label.author_statement_work</source>
+                <target>Obra</target>
+            </trans-unit>
+            <trans-unit id="ILp1c_1">
+                <source>label.back_to_orders</source>
+                <target>Voltar às minhas encomendas</target>
+            </trans-unit>
+            <trans-unit id="T8.rAB6">
+                <source>label.balance</source>
+                <target>Saldo</target>
+            </trans-unit>
+            <trans-unit id="56tqkOW">
+                <source>label.basket</source>
+                <target>Carrinho</target>
+            </trans-unit>
+            <trans-unit id="sYCgnMW">
+                <source>label.basket_counterparts_reminder</source>
+                <target>Resumo das recompensas encomendadas:</target>
+            </trans-unit>
+            <trans-unit id="0PeYSNW">
+                <source>label.basket_delivered</source>
+                <target>A sua encomenda foi expedida para a morada:</target>
+            </trans-unit>
+            <trans-unit id="mkcfkL6">
+                <source>label.basket_delivery</source>
+                <target>A sua encomenda será expedida para a morada:</target>
+            </trans-unit>
+            <trans-unit id="kWNz7g9">
+                <source>label.basket_download</source>
+                <target>Comprou produtos digitais; foi-lhe enviado um email com as instruções de transferência.</target>
+            </trans-unit>
+            <trans-unit id="HVTPZS0">
+                <source>label.basket_empty</source>
+                <target>O seu carrinho está vazio</target>
+            </trans-unit>
+            <trans-unit id="KqxCJzy">
+                <source>label.basket_products_reminder</source>
+                <target>Resumo dos produtos encomendados:</target>
+            </trans-unit>
+            <trans-unit id="ASotSRN">
+                <source>label.basket_reminder</source>
+                <target>A sua encomenda está à sua espera</target>
+            </trans-unit>
+            <trans-unit id="H34EUHn">
+                <source>label.basket_reminder_first</source>
+                <target>Validou esta encomenda sem a pagar. Pode pagá-la com um clique, sem voltar a introduzir nada.</target>
+            </trans-unit>
+            <trans-unit id="VQXo.tb">
+                <source>label.basket_reminder_ignore</source>
+                <target>Se mudou de ideias, não tem de fazer nada: esta encomenda é eliminada automaticamente ao fim de %days% dias, juntamente com os dados que nela introduziu.</target>
+            </trans-unit>
+            <trans-unit id=".jDW_P9">
+                <source>label.basket_reminder_pay</source>
+                <target>Pagar a minha encomenda</target>
+            </trans-unit>
+            <trans-unit id="CHw4Ao0">
+                <source>label.basket_reminder_second</source>
+                <target>A sua encomenda continua por pagar. Esta é a última mensagem que lhe enviamos sobre ela.</target>
+            </trans-unit>
+            <trans-unit id="2k6GVfP">
+                <source>label.basket_reminder_unsubscribe</source>
+                <target>Recebe esta mensagem porque fez esta encomenda sem a pagar. Para deixar de receber informações sobre ela: %url%</target>
+            </trans-unit>
+            <trans-unit id="LD7JcTE">
+                <source>label.basket_reminder_unsubscribe_button</source>
+                <target>Deixar de receber lembretes</target>
+            </trans-unit>
+            <trans-unit id="GilkGBL">
+                <source>label.basket_reminder_unsubscribe_confirm</source>
+                <target>Parar os lembretes</target>
+            </trans-unit>
+            <trans-unit id="PlWktlj">
+                <source>label.basket_reminder_unsubscribed</source>
+                <target>Lembretes parados</target>
+            </trans-unit>
+            <trans-unit id="smYk0AL">
+                <source>label.basket_status_new</source>
+                <target>Novo</target>
+            </trans-unit>
+            <trans-unit id="QvVraMh">
+                <source>label.basket_status_paid</source>
+                <target>Pago</target>
+            </trans-unit>
+            <trans-unit id="s27dSTq">
+                <source>label.basket_status_refunded</source>
+                <target>Reembolsado</target>
+            </trans-unit>
+            <trans-unit id="tFsSVGR">
+                <source>label.basket_status_shipped</source>
+                <target>Expedido</target>
+            </trans-unit>
+            <trans-unit id="lM7WrUI">
+                <source>label.basket_status_validated</source>
+                <target>Validado</target>
+            </trans-unit>
+            <trans-unit id="XC.lbLS">
+                <source>label.basket_thanks</source>
+                <target>Agradecemos a sua encomenda e a sua confiança!</target>
+            </trans-unit>
+            <trans-unit id="WpVvGrq">
+                <source>label.baskets</source>
+                <target>Carrinhos</target>
+            </trans-unit>
+            <trans-unit id="4wcJtt6">
+                <source>label.billed_to</source>
+                <target>Faturado a</target>
+            </trans-unit>
+            <trans-unit id="ZfMfjHp">
+                <source>label.block_shipping</source>
+                <target>Portes de envio</target>
+            </trans-unit>
+            <trans-unit id="9A7z8zX">
+                <source>label.block_shipping_description</source>
+                <target>Anuncia quanto custa a entrega, sendo o montante lido na grelha de entrega e o limiar de gratuitidade na configuração da loja</target>
+            </trans-unit>
+            <trans-unit id="0pV09w2">
+                <source>label.block_shipping_note</source>
+                <target>Informação adicional (facultativo)</target>
+            </trans-unit>
+            <trans-unit id="yB865Qi">
+                <source>label.block_subscription_offers</source>
+                <target>Ofertas de subscrição</target>
+            </trans-unit>
+            <trans-unit id="FZBxsZX">
+                <source>label.block_subscription_offers_cta_help</source>
+                <target>Mostrado apenas aos visitantes, por baixo das ofertas; o endereço serve também de destino ao botão de cada oferta. Sem texto ou sem endereço, os botões levam ao início de sessão.</target>
+            </trans-unit>
+            <trans-unit id="aYBHmtn">
+                <source>label.block_subscription_offers_cta_label</source>
+                <target>Texto do botão</target>
+            </trans-unit>
+            <trans-unit id="wPSpRvj">
+                <source>label.block_subscription_offers_description</source>
+                <target>As subscrições à venda lado a lado, ao mês ou ao ano, com o que o ano permite poupar e o que cada uma inclui</target>
+            </trans-unit>
+            <trans-unit id="t9d9.Qz">
+                <source>label.block_title</source>
+                <target>Título (facultativo)</target>
+            </trans-unit>
+            <trans-unit id="Dvjcu4f">
+                <source>label.business_invoice</source>
+                <target>Fatura em nome de uma empresa (facultativo)</target>
+            </trans-unit>
+            <trans-unit id="pVZ2WV6">
+                <source>label.category_shop</source>
+                <target>Loja</target>
+            </trans-unit>
+            <trans-unit id="fYt2G8k">
+                <source>label.charged_undelivered</source>
+                <target>Encomendas cobradas mas não entregues</target>
+            </trans-unit>
+            <trans-unit id="rMc4Pre">
+                <source>label.choose_gateway</source>
+                <target>Como quer pagar?</target>
+            </trans-unit>
+            <trans-unit id="MXpeMi7">
+                <source>label.city</source>
+                <target>Localidade</target>
+            </trans-unit>
+            <trans-unit id="iNYYeH9">
+                <source>label.code</source>
+                <target>Código promocional ou cartão-presente</target>
+            </trans-unit>
+            <trans-unit id="ZFGlPbC">
+                <source>label.code_apply</source>
+                <target>Aplicar</target>
+            </trans-unit>
+            <trans-unit id="TTURsI7">
+                <source>label.code_placeholder</source>
+                <target>Introduza o seu código</target>
+            </trans-unit>
+            <trans-unit id="QwIPz_y">
+                <source>label.code_promotional</source>
+                <target>Código</target>
+            </trans-unit>
+            <trans-unit id="bvur5RG">
+                <source>label.company</source>
+                <target>Denominação social</target>
+            </trans-unit>
+            <trans-unit id="soKgtX1">
+                <source>label.confirm_order</source>
+                <target>Confirmação da sua encomenda</target>
+            </trans-unit>
+            <trans-unit id="LtIzslW">
+                <source>label.confirmation_email_sent</source>
+                <target>Foi-lhe enviado um email de confirmação.</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Conteúdo</target>
+            </trans-unit>
+            <trans-unit id="O1_33s2">
+                <source>label.continue_shopping</source>
+                <target>Continuar as compras</target>
+            </trans-unit>
+            <trans-unit id="fEZoz_Y">
+                <source>label.contributor_help</source>
+                <target>Se quiser, deixe uma mensagem de apoio: aparecerá no site. A assinatura será utilizada em caso de publicação.</target>
+            </trans-unit>
+            <trans-unit id="FpV5TI4">
+                <source>label.contributor_message</source>
+                <target>Mensagem do apoiante</target>
+            </trans-unit>
+            <trans-unit id="0oDXXjE">
+                <source>label.counterpart_with_shipping</source>
+                <target>Recompensa a expedir</target>
+            </trans-unit>
+            <trans-unit id="ntZF4vd">
+                <source>label.counterpart_without_shipping</source>
+                <target>Recompensa sem expedição</target>
+            </trans-unit>
+            <trans-unit id="UID7nSb">
+                <source>label.counterparts_shipped</source>
+                <target>Expedição das recompensas encomendadas</target>
+            </trans-unit>
+            <trans-unit id="dVpp9GV">
+                <source>label.country</source>
+                <target>País</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Criação</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Nota de crédito</target>
+            </trans-unit>
+            <trans-unit id="5rtvyyn">
+                <source>label.crowdfunding_information</source>
+                <target>Contribuiu para um financiamento colaborativo; foi-lhe enviado um email com as informações.</target>
+            </trans-unit>
+            <trans-unit id="AdZ6CDL">
+                <source>label.currency</source>
+                <target>Moeda</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Data</target>
+            </trans-unit>
+            <trans-unit id="VAiO2A1">
+                <source>label.days</source>
+                <target>dias</target>
+            </trans-unit>
+            <trans-unit id="FgT.mx7">
+                <source>label.decrease_quantity</source>
+                <target>Diminuir a quantidade</target>
+            </trans-unit>
+            <trans-unit id="uoyeLTR">
+                <source>label.delivery</source>
+                <target>Entrega</target>
+            </trans-unit>
+            <trans-unit id="Zb4xuOb">
+                <source>label.description</source>
+                <target>Descrição</target>
+            </trans-unit>
+            <trans-unit id="BzQ0sE9">
+                <source>label.digital_item</source>
+                <target>Artigo digital</target>
+            </trans-unit>
+            <trans-unit id="zmXwlJ5">
+                <source>label.digital_items</source>
+                <target>Produtos digitais</target>
+            </trans-unit>
+            <trans-unit id="SEjSKCY">
+                <source>label.discount</source>
+                <target>Desconto</target>
+            </trans-unit>
+            <trans-unit id="VMB8nVD">
+                <source>label.discount_amount</source>
+                <target>Montante fixo</target>
+            </trans-unit>
+            <trans-unit id="K4.slkF">
+                <source>label.discount_kind</source>
+                <target>Tipo</target>
+            </trans-unit>
+            <trans-unit id="JKqmM3E">
+                <source>label.discount_percentage</source>
+                <target>Percentagem</target>
+            </trans-unit>
+            <trans-unit id="Ot56xRJ">
+                <source>label.discount_value</source>
+                <target>Valor</target>
+            </trans-unit>
+            <trans-unit id=".QEn94j">
+                <source>label.discounts</source>
+                <target>Códigos promocionais</target>
+            </trans-unit>
+            <trans-unit id="tLGn0en">
+                <source>label.download</source>
+                <target>Transferir</target>
+            </trans-unit>
+            <trans-unit id="rC5b8sL">
+                <source>label.download_credit_note</source>
+                <target>Transferir a nota de crédito</target>
+            </trans-unit>
+            <trans-unit id="_Z0psnt">
+                <source>label.download_information</source>
+                <target>Informação de transferência</target>
+            </trans-unit>
+            <trans-unit id="0sJ4CoA">
+                <source>label.download_instructions</source>
+                <target>Utilize os links abaixo para transferir os seus ficheiros. Estes links expiram dentro de %days% dias.</target>
+            </trans-unit>
+            <trans-unit id="cgEq.1G">
+                <source>label.download_invoice</source>
+                <target>Transferir a fatura</target>
+            </trans-unit>
+            <trans-unit id="vg1gH_I">
+                <source>label.downloads_available</source>
+                <target>As suas compras digitais estão disponíveis.</target>
+            </trans-unit>
+            <trans-unit id="ykW6lkh">
+                <source>label.email</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="Vp2aRbL">
+                <source>label.empty_basket</source>
+                <target>Esvaziar o carrinho</target>
+            </trans-unit>
+            <trans-unit id="qYYYhPT">
+                <source>label.environment</source>
+                <target>Ambiente</target>
+            </trans-unit>
+            <trans-unit id="7YIlu03">
+                <source>label.expected_delivery</source>
+                <target>Entrega prevista</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Exportar</target>
+            </trans-unit>
+            <trans-unit id="07UesxF">
+                <source>label.filter_archived</source>
+                <target>Arquivadas</target>
+            </trans-unit>
+            <trans-unit id="bVJj2UV">
+                <source>label.filter_new</source>
+                <target>Novas</target>
+            </trans-unit>
+            <trans-unit id="r.Ka0OJ">
+                <source>label.filter_paid</source>
+                <target>Pagas</target>
+            </trans-unit>
+            <trans-unit id="G_hENuH">
+                <source>label.filter_validated</source>
+                <target>Validadas</target>
+            </trans-unit>
+            <trans-unit id="DCH0Xrv">
+                <source>label.follow_up</source>
+                <target>Vamos dar-lhe seguimento muito rapidamente.</target>
+            </trans-unit>
+            <trans-unit id="LZ7Ha2O">
+                <source>label.free</source>
+                <target>Gratuito</target>
+            </trans-unit>
+            <trans-unit id="gQa2T9R">
+                <source>label.gateway</source>
+                <target>Prestador de pagamento</target>
+            </trans-unit>
+            <trans-unit id="bHNHwZ9">
+                <source>label.gateway_revolut</source>
+                <target>Revolut</target>
+            </trans-unit>
+            <trans-unit id="ZPvwBwo">
+                <source>label.gateway_stripe</source>
+                <target>Cartão bancário (Stripe)</target>
+            </trans-unit>
+            <trans-unit id="o4Orjtc">
+                <source>label.gift_card</source>
+                <target>Cartão-presente</target>
+            </trans-unit>
+            <trans-unit id="6wmo4jc">
+                <source>label.gift_card_back</source>
+                <target>Verso</target>
+            </trans-unit>
+            <trans-unit id="FCszOOZ">
+                <source>label.gift_card_balance</source>
+                <target>Saldo</target>
+            </trans-unit>
+            <trans-unit id="ybKisP8">
+                <source>label.gift_card_code</source>
+                <target>Código</target>
+            </trans-unit>
+            <trans-unit id="NOdGSCy">
+                <source>label.gift_card_code_after_payment</source>
+                <target>O seu código aparecerá aqui depois do pagamento</target>
+            </trans-unit>
+            <trans-unit id="oLJlmHU">
+                <source>label.gift_card_download</source>
+                <target>Imprimir o cartão</target>
+            </trans-unit>
+            <trans-unit id="LI3ltsC">
+                <source>label.gift_card_expired</source>
+                <target>Este cartão ultrapassou a sua data de validade.</target>
+            </trans-unit>
+            <trans-unit id="ue9XrCZ">
+                <source>label.gift_card_inactive</source>
+                <target>Este cartão foi desativado. Contacte-nos se achar que se trata de um erro.</target>
+            </trans-unit>
+            <trans-unit id="kXlvk3Z">
+                <source>label.gift_card_issue</source>
+                <target>Emitir um cartão</target>
+            </trans-unit>
+            <trans-unit id="p6WpIqm">
+                <source>label.gift_card_no_expiry</source>
+                <target>Sem data-limite</target>
+            </trans-unit>
+            <trans-unit id="rCzuwhA">
+                <source>label.gift_card_open</source>
+                <target>Abrir o cartão</target>
+            </trans-unit>
+            <trans-unit id="Iyk3yrn">
+                <source>label.gift_card_recipient</source>
+                <target>Tem um cartão-presente à sua espera</target>
+            </trans-unit>
+            <trans-unit id="EVCb5Rm">
+                <source>label.gift_card_recipient_email</source>
+                <target>Email do destinatário</target>
+            </trans-unit>
+            <trans-unit id="y4sX4oD">
+                <source>label.gift_card_recipient_how</source>
+                <target>&lt;p&gt;Abra o cartão para descobrir a sua imagem e revelar o código a utilizar na sua encomenda. Guarde este link: permite-lhe voltar ao seu cartão e acompanhar o saldo restante.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="bKWkMY8">
+                <source>label.gift_card_recipient_intro</source>
+                <target>&lt;p&gt;Boa notícia: alguém lhe ofereceu um cartão-presente.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="nwgaGkr">
+                <source>label.gift_card_recipient_message</source>
+                <target>Umas palavras para o destinatário</target>
+            </trans-unit>
+            <trans-unit id="QCYOQab">
+                <source>label.gift_card_scratch_it</source>
+                <target>Raspar para ver o código</target>
+            </trans-unit>
+            <trans-unit id="wCTbnoG">
+                <source>label.gift_card_share</source>
+                <target>Endereço a transmitir ao destinatário:</target>
+            </trans-unit>
+            <trans-unit id="7KhNN1q">
+                <source>label.gift_card_share_url</source>
+                <target>Endereço do cartão</target>
+            </trans-unit>
+            <trans-unit id="wtztRwz">
+                <source>label.gift_card_show_back</source>
+                <target>Ver o verso do cartão</target>
+            </trans-unit>
+            <trans-unit id="LiBkJyY">
+                <source>label.gift_card_show_front</source>
+                <target>Ver a frente do cartão</target>
+            </trans-unit>
+            <trans-unit id="beBngi3">
+                <source>label.gift_card_spent</source>
+                <target>Este cartão foi totalmente utilizado.</target>
+            </trans-unit>
+            <trans-unit id="0jGo8cU">
+                <source>label.gift_card_test_mode</source>
+                <target>Este cartão foi criado durante um ensaio da loja: não vale nenhum montante real.</target>
+            </trans-unit>
+            <trans-unit id="GQfA1k1">
+                <source>label.gift_card_valid_until</source>
+                <target>Válido até</target>
+            </trans-unit>
+            <trans-unit id="njyVaZp">
+                <source>label.gift_cards</source>
+                <target>Cartões-presente</target>
+            </trans-unit>
+            <trans-unit id="2tIhBz8">
+                <source>label.gift_cards_bought</source>
+                <target>Os seus cartões-presente</target>
+            </trans-unit>
+            <trans-unit id="k4WpwOT">
+                <source>label.guided_project_payment_archived_invoice</source>
+                <target>Encontrar uma encomenda antiga e a sua fatura</target>
+            </trans-unit>
+            <trans-unit id="6CFbMit">
+                <source>label.guided_project_payment_author_statement</source>
+                <target>Ler o extrato dos autores</target>
+            </trans-unit>
+            <trans-unit id="uDn2cDu">
+                <source>label.guided_project_payment_basket_integrity</source>
+                <target>Ler a verificação das encomendas</target>
+            </trans-unit>
+            <trans-unit id="Mo8tihS">
+                <source>label.guided_project_payment_charged_undelivered</source>
+                <target>Resolver uma encomenda cobrada mas não entregue</target>
+            </trans-unit>
+            <trans-unit id="oO8CncP">
+                <source>label.guided_project_payment_discount_code</source>
+                <target>Escrever um código promocional</target>
+            </trans-unit>
+            <trans-unit id="MzgGLAW">
+                <source>label.guided_project_payment_export</source>
+                <target>Exportar as encomendas</target>
+            </trans-unit>
+            <trans-unit id="FV6Btn0">
+                <source>label.guided_project_payment_gateway_setup</source>
+                <target>Ligar o prestador de pagamento</target>
+            </trans-unit>
+            <trans-unit id="mXJ10rx">
+                <source>label.guided_project_payment_gift_card_issue</source>
+                <target>Emitir um cartão-presente à mão</target>
+            </trans-unit>
+            <trans-unit id="tIExq3k">
+                <source>label.guided_project_payment_in_app_setup</source>
+                <target>Vender na aplicação móvel</target>
+            </trans-unit>
+            <trans-unit id="WrdSa1C">
+                <source>label.guided_project_payment_order_emails</source>
+                <target>Assinar os emails de encomenda</target>
+            </trans-unit>
+            <trans-unit id="svPZPHX">
+                <source>label.guided_project_payment_payment_link</source>
+                <target>Cobrar fora do catálogo</target>
+            </trans-unit>
+            <trans-unit id="wdxstec">
+                <source>label.guided_project_payment_refund_check</source>
+                <target>Acompanhar um reembolso</target>
+            </trans-unit>
+            <trans-unit id="eVqjepW">
+                <source>label.guided_project_payment_shipping</source>
+                <target>Expedir os pacotes do dia</target>
+            </trans-unit>
+            <trans-unit id="t0aGm66">
+                <source>label.guided_project_payment_shipping_grid</source>
+                <target>Escrever a grelha de entrega</target>
+            </trans-unit>
+            <trans-unit id="lPGr4yv">
+                <source>label.guided_project_payment_shop_identity</source>
+                <target>Apresentar a loja e as suas faturas</target>
+            </trans-unit>
+            <trans-unit id="WqwyS0r">
+                <source>label.guided_project_payment_subscription_review</source>
+                <target>Ler a subscrição de um membro</target>
+            </trans-unit>
+            <trans-unit id="j0f9aZ6">
+                <source>label.guided_project_payment_test_mode</source>
+                <target>Ativar os pagamentos de teste</target>
+            </trans-unit>
+            <trans-unit id="FZYAus7">
+                <source>label.guided_project_payment_transaction_review</source>
+                <target>Encontrar uma transação no seu prestador</target>
+            </trans-unit>
+            <trans-unit id=".C8dpnr">
+                <source>label.guided_step_payment_archived_invoice_filter</source>
+                <target>Mostrar as arquivadas</target>
+            </trans-unit>
+            <trans-unit id="WWjGhAh">
+                <source>label.guided_step_payment_archived_invoice_invoice</source>
+                <target>Abrir a fatura</target>
+            </trans-unit>
+            <trans-unit id="25c9MCP">
+                <source>label.guided_step_payment_archived_invoice_open</source>
+                <target>Abrir os carrinhos</target>
+            </trans-unit>
+            <trans-unit id="n3nGlfH">
+                <source>label.guided_step_payment_archived_invoice_search</source>
+                <target>Procurar a encomenda</target>
+            </trans-unit>
+            <trans-unit id="HNetWxt">
+                <source>label.guided_step_payment_author_statement_month</source>
+                <target>Escolher o mês</target>
+            </trans-unit>
+            <trans-unit id="ItgjS6i">
+                <source>label.guided_step_payment_author_statement_open</source>
+                <target>Abrir o extrato dos autores</target>
+            </trans-unit>
+            <trans-unit id="crOk3eP">
+                <source>label.guided_step_payment_author_statement_totals</source>
+                <target>Ler a parte de cada autor</target>
+            </trans-unit>
+            <trans-unit id="xppHcLR">
+                <source>label.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Declarar uma linha resolvida</target>
+            </trans-unit>
+            <trans-unit id="bN8mDzz">
+                <source>label.guided_step_payment_basket_integrity_done</source>
+                <target>A verificação está lida</target>
+            </trans-unit>
+            <trans-unit id="YiZA_an">
+                <source>label.guided_step_payment_basket_integrity_offenders</source>
+                <target>Ler a lista das encomendas</target>
+            </trans-unit>
+            <trans-unit id="jgAek_O">
+                <source>label.guided_step_payment_basket_integrity_open</source>
+                <target>Abrir o diagnóstico</target>
+            </trans-unit>
+            <trans-unit id="E1SLFxP">
+                <source>label.guided_step_payment_basket_integrity_rows</source>
+                <target>Localizar as linhas das encomendas</target>
+            </trans-unit>
+            <trans-unit id="LqLmmZT">
+                <source>label.guided_step_payment_basket_integrity_run</source>
+                <target>Repetir a verificação</target>
+            </trans-unit>
+            <trans-unit id="DJ0QFB2">
+                <source>label.guided_step_payment_basket_integrity_status</source>
+                <target>Mostrar todas as linhas</target>
+            </trans-unit>
+            <trans-unit id="jmqTHvd">
+                <source>label.guided_step_payment_charged_undelivered_open</source>
+                <target>Abrir as encomendas validadas</target>
+            </trans-unit>
+            <trans-unit id="iGQ4b2w">
+                <source>label.guided_step_payment_charged_undelivered_refund</source>
+                <target>Ou reembolsá-la</target>
+            </trans-unit>
+            <trans-unit id="u05Z0ay">
+                <source>label.guided_step_payment_charged_undelivered_retry</source>
+                <target>Repetir a entrega</target>
+            </trans-unit>
+            <trans-unit id="liDibkq">
+                <source>label.guided_step_payment_discount_code_active</source>
+                <target>Deixá-lo ativo</target>
+            </trans-unit>
+            <trans-unit id="UfV9AOP">
+                <source>label.guided_step_payment_discount_code_code</source>
+                <target>Escolher o próprio código</target>
+            </trans-unit>
+            <trans-unit id="_OowT0t">
+                <source>label.guided_step_payment_discount_code_kind</source>
+                <target>Escolher o tipo</target>
+            </trans-unit>
+            <trans-unit id="AQB3XTL">
+                <source>label.guided_step_payment_discount_code_limits</source>
+                <target>Limitar o seu alcance</target>
+            </trans-unit>
+            <trans-unit id="G1LJ7Ko">
+                <source>label.guided_step_payment_discount_code_live</source>
+                <target>O código está em serviço</target>
+            </trans-unit>
+            <trans-unit id="1.0YuXf">
+                <source>label.guided_step_payment_discount_code_new</source>
+                <target>Adicionar um código</target>
+            </trans-unit>
+            <trans-unit id="bNC5f.Z">
+                <source>label.guided_step_payment_discount_code_open</source>
+                <target>Abrir os códigos promocionais</target>
+            </trans-unit>
+            <trans-unit id="s3NTGko">
+                <source>label.guided_step_payment_discount_code_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="QUv74i3">
+                <source>label.guided_step_payment_discount_code_value</source>
+                <target>Fixar o que é descontado</target>
+            </trans-unit>
+            <trans-unit id="fZraFlM">
+                <source>label.guided_step_payment_export_format</source>
+                <target>Escolher o formato</target>
+            </trans-unit>
+            <trans-unit id="d1IQ_I5">
+                <source>label.guided_step_payment_export_open</source>
+                <target>Abrir os carrinhos</target>
+            </trans-unit>
+            <trans-unit id="Q82Y98D">
+                <source>label.guided_step_payment_export_payments</source>
+                <target>Os pagamentos também</target>
+            </trans-unit>
+            <trans-unit id="26tqXwn">
+                <source>label.guided_step_payment_gateway_setup_check</source>
+                <target>Verificar que as chaves respondem</target>
+            </trans-unit>
+            <trans-unit id="6w8mo5W">
+                <source>label.guided_step_payment_gateway_setup_default</source>
+                <target>Escolher o prestador proposto em primeiro lugar</target>
+            </trans-unit>
+            <trans-unit id="eWJ7500">
+                <source>label.guided_step_payment_gateway_setup_key</source>
+                <target>Editar a chave secreta</target>
+            </trans-unit>
+            <trans-unit id="oZdzY_i">
+                <source>label.guided_step_payment_gateway_setup_open</source>
+                <target>Abrir as chaves do grupo Pagamento</target>
+            </trans-unit>
+            <trans-unit id="jmrL0Z4">
+                <source>label.guided_step_payment_gateway_setup_value</source>
+                <target>Colar a chave</target>
+            </trans-unit>
+            <trans-unit id="mgS4mHP">
+                <source>label.guided_step_payment_gateway_setup_webhook</source>
+                <target>Guardar o segredo do webhook</target>
+            </trans-unit>
+            <trans-unit id="RTgQnIQ">
+                <source>label.guided_step_payment_gift_card_issue_amount</source>
+                <target>Fixar o montante</target>
+            </trans-unit>
+            <trans-unit id="R2NKjvo">
+                <source>label.guided_step_payment_gift_card_issue_code</source>
+                <target>Copiar o código</target>
+            </trans-unit>
+            <trans-unit id="B88BVbS">
+                <source>label.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Emitir o cartão</target>
+            </trans-unit>
+            <trans-unit id="TDAYJJM">
+                <source>label.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Desativá-lo</target>
+            </trans-unit>
+            <trans-unit id="IPVJL.w">
+                <source>label.guided_step_payment_gift_card_issue_edit</source>
+                <target>Encontrar um cartão perdido ou roubado</target>
+            </trans-unit>
+            <trans-unit id="3y0wVwC">
+                <source>label.guided_step_payment_gift_card_issue_link</source>
+                <target>Encontrar o link do cartão</target>
+            </trans-unit>
+            <trans-unit id="yKwKXwN">
+                <source>label.guided_step_payment_gift_card_issue_open</source>
+                <target>Abrir os cartões-presente</target>
+            </trans-unit>
+            <trans-unit id="v82mhFM">
+                <source>label.guided_step_payment_gift_card_issue_save</source>
+                <target>Guardar</target>
+            </trans-unit>
+            <trans-unit id="P1ibJDX">
+                <source>label.guided_step_payment_gift_card_issue_start</source>
+                <target>Abrir o formulário de emissão</target>
+            </trans-unit>
+            <trans-unit id="_bNlvel">
+                <source>label.guided_step_payment_gift_card_issue_validity</source>
+                <target>Fixar uma data de fim, ou nenhuma</target>
+            </trans-unit>
+            <trans-unit id="YAizedz">
+                <source>label.guided_step_payment_in_app_setup_key</source>
+                <target>Editar uma definição da loja de aplicações</target>
+            </trans-unit>
+            <trans-unit id="0TFp0_L">
+                <source>label.guided_step_payment_in_app_setup_notifications</source>
+                <target>Declarar os endereços de reembolso</target>
+            </trans-unit>
+            <trans-unit id="8egMkCy">
+                <source>label.guided_step_payment_in_app_setup_open</source>
+                <target>Abrir as chaves do grupo Pagamento</target>
+            </trans-unit>
+            <trans-unit id="AETAB6H">
+                <source>label.guided_step_payment_in_app_setup_publish</source>
+                <target>Publicar os produtos</target>
+            </trans-unit>
+            <trans-unit id="RUf_4vn">
+                <source>label.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Indicar as suas contas de teste</target>
+            </trans-unit>
+            <trans-unit id="0PdPhme">
+                <source>label.guided_step_payment_in_app_setup_value</source>
+                <target>Colar o valor</target>
+            </trans-unit>
+            <trans-unit id="TgrvbnF">
+                <source>label.guided_step_payment_order_emails_done</source>
+                <target>Os emails estão assinados</target>
+            </trans-unit>
+            <trans-unit id="itqMApB">
+                <source>label.guided_step_payment_order_emails_key</source>
+                <target>Editar o endereço de envio</target>
+            </trans-unit>
+            <trans-unit id="a58rpcv">
+                <source>label.guided_step_payment_order_emails_open</source>
+                <target>Abrir as definições do grupo Pagamento</target>
+            </trans-unit>
+            <trans-unit id="mnPLB2e">
+                <source>label.guided_step_payment_order_emails_value</source>
+                <target>Introduzir o endereço</target>
+            </trans-unit>
+            <trans-unit id="_7abQeC">
+                <source>label.guided_step_payment_payment_link_amount</source>
+                <target>Fixar o montante</target>
+            </trans-unit>
+            <trans-unit id="Cb1Sl7_">
+                <source>label.guided_step_payment_payment_link_create</source>
+                <target>Escrever a encomenda</target>
+            </trans-unit>
+            <trans-unit id="kjy71J_">
+                <source>label.guided_step_payment_payment_link_description</source>
+                <target>Especificar o que é pago</target>
+            </trans-unit>
+            <trans-unit id="Ba3GYYX">
+                <source>label.guided_step_payment_payment_link_email</source>
+                <target>Indicar o endereço do cliente</target>
+            </trans-unit>
+            <trans-unit id="iGosKEr">
+                <source>label.guided_step_payment_payment_link_label</source>
+                <target>Dar nome ao que é cobrado</target>
+            </trans-unit>
+            <trans-unit id="V1e73rr">
+                <source>label.guided_step_payment_payment_link_open</source>
+                <target>Abrir os carrinhos</target>
+            </trans-unit>
+            <trans-unit id="DLUGUip">
+                <source>label.guided_step_payment_payment_link_start</source>
+                <target>Abrir o formulário</target>
+            </trans-unit>
+            <trans-unit id="xhwf0i6">
+                <source>label.guided_step_payment_refund_check_detail</source>
+                <target>Abrir uma encomenda reembolsada</target>
+            </trans-unit>
+            <trans-unit id="rx88bG5">
+                <source>label.guided_step_payment_refund_check_fields</source>
+                <target>Ler o que o reembolso mudou</target>
+            </trans-unit>
+            <trans-unit id="ZTHgJYl">
+                <source>label.guided_step_payment_refund_check_open</source>
+                <target>Abrir as encomendas reembolsadas</target>
+            </trans-unit>
+            <trans-unit id="01Ctvcm">
+                <source>label.guided_step_payment_shipping_done</source>
+                <target>A ronda está fechada</target>
+            </trans-unit>
+            <trans-unit id="BqrDqDa">
+                <source>label.guided_step_payment_shipping_filter</source>
+                <target>Limitar-se às encomendas pagas</target>
+            </trans-unit>
+            <trans-unit id="zR9aQoA">
+                <source>label.guided_step_payment_shipping_grid_active</source>
+                <target>Pôr a zona em serviço</target>
+            </trans-unit>
+            <trans-unit id="E_gPp.0">
+                <source>label.guided_step_payment_shipping_grid_check</source>
+                <target>Mandar verificar a grelha</target>
+            </trans-unit>
+            <trans-unit id="q1DMjxd">
+                <source>label.guided_step_payment_shipping_grid_countries</source>
+                <target>Escolher os países</target>
+            </trans-unit>
+            <trans-unit id="mDsY7oh">
+                <source>label.guided_step_payment_shipping_grid_name</source>
+                <target>Dar nome à zona</target>
+            </trans-unit>
+            <trans-unit id="7VU5DT9">
+                <source>label.guided_step_payment_shipping_grid_new</source>
+                <target>Adicionar uma zona</target>
+            </trans-unit>
+            <trans-unit id="MjvWvyX">
+                <source>label.guided_step_payment_shipping_grid_open</source>
+                <target>Abrir as zonas de entrega</target>
+            </trans-unit>
+            <trans-unit id="Mwe6hZg">
+                <source>label.guided_step_payment_shipping_grid_rates</source>
+                <target>Escrever os escalões de peso</target>
+            </trans-unit>
+            <trans-unit id="R6wrbyF">
+                <source>label.guided_step_payment_shipping_labels</source>
+                <target>Imprimir as etiquetas</target>
+            </trans-unit>
+            <trans-unit id="wXO0d7J">
+                <source>label.guided_step_payment_shipping_open</source>
+                <target>Abrir os carrinhos</target>
+            </trans-unit>
+            <trans-unit id="LAsA5aU">
+                <source>label.guided_step_payment_shipping_send</source>
+                <target>Marcar uma encomenda como expedida</target>
+            </trans-unit>
+            <trans-unit id="44Wiu9j">
+                <source>label.guided_step_payment_shop_identity_invoice</source>
+                <target>Escrever as menções das faturas</target>
+            </trans-unit>
+            <trans-unit id="2BnWpMa">
+                <source>label.guided_step_payment_shop_identity_key</source>
+                <target>Editar uma definição</target>
+            </trans-unit>
+            <trans-unit id="kkZT_vt">
+                <source>label.guided_step_payment_shop_identity_open</source>
+                <target>Abrir as definições do grupo Loja</target>
+            </trans-unit>
+            <trans-unit id="WpbIKDN">
+                <source>label.guided_step_payment_shop_identity_value</source>
+                <target>Introduzir o valor</target>
+            </trans-unit>
+            <trans-unit id="FZlNi0R">
+                <source>label.guided_step_payment_subscription_review_detail</source>
+                <target>Abrir o detalhe de uma subscrição</target>
+            </trans-unit>
+            <trans-unit id="V8dUZ1N">
+                <source>label.guided_step_payment_subscription_review_open</source>
+                <target>Abrir as subscrições</target>
+            </trans-unit>
+            <trans-unit id="KtXTmMs">
+                <source>label.guided_step_payment_subscription_review_orders</source>
+                <target>Encontrar as suas encomendas</target>
+            </trans-unit>
+            <trans-unit id="CxOYCi2">
+                <source>label.guided_step_payment_test_mode_check</source>
+                <target>Verificar o percurso do lado do cliente</target>
+            </trans-unit>
+            <trans-unit id="EihjDK5">
+                <source>label.guided_step_payment_test_mode_disable</source>
+                <target>Desativar o modo de teste</target>
+            </trans-unit>
+            <trans-unit id="8NbSp7o">
+                <source>label.guided_step_payment_test_mode_done</source>
+                <target>Os pagamentos verdadeiros recomeçam</target>
+            </trans-unit>
+            <trans-unit id="OMVnO0q">
+                <source>label.guided_step_payment_test_mode_enable</source>
+                <target>Ativar o modo de teste</target>
+            </trans-unit>
+            <trans-unit id="4HfWh43">
+                <source>label.guided_step_payment_test_mode_open</source>
+                <target>Abrir o painel</target>
+            </trans-unit>
+            <trans-unit id="7_lnp86">
+                <source>label.guided_step_payment_transaction_review_basket</source>
+                <target>Encontrar a encomenda completa</target>
+            </trans-unit>
+            <trans-unit id="Igcyc2l">
+                <source>label.guided_step_payment_transaction_review_detail</source>
+                <target>Abrir o detalhe de um pagamento</target>
+            </trans-unit>
+            <trans-unit id="aIyR0Sb">
+                <source>label.guided_step_payment_transaction_review_open</source>
+                <target>Abrir os pagamentos</target>
+            </trans-unit>
+            <trans-unit id="wCMXSgW">
+                <source>label.guided_step_payment_transaction_review_provider</source>
+                <target>Consultar a transação no prestador</target>
+            </trans-unit>
+            <trans-unit id="aXCv0Nx">
+                <source>label.health_check_advice_basket_offender</source>
+                <target>%order% - %info%</target>
+            </trans-unit>
+            <trans-unit id="xuhM4fV">
+                <source>label.health_check_advice_basket_offenders</source>
+                <target>Encomendas em causa: %count%</target>
+            </trans-unit>
+            <trans-unit id="PHRD_Hz">
+                <source>label.health_check_basket_amount_mismatch</source>
+                <target>Montantes cobrados comparados com as encomendas</target>
+            </trans-unit>
+            <trans-unit id="p.EnhFk">
+                <source>label.health_check_basket_amount_mismatch_ko</source>
+                <target>Encomendas cobradas por um montante ou numa moeda que não são os seus: %count%</target>
+            </trans-unit>
+            <trans-unit id="T.Trifm">
+                <source>label.health_check_basket_amount_mismatch_ok</source>
+                <target>Cada pagamento corresponde ao montante da sua encomenda</target>
+            </trans-unit>
+            <trans-unit id=".zDZQfQ">
+                <source>label.health_check_basket_charged_not_delivered</source>
+                <target>Pagamentos cobrados sem encomenda entregue</target>
+            </trans-unit>
+            <trans-unit id="DLHie5D">
+                <source>label.health_check_basket_charged_not_delivered_ko</source>
+                <target>Pagamentos confirmados pelo prestador cuja encomenda nunca foi entregue: %count%</target>
+            </trans-unit>
+            <trans-unit id="pcrDQgN">
+                <source>label.health_check_basket_charged_not_delivered_ok</source>
+                <target>Cada pagamento confirmado tem a sua encomenda entregue</target>
+            </trans-unit>
+            <trans-unit id="Mh90rI6">
+                <source>label.health_check_basket_check_failed</source>
+                <target>Não foi possível executar a verificação: %message%</target>
+            </trans-unit>
+            <trans-unit id="oZFEUwz">
+                <source>label.health_check_basket_delivered_unpaid</source>
+                <target>Encomendas entregues sem pagamento confirmado</target>
+            </trans-unit>
+            <trans-unit id="ahowYx5">
+                <source>label.health_check_basket_delivered_unpaid_ko</source>
+                <target>Encomendas entregues sem pagamento correspondente: %count%</target>
+            </trans-unit>
+            <trans-unit id="_5pVPLf">
+                <source>label.health_check_basket_delivered_unpaid_ok</source>
+                <target>Cada encomenda entregue tem o seu pagamento confirmado</target>
+            </trans-unit>
+            <trans-unit id="bQ.4H.f">
+                <source>label.health_check_basket_missing_number</source>
+                <target>Encomendas entregues sem número de fatura</target>
+            </trans-unit>
+            <trans-unit id="fmXOfTK">
+                <source>label.health_check_basket_missing_number_ko</source>
+                <target>Encomendas entregues para as quais não será possível emitir fatura: %count%</target>
+            </trans-unit>
+            <trans-unit id="00.FtKA">
+                <source>label.health_check_basket_missing_number_ok</source>
+                <target>Cada encomenda entregue tem o seu número de fatura</target>
+            </trans-unit>
+            <trans-unit id="YGCzg0m">
+                <source>label.health_check_basket_total_mismatch</source>
+                <target>Linhas de encomenda comparadas com os totais registados</target>
+            </trans-unit>
+            <trans-unit id="2qtG5lP">
+                <source>label.health_check_basket_total_mismatch_ko</source>
+                <target>Encomendas cujas linhas não correspondem ao seu próprio total: %count%</target>
+            </trans-unit>
+            <trans-unit id="zp1pp2z">
+                <source>label.health_check_basket_total_mismatch_ok</source>
+                <target>Cada encomenda corresponde ao total registado ao seu lado</target>
+            </trans-unit>
+            <trans-unit id="FvQFIBO">
+                <source>label.health_check_basket_unresolvable_items</source>
+                <target>Carrinhos com um artigo que já não existe</target>
+            </trans-unit>
+            <trans-unit id="qLWPvaq">
+                <source>label.health_check_basket_unresolvable_items_ko</source>
+                <target>Carrinhos que a encomenda recusará sem que ninguém seja avisado: %count%</target>
+            </trans-unit>
+            <trans-unit id="zdD8LGj">
+                <source>label.health_check_basket_unresolvable_items_ok</source>
+                <target>Cada carrinho a aguardar pagamento ainda pode ser encomendado</target>
+            </trans-unit>
+            <trans-unit id="gJn3sOU">
+                <source>label.health_check_shipping_default_zone</source>
+                <target>Zona de entrega predefinida</target>
+            </trans-unit>
+            <trans-unit id="aq3sSYY">
+                <source>label.health_check_shipping_default_zone_none</source>
+                <target>Nenhuma zona predefinida: uma encomenda para um país não nomeado em nenhuma zona é recusada</target>
+            </trans-unit>
+            <trans-unit id="Uh8crwT">
+                <source>label.health_check_shipping_default_zone_ok</source>
+                <target>A zona predefinida é «%zone%»</target>
+            </trans-unit>
+            <trans-unit id="gmd8MM4">
+                <source>label.health_check_shipping_default_zone_several</source>
+                <target>Várias zonas predefinidas (%zones%): decide a que for lida em primeiro lugar</target>
+            </trans-unit>
+            <trans-unit id="R4wAKkG">
+                <source>label.health_check_shipping_grid</source>
+                <target>Grelha de entrega</target>
+            </trans-unit>
+            <trans-unit id="6dcoFSH">
+                <source>label.health_check_shipping_grid_empty</source>
+                <target>Nenhuma zona de entrega ativa: todos os pacotes partem com portes gratuitos</target>
+            </trans-unit>
+            <trans-unit id="1pUxt_T">
+                <source>label.health_check_shipping_grid_unneeded</source>
+                <target>Nenhuma zona de entrega, já que nada do que está à venda se expede</target>
+            </trans-unit>
+            <trans-unit id="hS9TSSs">
+                <source>label.health_check_shipping_zones</source>
+                <target>Zonas de entrega comparadas com o que cobrem</target>
+            </trans-unit>
+            <trans-unit id="yTZr5Yt">
+                <source>label.health_check_shipping_zones_empty</source>
+                <target>Zonas de entrega sem tarifa</target>
+            </trans-unit>
+            <trans-unit id="g_tfMtU">
+                <source>label.health_check_shipping_zones_empty_ko</source>
+                <target>Zonas sem nenhum escalão, de onde todos os pacotes partem com portes gratuitos (%count%): %names%</target>
+            </trans-unit>
+            <trans-unit id="94Ci8Jn">
+                <source>label.health_check_shipping_zones_empty_ok</source>
+                <target>Zonas, cada uma com pelo menos um escalão: %count%</target>
+            </trans-unit>
+            <trans-unit id="yHTHjr8">
+                <source>label.health_check_shipping_zones_ko</source>
+                <target>Zonas que recusam um pacote mais pesado do que o seu último escalão (%count%): %names%</target>
+            </trans-unit>
+            <trans-unit id="MDuGLOR">
+                <source>label.health_check_shipping_zones_ok</source>
+                <target>Zonas, com o pacote mais pesado incluído em cada uma: %count%</target>
+            </trans-unit>
+            <trans-unit id="ZS2Jcue">
+                <source>label.holder</source>
+                <target>Titular</target>
+            </trans-unit>
+            <trans-unit id="x86UrIw">
+                <source>label.including_vat</source>
+                <target>dos quais IVA</target>
+            </trans-unit>
+            <trans-unit id="C2O5zPE">
+                <source>label.including_vat_rate</source>
+                <target>dos quais IVA a %rate%%</target>
+            </trans-unit>
+            <trans-unit id="MG2va5T">
+                <source>label.increase_quantity</source>
+                <target>Aumentar a quantidade</target>
+            </trans-unit>
+            <trans-unit id="W7c5xwF">
+                <source>label.info_author_statement</source>
+                <target>O que as obras de cada autor renderam num mês e a parte que lhe cabe. Um autor só vê aí as suas próprias linhas.</target>
+            </trans-unit>
+            <trans-unit id="pP.iGmX">
+                <source>label.info_basket</source>
+                <target>Todos os carrinhos validados por um cliente, tenha o pagamento sido concluído ou não.</target>
+            </trans-unit>
+            <trans-unit id="Lt_mG9O">
+                <source>label.info_discount</source>
+                <target>Os códigos promocionais que a loja escreve e distribui, com o que cada um desconta e o número de vezes que ainda pode ser utilizado.</target>
+            </trans-unit>
+            <trans-unit id="JS_tnVE">
+                <source>label.info_gift_card</source>
+                <target>Os cartões-presente vendidos, com o saldo restante e a encomenda que os emitiu, ou emitidos à mão a partir deste ecrã.</target>
+            </trans-unit>
+            <trans-unit id="V9kI0CJ">
+                <source>label.info_payment</source>
+                <target>Todos os pagamentos cobrados, com a referência da transação no prestador.</target>
+            </trans-unit>
+            <trans-unit id="vfgwC1x">
+                <source>label.info_shipping_zone</source>
+                <target>As zonas de entrega e as suas tarifas por peso, lidas no momento de pagar para cada pacote.</target>
+            </trans-unit>
+            <trans-unit id="be.BENV">
+                <source>label.info_store_purchase</source>
+                <target>As compras feitas na aplicação móvel, registadas quando a Apple ou a Google as confirma, com a conta que as recebeu e um eventual reembolso.</target>
+            </trans-unit>
+            <trans-unit id="O2e9IcL">
+                <source>label.info_subscription</source>
+                <target>As subscrições dos membros, mantidas em dia pelo prestador de pagamento. Cada período pago é uma encomenda, com a sua fatura.</target>
+            </trans-unit>
+            <trans-unit id="xsfKfLg">
+                <source>label.initial_amount</source>
+                <target>Montante inicial</target>
+            </trans-unit>
+            <trans-unit id="pEhmg5z">
+                <source>label.invoice</source>
+                <target>Fatura</target>
+            </trans-unit>
+            <trans-unit id="UuHdw7y">
+                <source>label.is_finished</source>
+                <target>Terminado?</target>
+            </trans-unit>
+            <trans-unit id="1fYA19F">
+                <source>label.is_refunded</source>
+                <target>Reembolsado</target>
+            </trans-unit>
+            <trans-unit id="6PGWM7c">
+                <source>label.items_shipped</source>
+                <target>Expedição dos artigos encomendados</target>
+            </trans-unit>
+            <trans-unit id="d9tKXhO">
+                <source>label.limited_quantity</source>
+                <target>Quantidade limitada</target>
+            </trans-unit>
+            <trans-unit id="NEGWKgh">
+                <source>label.max_uses</source>
+                <target>Máximo de utilizações</target>
+            </trans-unit>
+            <trans-unit id="Qogqhpo">
+                <source>label.message</source>
+                <target>Mensagem</target>
+            </trans-unit>
+            <trans-unit id="rEc5p7e">
+                <source>label.message_user</source>
+                <target>Mensagem do utilizador</target>
+            </trans-unit>
+            <trans-unit id="C5gGlKy">
+                <source>label.minimum_total</source>
+                <target>Carrinho mínimo</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Modificação</target>
+            </trans-unit>
+            <trans-unit id="pFQB72.">
+                <source>label.my_downloads</source>
+                <target>As minhas transferências</target>
+            </trans-unit>
+            <trans-unit id="unxSlSL">
+                <source>label.my_orders</source>
+                <target>As minhas encomendas</target>
+            </trans-unit>
+            <trans-unit id="KdgCmKd">
+                <source>label.my_subscriptions</source>
+                <target>As minhas subscrições</target>
+            </trans-unit>
+            <trans-unit id="aSiMEIt">
+                <source>label.name</source>
+                <target>Nome</target>
+            </trans-unit>
+            <trans-unit id="JPMryxf">
+                <source>label.offered</source>
+                <target>Oferecidos</target>
+            </trans-unit>
+            <trans-unit id="MJmeESi">
+                <source>label.order</source>
+                <target>Encomenda</target>
+            </trans-unit>
+            <trans-unit id="csQwlhc">
+                <source>label.order_number</source>
+                <target>N.º de encomenda</target>
+            </trans-unit>
+            <trans-unit id="ZF1Zu4q">
+                <source>label.ordered_items</source>
+                <target>Artigos encomendados</target>
+            </trans-unit>
+            <trans-unit id="foQphvR">
+                <source>label.partial_refunds</source>
+                <target>Encomendas reembolsadas em parte</target>
+            </trans-unit>
+            <trans-unit id="CtBIYWp">
+                <source>label.pay</source>
+                <target>Pagar</target>
+            </trans-unit>
+            <trans-unit id="miwkZr5">
+                <source>label.pay_for_someone</source>
+                <target>Pagar uma encomenda</target>
+            </trans-unit>
+            <trans-unit id="rqgdhN4">
+                <source>label.payment</source>
+                <target>Pagamento</target>
+            </trans-unit>
+            <trans-unit id="oBMb_V0">
+                <source>label.payment_confirming</source>
+                <target>Confirmação do pagamento em curso</target>
+            </trans-unit>
+            <trans-unit id="QqBUjYP">
+                <source>label.payment_confirming_info</source>
+                <target>O seu pagamento está a ser verificado junto do nosso prestador. Assim que for confirmado, a sua encomenda é registada e recebe um email de confirmação. Não tem de fazer mais nada.</target>
+            </trans-unit>
+            <trans-unit id="ma8Bmbh">
+                <source>label.payment_gateway_unavailable</source>
+                <target>Nenhum sistema de pagamento ativo</target>
+            </trans-unit>
+            <trans-unit id="w..v0cE">
+                <source>label.payment_keys_missing</source>
+                <target>Chaves de pagamento em falta</target>
+            </trans-unit>
+            <trans-unit id="wk9vvea">
+                <source>label.payment_link</source>
+                <target>Link de pagamento</target>
+            </trans-unit>
+            <trans-unit id="8ezv3M_">
+                <source>label.payment_link_amount</source>
+                <target>Montante com IVA</target>
+            </trans-unit>
+            <trans-unit id="8KQNOvt">
+                <source>label.payment_link_create</source>
+                <target>Criar o link</target>
+            </trans-unit>
+            <trans-unit id="HDY6aUt">
+                <source>label.payment_link_label</source>
+                <target>Etiqueta</target>
+            </trans-unit>
+            <trans-unit id="LDnlUox">
+                <source>label.payment_link_url</source>
+                <target>Link a enviar ao cliente:</target>
+            </trans-unit>
+            <trans-unit id="VEkPA.t">
+                <source>label.payment_method</source>
+                <target>Meio</target>
+            </trans-unit>
+            <trans-unit id="w7ZbnjG">
+                <source>label.payment_sample_zone_around</source>
+                <target>União Europeia e Suíça</target>
+            </trans-unit>
+            <trans-unit id="Mn09sfP">
+                <source>label.payment_sample_zone_elsewhere</source>
+                <target>Resto do mundo</target>
+            </trans-unit>
+            <trans-unit id="lVHkErE">
+                <source>label.payment_sample_zone_home</source>
+                <target>França metropolitana</target>
+            </trans-unit>
+            <trans-unit id="huCp9xV">
+                <source>label.payment_test_mode_disable</source>
+                <target>Desativar os pagamentos de teste</target>
+            </trans-unit>
+            <trans-unit id="bBeQB6T">
+                <source>label.payment_test_mode_enable</source>
+                <target>Ativar os pagamentos de teste</target>
+            </trans-unit>
+            <trans-unit id="qLtY6uL">
+                <source>label.payments</source>
+                <target>Pagamentos</target>
+            </trans-unit>
+            <trans-unit id="rnEujBk">
+                <source>label.physical_item</source>
+                <target>Artigo físico</target>
+            </trans-unit>
+            <trans-unit id="kSelYYT">
+                <source>label.product_id</source>
+                <target>Produto</target>
+            </trans-unit>
+            <trans-unit id="SxGGYuv">
+                <source>label.quantity</source>
+                <target>Quantidade</target>
+            </trans-unit>
+            <trans-unit id="jcTWDZj">
+                <source>label.refunded_amount</source>
+                <target>Montante reembolsado</target>
+            </trans-unit>
+            <trans-unit id="J6P7XKV">
+                <source>label.refunded_at</source>
+                <target>Reembolsado em</target>
+            </trans-unit>
+            <trans-unit id="nS4remy">
+                <source>label.reminder_pay_explanation</source>
+                <target>A sua encomenda %number% ainda não foi paga. Eis o que contém.</target>
+            </trans-unit>
+            <trans-unit id="MggZq2i">
+                <source>label.remove</source>
+                <target>Remover</target>
+            </trans-unit>
+            <trans-unit id="GSgbn5M">
+                <source>label.remove_item</source>
+                <target>Remover do carrinho</target>
+            </trans-unit>
+            <trans-unit id="5oDnRpD">
+                <source>label.removed</source>
+                <target>eliminado!</target>
+            </trans-unit>
+            <trans-unit id="_KOpSTe">
+                <source>label.retry_delivery</source>
+                <target>Repetir a entrega</target>
+            </trans-unit>
+            <trans-unit id="j5BWOdj">
+                <source>label.secure_payments_stripe</source>
+                <target>Pagamentos seguros através da Stripe</target>
+            </trans-unit>
+            <trans-unit id="I1PqyPP">
+                <source>label.see_basket</source>
+                <target>Ver o carrinho</target>
+            </trans-unit>
+            <trans-unit id="Mjc72S3">
+                <source>label.seller</source>
+                <target>Vendedor</target>
+            </trans-unit>
+            <trans-unit id="uHUsYOm">
+                <source>label.send_counterparts</source>
+                <target>Enviar as recompensas</target>
+            </trans-unit>
+            <trans-unit id="yTT6m4W">
+                <source>label.send_items</source>
+                <target>Enviar os artigos</target>
+            </trans-unit>
+            <trans-unit id="H9wi_u.">
+                <source>label.service</source>
+                <target>Serviço</target>
+            </trans-unit>
+            <trans-unit id="Wn.V2pl">
+                <source>label.share_already_paid</source>
+                <target>Esta encomenda já foi paga. Obrigado!</target>
+            </trans-unit>
+            <trans-unit id="WPw2fwX">
+                <source>label.share_explanation</source>
+                <target>A sua encomenda está reservada. Envie o link abaixo à pessoa que lha oferece: verá os artigos e o montante, nunca a sua morada. A entrega será feita em sua casa.</target>
+            </trans-unit>
+            <trans-unit id="HCyYbuW">
+                <source>label.share_link</source>
+                <target>Link a enviar</target>
+            </trans-unit>
+            <trans-unit id="8vv41QL">
+                <source>label.share_order</source>
+                <target>Pedir que lhe ofereçam esta encomenda</target>
+            </trans-unit>
+            <trans-unit id="o_BITv_">
+                <source>label.share_order_help</source>
+                <target>A sua encomenda fica reservada durante %days% dias e recebe um link para enviar à pessoa que lha quer oferecer</target>
+            </trans-unit>
+            <trans-unit id="iEGmGsX">
+                <source>label.share_paid_explanation</source>
+                <target>O pagamento da encomenda %number% está registado. A pessoa que a fez foi avisada e irá recebê-la.</target>
+            </trans-unit>
+            <trans-unit id="KgdfGFq">
+                <source>label.share_pay_explanation</source>
+                <target>Pediram-lhe que pague a encomenda %number%. Eis o que contém.</target>
+            </trans-unit>
+            <trans-unit id="AS4poMM">
+                <source>label.share_pending</source>
+                <target>O seu pagamento está a ser registado. Pode fechar esta página.</target>
+            </trans-unit>
+            <trans-unit id="PVQF9Ak">
+                <source>label.share_unavailable</source>
+                <target>Esta encomenda já não aguarda pagamento.</target>
+            </trans-unit>
+            <trans-unit id="UrYhtmD">
+                <source>label.shipping</source>
+                <target>Portes de envio</target>
+            </trans-unit>
+            <trans-unit id="W8TGL8H">
+                <source>label.shipping_countries</source>
+                <target>Países servidos</target>
+            </trans-unit>
+            <trans-unit id="8HAH_FY">
+                <source>label.shipping_free</source>
+                <target>Entrega gratuita</target>
+            </trans-unit>
+            <trans-unit id="kOCB1Dk">
+                <source>label.shipping_free_from</source>
+                <target>Entrega gratuita a partir de %amount%</target>
+            </trans-unit>
+            <trans-unit id="iYdA640">
+                <source>label.shipping_free_missing</source>
+                <target>Faltam apenas %amount% para beneficiar da entrega gratuita</target>
+            </trans-unit>
+            <trans-unit id="8y0K.sW">
+                <source>label.shipping_free_reached</source>
+                <target>A entrega desta encomenda é gratuita</target>
+            </trans-unit>
+            <trans-unit id="bKzc6sh">
+                <source>label.shipping_from</source>
+                <target>Entrega a partir de %amount%</target>
+            </trans-unit>
+            <trans-unit id="RvRgAhf">
+                <source>label.shipping_labels</source>
+                <target>Etiquetas de morada</target>
+            </trans-unit>
+            <trans-unit id="xHs80sb">
+                <source>label.shipping_max_weight</source>
+                <target>Até (g)</target>
+            </trans-unit>
+            <trans-unit id="5qOnsm.">
+                <source>label.shipping_max_weight_help</source>
+                <target>O peso máximo coberto por este escalão, em gramas, inclusive. A deixar vazio para o escalão sem limite, o que aceita tudo o que ultrapassa os outros.</target>
+            </trans-unit>
+            <trans-unit id="P.pCXIM">
+                <source>label.shipping_price</source>
+                <target>Preço</target>
+            </trans-unit>
+            <trans-unit id="NidmWUY">
+                <source>label.shipping_price_help</source>
+                <target>O que custa a entrega neste escalão. Zero é uma tarifa válida: é assim que se entregam gratuitamente os pacotes leves.</target>
+            </trans-unit>
+            <trans-unit id="QZT.0y3">
+                <source>label.shipping_rates</source>
+                <target>Tarifas por peso</target>
+            </trans-unit>
+            <trans-unit id="BuXlpBI">
+                <source>label.shipping_zone</source>
+                <target>Zona de entrega</target>
+            </trans-unit>
+            <trans-unit id="W8g6hwA">
+                <source>label.shipping_zone_name</source>
+                <target>Nome da zona</target>
+            </trans-unit>
+            <trans-unit id="VcxciRk">
+                <source>label.shipping_zones</source>
+                <target>Zonas de entrega</target>
+            </trans-unit>
+            <trans-unit id="VB8ZpHn">
+                <source>label.shop</source>
+                <target>Loja</target>
+            </trans-unit>
+            <trans-unit id="92Luq2f">
+                <source>label.shop_email_bcc_missing</source>
+                <target>Emails de encomenda não arquivados</target>
+            </trans-unit>
+            <trans-unit id="Q41GLOL">
+                <source>label.shop_order_paid</source>
+                <target>Encomenda paga</target>
+            </trans-unit>
+            <trans-unit id="c_AZF8Q">
+                <source>label.shop_store_purchase</source>
+                <target>Compra na aplicação</target>
+            </trans-unit>
+            <trans-unit id="ugdWaGC">
+                <source>label.shop_subscription_taken</source>
+                <target>Nova subscrição</target>
+            </trans-unit>
+            <trans-unit id="iRN1Pg4">
+                <source>label.signature</source>
+                <target>Assinatura</target>
+            </trans-unit>
+            <trans-unit id="8nXIScQ">
+                <source>label.status</source>
+                <target>Estado</target>
+            </trans-unit>
+            <trans-unit id="J30TiPN">
+                <source>label.store</source>
+                <target>Loja de aplicações</target>
+            </trans-unit>
+            <trans-unit id="hEzv4K2">
+                <source>label.store_purchases</source>
+                <target>Compras na aplicação</target>
+            </trans-unit>
+            <trans-unit id="rJ3OAKB">
+                <source>label.subscribe</source>
+                <target>Subscrever</target>
+            </trans-unit>
+            <trans-unit id="DE5fPN3">
+                <source>label.subscription_cancel</source>
+                <target>Interromper a renovação</target>
+            </trans-unit>
+            <trans-unit id="0yrJaXQ">
+                <source>label.subscription_cancel_at_period_end</source>
+                <target>Renovação interrompida</target>
+            </trans-unit>
+            <trans-unit id="kDOcdlI">
+                <source>label.subscription_canceled</source>
+                <target>A sua subscrição «%offer%» terminou. Obrigado por nos ter acompanhado; pode voltar a subscrever em qualquer altura.</target>
+            </trans-unit>
+            <trans-unit id="xqGWM9C">
+                <source>label.subscription_canceled_subject</source>
+                <target>%site% - Fim da sua subscrição</target>
+            </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Mudar de subscrição</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Confirmar a mudança</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Mudar e pagar %amount%</target>
+            </trans-unit>
+            <trans-unit id="DACgcNb">
+                <source>label.subscription_change_to</source>
+                <target>Passar para %offer%</target>
+            </trans-unit>
+            <trans-unit id="sLz1OSF">
+                <source>label.subscription_change_to_month</source>
+                <target>Passar a mensal</target>
+            </trans-unit>
+            <trans-unit id="n5IFirS">
+                <source>label.subscription_change_to_year</source>
+                <target>Passar a anual</target>
+            </trans-unit>
+            <trans-unit id="yuQEQQy">
+                <source>label.subscription_choose</source>
+                <target>Escolher %offer%</target>
+            </trans-unit>
+            <trans-unit id="mrsPm9b">
+                <source>label.subscription_current</source>
+                <target>A sua oferta</target>
+            </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>A sua subscrição «%offer%» está registada: começará em %date%, e serão cobrados %amount% a partir dessa data. Antes disso, nada lhe é cobrado.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>Se mudar de ideias, anule-a com um clique antes dessa data na página «As minhas subscrições» da sua conta: não terá nada a pagar.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% - A sua subscrição está registada</target>
+            </trans-unit>
+            <trans-unit id="dqmM7jK">
+                <source>label.subscription_interval</source>
+                <target>Período</target>
+            </trans-unit>
+            <trans-unit id="djUzB57">
+                <source>label.subscription_manage</source>
+                <target>Meio de pagamento e faturas</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Gerir na App Store</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Gerir no Google Play</target>
+            </trans-unit>
+            <trans-unit id="06vxw45">
+                <source>label.subscription_offer</source>
+                <target>Oferta</target>
+            </trans-unit>
+            <trans-unit id="aXIM3Mw">
+                <source>label.subscription_payment_failed</source>
+                <target>O pagamento da renovação da sua subscrição «%offer%» foi recusado. Será tentado de novo nos próximos dias; pode atualizar o seu meio de pagamento a partir da sua conta.</target>
+            </trans-unit>
+            <trans-unit id=".qWxZz8">
+                <source>label.subscription_payment_failed_subject</source>
+                <target>%site% - Pagamento da sua subscrição recusado</target>
+            </trans-unit>
+            <trans-unit id="Mv.xBxN">
+                <source>label.subscription_per_month</source>
+                <target>mês</target>
+            </trans-unit>
+            <trans-unit id="swGRjmm">
+                <source>label.subscription_per_year</source>
+                <target>ano</target>
+            </trans-unit>
+            <trans-unit id="QlRL4tN">
+                <source>label.subscription_period_end</source>
+                <target>Fim do período pago</target>
+            </trans-unit>
+            <trans-unit id="RbP67X9">
+                <source>label.subscription_period_month</source>
+                <target>Mensal</target>
+            </trans-unit>
+            <trans-unit id="_uGQkWh">
+                <source>label.subscription_period_saving</source>
+                <target>até −%percent%%</target>
+            </trans-unit>
+            <trans-unit id="7AXC8fI">
+                <source>label.subscription_period_year</source>
+                <target>Anual</target>
+            </trans-unit>
+            <trans-unit id="wOrw5vW">
+                <source>label.subscription_recommended</source>
+                <target>Recomendada</target>
+            </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>Para</target>
+            </trans-unit>
+            <trans-unit id="q4dUvXR">
+                <source>label.subscription_renewal_how_to_stop</source>
+                <target>Se não a quiser prolongar, interrompa a renovação com um clique na página «As minhas subscrições» da sua conta antes dessa data: nada será cobrado e o acesso continuará aberto até ao fim do período pago.</target>
+            </trans-unit>
+            <trans-unit id="ZABzVOu">
+                <source>label.subscription_renewal_notice</source>
+                <target>A sua subscrição «%offer%» será renovada em %date% por %amount%.</target>
+            </trans-unit>
+            <trans-unit id="4A_QUdT">
+                <source>label.subscription_renewal_notice_subject</source>
+                <target>%site% - Renovação da sua subscrição</target>
+            </trans-unit>
+            <trans-unit id="f27SRrY">
+                <source>label.subscription_sign_in</source>
+                <target>Iniciar sessão para subscrever</target>
+            </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>Quando começa a sua subscrição?</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Início da subscrição</target>
+            </trans-unit>
+            <trans-unit id="IGcVW9y">
+                <source>label.subscription_status_active</source>
+                <target>ativa</target>
+            </trans-unit>
+            <trans-unit id="k1GBZ_M">
+                <source>label.subscription_status_canceled</source>
+                <target>terminada</target>
+            </trans-unit>
+            <trans-unit id="yqdrkwb">
+                <source>label.subscription_status_incomplete</source>
+                <target>a aguardar o primeiro pagamento</target>
+            </trans-unit>
+            <trans-unit id="6WhnpbG">
+                <source>label.subscription_status_past_due</source>
+                <target>pagamento em atraso</target>
+            </trans-unit>
+            <trans-unit id="nJMQi5c">
+                <source>label.subscription_status_paused</source>
+                <target>em pausa</target>
+            </trans-unit>
+            <trans-unit id="NKHwhYm">
+                <source>label.subscription_status_trialing</source>
+                <target>em período experimental</target>
+            </trans-unit>
+            <trans-unit id=".WE8SWo">
+                <source>label.subscription_status_unpaid</source>
+                <target>por pagar</target>
+            </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>ainda não começou</target>
+            </trans-unit>
+            <trans-unit id="RDn9OEp">
+                <source>label.subscription_terms</source>
+                <target>Ao subscrever, aceita as condições gerais de venda, incluindo as relativas às subscrições.</target>
+            </trans-unit>
+            <trans-unit id="jbRSn7Z">
+                <source>label.subscription_terms_link</source>
+                <target>Ler as condições gerais de venda</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Anular a subscrição</target>
+            </trans-unit>
+            <trans-unit id="QVi79Oe">
+                <source>label.subscription_withdrawal_waiver</source>
+                <target>Peço o acesso imediato ao conteúdo da subscrição e renuncio ao meu direito de livre resolução.</target>
+            </trans-unit>
+            <trans-unit id="pxiEA2Y">
+                <source>label.subscriptions</source>
+                <target>Subscrições</target>
+            </trans-unit>
+            <trans-unit id="o3mFitM">
+                <source>label.subtotal</source>
+                <target>Subtotal</target>
+            </trans-unit>
+            <trans-unit id="4gqsO4y">
+                <source>label.support_message</source>
+                <target>Mensagem de apoio</target>
+            </trans-unit>
+            <trans-unit id="UnIjb60">
+                <source>label.test</source>
+                <target>Teste</target>
+            </trans-unit>
+            <trans-unit id="2nMDj1i">
+                <source>label.test_mode</source>
+                <target>O pagamento está em modo de teste, não será feita nenhuma cobrança real.</target>
+            </trans-unit>
+            <trans-unit id="AiUSzYd">
+                <source>label.test_mode_revolut_card</source>
+                <target>Cartão de teste: 4929 4205 7359 5709, com uma data de validade futura e qualquer código de segurança.</target>
+            </trans-unit>
+            <trans-unit id="i_z0Dw6">
+                <source>label.test_mode_stripe_card</source>
+                <target>Cartão de teste: 4242 4242 4242 4242, com uma data de validade futura e qualquer código de segurança.</target>
+            </trans-unit>
+            <trans-unit id="3B2nxZf">
+                <source>label.thanks_shopping</source>
+                <target>Obrigado pelas suas compras!</target>
+            </trans-unit>
+            <trans-unit id="wPJiQJ5">
+                <source>label.total</source>
+                <target>Total</target>
+            </trans-unit>
+            <trans-unit id="sRAdQrE">
+                <source>label.total_incl_vat</source>
+                <target>Total com IVA</target>
+            </trans-unit>
+            <trans-unit id="Bsu6ghK">
+                <source>label.track_order</source>
+                <target>Acompanhar a encomenda</target>
+            </trans-unit>
+            <trans-unit id="NY6LtFI">
+                <source>label.track_order_information</source>
+                <target>Volte a esta página para acompanhar a sua encomenda.</target>
+            </trans-unit>
+            <trans-unit id="zbz7WMY">
+                <source>label.transaction</source>
+                <target>Transação</target>
+            </trans-unit>
+            <trans-unit id="hOpDGnW">
+                <source>label.transaction_id</source>
+                <target>Transação</target>
+            </trans-unit>
+            <trans-unit id="TCWL3G2">
+                <source>label.unit_price</source>
+                <target>Preço unitário</target>
+            </trans-unit>
+            <trans-unit id="rkIvgaD">
+                <source>label.used_count</source>
+                <target>Utilizações</target>
+            </trans-unit>
+            <trans-unit id="FtObEqz">
+                <source>label.valid_from</source>
+                <target>Válido a partir de</target>
+            </trans-unit>
+            <trans-unit id="xyxHcrH">
+                <source>label.valid_until</source>
+                <target>Válido até</target>
+            </trans-unit>
+            <trans-unit id="M2GHic6">
+                <source>label.validate</source>
+                <target>Validar</target>
+            </trans-unit>
+            <trans-unit id="2h_NOJ_">
+                <source>label.validate_basket</source>
+                <target>Validar o carrinho</target>
+            </trans-unit>
+            <trans-unit id="6ebrco4">
+                <source>label.vat</source>
+                <target>IVA</target>
+            </trans-unit>
+            <trans-unit id="PBZG1Ru">
+                <source>label.vat_number</source>
+                <target>N.º de IVA</target>
+            </trans-unit>
+            <trans-unit id="wjSED6i">
+                <source>label.vat_rate</source>
+                <target>IVA %rate%%</target>
+            </trans-unit>
+            <trans-unit id="KZSx1Gj">
+                <source>label.view_order</source>
+                <target>Ver</target>
+            </trans-unit>
+            <trans-unit id="aqt19oY">
+                <source>label.withdrawal_waived_at</source>
+                <target>Renúncia ao direito de livre resolução</target>
+            </trans-unit>
+            <trans-unit id="qiwMN2y">
+                <source>label.withdrawal_waiver</source>
+                <target><![CDATA[Peço a execução imediata da minha encomenda (conteúdo digital ou serviço) e renuncio ao meu direito de livre resolução relativamente ao que me for fornecido antes do fim do prazo de 14 dias.]]></target>
+            </trans-unit>
+            <trans-unit id="8Inlz5r">
+                <source>label.zip</source>
+                <target>Código postal</target>
+            </trans-unit>
+            <trans-unit id="EwJwspd">
+                <source>text.author_statement_intro</source>
+                <target>Para cada encomenda paga do mês: o valor cobrado por cada obra de um autor (código promocional repartido pelas linhas, reembolsos deduzidos), o seu montante sem IVA e a parte do autor, %share%% do valor sem IVA. Um pack é dividido em partes iguais entre as suas obras; as obras da casa não constam.</target>
+            </trans-unit>
+            <trans-unit id="rA8h07l">
+                <source>text.basket_reminder_unsubscribe_confirm</source>
+                <target>Não quer receber mais lembretes sobre a encomenda %number%? Confirme abaixo.</target>
+            </trans-unit>
+            <trans-unit id="BY7BrsF">
+                <source>text.basket_reminder_unsubscribed</source>
+                <target>Está feito: não voltaremos a falar-lhe desta encomenda. Pode sempre pagá-la a partir do link recebido anteriormente.</target>
+            </trans-unit>
+            <trans-unit id="SSNnMcY">
+                <source>text.company_address_required</source>
+                <target>Uma fatura de empresa tem de incluir a morada completa da empresa</target>
+            </trans-unit>
+            <trans-unit id="_vo3.81">
+                <source>text.counterparts_not_shipped</source>
+                <target>As recompensas ainda não foram expedidas.</target>
+            </trans-unit>
+            <trans-unit id="ImaAV0Y">
+                <source>text.counterparts_shipped</source>
+                <target>As recompensas foram expedidas em </target>
+            </trans-unit>
+            <trans-unit id="1NHAIWI">
+                <source>text.credit_note_cancels</source>
+                <target>Anula a fatura %number% de %date%.</target>
+            </trans-unit>
+            <trans-unit id="8ra5UK.">
+                <source>text.discount_dates_reversed</source>
+                <target>A data de fim tem de ser posterior à data de início</target>
+            </trans-unit>
+            <trans-unit id="QStWAeS">
+                <source>text.discount_percentage_too_high</source>
+                <target>Uma percentagem não pode ultrapassar 100</target>
+            </trans-unit>
+            <trans-unit id="1BIdF4I">
+                <source>text.download_expires_on</source>
+                <target>— link válido até %date%</target>
+            </trans-unit>
+            <trans-unit id="qj.dUzn">
+                <source>text.downloads_same_as_email</source>
+                <target>Estes links são exatamente os do seu email de confirmação e expiram ao mesmo tempo.</target>
+            </trans-unit>
+            <trans-unit id="Ynv7N3b">
+                <source>text.items_downloaded</source>
+                <target>Os ficheiros foram transferidos em </target>
+            </trans-unit>
+            <trans-unit id="_74iTp6">
+                <source>text.items_not_downloaded</source>
+                <target>Os artigos ainda não foram transferidos.</target>
+            </trans-unit>
+            <trans-unit id="j4u70Wh">
+                <source>text.items_not_shipped</source>
+                <target>Os artigos ainda não foram expedidos.</target>
+            </trans-unit>
+            <trans-unit id="uN4m0QB">
+                <source>text.items_shipped</source>
+                <target>Os artigos foram expedidos em </target>
+            </trans-unit>
+            <trans-unit id="V0KGz2a">
+                <source>text.no_order_yet</source>
+                <target>Ainda não fez nenhuma encomenda.</target>
+            </trans-unit>
+            <trans-unit id="CD1nrka">
+                <source>text.no_subscription_yet</source>
+                <target>Ainda não tem nenhuma subscrição.</target>
+            </trans-unit>
+            <trans-unit id="7jXivXQ">
+                <source>text.order_refunded</source>
+                <target>Esta encomenda foi reembolsada em %date%: o seu conteúdo já não está acessível.</target>
+            </trans-unit>
+            <trans-unit id="HbJiMe3">
+                <source>text.order_registered</source>
+                <target>Encomenda registada em </target>
+            </trans-unit>
+            <trans-unit id="DemHmlA">
+                <source>text.ship_counterparts_confirm</source>
+                <target>Marcar as recompensas desta encomenda como enviadas e informar o cliente por email?</target>
+            </trans-unit>
+            <trans-unit id="rmYUj9r">
+                <source>text.ship_items_confirm</source>
+                <target>Marcar os artigos desta encomenda como expedidos e informar o cliente por email?</target>
+            </trans-unit>
+            <trans-unit id="mXilR.K">
+                <source>text.shop_order_paid</source>
+                <target>A encomenda %number% de %amount% acaba de ser paga por %customer%.</target>
+            </trans-unit>
+            <trans-unit id="xx4BuWw">
+                <source>text.shop_sale_test</source>
+                <target>Venda de teste: nada foi cobrado.</target>
+            </trans-unit>
+            <trans-unit id="oj9.jde">
+                <source>text.shop_store_purchase</source>
+                <target>%holder% acaba de comprar «%product%» na aplicação (%origin%).</target>
+            </trans-unit>
+            <trans-unit id=".WsjY5I">
+                <source>text.shop_subscription_reference</source>
+                <target>Paga por: %reference%.</target>
+            </trans-unit>
+            <trans-unit id="VGnowcW">
+                <source>text.shop_subscription_starts</source>
+                <target>Começa, e é cobrada, em %date%.</target>
+            </trans-unit>
+            <trans-unit id="f5Qi3VC">
+                <source>text.shop_subscription_taken</source>
+                <target>%customer% acaba de fazer a subscrição «%offer%» por %amount% (%origin%).</target>
+            </trans-unit>
+            <trans-unit id="BaFIzGP">
+                <source>text.subscription_billed_month</source>
+                <target>Pago todos os meses</target>
+            </trans-unit>
+            <trans-unit id="UiY1xQl">
+                <source>text.subscription_billed_year</source>
+                <target>Ou seja, %price% por ano, pagos de uma só vez</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Hoje nada é cobrado: %amount% são deduzidos dos seus próximos pagamentos.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>Hoje são cobrados %amount%, já deduzido o tempo pago e não utilizado.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Hoje: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Possível a partir de %date%, no fim dos dias já pagos.</target>
+            </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>Mudança possível depois de regularizado o seu pagamento em atraso.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Hoje nada é cobrado: os seus dias já pagos são convertidos ao preço da nova oferta, e a próxima cobrança é feita em %date%.</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>A renovação, que tinha interrompido, recomeça com esta mudança.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>A partir de agora: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="nZ56hoU">
+                <source>text.subscription_ends_on</source>
+                <target>Aberta até %date%, sem renovação.</target>
+            </trans-unit>
+            <trans-unit id="83OR56p">
+                <source>text.subscription_free</source>
+                <target>Para sempre, sem cartão bancário</target>
+            </trans-unit>
+            <trans-unit id="nhx3ITn">
+                <source>text.subscription_includes</source>
+                <target>Tudo o que inclui %offer%, e ainda:</target>
+            </trans-unit>
+            <trans-unit id="Ch2t0.8">
+                <source>text.subscription_on_its_way</source>
+                <target>Obrigado! A sua subscrição aparece aqui assim que o prestador de pagamento a confirmar, em geral em poucos segundos.</target>
+            </trans-unit>
+            <trans-unit id="LgBoEBd">
+                <source>text.subscription_renews_on</source>
+                <target>Renovada em %date%.</target>
+            </trans-unit>
+            <trans-unit id="xUtdc7L">
+                <source>text.subscription_saving_month</source>
+                <target>Menos %amount% ao fim de um ano na opção anual</target>
+            </trans-unit>
+            <trans-unit id="QAbb056">
+                <source>text.subscription_saving_year</source>
+                <target>Poupa %amount% (−%percent%%)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Caixa não assinalada: começa depois dos 14 dias do seu direito de livre resolução. Nada é cobrado antes, e pode anulá-la sem custos até lá.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Caixa assinalada: começa e é cobrada já hoje, e renuncia ao seu direito de livre resolução.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Começa em %date%: antes disso, nada é cobrado.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>Anulada antes de começar: nada será cobrado.</target>
+            </trans-unit>
+            <trans-unit id="F_L9_hM">
+                <source>text.vat_number_invalid</source>
+                <target>Este número de IVA não é válido: duas letras para o país, seguidas do número</target>
+            </trans-unit>
+            <trans-unit id="HAZ.iPX">
+                <source>text.withdrawal_waived</source>
+                <target><![CDATA[Pediu a execução imediata da sua encomenda (conteúdo digital ou serviço) e renunciou ao seu direito de livre resolução relativamente ao que lhe for fornecido antes do fim do prazo de 14 dias, em %date%.]]></target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

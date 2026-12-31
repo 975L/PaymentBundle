@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="no" datatype="plaintext" original="site_config.no.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Nummeret til appen i App Store Connect (Appinformasjon), som produktene for kjøp i appen opprettes under</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Bundle-ID-en til appen i App Store (f.eks. com.exemple.app): en transaksjon fra en annen app blir avvist</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>ID-en til nøkkelen av typen In-App Purchase, som kontrollerer kjøpene mot App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Innholdet i filen SubscriptionKey_XXXX.p8 for In-App Purchase-nøkkelen, fra -----BEGIN til -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID som vises i App Store Connect, Brukere og tilgang, Integrasjoner, felles for begge nøklene</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>ID-en til teamets API-nøkkel (tilgang som Admin eller App Manager), som skriver produktene for kjøp i appen</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Innholdet i filen AuthKey_XXXX.p8 for teamnøkkelen, fra -----BEGIN til -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>En hemmelighet du velger selv, lagt til som ?token= i push-URL-en til Pub/Sub-abonnementet: et varsel som ikke har den med, blir avvist</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Pakkenavnet til appen på Google Play (f.eks. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>JSON-nøkkelfilen til tjenestekontoen, limt inn i sin helhet. Kontoen må være invitert til appen i Play Console, med rettigheter til bestillinger og inntektsgenerering</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Prosentandel av beløpet uten mva. som er mottatt for et verk, og som tilfaller forfatteren, i forfatteroversikten (50 som standard, mellom 0 og 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Leverandøren butikken tar betalt gjennom, f.eks. stripe eller revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Hvor lenge et gavekort er gyldig, i måneder fra kjøpet (12 for ett år). 0 for et kort uten utløpsdato. Datoen må stå på kortet som kunden får.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Sats som brukes på betalingslenker opprettet fra administrasjonen, f.eks. 20 for 20 %. 0 hvis du ikke fakturerer mva.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Antall dager en bestilling som kunden får noen andre til å betale, kan betales via den delte lenken. Rabattkoden er reservert i denne perioden og kan deretter brukes igjen: lenken virker fortsatt og tar i bruk koden på nytt hvis det er mulig, helt til bestillingen slettes etter 30 dager dersom den ikke er betalt.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>ID-ene til kontoene som får levert testkjøp fra App Store eller Google Play, atskilt med komma: kontoen du gir Apple til gjennomgangen, og kontoene til testerne dine. Er feltet tomt, leveres ingen testkjøp.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Sett til true for å ta betalt med testnøklene til leverandøren: ingen blir belastet, og et banner varsler kunden</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Den hemmelige Merchant API-nøkkelen din fra Revolut for produksjon (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Hemmelig Merchant API-nøkkel fra Revolut for sandkassen, brukes når testbetalinger er slått på</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Signeringshemmeligheten til Revolut-webhooken i produksjon, som bare vises én gang, når webhooken opprettes</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Signeringshemmeligheten til Revolut-webhooken i sandkassen, brukes når testbetalinger er slått på</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Bokstavene som settes foran året og løpenummeret, for eksempel AV for AV2026-0001. En kreditnota utstedes når en fakturert bestilling refunderes i sin helhet eller går tapt i en tvist, i en egen serie atskilt fra fakturaene.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>ISO-koden for valutaen, 3 bokstaver, f.eks. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>E-postadressen som får blindkopi (BCC) for butikken</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Navnet som hører til e-postadressen for blindkopi (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>E-postadressen som e-postene sendes fra</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Navnet som hører til avsenderadressen</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>E-postadresse for svar</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Navnet som hører til e-postadressen for svar</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Virkedager mellom bestillingen og forsendelsen av en vare som sendes i posten, som et intervall (f.eks. 1-3) eller ett enkelt tall. Publiseres til Google sammen med transporttiden. Begge må være fylt ut, ellers publiseres ingen leveringstid.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Trykkes nederst på hver faktura: organisasjonsnummer (SIREN), mva.-nummer eller den fritaksteksten som gjelder for deg. Bare du kjenner din egen situasjon.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Bokstavene som settes foran året og løpenummeret, for eksempel FA for FA2026-0001. Nummeret tildeles når bestillingen betales, og brukes aldri på nytt.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Navnet på butikken, f.eks. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Antall dager kunden har på seg til å returnere en vare som er sendt i posten (14 = lovfestet angrefrist i Frankrike og EU). Publiseres til Google sammen med landet til butikken. Er feltet tomt, publiseres ingenting, og nedlastbare filer oppgis alltid som ikke returnerbare.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Send en e-post til adressen til nettstedet (email-to) for hver betalte bestilling, hvert nye abonnement og hvert kjøp i appen</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Koden for landet som handlekurvsiden beregner fraktkostnadene ut fra før kunden har oppgitt adressen sin (f.eks. FR). Det endelige beløpet beregnes på nytt ved betaling.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Beløpet i cent som gir gratis levering</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Virkedager mellom forsendelsen og kundens mottak, som et intervall (f.eks. 2-4) eller ett enkelt tall. Publiseres til Google sammen med behandlingstiden. Nedlastbare filer oppgis alltid som levert umiddelbart.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Den hemmelige Stripe-nøkkelen din (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Hemmelig Stripe-nøkkel som brukes når testbetalinger er slått på (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Den hemmelige nøkkelen til Stripe-webhooken din (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Hemmelig nøkkel til Stripe-webhooken som brukes når testbetalinger er slått på (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL til salgsvilkårene, f.eks. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL-en til bruksvilkårene, f.eks. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID for appen</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Bundle-ID for iOS-appen</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID for In-App Purchase-nøkkelen</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Privat In-App Purchase-nøkkel (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID i App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID for teamnøkkelen</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Privat teamnøkkel (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Token for Google Play-varsler</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Pakkenavn på Android</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Tjenestekonto for Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Forfatternes andel (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Betalingsleverandør</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Gyldighet for gavekort (måneder)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Mva.-sats for betalingslenker (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Gyldighet for en delt bestilling (dager)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Kontoer som kan gjøre testkjøp i appbutikkene</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testbetalinger</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Hemmelig Revolut-nøkkel</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Hemmelig Revolut-nøkkel for test</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Hemmelighet for Revolut-webhooken</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Hemmelighet for Revolut-webhooken for test</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Prefiks for kreditnotaer</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Valuta i butikken</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Butikkens e-post (blindkopi)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Navn for butikkens e-post (blindkopi)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Butikkens e-post (avsender)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Navn for butikkens e-post (avsender)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Butikkens e-post (svar til)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Navn for butikkens e-post (svar til)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Behandlingstid for forsendelser</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Lovpålagte opplysninger på fakturaer</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Prefiks for fakturaer</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Navn på butikken</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Returfrist i butikken</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Varsle butikken om hvert salg</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Standard leveringsland</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Gratis levering i butikken</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Transporttid</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Hemmelig Stripe-nøkkel</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Hemmelig Stripe-nøkkel for test</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Hemmelig nøkkel til Stripe-webhooken</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Hemmelig nøkkel til Stripe-webhooken for test</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL til salgsvilkårene</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL til bruksvilkårene</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

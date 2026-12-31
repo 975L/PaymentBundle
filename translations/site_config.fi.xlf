@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="site_config.fi.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Sovelluksen numero App Store Connectissa (Appin tiedot), jonka alle sovelluksen sisäiset tuotteet luodaan</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Sovelluksen bundle id App Storessa (esim. com.exemple.app): toisen sovelluksen maksutapahtuma hylätään</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>In-App Purchase -tyyppisen avaimen tunniste; avain tarkistaa ostot App Store Server API:sta</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>In-App Purchase -avaimen tiedoston SubscriptionKey_XXXX.p8 sisältö kohdasta -----BEGIN kohtaan -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>App Store Connectissa (Käyttäjät ja käyttöoikeudet, Integraatiot) näkyvä Issuer ID, yhteinen molemmille avaimille</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Tiimin API-avaimen tunniste (käyttöoikeus Admin tai App Manager); avain kirjoittaa sovelluksen sisäiset tuotteet</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Tiimin avaimen tiedoston AuthKey_XXXX.p8 sisältö kohdasta -----BEGIN kohtaan -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Itse valitsemasi salaisuus, joka lisätään muodossa ?token= Pub/Sub-tilauksen push-osoitteeseen: ilmoitus, jossa sitä ei ole, hylätään</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Sovelluksen paketti Google Playssa (esim. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Palvelutilin JSON-avaintiedosto kokonaan liitettynä; tili on kutsuttava sovellukseen Play Consolessa, ja sillä on oltava tilausten ja kaupallistamisen oikeudet</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Teoksesta veloitetun verottoman summan prosenttiosuus, joka kuuluu sen tekijälle tekijöiden tilityksessä (oletus 50, väliltä 0–100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Palveluntarjoaja, jonka kautta kauppa veloittaa, esim. stripe tai revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Lahjakortin voimassaoloaika kuukausina ostopäivästä (12 = yksi vuosi). 0, jos kortilla ei ole viimeistä käyttöpäivää. Päivän on näyttävä asiakkaalle annettavassa kortissa.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Ylläpidossa luotuihin maksulinkkeihin sovellettava verokanta, esim. 20 = 20 %. 0, jos et laskuta arvonlisäveroa.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Kuinka monta päivää tilaus, jonka asiakas pyytää lahjaksi, on maksettavissa jaetusta linkistä. Sen koodi on varattuna tämän ajan ja vapautuu sitten: linkki toimii yhä ja ottaa koodin takaisin, jos voi, kunnes maksamaton tilaus poistetaan 30 päivän kuluttua.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Niiden tilien tunnisteet, joiden testiostot App Storesta tai Google Playsta toimitetaan, pilkuilla erotettuina: Applen tarkastukseen antamasi tili ja testaajiesi tilit. Jos kenttä on tyhjä, yhtään testiostoa ei toimiteta.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Aseta arvoksi true, jos haluat veloittaa palveluntarjoajan testiavaimilla: ketään ei veloiteta, ja palkki kertoo siitä asiakkaalle</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Revolutin Merchant API:n salainen tuotantoavaimesi (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Revolutin Merchant API:n salainen avain testiympäristöön, käytetään kun testimaksut ovat käytössä</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Revolutin tuotantowebhookin allekirjoitussalaisuus, joka palautetaan vain kerran, webhookia luotaessa</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Revolutin testiympäristön webhookin allekirjoitussalaisuus, käytetään kun testimaksut ovat käytössä</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Vuoden ja järjestysnumeron eteen tulevat kirjaimet, esimerkiksi AV, jolloin tulos on AV2026-0001. Hyvityslasku laaditaan, kun laskutettu tilaus hyvitetään kokonaan tai menetetään riitautuksessa, ja sen numerosarja on erillinen laskujen sarjasta.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Valuutan kolmikirjaiminen ISO-koodi, esim. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Kaupan piilokopion (BCC) sähköpostiosoite</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Piilokopion (BCC) sähköpostiosoitteeseen liitetty nimi</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Sähköpostiosoite, josta sähköpostit lähetetään</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Lähettäjän sähköpostiosoitteeseen liitetty nimi</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>Sähköpostiosoite vastauksia varten</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Vastausosoitteeseen liitetty nimi</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Arkipäivät tilauksesta postitettavan tuotteen lähettämiseen, vaihteluvälinä (esim. 1-3) tai yhtenä lukuna. Julkaistaan Googlelle kuljetusajan kanssa; molemmat tarvitaan, muuten toimitusaikaa ei julkaista.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Tulostetaan jokaisen laskun alareunaan: SIREN-tunnus, arvonlisäverotunniste tai sinua koskeva maininta verovapaudesta. Vain sinä tunnet tilanteesi.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Vuoden ja järjestysnumeron eteen tulevat kirjaimet, esimerkiksi FA, jolloin tulos on FA2026-0001. Numero annetaan, kun tilaus maksetaan, eikä sitä koskaan käytetä uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Kaupan nimi, esim. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Kuinka monta päivää asiakkaalla on aikaa palauttaa postitse lähetetty tuote (14 = lakisääteinen peruuttamisaika Ranskassa ja EU:ssa). Julkaistaan Googlelle kaupan maan kanssa; jos kenttä on tyhjä, mitään ei julkaista, ja ladattavat tiedostot ilmoitetaan aina tuotteiksi, joita ei voi palauttaa.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Lähetä sähköposti sivuston osoitteeseen (email-to) jokaisesta maksetusta tilauksesta, tehdystä kestotilauksesta ja sovellusostosta</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Sen maan koodi, jonka mukaan ostoskorisivu arvioi toimituskulut, ennen kuin asiakas on antanut osoitteensa (esim. FR). Lopullinen summa lasketaan uudelleen maksuhetkellä.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Summa sentteinä, josta alkaen toimitus on ilmainen</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Arkipäivät lähettämisestä siihen, kun asiakas saa tuotteen, vaihteluvälinä (esim. 2-4) tai yhtenä lukuna. Julkaistaan Googlelle käsittelyajan kanssa; ladattavat tiedostot ilmoitetaan aina heti toimitetuiksi.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Stripen salainen avaimesi (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Stripen salainen avain, jota käytetään, kun testimaksut ovat käytössä (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Stripen webhookin salainen avaimesi (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Stripen webhookin salainen avain, jota käytetään, kun testimaksut ovat käytössä (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>Yleisten myyntiehtojen URL-osoite, esim. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Käyttöehtojen osoite, esim. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Sovelluksen Apple ID</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>iOS-sovelluksen tunniste</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>In-App Purchase -avaimen Key ID</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Yksityinen In-App Purchase -avain (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>App Store Connectin Issuer ID</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Tiimin avaimen Key ID</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Tiimin yksityinen avain (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Google Playn ilmoitusten tunniste</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Android-paketin nimi</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Google Playn palvelutili (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Tekijöiden osuus (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Maksupalveluntarjoaja</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Lahjakorttien voimassaolo (kuukautta)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Maksulinkkien ALV-kanta (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Jaetun tilauksen voimassaolo (päivää)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Sovelluskauppojen testiostoihin oikeutetut tilit</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testimaksut</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Revolutin salainen avain</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Revolutin salainen testiavain</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Revolutin webhookin salaisuus</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Revolutin testiwebhookin salaisuus</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Hyvityslaskujen etuliite</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Kaupan valuutta</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Kaupan sähköposti (piilokopio)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Kaupan sähköpostin nimi (piilokopio)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Kaupan sähköposti (lähettäjä)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Kaupan sähköpostin nimi (lähettäjä)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Kaupan sähköposti (vastausosoite)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Kaupan sähköpostin nimi (vastausosoite)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Lähetysten käsittelyaika</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Laskujen lakisääteiset maininnat</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Laskujen etuliite</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Kaupan nimi</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Kaupan palautusaika</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Ilmoita kaupalle jokaisesta myynnistä</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Oletustoimitusmaa</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Kaupan ilmainen toimitus</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Kuljetusaika</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Stripen salainen avain</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Stripen salainen testiavain</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Stripen webhookin salainen avain</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Stripen testiwebhookin salainen avain</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>Myyntiehtojen URL-osoite</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Käyttöehtojen osoite</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

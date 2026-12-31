@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/fi/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Maksaminen</h3>
+<div>
+	Maksut käsittelee maksupalveluntarjoajamme{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, jolla on PCI-DSS-sertifiointi. Maksukorttitietosi syötetään sen palvelussa, eivätkä ne koskaan päädy meille: saamme vain vahvistuksen maksusta sekä maksajan sähköpostiosoitteen ja nimen. Näitä tietoja käsitellään kyseisen palveluntarjoajan tietosuojaselosteen mukaisesti.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Sovellusostot (Apple, Google)</h3>
+<div>
+	Mobiilisovelluksessa tehdyt ostokset käsittelee Apple (App Store) tai Google (Google Play), jolle ne myös maksetaan. Saamme siltä ostoksen tunnisteen, ostetun tuotteen ja mahdollisen hyvityksen tiedot, jotka liitetään tiliisi. Näitä tietoja käsitellään <a href="https://www.apple.com/fi/legal/privacy/" target="_blank" rel="noopener">Applen tietosuojaselosteen</a> ja <a href="https://policies.google.com/privacy?hl=fi" target="_blank" rel="noopener">Googlen</a> tietosuojaselosteen mukaisesti.
+</div>
+{% endif %}

@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Sovellusostot</h2>
+	<div>
+		Mobiilisovelluksessa tehdyt ostokset sivustolta
+		<strong>{{ legal_var('site-name') }}</strong>
+		maksetaan Applelle (App Store) tai Googlelle (Google Play), joka huolehtii maksun perimisestä ja laskutuksesta: maksun hyvitystä pyydetään kyseiseltä alustalta. Ostettua sisältöä koskeva lakisääteinen virhevastuu säilyy meillä jäljempänä kohdassa ”Lakisääteinen virhevastuu” esitetyin edellytyksin.
+		<br>
+		Ostettu sisältö annetaan käyttöön käyttäjän tilillä heti, kun alusta vahvistaa ostoksen, ja poistetaan, jos alusta hyvittää sen. Koska sisältö toimitetaan heti ostoksen vahvistuttua, käyttäjä pyytää ostoksensa vahvistaessaan tätä välitöntä suorittamista ja luopuu nimenomaisesti peruuttamisoikeudestaan Ranskan kuluttajansuojalain (Code de la consommation) L 221-28 §:n mukaisesti. Muilta osin sovelletaan näitä yleisiä myyntiehtoja.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Kestotilaukset</h2>
+	<div>
+		Kestotilaus, joka on tehty sivustolla
+		<strong>{{ legal_var('site-name') }}</strong>,
+		antaa jokaisen maksetun jakson ajaksi pääsyn tarjouksessa kuvattuun sisältöön, myös tilauksen tekemisen jälkeen lisättyyn sisältöön. Se maksetaan etukäteen kuukausittain tai vuosittain valitun vaihtoehdon mukaan, ja se uusiutuu ilman eri ilmoitusta tilausta tehtäessä näytettyyn hintaan.
+		<br>
+		Jokaisesta maksetusta jaksosta tehdään tilaus ja lasku, jotka vahvistetaan sähköpostitse. Käyttäjä valitsee tilausta tehdessään, milloin kestotilaus alkaa.
+		<br>
+		Valitsemalla tähän tarkoitetun ruudun käyttäjä pyytää kestotilauksen välitöntä aloittamista ja luopuu nimenomaisesti peruuttamisoikeudestaan Ranskan kuluttajansuojalain (Code de la consommation) L 221-28 §:n mukaisesti: pääsy avataan ja ensimmäinen jakso veloitetaan heti tilausta tehtäessä. Sama koskee tarjouksen vaihtamista, joka tulee voimaan välittömästi.
+		<br>
+		Jos käyttäjä ei valitse ruutua, hän säilyttää neljäntoista päivän peruuttamisoikeutensa: pääsy avataan ja ensimmäinen jakso veloitetaan vasta tämän määräajan päätyttyä, sähköpostissa ilmoitettuna päivänä. Siihen asti kestotilauksen voi perua yhdellä napsautuksella tilin sivulta ”Omat kestotilaukset” ilman perusteluja ja maksutta.
+		<br>
+		Käyttäjä voi lopettaa uusiutumisen milloin tahansa yhdellä napsautuksella tilinsä sivulta ”Omat kestotilaukset”: pääsy säilyy maksetun jakson loppuun asti ilman uusia veloituksia. Vuosittaisesta kestotilauksesta lähetetään aikaisintaan kolme kuukautta ja viimeistään kuukausi ennen määräpäivää sähköposti, jossa muistutetaan uusiutumispäivästä ja mahdollisuudesta olla jatkamatta tilausta, Ranskan kuluttajansuojalain (Code de la consommation) L 215-1 §:n mukaisesti.
+		<br>
+		Jos veloitus epäonnistuu, pääsy säilyy maksupalveluntarjoajan uusien yritysten ajan ja sulkeutuu, jos mikään niistä ei onnistu. Tilin poistaminen päättää kestotilauksen välittömästi.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Mobiilisovelluksessa tehdyn kestotilauksen uusimisesta, laskutuksesta ja muistutuksesta ennen määräpäivää huolehtii Apple tai Google: sitä muutetaan ja se lopetetaan Apple- tai Google-tilin tilausasetuksista, eikä tilin poistaminen sivustolta päätä sitä.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

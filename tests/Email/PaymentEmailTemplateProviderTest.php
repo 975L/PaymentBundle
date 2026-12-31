@@ -58,7 +58,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
     // A language the site does not offer is left out, and so is one offered without a payment catalogue, never filled by the fallback
     public function testEmailsAreDeclaredOnlyInTheLanguagesOfferedAndShipped(): void
     {
-        foreach ($this->provider([], ['fr', 'en', 'de'])->getEmailTemplates() as $name => $blocksByLocale) {
+        foreach ($this->provider([], ['fr', 'en', 'ja'])->getEmailTemplates() as $name => $blocksByLocale) {
             $this->assertSame(['fr', 'en'], array_keys($blocksByLocale), $name);
         }
     }
@@ -123,7 +123,7 @@ class PaymentEmailTemplateProviderTest extends TestCase
     {
         $translator = new Translator('fr');
         $translator->addLoader('xlf', new XliffFileLoader());
-        foreach (['fr', 'en', 'es'] as $locale) {
+        foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
             $translator->addResource('xlf', __DIR__ . '/../../translations/payment.' . $locale . '.xlf', $locale, 'payment');
         }
 

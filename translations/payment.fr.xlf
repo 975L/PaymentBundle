@@ -224,7 +224,7 @@
             </trans-unit>
             <trans-unit id="y3PeFng">
                 <source>description.guided_step_payment_gateway_setup_open</source>
-                <target>Les clés et les secrets sont des réglages sensibles : la configuration les liste à part, masqués, une fois le bouton « Afficher les sensibles » activé.</target>
+                <target>Les clés et les secrets sont des réglages sensibles : la configuration les liste à part, masqués, une fois le bouton « Voir données sensibles » activé.</target>
             </trans-unit>
             <trans-unit id="wP0C.Pt">
                 <source>description.guided_step_payment_gateway_setup_value</source>
@@ -284,7 +284,7 @@
             </trans-unit>
             <trans-unit id="DzzlYGm">
                 <source>description.guided_step_payment_in_app_setup_open</source>
-                <target>Les clés d'Apple et de Google sont des réglages sensibles : la configuration les liste à part, masquées, une fois le bouton « Afficher les sensibles » activé.</target>
+                <target>Les clés d'Apple et de Google sont des réglages sensibles : la configuration les liste à part, masquées, une fois le bouton « Voir données sensibles » activé.</target>
             </trans-unit>
             <trans-unit id="5GMquBf">
                 <source>description.guided_step_payment_in_app_setup_publish</source>
@@ -472,7 +472,7 @@
             </trans-unit>
             <trans-unit id="bedYlU5">
                 <source>description.payment_gateway_unavailable</source>
-                <target>Le réglage « Système de paiement » est vide ou nomme un fournisseur qu'aucun bundle n'enregistre : aucun panier ne peut être payé.</target>
+                <target>Le réglage « Prestataire de paiement » est vide ou nomme un fournisseur qu'aucun bundle n'enregistre : aucun panier ne peut être payé.</target>
             </trans-unit>
             <trans-unit id="YiSizEr">
                 <source>description.payment_keys_missing</source>

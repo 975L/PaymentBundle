@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Acquisti nell'applicazione</h2>
+	<div>
+		Gli acquisti effettuati nell'applicazione mobile di
+		<strong>{{ legal_var('site-name') }}</strong>
+		vengono pagati presso Apple (App Store) o Google (Google Play), che ne curano l'incasso e la fatturazione: le richieste di rimborso del pagamento vanno presentate alla piattaforma interessata. Le garanzie legali di conformità dovute sul contenuto acquistato restano a nostro carico, alle condizioni della sezione «Garanzie legali» qui sotto.
+		<br>
+		Il contenuto acquistato viene messo a disposizione sull'account dell'utente non appena la piattaforma conferma l'acquisto, e ritirato se questa lo rimborsa. Poiché il contenuto è fornito fin dalla conferma dell'acquisto, l'utente, confermando il proprio acquisto, richiede tale esecuzione immediata e rinuncia espressamente al proprio diritto di recesso, in applicazione dell'articolo L 221-28 del Code de la consommation (codice francese del consumo). Per il resto si applicano le presenti CGV.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abbonamenti</h2>
+	<div>
+		Un abbonamento sottoscritto su
+		<strong>{{ legal_var('site-name') }}</strong>
+		dà accesso, per ogni periodo pagato, al contenuto descritto dalla sua offerta, compreso quello aggiunto dopo la sottoscrizione. È pagato in anticipo, ogni mese o ogni anno secondo la formula scelta, e si rinnova tacitamente al prezzo mostrato al momento della sottoscrizione.
+		<br>
+		Ogni periodo pagato dà luogo a un ordine e a una fattura, confermati per email. Al momento della sottoscrizione, l'utente sceglie quando inizia l'abbonamento.
+		<br>
+		Selezionando l'apposita casella, l'utente richiede l'esecuzione immediata dell'abbonamento e rinuncia espressamente al proprio diritto di recesso, in applicazione dell'articolo L 221-28 del Code de la consommation (codice francese del consumo): l'accesso è aperto e il primo periodo addebitato fin dalla sottoscrizione. Lo stesso vale in caso di cambio di offerta, che ha effetto immediato.
+		<br>
+		Se non seleziona questa casella, l'utente conserva il proprio diritto di recesso di quattordici giorni: l'accesso è aperto e il primo periodo addebitato solo al termine di tale periodo, alla data indicata per email. Fino a tale data, l'abbonamento si annulla con un clic dalla pagina «I miei abbonamenti» dell'account, senza motivazione e senza spese.
+		<br>
+		L'utente può interrompere il rinnovo in qualsiasi momento, con un clic, dalla pagina «I miei abbonamenti» del proprio account: l'accesso resta aperto fino alla fine del periodo pagato, senza altri addebiti. Per un abbonamento annuale, un'email ricorda, non prima di tre mesi e non oltre un mese prima della scadenza, la data del rinnovo e la facoltà di non rinnovarlo, in applicazione dell'articolo L 215-1 del Code de la consommation (codice francese del consumo).
+		<br>
+		Se un addebito non va a buon fine, l'accesso resta aperto durante i nuovi tentativi del fornitore di pagamento, poi si chiude se nessuno riesce. L'eliminazione dell'account pone fine immediatamente all'abbonamento.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Un abbonamento sottoscritto nell'applicazione mobile è rinnovato, fatturato e ricordato prima della scadenza da Apple o Google: si modifica e si interrompe dalle impostazioni degli abbonamenti dell'account Apple o Google, e l'eliminazione dell'account sul sito non vi pone fine.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

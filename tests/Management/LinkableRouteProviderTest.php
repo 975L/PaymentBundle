@@ -40,7 +40,7 @@ class LinkableRouteProviderTest extends TestCase
             $this->assertSame('payment', $entry['translation_domain']);
         }
 
-        foreach (['en', 'fr', 'es'] as $locale) {
+        foreach (['en', 'fr', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'] as $locale) {
             $xliff = simplexml_load_file(__DIR__ . '/../../translations/payment.' . $locale . '.xlf');
             $sources = [];
             foreach ($xliff->file->body->{'trans-unit'} as $unit) {

@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="it" datatype="plaintext" original="site_config.it.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Il numero dell'app in App Store Connect (Informazioni sull'app), con cui vengono creati i prodotti in-app</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Il bundle id dell'app sull'App Store (es. com.exemple.app): una transazione di un'altra app viene rifiutata</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>L'identificativo della chiave di tipo In-App Purchase, che verifica gli acquisti presso l'App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Il contenuto del file SubscriptionKey_XXXX.p8 della chiave In-App Purchase, da -----BEGIN a -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>L'Issuer ID mostrato in App Store Connect, Utenti e accessi, Integrazioni, comune alle due chiavi</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>L'identificativo della chiave API del team (accesso Admin o App Manager), che scrive i prodotti in-app</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Il contenuto del file AuthKey_XXXX.p8 della chiave del team, da -----BEGIN a -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Un segreto a tua scelta, aggiunto come ?token= all'URL di push della sottoscrizione Pub/Sub: una notifica che non lo contiene viene rifiutata</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Il package dell'app su Google Play (es. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Il file della chiave JSON dell'account di servizio, incollato per intero; l'account deve essere invitato sull'app nella Play Console, con i diritti su ordini e monetizzazione</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Percentuale dell'importo IVA esclusa incassato per un'opera che spetta al suo autore, nel resoconto degli autori (50 per impostazione predefinita, tra 0 e 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Fornitore con cui il negozio incassa, es. stripe o revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Durata di validità di una carta regalo, in mesi a partire dal suo acquisto (12 per un anno). 0 per una carta senza data di scadenza. La data deve comparire sulla carta consegnata al cliente.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Aliquota applicata ai link di pagamento creati dal back office, es. 20 per il 20%. 0 se non applichi l'IVA.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Numero di giorni durante i quali un ordine che il cliente si fa regalare resta pagabile con il link condiviso. Il suo codice resta riservato durante questo periodo, poi torna utilizzabile: il link risponde sempre e riprende il codice se può, fino all'eliminazione dell'ordine dopo 30 giorni se non è pagato.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Identificativi degli account i cui acquisti di prova dell'App Store o di Google Play vengono consegnati, separati da virgole: quello che affidi alla revisione di Apple, quelli dei tuoi tester. Se è vuoto, nessun acquisto di prova viene consegnato.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Imposta su true per incassare con le chiavi di test del fornitore: a nessuno viene addebitato nulla e un banner avvisa il cliente</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>La tua chiave segreta Merchant API Revolut di produzione (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Chiave segreta Merchant API Revolut della sandbox, usata quando i pagamenti di prova sono attivi</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Segreto di firma del webhook Revolut di produzione, restituito una sola volta, alla creazione del webhook</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Segreto di firma del webhook Revolut della sandbox, usato quando i pagamenti di prova sono attivi</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Le lettere poste davanti all'anno e al numero progressivo, per esempio AV per AV2026-0001. Una nota di credito viene emessa quando un ordine fatturato è rimborsato per intero o perso in una contestazione, in una serie distinta da quella delle fatture.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Codice ISO di 3 lettere della valuta, es. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Indirizzo email in copia nascosta (BCC) del negozio</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Nome associato all'indirizzo email in copia nascosta (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Indirizzo email da cui vengono inviate le email</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Nome associato all'indirizzo email di invio</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>Indirizzo email per le risposte</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Nome associato all'indirizzo email di risposta</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Giorni lavorativi tra l'ordine e l'invio di un articolo spedito, come intervallo (es. 1-3) o come numero singolo. Pubblicato su Google con il tempo di trasporto; servono entrambi, altrimenti non viene pubblicato alcun tempo di consegna.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Stampato in fondo a ogni fattura: SIREN, partita IVA, o la dicitura di esenzione che ti riguarda. Solo tu conosci la tua situazione.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Le lettere poste davanti all'anno e al numero progressivo, per esempio FA per FA2026-0001. Il numero viene assegnato al pagamento dell'ordine e non viene mai riassegnato.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Nome del negozio, es. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Numero di giorni di cui dispone il cliente per restituire un articolo inviato per posta (14 = termine legale di recesso in Francia e nell'UE). Pubblicato su Google con il paese del negozio; se lasciato vuoto non viene pubblicato nulla, e i file scaricabili sono sempre dichiarati non restituibili.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Invia un'email all'indirizzo del sito (email-to) per ogni ordine pagato, abbonamento sottoscritto e acquisto nell'app</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Il codice del paese su cui la pagina del carrello stima le spese di spedizione, prima che il cliente abbia indicato il suo indirizzo (es. FR). L'importo definitivo viene ricalcolato al momento del pagamento.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Importo in centesimi a partire dal quale la consegna è gratuita</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Giorni lavorativi tra l'invio e la ricezione da parte del cliente, come intervallo (es. 2-4) o come numero singolo. Pubblicato su Google con il tempo di preparazione; i file scaricabili sono sempre dichiarati consegnati immediatamente.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>La tua chiave segreta Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Chiave segreta Stripe usata quando i pagamenti di prova sono attivi (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>La tua chiave segreta del webhook Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Chiave segreta del webhook Stripe usata quando i pagamenti di prova sono attivi (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL delle condizioni generali di vendita, es. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL delle Condizioni generali d'uso, per es. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID dell'app</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Identificativo dell'app iOS</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID della chiave In-App Purchase</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Chiave privata In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID della chiave del team</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Chiave privata del team (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Token delle notifiche Google Play</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Nome del package Android</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Account di servizio Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Quota degli autori (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Fornitore di pagamento</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Validità delle carte regalo (mesi)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Aliquota IVA dei link di pagamento (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Validità di un ordine condiviso (giorni)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Account autorizzati agli acquisti di prova degli store</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Pagamenti di prova</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Chiave segreta Revolut</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Chiave segreta Revolut di test</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Segreto del webhook Revolut</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Segreto del webhook Revolut di test</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Prefisso delle note di credito</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Valuta del negozio</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Email del negozio (copia nascosta)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Nome dell'email del negozio (copia nascosta)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Email del negozio (mittente)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Nome dell'email del negozio (mittente)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Email del negozio (rispondi a)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Nome dell'email del negozio (rispondi a)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Tempo di preparazione delle spedizioni</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Diciture legali delle fatture</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Prefisso delle fatture</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Nome del negozio</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Termine di reso del negozio</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Avvisa il negozio di ogni vendita</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Paese di consegna predefinito</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Consegna gratuita del negozio</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Tempo di trasporto</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Chiave segreta Stripe</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Chiave segreta Stripe di test</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Chiave segreta del webhook Stripe</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Chiave segreta del webhook Stripe di test</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL delle condizioni di vendita</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL delle condizioni d'uso</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

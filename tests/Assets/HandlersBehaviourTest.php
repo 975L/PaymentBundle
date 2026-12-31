@@ -54,7 +54,7 @@ class HandlersBehaviourTest extends JsCase
     {
         $this->assertSame(
             'Discount',
-            $this->handlers('document.documentElement.lang = "de"; const said = h.translate("basket.discount"); document.documentElement.lang = "fr"; return said;'),
+            $this->handlers('document.documentElement.lang = "ja"; const said = h.translate("basket.discount"); document.documentElement.lang = "fr"; return said;'),
             'A page in a language this bundle ships no catalogue for reads the raw keys.'
         );
     }

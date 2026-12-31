@@ -1,7 +1,7 @@
 {# The author statement of a month (see AuthorStatement): one line per work of an author in an order, then each author's total and share #}
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
-{% block content_title %}{{ 'label.author_statement_title'|trans({'%month%': month|format_date(pattern: 'MMMM yyyy')}, 'payment') }}{% endblock %}
+{% block content_title %}{{ 'label.author_statement_title'|trans({'%month%': month|format_date(pattern: 'LLLL yyyy')}, 'payment') }}{% endblock %}
 
 {% block main %}
     <p>{{ 'label.info_author_statement'|trans({}, 'payment') }}</p>

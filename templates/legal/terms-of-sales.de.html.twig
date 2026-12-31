@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Käufe in der App</h2>
+	<div>
+		Käufe in der mobilen App von
+		<strong>{{ legal_var('site-name') }}</strong>
+		werden bei Apple (App Store) oder Google (Google Play) bezahlt, die das Inkasso und die Rechnungsstellung übernehmen: Ein Antrag auf Erstattung der Zahlung ist an die jeweilige Plattform zu richten. Die gesetzliche Gewährleistung für die Vertragsmäßigkeit der gekauften Inhalte obliegt weiterhin uns, unter den Bedingungen des Abschnitts „Gesetzliche Gewährleistung“ weiter unten.
+		<br>
+		Die gekauften Inhalte werden im Konto des Nutzers bereitgestellt, sobald die Plattform den Kauf bestätigt, und entfernt, wenn sie ihn erstattet. Da die Inhalte sofort nach Bestätigung des Kaufs bereitgestellt werden, verlangt der Nutzer mit der Bestätigung seines Kaufs diese sofortige Ausführung und verzichtet ausdrücklich auf sein Widerrufsrecht, in Anwendung des Artikels L 221-28 des französischen Verbrauchergesetzbuchs (Code de la consommation). Im Übrigen gelten die vorliegenden AVB.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abonnements</h2>
+	<div>
+		Ein auf
+		<strong>{{ legal_var('site-name') }}</strong>
+		abgeschlossenes Abonnement gewährt während jedes bezahlten Zeitraums Zugang zu den Inhalten, die sein Angebot beschreibt, einschließlich der nach dem Abschluss hinzugefügten. Es wird je nach gewähltem Tarif monatlich oder jährlich im Voraus bezahlt und verlängert sich stillschweigend zu dem beim Abschluss angezeigten Preis.
+		<br>
+		Für jeden bezahlten Zeitraum werden eine Bestellung und eine Rechnung erstellt, die per E-Mail bestätigt werden. Der Nutzer wählt beim Abschluss, wann das Abonnement beginnt.
+		<br>
+		Durch Ankreuzen des dafür vorgesehenen Kästchens verlangt der Nutzer die sofortige Ausführung des Abonnements und verzichtet ausdrücklich auf sein Widerrufsrecht, in Anwendung des Artikels L 221-28 des französischen Verbrauchergesetzbuchs (Code de la consommation): Der Zugang wird sofort beim Abschluss freigeschaltet und der erste Zeitraum abgebucht. Dasselbe gilt bei einem Wechsel des Angebots, der sofort wirksam wird.
+		<br>
+		Ohne Ankreuzen dieses Kästchens behält der Nutzer sein vierzehntägiges Widerrufsrecht: Der Zugang wird erst nach Ablauf dieser Frist freigeschaltet und der erste Zeitraum erst dann abgebucht, zu dem per E-Mail mitgeteilten Datum. Bis zu diesem Datum lässt sich das Abonnement auf der Seite „Meine Abonnements“ des Kontos mit einem Klick stornieren, ohne Angabe von Gründen und ohne Kosten.
+		<br>
+		Der Nutzer kann die Verlängerung jederzeit mit einem Klick auf der Seite „Meine Abonnements“ seines Kontos beenden: Der Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen, ohne weitere Abbuchung. Bei einem Jahresabonnement erinnert eine E-Mail frühestens drei Monate und spätestens einen Monat vor dessen Ablauf an das Datum der Verlängerung und an die Möglichkeit, es nicht zu verlängern, in Anwendung des Artikels L 215-1 des französischen Verbrauchergesetzbuchs (Code de la consommation).
+		<br>
+		Schlägt eine Abbuchung fehl, bleibt der Zugang während der erneuten Versuche des Zahlungsdienstleisters bestehen und wird dann geschlossen, wenn keiner davon erfolgreich ist. Die Löschung des Kontos beendet das Abonnement sofort.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Ein in der mobilen App abgeschlossenes Abonnement wird von Apple oder Google verlängert, abgerechnet und vor seinem Ablauf in Erinnerung gerufen: Es wird in den Abonnementeinstellungen des Apple- oder Google-Kontos geändert und beendet, und die Löschung des Kontos auf der Website beendet es nicht.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

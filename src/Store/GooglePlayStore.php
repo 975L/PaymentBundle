@@ -328,7 +328,7 @@ class GooglePlayStore implements InAppStoreInterface, StoreConsumptionInterface,
     {
         $listings = [];
         foreach (array_intersect_key($names, InAppProduct::STORE_LOCALES) as $locale => $name) {
-            $listings[] = ['languageCode' => InAppProduct::STORE_LOCALES[$locale], 'title' => mb_substr($name, 0, 55), 'description' => mb_substr($descriptions[$locale] ?? $name, 0, 200)];
+            $listings[] = ['languageCode' => InAppProduct::STORE_LOCALES[$locale]['google'], 'title' => mb_substr($name, 0, 55), 'description' => mb_substr($descriptions[$locale] ?? $name, 0, 200)];
         }
 
         return $listings;

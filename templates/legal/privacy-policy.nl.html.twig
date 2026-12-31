@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/nl/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Betaling</h3>
+<div>
+	De betalingen worden verwerkt door onze betaalaanbieder{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, die PCI-DSS-gecertificeerd is. Uw bankkaartgegevens worden bij deze aanbieder ingevoerd en bereiken ons nooit: wij ontvangen alleen de bevestiging van de betaling, met het e-mailadres en de naam van de betaler. Deze gegevens worden verwerkt volgens het privacybeleid van deze aanbieder.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Aankopen in de app (Apple, Google)</h3>
+<div>
+	Aankopen in de mobiele app worden verwerkt door Apple (App Store) of Google (Google Play), waar ze ook worden betaald. Van hen ontvangen wij de ID van de aankoop, het gekochte product en, indien van toepassing, de terugbetaling ervan, gekoppeld aan uw account. Deze gegevens worden verwerkt volgens het <a href="https://www.apple.com/nl/legal/privacy/" target="_blank" rel="noopener">privacybeleid van Apple</a> en dat van <a href="https://policies.google.com/privacy?hl=nl" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

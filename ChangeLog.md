@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.45.0
+
+Interface and stores in seven more languages
+
+- Interface in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- Legal texts, procedures and basket messages: in the same languages (31/12/2026)
+- `InAppProduct::STORE_LOCALES`: seven more languages, each with its Apple and its Google code [BC-Break] (31/12/2026)
+- Author statement: month of the title written as each language does (31/12/2026)
+- Guided projects and gateway warning: button and field quoted under their real names (31/12/2026)
+- English: « uploaded » corrected to « downloaded » on the items of an order (31/12/2026)
+
 ## v6.44.3
 
 Seeded e-mails follow the languages of the site

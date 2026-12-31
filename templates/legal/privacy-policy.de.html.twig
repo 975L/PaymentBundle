@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/de/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Zahlung</h3>
+<div>
+	Die Zahlungen werden von unserem nach PCI-DSS zertifizierten Zahlungsdienstleister{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %} abgewickelt. Ihre Kartendaten werden bei ihm eingegeben und gelangen nie zu uns: Wir erhalten nur die Zahlungsbestätigung mit der E-Mail-Adresse und dem Namen des Zahlenden. Diese Daten werden gemäß der Datenschutzerklärung dieses Dienstleisters verarbeitet.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Käufe in der App (Apple, Google)</h3>
+<div>
+	Käufe in der mobilen App werden von Apple (App Store) oder Google (Google Play) abgewickelt, bei denen sie auch bezahlt werden. Wir erhalten von ihnen die Kennung des Kaufs, das gekaufte Produkt und gegebenenfalls dessen Erstattung, jeweils Ihrem Konto zugeordnet. Diese Daten werden gemäß der <a href="https://www.apple.com/de/legal/privacy/" target="_blank" rel="noopener">Datenschutzerklärung von Apple</a> und der von <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Google</a> verarbeitet.
+</div>
+{% endif %}

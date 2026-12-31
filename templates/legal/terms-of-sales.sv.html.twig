@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Köp i appen</h2>
+	<div>
+		Köp i mobilappen för
+		<strong>{{ legal_var('site-name') }}</strong>
+		betalas till Apple (App Store) eller Google (Google Play), som tar betalt och fakturerar: en begäran om återbetalning görs hos den berörda plattformen. Vi ansvarar fortfarande för de lagstadgade garantierna för avtalsenlighet för det köpta innehållet, på de villkor som anges i avsnittet ”Lagstadgade garantier” nedan.
+		<br>
+		Det köpta innehållet görs tillgängligt på användarens konto så snart plattformen bekräftar köpet, och tas bort om plattformen återbetalar det. Eftersom innehållet tillhandahålls så snart köpet har bekräftats begär användaren detta omedelbara fullgörande när köpet bekräftas och avstår uttryckligen från sin ångerrätt, enligt artikel L 221-28 i Code de la consommation (den franska konsumentlagen). I övrigt gäller dessa allmänna försäljningsvillkor.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Prenumerationer</h2>
+	<div>
+		En prenumeration som tecknas på
+		<strong>{{ legal_var('site-name') }}</strong>
+		ger under varje betald period åtkomst till det innehåll som beskrivs i erbjudandet, inklusive det som läggs till efter tecknandet. Den betalas i förskott, varje månad eller varje år beroende på det valda alternativet, och förnyas automatiskt till det pris som visades när den tecknades.
+		<br>
+		För varje betald period skapas en beställning och en faktura, som bekräftas via e-post. Användaren väljer vid tecknandet när prenumerationen ska börja.
+		<br>
+		Genom att bocka för den avsedda rutan begär användaren att prenumerationen ska fullgöras omedelbart och avstår uttryckligen från sin ångerrätt, enligt artikel L 221-28 i Code de la consommation: åtkomsten öppnas och den första perioden debiteras så snart prenumerationen har tecknats. Detsamma gäller vid byte av erbjudande, som får verkan genast.
+		<br>
+		Om rutan inte bockas för behåller användaren sin ångerrätt på fjorton dagar: åtkomsten öppnas och den första perioden debiteras först när fristen har löpt ut, på det datum som anges via e-post. Fram till detta datum kan prenumerationen avbrytas med ett klick på sidan ”Mina prenumerationer” i kontot, utan motivering och utan kostnad.
+		<br>
+		Användaren kan när som helst avsluta förnyelsen med ett klick på sidan ”Mina prenumerationer” i sitt konto: åtkomsten är öppen till slutet av den betalda perioden, utan ytterligare debitering. För en årsprenumeration skickas, tidigast tre månader och senast en månad före förfallodagen, ett e-postmeddelande som påminner om förnyelsedatumet och om möjligheten att inte förnya, enligt artikel L 215-1 i Code de la consommation.
+		<br>
+		Om en debitering misslyckas är åtkomsten öppen under betalleverantörens nya försök och stängs sedan om inget av dem lyckas. Om kontot tas bort upphör prenumerationen omedelbart.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		En prenumeration som tecknas i mobilappen förnyas och faktureras av Apple eller Google, som också påminner om den före förfallodagen: den ändras och avslutas i prenumerationsinställningarna för Apple- eller Google-kontot, och upphör inte om kontot på webbplatsen tas bort.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

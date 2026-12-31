@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="nl" datatype="plaintext" original="site_config.nl.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Het nummer van de app in App Store Connect (App-informatie), waaronder de in-app-producten worden aangemaakt</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>De bundle-ID van de app in de App Store (bijv. com.exemple.app): een transactie van een andere app wordt geweigerd</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>De ID van de sleutel van het type In-App Purchase, die de aankopen controleert bij de App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>De inhoud van het bestand SubscriptionKey_XXXX.p8 van de In-App Purchase-sleutel, van -----BEGIN tot -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>De Issuer ID die in App Store Connect staat onder Gebruikers en toegang, Integraties, gemeenschappelijk voor beide sleutels</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>De ID van de API-sleutel van het team (toegang Admin of App Manager), die de in-app-producten schrijft</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>De inhoud van het bestand AuthKey_XXXX.p8 van de teamsleutel, van -----BEGIN tot -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Een geheim naar keuze, als ?token= toegevoegd aan de push-URL van het Pub/Sub-abonnement: een melding die het niet bevat, wordt geweigerd</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>De packagenaam van de app in Google Play (bijv. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Het JSON-sleutelbestand van het serviceaccount, in zijn geheel geplakt; het account moet in de Play Console voor de app zijn uitgenodigd, met rechten voor bestellingen en inkomsten</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Percentage van het geïnde bedrag exclusief btw voor een werk dat naar de auteur ervan gaat, in het auteursoverzicht (standaard 50, tussen 0 en 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Aanbieder waarmee de winkel betalingen int, bijv. stripe of revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Geldigheidsduur van een cadeaukaart, in maanden vanaf de aankoop (12 voor een jaar). 0 voor een kaart zonder einddatum. De datum moet op de kaart staan die de klant krijgt.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Tarief voor betaallinks die in de backoffice worden aangemaakt, bijv. 20 voor 20%. 0 als u geen btw in rekening brengt.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Aantal dagen waarin een bestelling die de klant cadeau laat doen, via de gedeelde link kan worden betaald. De code ervan blijft zolang gereserveerd en komt daarna weer vrij: de link blijft werken en neemt de code terug als dat kan, tot de bestelling na 30 dagen wordt gewist als ze niet is betaald.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>ID’s van de accounts waaraan testaankopen van de App Store of Google Play worden geleverd, gescheiden door komma’s: het account dat u voor de beoordeling van Apple opgeeft en die van uw testers. Blijft dit leeg, dan wordt er geen enkele testaankoop geleverd.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Zet op true om betalingen te innen met de testsleutels van de aanbieder: bij bij niemand wordt iets afgeschreven en een banner waarschuwt de klant</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Uw geheime productiesleutel van de Revolut Merchant API (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Geheime sleutel van de Revolut Merchant API voor de sandbox, gebruikt wanneer testbetalingen zijn ingeschakeld</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Ondertekeningsgeheim van de Revolut-webhook in productie, dat maar één keer wordt teruggegeven, bij het aanmaken van de webhook</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Ondertekeningsgeheim van de Revolut-webhook in de sandbox, gebruikt wanneer testbetalingen zijn ingeschakeld</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>De letters vóór het jaar en het volgnummer, bijvoorbeeld AV voor AV2026-0001. Een creditnota wordt opgemaakt wanneer een gefactureerde bestelling volledig is terugbetaald of door een geschil verloren is gegaan, in een andere reeks dan die van de facturen.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>ISO-code van 3 letters van de valuta, bijv. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>E-mailadres van de winkel voor de blinde kopie (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Naam bij het e-mailadres voor de blinde kopie (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>E-mailadres waarvandaan de e-mails worden verzonden</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Naam bij het e-mailadres van de afzender</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>E-mailadres voor antwoorden</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Naam bij het e-mailadres voor antwoorden</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Werkdagen tussen de bestelling en de verzending van een artikel per post, als bereik (bijv. 1-3) of als los getal. Wordt samen met de vervoerstijd aan Google doorgegeven; beide zijn nodig, anders wordt er geen levertijd gepubliceerd.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Onder aan elke factuur afgedrukt: SIREN, btw-nummer of de vrijstellingsvermelding die op u van toepassing is. Alleen u kent uw situatie.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>De letters vóór het jaar en het volgnummer, bijvoorbeeld FA voor FA2026-0001. Het nummer wordt bij de betaling van de bestelling toegekend en nooit opnieuw gebruikt.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Naam van de winkel, bijv. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Aantal dagen dat de klant heeft om een per post verzonden artikel te retourneren (14 = wettelijke herroepingstermijn in Frankrijk en in de EU). Wordt met het land van de winkel aan Google doorgegeven; leeg wordt er niets gepubliceerd, en downloadbare bestanden worden altijd als niet-retourneerbaar opgegeven.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Een e-mail naar het adres van de site (email-to) sturen bij elke betaalde bestelling, elk afgesloten abonnement en elke aankoop in de app</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>De code van het land waarvoor de winkelwagenpagina de verzendkosten schat voordat de klant zijn adres heeft opgegeven (bijv. FR). Het definitieve bedrag wordt bij het betalen opnieuw berekend.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Bedrag in centen vanaf waar de levering gratis is</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Werkdagen tussen de verzending en de ontvangst door de klant, als bereik (bijv. 2-4) of als los getal. Wordt samen met de verwerkingstijd aan Google doorgegeven; downloadbare bestanden worden altijd als onmiddellijk geleverd opgegeven.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Uw geheime Stripe-sleutel (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Geheime Stripe-sleutel die wordt gebruikt wanneer testbetalingen zijn ingeschakeld (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Uw geheime sleutel van de Stripe-webhook (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Geheime sleutel van de Stripe-webhook die wordt gebruikt wanneer testbetalingen zijn ingeschakeld (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL van de algemene verkoopvoorwaarden, bijv. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL van de gebruiksvoorwaarden, bijv. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID van de app</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Bundle-ID van de iOS-app</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID van de In-App Purchase-sleutel</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Privésleutel In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID van App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID van de teamsleutel</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Privésleutel van het team (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Token voor Google Play-meldingen</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Android-packagenaam</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Serviceaccount van Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Deel van de auteurs (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Betaalaanbieder</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Geldigheid van cadeaukaarten (maanden)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Btw-tarief van betaallinks (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Geldigheid van een gedeelde bestelling (dagen)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Accounts met toestemming voor testaankopen in de stores</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testbetalingen</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Geheime Revolut-sleutel</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Geheime Revolut-testsleutel</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Geheim van de Revolut-webhook</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Geheim van de Revolut-testwebhook</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Voorvoegsel van creditnota’s</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Valuta van de winkel</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>E-mail van de winkel (blinde kopie)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Naam bij de e-mail van de winkel (blinde kopie)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>E-mail van de winkel (afzender)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Naam bij de e-mail van de winkel (afzender)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>E-mail van de winkel (antwoord aan)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Naam bij de e-mail van de winkel (antwoord aan)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Verwerkingstijd van zendingen</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Wettelijke vermeldingen op facturen</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Voorvoegsel van facturen</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Naam van de winkel</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Retourtermijn van de winkel</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>De winkel bij elke verkoop op de hoogte brengen</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Standaardland voor levering</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Gratis levering van de winkel</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Vervoerstijd</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Geheime Stripe-sleutel</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Geheime Stripe-testsleutel</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Geheime sleutel van de Stripe-webhook</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Geheime sleutel van de Stripe-testwebhook</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL van de verkoopvoorwaarden</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL van de gebruiksvoorwaarden</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

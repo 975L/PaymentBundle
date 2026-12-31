@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sv" datatype="plaintext" original="site_config.sv.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Appens nummer i App Store Connect (Appinformation), som produkterna för köp i appen skapas under</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Appens bundle id i App Store (t.ex. com.exemple.app): en transaktion från en annan app nekas</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Identifieraren för nyckeln av typen In-App Purchase, som kontrollerar köpen mot App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Innehållet i filen SubscriptionKey_XXXX.p8 för nyckeln In-App Purchase, från -----BEGIN till -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID som visas i App Store Connect, Användare och åtkomst, Integrationer, gemensamt för båda nycklarna</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Identifieraren för teamets API-nyckel (åtkomst Admin eller App Manager), som skriver produkterna för köp i appen</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Innehållet i filen AuthKey_XXXX.p8 för teamets nyckel, från -----BEGIN till -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>En hemlighet som du väljer själv, tillagd som ?token= i push-url:en för Pub/Sub-prenumerationen: en avisering utan den avvisas</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Appens paket på Google Play (t.ex. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Tjänstekontots JSON-nyckelfil, inklistrad i sin helhet. Kontot måste vara inbjudet till appen i Play Console, med behörighet för beställningar och intäktsgenerering</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Procentandel av beloppet exklusive moms som tas emot för ett verk och som tillfaller författaren, i författarredovisningen (50 som standard, mellan 0 och 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Leverantören som butiken tar betalt med, t.ex. stripe eller revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Ett presentkorts giltighetstid, i månader från köpet (12 för ett år). 0 för ett kort utan slutdatum. Datumet måste stå på kortet som kunden får.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Momssatsen för betallänkar som skapas i administrationen, t.ex. 20 för 20 %. 0 om du inte fakturerar moms.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Antal dagar som en beställning som kunden får i present kan betalas via den delade länken. Dess kod är reserverad under den tiden och kan sedan användas igen: länken fungerar fortfarande och tar tillbaka koden om det går, tills beställningen raderas efter 30 dagar om den inte är betald.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Identifierare för kontona vars testköp i App Store eller Google Play levereras, avgränsade med kommatecken: det som du lämnar till Apples granskning och dina testares. Om det är tomt levereras inga testköp.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Ange true för att ta betalt med leverantörens testnycklar: ingen debiteras och en banderoll informerar kunden</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Din hemliga nyckel för Revolut Merchant API i skarp drift (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Hemlig nyckel för Revolut Merchant API i sandlådan, används när testbetalningar är påslagna</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Signeringshemligheten för Revoluts webhook i skarp drift, som bara lämnas ut en gång, när webhooken skapas</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Signeringshemligheten för Revoluts webhook i sandlådan, används när testbetalningar är påslagna</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Bokstäverna före året och löpnumret, till exempel AV för AV2026-0001. En kreditfaktura skapas när en fakturerad beställning återbetalas helt eller förloras i en tvist, i en annan nummerserie än fakturornas.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Valutans ISO-kod med 3 bokstäver, t.ex. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>E-postadress för butikens dolda kopia (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Namn som hör till e-postadressen för dold kopia (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>E-postadress som e-postmeddelandena skickas från</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Namn som hör till avsändarens e-postadress</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>E-postadress för svar</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Namn som hör till e-postadressen för svar</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Arbetsdagar mellan beställningen och utskicket av en postad artikel, som intervall (t.ex. 1-3) eller ett enda tal. Publiceras till Google tillsammans med transporttiden. Båda behövs, annars publiceras ingen leveranstid.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Trycks längst ner på varje faktura: SIREN, momsnummer eller den uppgift om momsbefrielse som gäller dig. Bara du känner till din situation.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Bokstäverna före året och löpnumret, till exempel FA för FA2026-0001. Numret tilldelas när beställningen betalas och används aldrig igen.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Butikens namn, t.ex. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Antal dagar som kunden har på sig att returnera en artikel som skickats med post (14 = lagstadgad ångerfrist i Frankrike och EU). Publiceras till Google tillsammans med butikens land. Om det är tomt publiceras inget, och nedladdningsbara filer anges alltid som ej returnerbara.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Skicka ett e-postmeddelande till webbplatsens adress (email-to) för varje betald beställning, tecknad prenumeration och köp i appen</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Koden för landet som varukorgssidan uppskattar frakten för, innan kunden har angett sin adress (t.ex. FR). Det slutliga beloppet räknas om vid betalningen.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Belopp i cent från vilket frakten är gratis</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Arbetsdagar mellan utskicket och kundens mottagande, som intervall (t.ex. 2-4) eller ett enda tal. Publiceras till Google tillsammans med hanteringstiden. Nedladdningsbara filer anges alltid som levererade direkt.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Din hemliga Stripe-nyckel (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Hemlig Stripe-nyckel som används när testbetalningar är påslagna (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Din hemliga nyckel för Stripes webhook (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Hemlig nyckel för Stripes webhook som används när testbetalningar är påslagna (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL till försäljningsvillkoren, t.ex. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Användarvillkorens url, t.ex. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Appens Apple ID</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>iOS-appens identifierare</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID för nyckeln In-App Purchase</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Privat nyckel In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID i App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID för teamets nyckel</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Teamets privata nyckel (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Token för aviseringar från Google Play</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Android-paketets namn</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Google Play-tjänstekonto (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Författarnas andel (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Betalleverantör</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Presentkortens giltighetstid (månader)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Momssats för betallänkar (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>En delad beställnings giltighetstid (dagar)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Konton som får göra testköp i appbutikerna</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testbetalningar</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Revoluts hemliga nyckel</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Revoluts hemliga testnyckel</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Hemlighet för Revoluts webhook</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Hemlighet för Revoluts testwebhook</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Prefix för kreditfakturor</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Butikens valuta</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Butikens e-postadress (dold kopia)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Namn för butikens e-postadress (dold kopia)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Butikens e-postadress (avsändare)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Namn för butikens e-postadress (avsändare)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Butikens e-postadress (svar till)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Namn för butikens e-postadress (svar till)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Hanteringstid för utskick</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Obligatoriska uppgifter på fakturorna</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Prefix för fakturor</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Butikens namn</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Butikens returtid</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Meddela butiken om varje försäljning</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Standardland för leverans</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Butikens fria frakt</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Transporttid</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Stripes hemliga nyckel</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Stripes hemliga testnyckel</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Hemlig nyckel för Stripes webhook</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Hemlig nyckel för Stripes testwebhook</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL till försäljningsvillkoren</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Användarvillkorens url</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

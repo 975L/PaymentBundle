@@ -62,6 +62,14 @@ class AppleCatalogWriterTest extends TestCase
         $this->assertSame('pp100', $byCall['POST /v1/inAppPurchasePriceSchedules']['included'][0]['relationships']['inAppPurchasePricePoint']['data']['id']);
     }
 
+    // Apple's own code of each language, which Google writes longer for some, a language the stores do not know being left out
+    public function testAProductIsNamedUnderApplesLanguageCodes(): void
+    {
+        $this->writer(self::KNOWN_PRODUCT)->write(new InAppProduct('back.a', 100, ['it' => 'Retro A', 'pt' => 'Verso A', 'no' => 'Bakside A', 'ja' => 'A']));
+
+        $this->assertSame(['it', 'pt-PT', 'no'], array_map(static fn (array $body): string => $body['data']['attributes']['locale'], $this->body('POST', '/v1/inAppPurchaseLocalizations')));
+    }
+
     // A product bought again and again is created as such, Apple never letting its type change afterwards
     public function testAConsumableProductIsCreatedAsOne(): void
     {

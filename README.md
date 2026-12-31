@@ -580,10 +580,11 @@ which is an integration and not a template.
 Six e-mails follow an order: its confirmation, the two shipping notices, the download links, and the two reminders
 for one left unpaid. Every one of them is composed from an `EmailTemplate` an admin edits in the back-office -
 this bundle ships no Twig body beside them. `PaymentEmailTemplateProvider` declares all six in each language the site
-offers (`framework.enabled_locales`) that has a `translations/payment.*.xlf` (French, English and Spanish are shipped),
-reading each sentence from it; `c975l:ui:email-templates:ensure` seeds the ones a site does not have yet, and
-`EmailTemplateRenderer` renders that same declaration if a row is ever deleted, so a deleted order confirmation is an
-uneditable one rather than a missing one.
+offers (`framework.enabled_locales`) that has a `translations/payment.*.xlf` (English, French, Spanish, Italian,
+German, Portuguese, Dutch, Swedish, Norwegian and Finnish are shipped), reading each sentence from it;
+`c975l:ui:email-templates:ensure` seeds the ones a site does not have yet, and `EmailTemplateRenderer` renders that
+same declaration if a row is ever deleted, so a deleted order confirmation is an uneditable one rather than a missing
+one.
 
 There is therefore exactly one place a sentence lives. Change the default wording in the catalogue and every site
 that has not overridden it follows; change it in the back-office and that site alone does, for good.
@@ -754,7 +755,7 @@ browser. The moment it is ticked is dated on the order (`withdrawalWaived`) and 
 
 The privacy policy of UiBundle's `france/privacy-policy` model names the payment providers the shop offers
 (`payment_gateways()`) in its "third-parties" section, from
-`templates/legal/privacy-policy.{fr,en,es}.html.twig` - and Apple and Google once an in-app store is set up, see
+`templates/legal/privacy-policy.<locale>.html.twig` - and Apple and Google once an in-app store is set up, see
 [selling in a mobile app](#selling-in-a-mobile-app).
 
 ---
@@ -974,7 +975,7 @@ again on a restore, calls `deliver()` again. The purchases are listed read-only 
 In-app purchases*, and the guided project `payment-in-app-setup` walks through the settings below.
 
 **The legal texts** follow on their own: once a store is fully set up, UiBundle's `france/terms-of-sales` model
-gains an "In-app purchases" section after "Payment" (`templates/legal/terms-of-sales.{fr,en,es}.html.twig`: the
+gains an "In-app purchases" section after "Payment" (`templates/legal/terms-of-sales.<locale>.html.twig`: the
 platform refunds the payment, the site owes the legal guarantees, the right of withdrawal waived by confirming the purchase),
 its "Subscriptions" section tells that one taken out in the app is changed and stopped at Apple or Google, and
 its `france/privacy-policy` names Apple and Google among the third parties. Both ask the Twig function
