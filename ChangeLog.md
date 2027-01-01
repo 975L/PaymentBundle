@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.46.2
+
+CI actions up to date
+
+- CI actions bumped: setup-php 2.41.0, codeql-action v4.39.7 (01/01/2027)
+
 ## v6.46.1
 
 Terms of sales: translations corrected
