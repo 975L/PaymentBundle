@@ -1,5 +1,15 @@
 # Changelog
 
+## v6.47.0
+
+Interface and stores in twelve more languages
+
+- Interface in Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic, the spoken narrations staying in English, French and Spanish (01/01/2027)
+- Legal texts, procedures and basket messages: in the same languages (01/01/2027)
+- `InAppProduct::STORE_LOCALES`: the same languages, the Apple code `null` for Bulgarian, Estonian, Latvian, Lithuanian and Icelandic, which the App Store does not offer [BC-Break] (01/01/2027)
+- Guided projects: the "Issue a card" button quoted under its real name (01/01/2027)
+- Guided projects: English step on the Stripe webhook reworded (01/01/2027)
+
 ## v6.46.2
 
 CI actions up to date

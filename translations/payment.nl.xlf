@@ -268,7 +268,7 @@
             </trans-unit>
             <trans-unit id="3Uhjrrk">
                 <source>description.guided_step_payment_gift_card_issue_start</source>
-                <target>De uitgifteknop staat boven de lijst, en er is geen knop voor een nieuw item: het saldo volgt uit het bedrag in plaats van te worden ingevoerd, en kan daarna niet meer worden aangepast.</target>
+                <target>De knop “Kaart uitgeven” staat boven de lijst, en er is geen knop voor een nieuw item: het saldo volgt uit het bedrag in plaats van te worden ingevoerd, en kan daarna niet meer worden aangepast.</target>
             </trans-unit>
             <trans-unit id="tOpIhxB">
                 <source>description.guided_step_payment_gift_card_issue_validity</source>

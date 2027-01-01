@@ -268,7 +268,7 @@
             </trans-unit>
             <trans-unit id="3Uhjrrk">
                 <source>description.guided_step_payment_gift_card_issue_start</source>
-                <target>C'è il pulsante Emetti, sopra l'elenco, e nessun pulsante Nuovo: il saldo nasce dall'importo invece di essere inserito, e dopo non si ritocca.</target>
+                <target>C'è il pulsante «Emetti una carta», sopra l'elenco, e nessun pulsante Nuovo: il saldo nasce dall'importo invece di essere inserito, e dopo non si ritocca.</target>
             </trans-unit>
             <trans-unit id="tOpIhxB">
                 <source>description.guided_step_payment_gift_card_issue_validity</source>

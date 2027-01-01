@@ -268,7 +268,7 @@
             </trans-unit>
             <trans-unit id="3Uhjrrk">
                 <source>description.guided_step_payment_gift_card_issue_start</source>
-                <target>Knappen Utsted, over listen, og ingen Ny-knapp: saldoen kommer av beløpet i stedet for å skrives inn, og kan ikke justeres etterpå.</target>
+                <target>Knappen «Utsted et kort», over listen, og ingen Ny-knapp: saldoen kommer av beløpet i stedet for å skrives inn, og kan ikke justeres etterpå.</target>
             </trans-unit>
             <trans-unit id="tOpIhxB">
                 <source>description.guided_step_payment_gift_card_issue_validity</source>

@@ -34,6 +34,18 @@ class LegalPrivacyPolicyTest extends TestCase
         yield ['fi'];
         yield ['da'];
         yield ['pl'];
+        yield ['el'];
+        yield ['cs'];
+        yield ['hu'];
+        yield ['ro'];
+        yield ['sk'];
+        yield ['bg'];
+        yield ['hr'];
+        yield ['sl'];
+        yield ['et'];
+        yield ['lv'];
+        yield ['lt'];
+        yield ['is'];
     }
 
     #[DataProvider('locales')]

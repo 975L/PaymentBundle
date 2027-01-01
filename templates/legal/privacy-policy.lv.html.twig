@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/lv/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Maksājumi</h3>
+<div>
+	Maksājumus apstrādā mūsu maksājumu pakalpojumu sniedzējs{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, kas ir sertificēts atbilstoši PCI-DSS. Maksājumu kartes dati tiek ievadīti pie šī pakalpojumu sniedzēja un nekad nenonāk pie mums: mēs saņemam tikai maksājuma apstiprinājumu kopā ar maksātāja e-pasta adresi un vārdu. Šie dati tiek apstrādāti saskaņā ar šī pakalpojumu sniedzēja privātuma politiku.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Pirkumi lietotnē (Apple, Google)</h3>
+<div>
+	Mobilajā lietotnē veiktos pirkumus apstrādā Apple (App Store) vai Google (Google Play), kam par tiem arī tiek maksāts. No šiem uzņēmumiem mēs saņemam pirkuma identifikatoru, informāciju par nopirkto produktu un attiecīgā gadījumā par naudas atmaksu; šie dati tiek piesaistīti jūsu kontam. Tie tiek apstrādāti saskaņā ar <a href="https://www.apple.com/legal/privacy/lv/" target="_blank" rel="noopener">Apple privātuma politiku</a> un <a href="https://policies.google.com/privacy?hl=lv" target="_blank" rel="noopener">Google</a> privātuma politiku.
+</div>
+{% endif %}

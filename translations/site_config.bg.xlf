@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Номерът на приложението в App Store Connect (информация за приложението), под който се създават продуктите in-app</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Bundle ID на приложението в App Store (напр. com.exemple.app): трансакция от друго приложение се отхвърля</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Идентификаторът на ключа от тип In-App Purchase, който проверява покупките чрез App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Съдържанието на файла SubscriptionKey_XXXX.p8 на ключа In-App Purchase, от -----BEGIN до -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID, показан в App Store Connect, в раздела за потребители и достъп, „Интеграции“; общ е за двата ключа</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Идентификаторът на екипния API ключ (достъп Admin или App Manager), който записва продуктите in-app</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Съдържанието на файла AuthKey_XXXX.p8 на екипния ключ, от -----BEGIN до -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Таен ключ по ваш избор, добавен като ?token= към push URL адреса на абонамента Pub/Sub: известие, което не го съдържа, се отхвърля</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Името на пакета на приложението в Google Play (напр. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>JSON файлът с ключа на служебния акаунт, поставен изцяло; акаунтът трябва да бъде поканен за приложението в Play Console, с права за поръчки и монетизация</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Процент от сумата без ДДС, получена за дадено произведение, който се полага на автора му в отчета за авторите (50 по подразбиране, между 0 и 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Доставчикът, чрез който магазинът приема плащания, напр. stripe или revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Срок на валидност на картата за подарък, в месеци от закупуването ѝ (12 за една година). 0 за карта без краен срок. Датата трябва да е посочена на картата, предадена на клиента.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Ставка, прилагана към линковете за плащане, създадени от административния панел, напр. 20 за 20%. 0, ако не начислявате ДДС.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Брой дни, през които поръчка, която клиентът иска да му бъде подарена, може да бъде платена чрез споделения линк. Кодът ѝ остава запазен през този срок, след което отново може да се използва: линкът продължава да работи и взема кода обратно, ако е възможно, докато поръчката не бъде изтрита след 30 дни, ако не е платена.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Идентификатори на акаунтите, чиито тестови покупки от App Store или Google Play се доставят, разделени със запетаи: този, който предоставяте за прегледа на Apple, и тези на тестерите ви. Ако е празно, не се доставя нито една тестова покупка.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Задайте true, за да приемате плащания с тестовите ключове на доставчика: никой не се таксува, а лента предупреждава клиента</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Вашият реален таен ключ за Merchant API на Revolut (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Таен ключ за Merchant API на Revolut в тестовата среда, който се използва, когато тестовите плащания са включени</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Таен ключ за подпис на реалния webhook на Revolut, който се връща само веднъж, при създаването на webhook</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Таен ключ за подпис на webhook на Revolut в тестовата среда, който се използва, когато тестовите плащания са включени</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Буквите пред годината и поредния номер, например AV за AV2026-0001. Кредитно известие се издава, когато сумата по фактурирана поръчка бъде възстановена изцяло или изгубена при спор, в поредица, отделна от тази на фактурите.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Трибуквен ISO код на валутата, напр. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Имейл адрес за скрито копие (BCC) на магазина</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Име, свързано с имейл адреса за скрито копие (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Имейл адрес, от който се изпращат имейлите</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Име, свързано с имейл адреса на подателя</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>Имейл адрес за отговорите</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Име, свързано с имейл адреса за отговор</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Работни дни между поръчката и изпращането на артикул по пощата, като интервал (напр. 1-3) или като едно число. Публикува се в Google заедно със срока за превоз; нужни са и двата, иначе не се публикува срок за доставка.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Отпечатва се в долния край на всяка фактура: регистрационен номер, номер по ДДС или основанието за освобождаване, което се отнася до вас. Само вие знаете какво е положението ви.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Буквите пред годината и поредния номер, например FA за FA2026-0001. Номерът се дава при плащането на поръчката и никога не се използва повторно.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Име на магазина, напр. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Брой дни, с които клиентът разполага, за да върне артикул, изпратен по пощата (14 = законовият срок за отказ от договора във Франция и в ЕС). Публикува се в Google заедно с държавата на магазина; ако е празно, нищо не се публикува, а файловете за изтегляне винаги се обявяват като неподлежащи на връщане.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Изпращане на имейл до адреса на сайта (email-to) за всяка платена поръчка, сключен абонамент и покупка в приложението</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Кодът на държавата, за която страницата на количката изчислява ориентировъчно разходите за доставка, преди клиентът да е въвел адреса си (напр. FR). Окончателната сума се преизчислява при плащането.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Сума в центове, от която доставката е безплатна</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Работни дни между изпращането и получаването от клиента, като интервал (напр. 2-4) или като едно число. Публикува се в Google заедно със срока за подготовка; файловете за изтегляне винаги се обявяват като доставени незабавно.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Вашият таен ключ на Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Таен ключ на Stripe, който се използва, когато тестовите плащания са включени (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Вашият таен ключ на webhook на Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Таен ключ на webhook на Stripe, който се използва, когато тестовите плащания са включени (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL адрес на Общите условия за продажба, напр. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL адрес на Общите условия за ползване, напр. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID на приложението</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Идентификатор на iOS приложението</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID на ключа In-App Purchase</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Частен ключ In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID в App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID на екипния ключ</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Частен екипен ключ (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Токен за известията от Google Play</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Име на Android пакета</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Служебен акаунт за Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Дял на авторите (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Доставчик на платежни услуги</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Валидност на картите за подарък (месеци)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Ставка на ДДС за линковете за плащане (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Валидност на споделена поръчка (дни)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Акаунти с право на тестови покупки в магазините за приложения</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Тестови плащания</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Таен ключ на Revolut</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Тестов таен ключ на Revolut</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Таен ключ на webhook на Revolut</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Тестов таен ключ на webhook на Revolut</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Префикс на кредитните известия</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Валута на магазина</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Имейл на магазина (скрито копие)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Име към имейла на магазина (скрито копие)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Имейл на магазина (подател)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Име към имейла на магазина (подател)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Имейл на магазина (отговор до)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Име към имейла на магазина (отговор до)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Срок за подготовка на пратките</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Правна информация във фактурите</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Префикс на фактурите</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Име на магазина</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Срок за връщане в магазина</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Известяване на магазина за всяка продажба</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Държава за доставка по подразбиране</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Безплатна доставка от магазина</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Срок за превоз</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Таен ключ на Stripe</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Тестов таен ключ на Stripe</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Таен ключ на webhook на Stripe</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Тестов таен ключ на webhook на Stripe</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL адрес на условията за продажба</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL адрес на условията за ползване</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

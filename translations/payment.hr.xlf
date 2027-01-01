@@ -1,0 +1,2763 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hr" datatype="plaintext" original="payment.en.xlf">
+        <body>
+            <trans-unit id="tEU63kD">
+                <source>description.charged_undelivered</source>
+                <target>Narudžbe koje su kupci platili, a nisu isporučene: %count%. Kôd koji su rabile više ih ne pokriva ili isporuka nije uspjela. Riješite uzrok (stanje na kartici, kvota kôda), a zatim ponovno pokrenite isporuku iz narudžbe ili vratite novac kupcu kod pružatelja usluga plaćanja.</target>
+            </trans-unit>
+            <trans-unit id="6XZS.VB">
+                <source>description.gift_card_how_to_use</source>
+                <target>Unesite kôd ove kartice u košaricu prije plaćanja narudžbe. Preostalo stanje može se iskoristiti za sljedeću narudžbu.</target>
+            </trans-unit>
+            <trans-unit id="v3WXbYt">
+                <source>description.gift_card_issue</source>
+                <target>Samo za slučajeve kad karticu ne stvara prodaja: znak pažnje prema kupcu, kartica prodana iz ruke u ruku, preuzimanje postojećih kartica. Kôd se određuje nasumično, prikazuje se nakon potvrde i ostaje čitljiv na popisu kartica.</target>
+            </trans-unit>
+            <trans-unit id="K8fkUSx">
+                <source>description.gift_card_pdf</source>
+                <target>Ispišite ovu stranicu, a zatim izrežite karticu duž isprekidane crte: najprije prednju, a onda stražnju stranu.</target>
+            </trans-unit>
+            <trans-unit id="GznHAbM">
+                <source>description.gift_card_recipient_email</source>
+                <target>Neobavezno. Kartica će se poslati izravno primatelju; ostavite prazno ako je želite primiti i predati sami.</target>
+            </trans-unit>
+            <trans-unit id="4eRk939">
+                <source>description.guided_project_payment_archived_invoice</source>
+                <target>Pronađite arhiviranu narudžbu nakon dvije godine kako biste kupcu ponovno dali račun</target>
+            </trans-unit>
+            <trans-unit id="lwVC22A">
+                <source>description.guided_project_payment_author_statement</source>
+                <target>Pronađite koliko svaki autor treba primiti za neki mjesec prije nego što mu to isplatite prema njegovu računu.</target>
+            </trans-unit>
+            <trans-unit id="ZqyUp7y">
+                <source>description.guided_project_payment_basket_integrity</source>
+                <target>Steknite naviku čitati što je tjedna provjera pronašla i otvarati narudžbe o kojima je riječ</target>
+            </trans-unit>
+            <trans-unit id="I8FvyoB">
+                <source>description.guided_project_payment_charged_undelivered</source>
+                <target>Riješite narudžbu koju je kupac platio, a nije primio: ponovno je isporučite ili vratite novac</target>
+            </trans-unit>
+            <trans-unit id="XBBuu0j">
+                <source>description.guided_project_payment_discount_code</source>
+                <target>Odbijte postotak ili fiksni iznos od narudžbe, u granicama koje su zadane u samom kôdu</target>
+            </trans-unit>
+            <trans-unit id="gTxUji1">
+                <source>description.guided_project_payment_export</source>
+                <target>Izvezite narudžbe s web-mjesta u tablicu, za računovođu ili neki drugi alat</target>
+            </trans-unit>
+            <trans-unit id="QI_5IB6">
+                <source>description.guided_project_payment_gateway_setup</source>
+                <target>Spremite ključeve za Stripe ili Revolut, bez kojih se nijedna narudžba ne naplaćuje</target>
+            </trans-unit>
+            <trans-unit id="3KSFe5s">
+                <source>description.guided_project_payment_gift_card_issue</source>
+                <target>Izradite karticu koju nije stvorila nijedna prodaja: znak pažnje prema kupcu, kartica prodana iz ruke u ruku, preuzimanje postojećih kartica</target>
+            </trans-unit>
+            <trans-unit id="PY60uBn">
+                <source>description.guided_project_payment_in_app_setup</source>
+                <target>Spremite Appleove i Googleove ključeve, prijavite kamo javljaju povrat novca i objavite proizvode</target>
+            </trans-unit>
+            <trans-unit id="gFRB9ZQ">
+                <source>description.guided_project_payment_order_emails</source>
+                <target>Odaberite adresu s koje se šalju poruke o narudžbama, onu na koju stižu odgovori i onu koja čuva kopiju</target>
+            </trans-unit>
+            <trans-unit id="u3MnZZK">
+                <source>description.guided_project_payment_payment_link</source>
+                <target>Napišite narudžbu za predujam, popravak ili račun i dajte njezinu adresu osobi koja plaća</target>
+            </trans-unit>
+            <trans-unit id="WBV5mik">
+                <source>description.guided_project_payment_refund_check</source>
+                <target>Shvatite što web-mjesto radi s povratom novca ili izgubljenim sporom zabilježenim kod pružatelja</target>
+            </trans-unit>
+            <trans-unit id="bDkghSo">
+                <source>description.guided_project_payment_shipping</source>
+                <target>Prođite put od narudžbi za koje treba poslati pošiljku do poruke koja svakom kupcu javlja da je njegova krenula</target>
+            </trans-unit>
+            <trans-unit id="feX2U_F">
+                <source>description.guided_project_payment_shipping_grid</source>
+                <target>Navedite koliko stoji slanje pošiljke, po zonama i težinskim razredima. Dok ništa nije upisano, sve su dostave besplatne.</target>
+            </trans-unit>
+            <trans-unit id="ZVhKaMB">
+                <source>description.guided_project_payment_shop_identity</source>
+                <target>Dajte trgovini naziv, odaberite valutu i napišite što stoji na računima, prije prve narudžbe</target>
+            </trans-unit>
+            <trans-unit id="YCCCDRX">
+                <source>description.guided_project_payment_subscription_review</source>
+                <target>Pronađite na što se član pretplatio, dokad je plaćeno i obnavlja li se pretplata.</target>
+            </trans-unit>
+            <trans-unit id="wpVNuWZ">
+                <source>description.guided_project_payment_test_mode</source>
+                <target>Provjerite cijeli tijek plaćanja bez terećenja stvarnog kupca</target>
+            </trans-unit>
+            <trans-unit id="20v9CiO">
+                <source>description.guided_project_payment_transaction_review</source>
+                <target>Usporedite plaćanje zabilježeno ovdje s njegovim stvarnim zapisom u Stripeu ili kod drugog pružatelja</target>
+            </trans-unit>
+            <trans-unit id="i6Hno6p">
+                <source>description.guided_step_payment_archived_invoice_filter</source>
+                <target>Samo ovaj gumb prikazuje arhivirane narudžbe; ostali filtri obuhvaćaju samo tekuće narudžbe.</target>
+            </trans-unit>
+            <trans-unit id="D10EUwv">
+                <source>description.guided_step_payment_archived_invoice_invoice</source>
+                <target>Isti PDF koji preuzima i kupac. Gumb se pojavljuje samo na narudžbi koja je dobila broj računa.</target>
+            </trans-unit>
+            <trans-unit id="5ktjblP">
+                <source>description.guided_step_payment_archived_invoice_open</source>
+                <target>Plaćena ili poslana narudžba nestaje s ovog popisa nakon dvije godine, po isteku zakonskog jamstva. Ipak se čuva deset godina.</target>
+            </trans-unit>
+            <trans-unit id="iOb_Ujr">
+                <source>description.guided_step_payment_archived_invoice_search</source>
+                <target>Upišite njezin broj ili adresu e-pošte kupca: pretraga ostaje unutar arhiviranih narudžbi.</target>
+            </trans-unit>
+            <trans-unit id="jEOw3H_">
+                <source>description.guided_step_payment_author_statement_month</source>
+                <target>Gumbi „Prethodni mjesec” i „Sljedeći mjesec” vode iz jednog mjeseca u drugi; autorima se obično isplaćuje protekli mjesec.</target>
+            </trans-unit>
+            <trans-unit id="9mrGjLW">
+                <source>description.guided_step_payment_author_statement_open</source>
+                <target>Obračun se otvara na tekućem mjesecu: jedan redak za svako autorovo djelo u svakoj plaćenoj narudžbi.</target>
+            </trans-unit>
+            <trans-unit id="fCDJyQi">
+                <source>description.guided_step_payment_author_statement_totals</source>
+                <target>Zbrojevi po autoru, na dnu, navode iznos bez PDV-a i udio za isplatu, a postotak se podešava u konfiguraciji plaćanja.</target>
+            </trans-unit>
+            <trans-unit id="0n9FexF">
+                <source>description.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Kad je narudžba riješena, označite redak umjesto da ponovno pokrećete cijelu provjeru: nestaje iz zadanog prikaza i sam se vraća ako se problem ponovno pojavi.</target>
+            </trans-unit>
+            <trans-unit id="oi3uhvy">
+                <source>description.guided_step_payment_basket_integrity_done</source>
+                <target>Ništa od toga samo ne podiže uzbunu: narudžba koja je naplaćena, a nikad isporučena nema ni stranicu pogreške ni poruku e-pošte koja bi na nju upozorila. Vidi se samo na ovom zaslonu, a on pomaže samo ako ga se otvori.</target>
+            </trans-unit>
+            <trans-unit id="GSYB1xh">
+                <source>description.guided_step_payment_basket_integrity_offenders</source>
+                <target>Broj ne govori što treba učiniti: ispod svakog retka popis navodi narudžbe o kojima je riječ, svaku s poveznicom koja je otvara u administracijskom sučelju. Ondje počinje posao.</target>
+            </trans-unit>
+            <trans-unit id="eiduuiL">
+                <source>description.guided_step_payment_basket_integrity_open</source>
+                <target>Zaslon okuplja sve što web-mjesto samo provjerava. Šest se redaka odnosi na vaše narudžbe: naplaćeno plaćanje čija narudžba nikad nije krenula, narudžba isporučena bez odgovarajućeg plaćanja, iznos ili valuta koji se ne podudaraju, narudžba isporučena bez broja računa, retci čiji zbroj nije točan, košarica s artiklom povučenim iz kataloga.</target>
+            </trans-unit>
+            <trans-unit id="bWJwjeF">
+                <source>description.guided_step_payment_basket_integrity_rows</source>
+                <target>Nose vrstu „basket-integrity” i svaki navodi koliko je narudžbi pronašao. Narudžbe iz testnog načina rada izuzete su: trgovina koja isprobava prodaju stvara narudžbe koje nitko ne plaća ni ne isporučuje, a sve bi se ovdje čitale kao nedostaci.</target>
+            </trans-unit>
+            <trans-unit id="Qqh3X78">
+                <source>description.guided_step_payment_basket_integrity_run</source>
+                <target>Šest se provjera samo pokreće svaki tjedan. Ovaj ih gumb pokreće odmah, ako je stranica prazna ili ako ste upravo nešto ispravili.</target>
+            </trans-unit>
+            <trans-unit id="YQe2I9y">
+                <source>description.guided_step_payment_basket_integrity_status</source>
+                <target>Tablica se otvara na onome što još treba riješiti: odaberite „Svi statusi” kako biste vidjeli i provjere koje nisu ništa pronašle.</target>
+            </trans-unit>
+            <trans-unit id="GVdEsxs">
+                <source>description.guided_step_payment_charged_undelivered_open</source>
+                <target>Narudžba koja je naplaćena, ali nije isporučena ostaje potvrđena i samo ona ima gumb iz sljedećeg koraka. Najprije riješite uzrok naveden u zapisniku: stanje na kartici, kvota kôda ili pogreška pri isporuci.</target>
+            </trans-unit>
+            <trans-unit id="aHWiDoj">
+                <source>description.guided_step_payment_charged_undelivered_refund</source>
+                <target>Ako se ne može isporučiti, vratite novac kupcu kod pružatelja usluga plaćanja: njegov webhook označava da je novac za narudžbu vraćen i na poklon-karticu vraća ono što je narudžba s nje uzela.</target>
+            </trans-unit>
+            <trans-unit id="ZADZ.pE">
+                <source>description.guided_step_payment_charged_undelivered_retry</source>
+                <target>Klik ponovno prolazi cijelu isporuku i javlja je li uspjela. Ništa se ne naplaćuje drugi put.</target>
+            </trans-unit>
+            <trans-unit id="oJE4bm6">
+                <source>description.guided_step_payment_discount_code_active</source>
+                <target>Poništavanjem oznake kôd se obustavlja, ali se ne briše niti mu se brojač vraća na nulu.</target>
+            </trans-unit>
+            <trans-unit id="849UuDC">
+                <source>description.guided_step_payment_discount_code_code</source>
+                <target>Ono što kupac unosi u košaricu. Kôd se diktira i prepisuje: neka bude kratak i bez znakova koji se mogu pročitati na dva načina.</target>
+            </trans-unit>
+            <trans-unit id="3DEfG44">
+                <source>description.guided_step_payment_discount_code_kind</source>
+                <target>Postotak ili fiksni iznos. Taj izbor daje smisao sljedećem polju jer oboje dijele isti stupac.</target>
+            </trans-unit>
+            <trans-unit id="DpPVuQw">
+                <source>description.guided_step_payment_discount_code_limits</source>
+                <target>Najveći broj narudžbi koje ga mogu iskoristiti, uz najmanji iznos koji narudžba mora dosegnuti i dva datuma između kojih vrijedi: svaki od tih uvjeta sam odbija kôd, u trenutku kad se narudžba zaključava.</target>
+            </trans-unit>
+            <trans-unit id="JGtcCMX">
+                <source>description.guided_step_payment_discount_code_live</source>
+                <target>Brojač mu povećavaju samo plaćene narudžbe, a stupac „Testni način rada” govori u kojem je načinu trgovina naplaćivala onog dana kad je napisan: kôd nastao pri isprobavanju nikad se neće moći stvarno iskoristiti.</target>
+            </trans-unit>
+            <trans-unit id="Dr3uDcp">
+                <source>description.guided_step_payment_discount_code_new</source>
+                <target>Uobičajeni gumb za dodavanje: za razliku od poklon-kartice, kôd ne sadrži nikakav iznos i piše se izravno u obrazac.</target>
+            </trans-unit>
+            <trans-unit id="paLRBJR">
+                <source>description.guided_step_payment_discount_code_open</source>
+                <target>Ondje su navedeni svi kôdovi koje je trgovina napisala, s popustom koji daju i brojem korištenja.</target>
+            </trans-unit>
+            <trans-unit id="wnKo.BR">
+                <source>description.guided_step_payment_discount_code_save</source>
+                <target>Kôd se može iskoristiti čim se spremi, u prethodno zadanim granicama.</target>
+            </trans-unit>
+            <trans-unit id="kvKGuT6">
+                <source>description.guided_step_payment_discount_code_value</source>
+                <target>Kod prve se vrste čita kao postotak, a kod druge u centima: 10 znači ili desetinu narudžbe ili deset centi manje.</target>
+            </trans-unit>
+            <trans-unit id="_U.pt07">
+                <source>description.guided_step_payment_export_format</source>
+                <target>CSV za proračunsku tablicu ili računovođu, JSON za drugi alat, SQL za ponovno učitavanje u bazu podataka. Tokeni za pristup narudžbama nikad nisu uključeni.</target>
+            </trans-unit>
+            <trans-unit id="4mR90Wq">
+                <source>description.guided_step_payment_export_open</source>
+                <target>Izvoz obuhvaća sve narudžbe iz tablice, uključujući arhivirane, bez obzira na prikazani filtar.</target>
+            </trans-unit>
+            <trans-unit id="6N_bGCl">
+                <source>description.guided_step_payment_export_payments</source>
+                <target>Isti gumb postoji i na zaslonu plaćanja: on daje stvarno naplaćene iznose, za svakog pružatelja zasebno.</target>
+            </trans-unit>
+            <trans-unit id="Vc7NPEr">
+                <source>description.guided_step_payment_gateway_setup_check</source>
+                <target>Na zaslonu provjera redak svakog pružatelja govori prolaze li njegovi ključevi doista autentifikaciju: opozvan ili pogrešno prepisan ključ izgleda kao ispravan sve do prvog kupca koji plaća.</target>
+            </trans-unit>
+            <trans-unit id="huatacW">
+                <source>description.guided_step_payment_gateway_setup_default</source>
+                <target>Kupcu se nudi svaki pružatelj čiji su ključevi spremljeni. „Pružatelj usluga plaćanja”, među postavkama iste skupine koje nisu osjetljive, određuje samo onoga koji je u košarici unaprijed odabran.</target>
+            </trans-unit>
+            <trans-unit id=".RLNiBx">
+                <source>description.guided_step_payment_gateway_setup_key</source>
+                <target>Odaberite tajni ključ svojeg pružatelja, Stripea ili Revoluta: svaki ima jedan stvarni i jedan testni. Preuzimaju se na njegovoj nadzornoj ploči, a upute za Revolut navode točno gdje.</target>
+            </trans-unit>
+            <trans-unit id="y3PeFng">
+                <source>description.guided_step_payment_gateway_setup_open</source>
+                <target>Ključevi i tajne osjetljive su postavke: konfiguracija ih navodi odvojeno, skrivene, nakon što se uključi gumb „Prikaži osjetljive podatke”.</target>
+            </trans-unit>
+            <trans-unit id="wP0C.Pt">
+                <source>description.guided_step_payment_gateway_setup_value</source>
+                <target>Zalijepite ga točno onako kako ga pružatelj daje, bez razmaka oko njega, a zatim spremite. Ponovite za testni ključ: njega rabi testni način rada.</target>
+            </trans-unit>
+            <trans-unit id="NCe._ZM">
+                <source>description.guided_step_payment_gateway_setup_webhook</source>
+                <target>Bez nje web-mjesto odbija obavijesti pružatelja i nijedna se narudžba ne označava kao plaćena. Stripe je daje pri izradi webhooka na svojoj nadzornoj ploči, gdje treba označiti checkout.session.completed, charge.refunded i charge.dispute.closed; na web-mjestu koje prodaje pretplate treba označiti i customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid i invoice.payment_failed; za Revolut ga naredba prijavljuje s ORDER_COMPLETED i DISPUTE_LOST i sprema tajnu (vidjeti upute za Revolut).</target>
+            </trans-unit>
+            <trans-unit id="pMNxMMT">
+                <source>description.guided_step_payment_gift_card_issue_amount</source>
+                <target>Unosi se u valuti trgovine i postaje cjelokupno stanje kartice, koje njezin donositelj troši na koliko god narudžbi treba.</target>
+            </trans-unit>
+            <trans-unit id="MV_WBZ1">
+                <source>description.guided_step_payment_gift_card_issue_code</source>
+                <target>Prikazuje se u poruci iznad popisa na koji se vraćate, a poslije ostaje čitljiv na popisu kartica: predajte ga osobi kojoj je kartica namijenjena.</target>
+            </trans-unit>
+            <trans-unit id=".kCwiia">
+                <source>description.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Kôd se pri potvrdi određuje nasumično, jednako kao pri kupnji: ništa se ne unosi ručno.</target>
+            </trans-unit>
+            <trans-unit id="Zbn3t9N">
+                <source>description.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Poništite oznaku „Aktivno”: košarica odbija karticu, a njezino stanje ostaje netaknuto. Isti prekidač postoji i na popisu.</target>
+            </trans-unit>
+            <trans-unit id="7YRGF83">
+                <source>description.guided_step_payment_gift_card_issue_edit</source>
+                <target>Kad netko prijavi da je kartica izgubljena ili ukradena, pronađite je na popisu po kôdu i otvorite je za uređivanje.</target>
+            </trans-unit>
+            <trans-unit id="hTHiGYg">
+                <source>description.guided_step_payment_gift_card_issue_link</source>
+                <target>Gumb za prikaz pokazuje adresu kartice, onu koju je primatelj dobio: nju ponovno šaljete kupcu koji je izgubio poruku.</target>
+            </trans-unit>
+            <trans-unit id="bR0j8lt">
+                <source>description.guided_step_payment_gift_card_issue_open</source>
+                <target>Ondje su navedene sve kartice, prodane ili ručno izdane: one napisane ovdje prepoznaju se po tome što ne navode nijednu narudžbu.</target>
+            </trans-unit>
+            <trans-unit id="BCtiTRp">
+                <source>description.guided_step_payment_gift_card_issue_save</source>
+                <target>Ako je poslije ponovno označite, kartica se nastavlja ondje gdje je stala, s istim kôdom i istim stanjem.</target>
+            </trans-unit>
+            <trans-unit id="3Uhjrrk">
+                <source>description.guided_step_payment_gift_card_issue_start</source>
+                <target>Gumb „Izdaj karticu” iznad popisa, a gumba za dodavanje nema: stanje nastaje iz iznosa umjesto da se unosi i poslije se ne mijenja.</target>
+            </trans-unit>
+            <trans-unit id="tOpIhxB">
+                <source>description.guided_step_payment_gift_card_issue_validity</source>
+                <target>Ostane li prazno, kartica nikad ne istječe. Ako je datum unesen, kartica se od tog dana ne može iskoristiti, koliko god na njoj ostalo.</target>
+            </trans-unit>
+            <trans-unit id="UVQR2oQ">
+                <source>description.guided_step_payment_in_app_setup_key</source>
+                <target>Apple traži dva ključa: „In-App Purchase” (apple-iap-key-id, apple-iap-private-key) provjerava kupnje, a ključ tima (apple-key-id, apple-private-key) piše katalog, uz apple-issuer-id, apple-bundle-id i apple-app-id. Google traži samo jedan: JSON datoteku servisnog računa, uz google-play-package-name. Upute „Prodaja u mobilnoj aplikaciji” navode gdje ih pronaći.</target>
+            </trans-unit>
+            <trans-unit id="Z6TXewN">
+                <source>description.guided_step_payment_in_app_setup_notifications</source>
+                <target>U servisu App Store Connect, obavijesti poslužitelja App Store, inačica 2: https://votre-site/payment/store/apple. Kod Googlea, Pub/Sub push pretplata na https://votre-site/payment/store/google?token=…, a token se prepisuje u google-play-notification-token. Bez njih povrat novca ništa ne oduzima, a pretplata zaustavljena u trgovini aplikacija ostaje otvorena.</target>
+            </trans-unit>
+            <trans-unit id="DzzlYGm">
+                <source>description.guided_step_payment_in_app_setup_open</source>
+                <target>Appleovi i Googleovi ključevi osjetljive su postavke: konfiguracija ih navodi odvojeno, skrivene, nakon što se uključi gumb „Prikaži osjetljive podatke”.</target>
+            </trans-unit>
+            <trans-unit id="5GMquBf">
+                <source>description.guided_step_payment_in_app_setup_publish</source>
+                <target>Naredba php bin/console c975l:payment:store:publish svaki dan sama kod Applea i Googlea izrađuje ili ažurira ono što web-mjesto prodaje, uključujući pretplate (jedan proizvod po paketu i razdoblju): u konzolama se ništa ne unosi ručno. Svaka se kupnja zatim pojavljuje u izborniku Plaćanje › Kupnje u aplikaciji.</target>
+            </trans-unit>
+            <trans-unit id="fxtwo4m">
+                <source>description.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Testna kupnja iz trgovina aplikacija isporučuje se samo korisniku navedenom u payment-store-sandbox-holders, s vrijednostima odvojenima zarezom, među postavkama skupine koje nisu osjetljive. Prije slanja aplikacije navedite račun koji dajete Appleu za pregled i račune svojih testera: aplikacija čije kupnje ne uspiju pri pregledu bit će odbijena.</target>
+            </trans-unit>
+            <trans-unit id="DILkIxt">
+                <source>description.guided_step_payment_in_app_setup_value</source>
+                <target>Zalijepite cijeli sadržaj Appleove .p8 datoteke ili Googleove JSON datoteke, točno kakav jest, a zatim spremite. Ponovite za svaku postavku trgovine aplikacija u kojoj prodajete.</target>
+            </trans-unit>
+            <trans-unit id="D9HAEMH">
+                <source>description.guided_step_payment_order_emails_done</source>
+                <target>Sljedeća potvrda narudžbe poslat će se s ove adrese, a odgovori kupca stizat će na odabranu.</target>
+            </trans-unit>
+            <trans-unit id="_oh2Ttp">
+                <source>description.guided_step_payment_order_emails_key</source>
+                <target>Bez nje se ne šalje nijedna poruka o narudžbi: to je jedina obavezna među ovim postavkama.</target>
+            </trans-unit>
+            <trans-unit id="WM7T53v">
+                <source>description.guided_step_payment_order_emails_open</source>
+                <target>Postavke skupine koje nisu osjetljive: ondje je pošiljatelj poruka e-pošte, pokraj pružatelja koji se nudi prvi.</target>
+            </trans-unit>
+            <trans-unit id="DlnJWWF">
+                <source>description.guided_step_payment_order_emails_value</source>
+                <target>Adresa na domeni web-mjesta koju njegov poslužitelj za slanje smije rabiti, a zatim spremite. Prikazani naziv, adresa za odgovor i skrivena kopija podešavaju se na isti način.</target>
+            </trans-unit>
+            <trans-unit id="AN5Mf_f">
+                <source>description.guided_step_payment_payment_link_amount</source>
+                <target>Unosi se u valuti trgovine i s uključenim porezom, kao i sve cijene ovdje; PDV se iz njega izračunava po stopi iz postavke payment-link-vat-rate.</target>
+            </trans-unit>
+            <trans-unit id="U5x.XNY">
+                <source>description.guided_step_payment_payment_link_create</source>
+                <target>Narudžba se odmah zaključava, a njezina se kratka adresa prikazuje iznad obrasca: pošaljite je SMS-om ili e-poštom, a plaća se na internetu kao i svaka druga.</target>
+            </trans-unit>
+            <trans-unit id="uzYpq.J">
+                <source>description.guided_step_payment_payment_link_description</source>
+                <target>Neobavezno: nekoliko redaka koje će kupac pročitati na svojoj narudžbi. Donovan ih može preformulirati za vas.</target>
+            </trans-unit>
+            <trans-unit id="xIPcgv8">
+                <source>description.guided_step_payment_payment_link_email</source>
+                <target>Na nju se šalje potvrda kad se narudžba plati i po njoj će se narudžba povezati s korisničkim računom kupca ako ga otvori.</target>
+            </trans-unit>
+            <trans-unit id="GryGAL7">
+                <source>description.guided_step_payment_payment_link_label</source>
+                <target>Ono što će kupac pročitati na narudžbi, na računu i u poruci potvrde: „Predujam za postavljanje parketa”, „Popravak bicikla”.</target>
+            </trans-unit>
+            <trans-unit id="MTKQxdm">
+                <source>description.guided_step_payment_payment_link_open</source>
+                <target>Poveznica za plaćanje piše se s popisa narudžbi, na koji se zatim svrstava i narudžba koju ona stvara.</target>
+            </trans-unit>
+            <trans-unit id="DSDBs8F">
+                <source>description.guided_step_payment_payment_link_start</source>
+                <target>Gumb „Poveznica za plaćanje” iznad popisa: ne treba odabrati nijedan redak jer narudžbu piše obrazac koji se njime otvara.</target>
+            </trans-unit>
+            <trans-unit id="f4r_z3e">
+                <source>description.guided_step_payment_refund_check_detail</source>
+                <target>Ondje su status, datum i iznos povrata.</target>
+            </trans-unit>
+            <trans-unit id="nxynZ8C">
+                <source>description.guided_step_payment_refund_check_fields</source>
+                <target>Povrat novca obavlja se kod pružatelja, a web-mjesto ga čita iz njegova webhooka. Potpuni povrat ili izgubljen spor: narudžba prelazi u „Vraćen novac”, ono što je prodala više se ne isporučuje, a iskorištena poklon-kartica ponovno dobiva svoj iznos. Djelomični povrat: narudžba ostaje plaćena i nadzorna ploča na to upozorava 30 dana; ako pristup treba ukinuti, vratite ostatak kod pružatelja.</target>
+            </trans-unit>
+            <trans-unit id="0VqV3Yl">
+                <source>description.guided_step_payment_refund_check_open</source>
+                <target>Popis je filtriran na narudžbe za koje je kupcu vraćen barem dio novca.</target>
+            </trans-unit>
+            <trans-unit id="SR8LZlo">
+                <source>description.guided_step_payment_shipping_done</source>
+                <target>Označena narudžba izlazi iz narudžbi koje čekaju slanje: sutrašnji arak sadržavat će samo ono što još treba poslati. Nagrada se šalje zasebno, susjednim gumbom.</target>
+            </trans-unit>
+            <trans-unit id="DdgTkfk">
+                <source>description.guided_step_payment_shipping_filter</source>
+                <target>Pošiljka kreće samo u stanju „Plaćena”: narudžba koja je samo potvrđena nije plaćena i za nju se ništa ne šalje.</target>
+            </trans-unit>
+            <trans-unit id="ojd4DBv">
+                <source>description.guided_step_payment_shipping_grid_active</source>
+                <target>Pri plaćanju se čita samo aktivna zona. Spremite, a zatim na isti način napišite sljedeću zonu.</target>
+            </trans-unit>
+            <trans-unit id="EFVqAIn">
+                <source>description.guided_step_payment_shipping_grid_check</source>
+                <target>Zaslon provjere stanja upozorava na ono što u cjeniku nedostaje: nema nijedne zone, a trgovina prodaje pošiljke, nema zadane zone ili ih je više, zona bez ijednog razreda, zona bez razreda bez gornje granice. Pročitajte ga čim cjenik napišete, a ne tek nakon mjesec dana narudžbi.</target>
+            </trans-unit>
+            <trans-unit id="dPyH5v5">
+                <source>description.guided_step_payment_shipping_grid_countries</source>
+                <target>Države u koje se dostavlja po ovoj cijeni. Ostavite prazno za zadanu zonu, u koju ulazi svaka država koja nije navedena nigdje drugdje – napišite i nju jer se inače takva narudžba odbija.</target>
+            </trans-unit>
+            <trans-unit id="ebRCRvl">
+                <source>description.guided_step_payment_shipping_grid_name</source>
+                <target>Naziv služi samo vama: „Francuska”, „Europska unija”, „Ostatak svijeta”. Kupac ga nikad ne vidi.</target>
+            </trans-unit>
+            <trans-unit id="AzxIXBG">
+                <source>description.guided_step_payment_shipping_grid_new</source>
+                <target>Zona okuplja države u koje dostavljate po istoj cijeni i sadrži svoje težinske razrede.</target>
+            </trans-unit>
+            <trans-unit id="GTiaNuM">
+                <source>description.guided_step_payment_shipping_grid_open</source>
+                <target>Zaslon navodi već napisane zone. Prazan popis znači trgovinu koja sve šalje besplatno.</target>
+            </trans-unit>
+            <trans-unit id="Q1Hw.jN">
+                <source>description.guided_step_payment_shipping_grid_rates</source>
+                <target>Jedna cijena po težinskom razredu: pošiljka se naplaćuje prema prvom razredu u koji stane. Završite razredom bez gornje granice jer se inače pošiljka teža od svih ostalih ne može naručiti.</target>
+            </trans-unit>
+            <trans-unit id="m6GSizM">
+                <source>description.guided_step_payment_shipping_labels</source>
+                <target>Jedan arak za cijelu turu slanja, otvoren na drugoj kartici: okuplja narudžbe koje čekaju slanje i imaju adresu, a javlja i kad takvih nema.</target>
+            </trans-unit>
+            <trans-unit id="XNcRLfX">
+                <source>description.guided_step_payment_shipping_open</source>
+                <target>Ondje su navedene sve narudžbe, bez obzira na stanje, a to je više nego što treba za jednu turu slanja.</target>
+            </trans-unit>
+            <trans-unit id="yH9irXB">
+                <source>description.guided_step_payment_shipping_send</source>
+                <target>U retku narudžbe koju ste upravo zapakirali. Pojavljuje se samo na plaćenoj narudžbi koja sadrži nešto za slanje i još nije označena, a klik otvara potvrdu koja bilježi slanje i obavještava kupca e-poštom.</target>
+            </trans-unit>
+            <trans-unit id="FS8I.i.">
+                <source>description.guided_step_payment_shop_identity_invoice</source>
+                <target>Prefiks stoji ispred godine i rednog broja svakog računa, na primjer FA2026-0001. Napomene se ispisuju na dnu svakog računa: matični broj tvrtke, PDV broj ili napomena o oslobođenju. Dok su prazne, nemojte označiti račun na predlošcima poruka o narudžbi.</target>
+            </trans-unit>
+            <trans-unit id="g5O.uL4">
+                <source>description.guided_step_payment_shop_identity_key</source>
+                <target>Počnite s nazivom i valutom: naziv se pojavljuje u porukama e-pošte kupcu, a valuta, kôd od tri slova poput EUR, ona je u kojoj se piše svaka narudžba.</target>
+            </trans-unit>
+            <trans-unit id="6eG0g0F">
+                <source>description.guided_step_payment_shop_identity_open</source>
+                <target>Naziv, valuta, država za procjenu troškova dostave, prag za besplatnu dostavu, rok za povrat, prefiks i napomene na računima: ovdje se podešava sve što trgovinu predstavlja kupcu.</target>
+            </trans-unit>
+            <trans-unit id="jEIxymA">
+                <source>description.guided_step_payment_shop_identity_value</source>
+                <target>Upišite vrijednost, a zatim spremite. Iznosi, poput praga za besplatnu dostavu, pišu se u centima.</target>
+            </trans-unit>
+            <trans-unit id="M87C7i9">
+                <source>description.guided_step_payment_subscription_review_detail</source>
+                <target>Paket, razdoblje, cijena, kraj plaćenog razdoblja, zaustavljanje obnove te ili datum odricanja od prava odustajanja od ugovora ili početak pretplate odgođen do isteka 14 dana.</target>
+            </trans-unit>
+            <trans-unit id="OAU50fq">
+                <source>description.guided_step_payment_subscription_review_open</source>
+                <target>Popis ažurira pružatelj usluga plaćanja: ondje se ništa ne izrađuje ni ne mijenja ručno.</target>
+            </trans-unit>
+            <trans-unit id="btj2amS">
+                <source>description.guided_step_payment_subscription_review_orders</source>
+                <target>Svako je plaćeno razdoblje narudžba sa svojim računom, na zaslonu narudžbi: povrat novca ondje se čita kao i za svaku drugu narudžbu.</target>
+            </trans-unit>
+            <trans-unit id="LQKFQtI">
+                <source>description.guided_step_payment_test_mode_check</source>
+                <target>Košarica prikazuje traku testnog plaćanja; provedite cijelo plaćanje kako biste provjerili prelazi li narudžba doista u plaćenu.</target>
+            </trans-unit>
+            <trans-unit id="5fp.gYP">
+                <source>description.guided_step_payment_test_mode_disable</source>
+                <target>Isti prečac, s promijenjenom oznakom, vraća trgovinu na stvarne ključeve.</target>
+            </trans-unit>
+            <trans-unit id="D03l6hW">
+                <source>description.guided_step_payment_test_mode_done</source>
+                <target>Testno plaćanje ostaje među plaćanjima, a prepoznaje se po tome što njegova narudžba nema račun: proba nikad ne ulazi u slijed računa.</target>
+            </trans-unit>
+            <trans-unit id="b.OhtKa">
+                <source>description.guided_step_payment_test_mode_enable</source>
+                <target>Trgovina prelazi na testne ključeve aktivnog pružatelja; nikoga se ne tereti dok je testni način uključen.</target>
+            </trans-unit>
+            <trans-unit id="VGy3T5j">
+                <source>description.guided_step_payment_test_mode_open</source>
+                <target>Ondje je prečac za testna plaćanja, pokraj onoga za održavanje.</target>
+            </trans-unit>
+            <trans-unit id="phQo4Nv">
+                <source>description.guided_step_payment_transaction_review_basket</source>
+                <target>Polje „Košarica” vodi na narudžbu, na kojoj su adresa, sadržaj i status.</target>
+            </trans-unit>
+            <trans-unit id="jAHoQn_">
+                <source>description.guided_step_payment_transaction_review_detail</source>
+                <target>Ondje su zajedno izvorna košarica, valuta i identifikator transakcije.</target>
+            </trans-unit>
+            <trans-unit id="dCEEEkE">
+                <source>description.guided_step_payment_transaction_review_open</source>
+                <target>Ondje je navedeno svako plaćanje s pružateljem, iznosom i statusom.</target>
+            </trans-unit>
+            <trans-unit id="BkNaLjq">
+                <source>description.guided_step_payment_transaction_review_provider</source>
+                <target>Sam identifikator transakcije poveznica je na Stripeovu nadzornu ploču ako je zabilježen. Revolut ne objavljuje stalnu adresu narudžbe pa se za njega prikazuje samo identifikator.</target>
+            </trans-unit>
+            <trans-unit id="50K91Az">
+                <source>description.partial_refunds</source>
+                <target>Narudžbe s djelomičnim povratom novca u zadnjih 30 dana koje i dalje daju pristup onomu što su prodale: %count%. Provjerite kod pružatelja usluga plaćanja je li to doista namjera: samo potpuni povrat ukida pristup.</target>
+            </trans-unit>
+            <trans-unit id="bedYlU5">
+                <source>description.payment_gateway_unavailable</source>
+                <target>Postavka „Pružatelj usluga plaćanja” prazna je ili navodi pružatelja kojeg nijedan bundle ne registrira: nijedna se košarica ne može platiti.</target>
+            </trans-unit>
+            <trans-unit id="YiSizEr">
+                <source>description.payment_keys_missing</source>
+                <target>Stvarni ključevi za %gateway% nisu uneseni ili se ne mogu pročitati: potvrđivanje košarice ne uspijeva.</target>
+            </trans-unit>
+            <trans-unit id="w24YblQ">
+                <source>description.payment_keys_missing_test</source>
+                <target>Testna su plaćanja uključena, a testni ključevi za %gateway% nisu uneseni ili se ne mogu pročitati: potvrđivanje košarice ne uspijeva.</target>
+            </trans-unit>
+            <trans-unit id="pxD19ev">
+                <source>description.payment_link</source>
+                <target>Naplatite ono što katalog ne prodaje: predujam, popravak, račun. Narudžba se odmah zaključava, a njezina se poveznica plaća na internetu kao i svaka druga.</target>
+            </trans-unit>
+            <trans-unit id="L1QL409">
+                <source>description.shop_email_bcc_missing</source>
+                <target>„E-pošta trgovine (skrivena kopija)” prazna je: ne čuva se nijedna kopija potvrda narudžbi i poveznica za preuzimanje. Unesite adresu kako bi ostao trag.</target>
+            </trans-unit>
+            <trans-unit id="Fh4ZLEx">
+                <source>description.vat_number</source>
+                <target>PDV identifikacijski broj za trgovinu unutar EU-a, ispisan na računu (FR12345678901)</target>
+            </trans-unit>
+            <trans-unit id="QtEQVTk">
+                <source>error.already_ordered</source>
+                <target>Ova je narudžba već zabilježena: vaša košarica kreće ispočetka</target>
+            </trans-unit>
+            <trans-unit id="rbixXQO">
+                <source>error.checkout_other_mode</source>
+                <target>Ova je narudžba izvršena u drugom načinu plaćanja: vaša košarica kreće ispočetka</target>
+            </trans-unit>
+            <trans-unit id="3CzEeUY">
+                <source>error.code_changed</source>
+                <target>Ovaj kôd više nije onaj koji je vrijedio za ovu narudžbu: cijena je ažurirana</target>
+            </trans-unit>
+            <trans-unit id="h4gxgNh">
+                <source>error.code_exhausted</source>
+                <target>Ovaj je kôd već iskorišten predviđeni broj puta</target>
+            </trans-unit>
+            <trans-unit id="Zw68nMH">
+                <source>error.code_expired</source>
+                <target>Ovaj kôd više ne vrijedi</target>
+            </trans-unit>
+            <trans-unit id="vZgknjQ">
+                <source>error.code_live_in_test_mode</source>
+                <target>Ovo je produkcijski kôd: trgovina je u testnom načinu rada i prihvaća samo kôdove izrađene u testnom načinu</target>
+            </trans-unit>
+            <trans-unit id="SKCoANx">
+                <source>error.code_minimum</source>
+                <target>Za ovaj kôd košarica mora iznositi najmanje %amount% €</target>
+            </trans-unit>
+            <trans-unit id="RsoK3pS">
+                <source>error.code_no_balance</source>
+                <target>Na ovoj poklon-kartici više nema sredstava</target>
+            </trans-unit>
+            <trans-unit id="j49DYb3">
+                <source>error.code_nothing_to_discount</source>
+                <target>Na ovoj košarici nema se što odbiti</target>
+            </trans-unit>
+            <trans-unit id="5uJUWl6">
+                <source>error.code_too_many_attempts</source>
+                <target>Isprobano je previše kôdova: pričekajte nekoliko minuta prije nego što pokušate s drugim</target>
+            </trans-unit>
+            <trans-unit id="lkpD2cn">
+                <source>error.code_unknown</source>
+                <target>Ovaj kôd ne postoji</target>
+            </trans-unit>
+            <trans-unit id="b1C5KYM">
+                <source>error.code_wrong_currency</source>
+                <target>Ova je poklon-kartica u drugoj valuti nego ova košarica</target>
+            </trans-unit>
+            <trans-unit id="3gxyS_O">
+                <source>error.payment_link_not_addable</source>
+                <target>Poveznica za plaćanje ne može se dodati u košaricu.</target>
+            </trans-unit>
+            <trans-unit id="CLPNUH3">
+                <source>error.quantity_invalid</source>
+                <target>Ova količina nije valjana: uklonite ovaj redak iz košarice ili dodajte barem jedan komad</target>
+            </trans-unit>
+            <trans-unit id="9Aypio_">
+                <source>error.shipping_changed</source>
+                <target>Dostava na navedenu adresu ne stoji onoliko koliko je košarica procijenila: cijena je ažurirana</target>
+            </trans-unit>
+            <trans-unit id="z1oPU0i">
+                <source>error.shipping_too_heavy</source>
+                <target>Ova pošiljka premašuje težinu koju trgovina šalje na to odredište: kontaktirajte nas kako biste dovršili narudžbu</target>
+            </trans-unit>
+            <trans-unit id="YohpwqS">
+                <source>error.shipping_unavailable</source>
+                <target>Trgovina ne šalje u tu državu: kontaktirajte nas kako biste dovršili narudžbu</target>
+            </trans-unit>
+            <trans-unit id="gpfPxFn">
+                <source>error.subscription_not_addable</source>
+                <target>Pretplata se ugovara sa stranice svojeg paketa, a ne iz košarice.</target>
+            </trans-unit>
+            <trans-unit id="V4BfzVa">
+                <source>flash.age_verification_required</source>
+                <target>Vaša košarica sadrži artikl namijenjen samo punoljetnim osobama: potvrdite svoju dob prije plaćanja.</target>
+            </trans-unit>
+            <trans-unit id="9l6W7jL">
+                <source>flash.basket_kept_paid</source>
+                <target>Ova košarica nije izbrisana: pokazalo se da je plaćanje uspjelo, pa se čuva kao narudžba</target>
+            </trans-unit>
+            <trans-unit id="VQae9u1">
+                <source>flash.delivery_retried</source>
+                <target>Narudžba je isporučena</target>
+            </trans-unit>
+            <trans-unit id="fGDV01D">
+                <source>flash.delivery_still_held</source>
+                <target>Narudžba se još uvijek nije mogla isporučiti: kôd je ne pokriva ili isporuka i dalje ne uspijeva (pogledajte zapisnik)</target>
+            </trans-unit>
+            <trans-unit id="KVIUnzj">
+                <source>flash.gift_card_issued</source>
+                <target>Poklon-kartica je izdana. Njezin kôd je %code%.</target>
+            </trans-unit>
+            <trans-unit id="FoMAdAa">
+                <source>flash.no_shipping_labels</source>
+                <target>Nijedna narudžba s adresom za ispis ne čeka slanje.</target>
+            </trans-unit>
+            <trans-unit id="AZ4HA_b">
+                <source>flash.order_not_deletable</source>
+                <target>Narudžba, račun i njihovo plaćanje knjigovodstvene su isprave: ne mogu se izbrisati</target>
+            </trans-unit>
+            <trans-unit id="dvhXWqe">
+                <source>flash.payment_link_created</source>
+                <target>Poveznica za plaćanje je izrađena.</target>
+            </trans-unit>
+            <trans-unit id="tKqVN0W">
+                <source>flash.payment_test_mode_disabled</source>
+                <target>Testna plaćanja su isključena: trgovina ponovno stvarno naplaćuje.</target>
+            </trans-unit>
+            <trans-unit id="j7S84W9">
+                <source>flash.payment_test_mode_enabled</source>
+                <target>Testna plaćanja su uključena: rabe se testni ključevi i nikoga se ne tereti.</target>
+            </trans-unit>
+            <trans-unit id="g9gMGrm">
+                <source>flash.payment_unavailable</source>
+                <target>Plaćanje trenutačno nije dostupno, vaša je košarica sačuvana. Pokušajte ponovno poslije ili nas kontaktirajte.</target>
+            </trans-unit>
+            <trans-unit id="PDyehaa">
+                <source>flash.sign_in_to_order</source>
+                <target>Prijavite se ili izradite račun kako biste dovršili narudžbu, vaša je košarica sačuvana.</target>
+            </trans-unit>
+            <trans-unit id="Ck8jCCG">
+                <source>flash.subscription_cancel_failed</source>
+                <target>Obnovu nije bilo moguće zaustaviti, pokušajte ponovno ili nas kontaktirajte.</target>
+            </trans-unit>
+            <trans-unit id="EoTVyhU">
+                <source>flash.subscription_canceled</source>
+                <target>Obnova je zaustavljena: vaša pretplata ostaje aktivna do kraja plaćenog razdoblja.</target>
+            </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>Promjena nije uspjela i vaša pretplata ostaje ista. Ako je vaša banka odbila plaćanje, promijenite karticu i pokušajte ponovno.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Vaša je pretplata promijenjena, s trenutačnim učinkom.</target>
+            </trans-unit>
+            <trans-unit id="TS_GxnT">
+                <source>flash.subscription_expired</source>
+                <target>Obrazac je istekao, pokušajte ponovno.</target>
+            </trans-unit>
+            <trans-unit id="_ju.jak">
+                <source>flash.subscription_manage_failed</source>
+                <target>Stranicu za upravljanje načinom plaćanja nije bilo moguće otvoriti, pokušajte ponovno.</target>
+            </trans-unit>
+            <trans-unit id="BYkskh8">
+                <source>flash.subscription_not_available</source>
+                <target>Ova se pretplata trenutačno ne može ugovoriti.</target>
+            </trans-unit>
+            <trans-unit id="KqrR67J">
+                <source>flash.subscription_waiver_required</source>
+                <target>Označite zahtjev za trenutačni pristup i odricanje od prava odustajanja od ugovora kako biste promijenili pretplatu.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>Vaša je pretplata otkazana prije početka: ništa vam se ne naplaćuje.</target>
+            </trans-unit>
+            <trans-unit id="HeErg7y">
+                <source>flash.withdrawal_waiver_required</source>
+                <target><![CDATA[Označite odricanje od prava odustajanja od ugovora kako biste platili ovu narudžbu.]]></target>
+            </trans-unit>
+            <trans-unit id="PoSrlv.">
+                <source>help.code_test_mode</source>
+                <target>Izrađeno dok je trgovina bila u testnom načinu rada: može se iskoristiti samo u testnom načinu, nikad za stvarnu narudžbu</target>
+            </trans-unit>
+            <trans-unit id="wsMISUb">
+                <source>help.discount_code</source>
+                <target>Ono što kupac unosi u košaricu, velikim slovima</target>
+            </trans-unit>
+            <trans-unit id="rxM3zqG">
+                <source>help.discount_currency</source>
+                <target>Ostavite prazno kako bi kôd vrijedio bez obzira na valutu košarice</target>
+            </trans-unit>
+            <trans-unit id="it3aDu8">
+                <source>help.discount_max_uses</source>
+                <target>0 za neograničen broj korištenja</target>
+            </trans-unit>
+            <trans-unit id="bRAdeUt">
+                <source>help.discount_minimum</source>
+                <target>Uspoređuje se s artiklima prije popusta, bez troškova dostave</target>
+            </trans-unit>
+            <trans-unit id="buDuG.H">
+                <source>help.discount_value</source>
+                <target>Ovisno o odabranoj vrsti: postotak (10 za 10 %) ili iznos u centima (500 za 5 €) – isti stupac sadrži oboje, pa se unosi kao cijeli broj</target>
+            </trans-unit>
+            <trans-unit id="lz.QKvF">
+                <source>help.gift_card_amount</source>
+                <target>Koliko će kartica vrijediti svojem donositelju</target>
+            </trans-unit>
+            <trans-unit id="WekZCcz">
+                <source>help.gift_card_valid_until</source>
+                <target>Ostavite prazno za trajanje zadano u postavkama (zadano je godina dana od danas)</target>
+            </trans-unit>
+            <trans-unit id="sBgTOyN">
+                <source>help.payment_link_amount</source>
+                <target>S uključenim porezom. PDV se iz njega izračunava po stopi zadanoj u konfiguraciji.</target>
+            </trans-unit>
+            <trans-unit id="zQgRYkD">
+                <source>help.payment_link_email</source>
+                <target>Adresa na koju će se poslati potvrda plaćanja.</target>
+            </trans-unit>
+            <trans-unit id="qP_w3U6">
+                <source>help.payment_link_label</source>
+                <target>Ono što će kupac pročitati na stranici za plaćanje i na potvrdi.</target>
+            </trans-unit>
+            <trans-unit id="u9p6rCY">
+                <source>help.shipping_countries</source>
+                <target>Države u koje se dostavlja po ovoj cijeni. Ostavite prazno za zadanu zonu, u koju ulazi svaka država koja nije navedena ni u jednoj drugoj.</target>
+            </trans-unit>
+            <trans-unit id="N2PtoAX">
+                <source>help.shipping_rates</source>
+                <target>Jedna cijena po težinskom razredu. Pošiljka se naplaćuje prema prvom razredu u koji stane. Bez razreda koji pokriva njezinu težinu narudžba se odbija: završite razredom bez gornje granice.</target>
+            </trans-unit>
+            <trans-unit id="e4OF92e">
+                <source>help.shipping_zone_name</source>
+                <target>Naziv koji joj dajete: „Francuska”, „Europska unija”, „Ostatak svijeta”. Kupac ga ne vidi.</target>
+            </trans-unit>
+            <trans-unit id="iMFHcrw">
+                <source>label.account_invitation</source>
+                <target>Izradite račun kako biste u svakom trenutku mogli pronaći svoje narudžbe i preuzimanja.</target>
+            </trans-unit>
+            <trans-unit id="bjeFftJ">
+                <source>label.account_invitation_link</source>
+                <target>Izradi moj račun sa stranice ove narudžbe</target>
+            </trans-unit>
+            <trans-unit id="6xRnWtC">
+                <source>label.active</source>
+                <target>Aktivno</target>
+            </trans-unit>
+            <trans-unit id="4jca4DY">
+                <source>label.added</source>
+                <target>dodano!</target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Adresa</target>
+            </trans-unit>
+            <trans-unit id="5Pwts.H">
+                <source>label.all_orders</source>
+                <target>Sve moje narudžbe</target>
+            </trans-unit>
+            <trans-unit id="tz_0QiL">
+                <source>label.amount</source>
+                <target>Iznos</target>
+            </trans-unit>
+            <trans-unit id="aOXKnhI">
+                <source>label.amount_due</source>
+                <target>Za plaćanje</target>
+            </trans-unit>
+            <trans-unit id="NMKPjze">
+                <source>label.archived</source>
+                <target>Arhivirana</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Artikl</target>
+            </trans-unit>
+            <trans-unit id="y2lMvO3">
+                <source>label.author_statement</source>
+                <target>Obračun za autore</target>
+            </trans-unit>
+            <trans-unit id="OCMHtSZ">
+                <source>label.author_statement_author</source>
+                <target>Autor</target>
+            </trans-unit>
+            <trans-unit id="I4QtYnz">
+                <source>label.author_statement_collected</source>
+                <target>Naplaćeno</target>
+            </trans-unit>
+            <trans-unit id="oZcFxuO">
+                <source>label.author_statement_date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="fHHkUbE">
+                <source>label.author_statement_empty</source>
+                <target>Ovaj mjesec nije prodano nijedno autorsko djelo.</target>
+            </trans-unit>
+            <trans-unit id="5_7xJhU">
+                <source>label.author_statement_net</source>
+                <target>Bez PDV-a</target>
+            </trans-unit>
+            <trans-unit id="no1zJ84">
+                <source>label.author_statement_next</source>
+                <target>Sljedeći mjesec</target>
+            </trans-unit>
+            <trans-unit id="J5rtKcr">
+                <source>label.author_statement_order</source>
+                <target>Narudžba</target>
+            </trans-unit>
+            <trans-unit id="3fJ2TGO">
+                <source>label.author_statement_previous</source>
+                <target>Prethodni mjesec</target>
+            </trans-unit>
+            <trans-unit id="ExgMSXE">
+                <source>label.author_statement_share</source>
+                <target>Udio autora</target>
+            </trans-unit>
+            <trans-unit id="vqupOnf">
+                <source>label.author_statement_title</source>
+                <target>Obračun za autore, %month%</target>
+            </trans-unit>
+            <trans-unit id="zz8fXsM">
+                <source>label.author_statement_totals</source>
+                <target>Zbrojevi po autoru</target>
+            </trans-unit>
+            <trans-unit id="cOQz4QL">
+                <source>label.author_statement_work</source>
+                <target>Djelo</target>
+            </trans-unit>
+            <trans-unit id="ILp1c_1">
+                <source>label.back_to_orders</source>
+                <target>Natrag na moje narudžbe</target>
+            </trans-unit>
+            <trans-unit id="T8.rAB6">
+                <source>label.balance</source>
+                <target>Stanje</target>
+            </trans-unit>
+            <trans-unit id="56tqkOW">
+                <source>label.basket</source>
+                <target>Košarica</target>
+            </trans-unit>
+            <trans-unit id="sYCgnMW">
+                <source>label.basket_counterparts_reminder</source>
+                <target>Podsjetnik na naručene nagrade:</target>
+            </trans-unit>
+            <trans-unit id="0PeYSNW">
+                <source>label.basket_delivered</source>
+                <target>Vaša je narudžba poslana na adresu:</target>
+            </trans-unit>
+            <trans-unit id="mkcfkL6">
+                <source>label.basket_delivery</source>
+                <target>Vaša će narudžba biti poslana na adresu:</target>
+            </trans-unit>
+            <trans-unit id="kWNz7g9">
+                <source>label.basket_download</source>
+                <target>Kupili ste digitalne proizvode: poslana vam je poruka e-pošte s uputama za preuzimanje.</target>
+            </trans-unit>
+            <trans-unit id="HVTPZS0">
+                <source>label.basket_empty</source>
+                <target>Vaša je košarica prazna</target>
+            </trans-unit>
+            <trans-unit id="KqxCJzy">
+                <source>label.basket_products_reminder</source>
+                <target>Podsjetnik na naručene proizvode:</target>
+            </trans-unit>
+            <trans-unit id="ASotSRN">
+                <source>label.basket_reminder</source>
+                <target>Vaša vas narudžba čeka</target>
+            </trans-unit>
+            <trans-unit id="H34EUHn">
+                <source>label.basket_reminder_first</source>
+                <target>Potvrdili ste ovu narudžbu, ali je niste platili. Možete je platiti jednim klikom, bez ponovnog unosa podataka.</target>
+            </trans-unit>
+            <trans-unit id="VQXo.tb">
+                <source>label.basket_reminder_ignore</source>
+                <target>Ako ste se predomislili, ne morate učiniti ništa: ova se narudžba automatski briše, zajedno s podacima koje ste u njoj unijeli. Broj dana do brisanja: %days%.</target>
+            </trans-unit>
+            <trans-unit id=".jDW_P9">
+                <source>label.basket_reminder_pay</source>
+                <target>Plati moju narudžbu</target>
+            </trans-unit>
+            <trans-unit id="CHw4Ao0">
+                <source>label.basket_reminder_second</source>
+                <target>Vaša narudžba još nije plaćena. Ovo je zadnja poruka koju vam o njoj šaljemo.</target>
+            </trans-unit>
+            <trans-unit id="2k6GVfP">
+                <source>label.basket_reminder_unsubscribe</source>
+                <target>Ovu poruku primate jer ste izvršili ovu narudžbu, a niste je platili. Ako više ne želite primati obavijesti o njoj: %url%</target>
+            </trans-unit>
+            <trans-unit id="LD7JcTE">
+                <source>label.basket_reminder_unsubscribe_button</source>
+                <target>Ne želim više podsjetnike</target>
+            </trans-unit>
+            <trans-unit id="GilkGBL">
+                <source>label.basket_reminder_unsubscribe_confirm</source>
+                <target>Zaustavi podsjetnike</target>
+            </trans-unit>
+            <trans-unit id="PlWktlj">
+                <source>label.basket_reminder_unsubscribed</source>
+                <target>Podsjetnici su zaustavljeni</target>
+            </trans-unit>
+            <trans-unit id="smYk0AL">
+                <source>label.basket_status_new</source>
+                <target>Nova</target>
+            </trans-unit>
+            <trans-unit id="QvVraMh">
+                <source>label.basket_status_paid</source>
+                <target>Plaćena</target>
+            </trans-unit>
+            <trans-unit id="s27dSTq">
+                <source>label.basket_status_refunded</source>
+                <target>Vraćen novac</target>
+            </trans-unit>
+            <trans-unit id="tFsSVGR">
+                <source>label.basket_status_shipped</source>
+                <target>Poslana</target>
+            </trans-unit>
+            <trans-unit id="lM7WrUI">
+                <source>label.basket_status_validated</source>
+                <target>Potvrđena</target>
+            </trans-unit>
+            <trans-unit id="XC.lbLS">
+                <source>label.basket_thanks</source>
+                <target>Hvala vam na narudžbi i povjerenju!</target>
+            </trans-unit>
+            <trans-unit id="WpVvGrq">
+                <source>label.baskets</source>
+                <target>Košarice</target>
+            </trans-unit>
+            <trans-unit id="4wcJtt6">
+                <source>label.billed_to</source>
+                <target>Račun izdan na ime</target>
+            </trans-unit>
+            <trans-unit id="ZfMfjHp">
+                <source>label.block_shipping</source>
+                <target>Troškovi dostave</target>
+            </trans-unit>
+            <trans-unit id="9A7z8zX">
+                <source>label.block_shipping_description</source>
+                <target>Navodi koliko stoji dostava: iznos se čita iz cjenika dostave, a prag za besplatnu dostavu iz konfiguracije trgovine</target>
+            </trans-unit>
+            <trans-unit id="0pV09w2">
+                <source>label.block_shipping_note</source>
+                <target>Napomena (neobavezno)</target>
+            </trans-unit>
+            <trans-unit id="yB865Qi">
+                <source>label.block_subscription_offers</source>
+                <target>Pretplatni paketi</target>
+            </trans-unit>
+            <trans-unit id="FZBxsZX">
+                <source>label.block_subscription_offers_cta_help</source>
+                <target>Prikazuje se samo posjetiteljima, ispod paketa, a na ovu adresu vodi i gumb svakog paketa. Bez teksta ili bez adrese gumbi vode na prijavu.</target>
+            </trans-unit>
+            <trans-unit id="aYBHmtn">
+                <source>label.block_subscription_offers_cta_label</source>
+                <target>Tekst gumba</target>
+            </trans-unit>
+            <trans-unit id="wPSpRvj">
+                <source>label.block_subscription_offers_description</source>
+                <target>Pretplate u prodaji jedna pokraj druge, mjesečno ili godišnje, s uštedom na godišnjoj razini i onim što svaka uključuje</target>
+            </trans-unit>
+            <trans-unit id="t9d9.Qz">
+                <source>label.block_title</source>
+                <target>Naslov (neobavezno)</target>
+            </trans-unit>
+            <trans-unit id="Dvjcu4f">
+                <source>label.business_invoice</source>
+                <target>Račun na ime tvrtke (neobavezno)</target>
+            </trans-unit>
+            <trans-unit id="pVZ2WV6">
+                <source>label.category_shop</source>
+                <target>Trgovina</target>
+            </trans-unit>
+            <trans-unit id="fYt2G8k">
+                <source>label.charged_undelivered</source>
+                <target>Naplaćene, a neisporučene narudžbe</target>
+            </trans-unit>
+            <trans-unit id="rMc4Pre">
+                <source>label.choose_gateway</source>
+                <target>Kako želite platiti?</target>
+            </trans-unit>
+            <trans-unit id="MXpeMi7">
+                <source>label.city</source>
+                <target>Grad</target>
+            </trans-unit>
+            <trans-unit id="iNYYeH9">
+                <source>label.code</source>
+                <target>Kôd za popust ili poklon-kartica</target>
+            </trans-unit>
+            <trans-unit id="ZFGlPbC">
+                <source>label.code_apply</source>
+                <target>Primijeni</target>
+            </trans-unit>
+            <trans-unit id="TTURsI7">
+                <source>label.code_placeholder</source>
+                <target>Unesite svoj kôd</target>
+            </trans-unit>
+            <trans-unit id="QwIPz_y">
+                <source>label.code_promotional</source>
+                <target>Kôd</target>
+            </trans-unit>
+            <trans-unit id="bvur5RG">
+                <source>label.company</source>
+                <target>Naziv tvrtke</target>
+            </trans-unit>
+            <trans-unit id="soKgtX1">
+                <source>label.confirm_order</source>
+                <target>Potvrda vaše narudžbe</target>
+            </trans-unit>
+            <trans-unit id="LtIzslW">
+                <source>label.confirmation_email_sent</source>
+                <target>Poslana vam je poruka e-pošte s potvrdom.</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Sadržaj</target>
+            </trans-unit>
+            <trans-unit id="O1_33s2">
+                <source>label.continue_shopping</source>
+                <target>Nastavi kupnju</target>
+            </trans-unit>
+            <trans-unit id="fEZoz_Y">
+                <source>label.contributor_help</source>
+                <target>Ako želite, ostavite poruku podrške; pojavit će se na web-mjestu. U slučaju objave upotrijebit će se potpis.</target>
+            </trans-unit>
+            <trans-unit id="FpV5TI4">
+                <source>label.contributor_message</source>
+                <target>Poruka podržavatelja</target>
+            </trans-unit>
+            <trans-unit id="0oDXXjE">
+                <source>label.counterpart_with_shipping</source>
+                <target>Nagrada koja se šalje</target>
+            </trans-unit>
+            <trans-unit id="ntZF4vd">
+                <source>label.counterpart_without_shipping</source>
+                <target>Nagrada bez slanja</target>
+            </trans-unit>
+            <trans-unit id="UID7nSb">
+                <source>label.counterparts_shipped</source>
+                <target>Slanje naručenih nagrada</target>
+            </trans-unit>
+            <trans-unit id="dVpp9GV">
+                <source>label.country</source>
+                <target>Država</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Stvaranje</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Odobrenje (storno računa)</target>
+            </trans-unit>
+            <trans-unit id="5rtvyyn">
+                <source>label.crowdfunding_information</source>
+                <target>Sudjelovali ste u skupnom financiranju: poslana vam je poruka e-pošte s informacijama.</target>
+            </trans-unit>
+            <trans-unit id="AdZ6CDL">
+                <source>label.currency</source>
+                <target>Valuta</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="VAiO2A1">
+                <source>label.days</source>
+                <target>dana</target>
+            </trans-unit>
+            <trans-unit id="FgT.mx7">
+                <source>label.decrease_quantity</source>
+                <target>Smanji količinu</target>
+            </trans-unit>
+            <trans-unit id="uoyeLTR">
+                <source>label.delivery</source>
+                <target>Dostava</target>
+            </trans-unit>
+            <trans-unit id="Zb4xuOb">
+                <source>label.description</source>
+                <target>Opis</target>
+            </trans-unit>
+            <trans-unit id="BzQ0sE9">
+                <source>label.digital_item</source>
+                <target>Digitalni artikl</target>
+            </trans-unit>
+            <trans-unit id="zmXwlJ5">
+                <source>label.digital_items</source>
+                <target>Digitalni proizvodi</target>
+            </trans-unit>
+            <trans-unit id="SEjSKCY">
+                <source>label.discount</source>
+                <target>Popust</target>
+            </trans-unit>
+            <trans-unit id="VMB8nVD">
+                <source>label.discount_amount</source>
+                <target>Fiksni iznos</target>
+            </trans-unit>
+            <trans-unit id="K4.slkF">
+                <source>label.discount_kind</source>
+                <target>Vrsta</target>
+            </trans-unit>
+            <trans-unit id="JKqmM3E">
+                <source>label.discount_percentage</source>
+                <target>Postotak</target>
+            </trans-unit>
+            <trans-unit id="Ot56xRJ">
+                <source>label.discount_value</source>
+                <target>Vrijednost</target>
+            </trans-unit>
+            <trans-unit id=".QEn94j">
+                <source>label.discounts</source>
+                <target>Kôdovi za popust</target>
+            </trans-unit>
+            <trans-unit id="tLGn0en">
+                <source>label.download</source>
+                <target>Preuzmi</target>
+            </trans-unit>
+            <trans-unit id="rC5b8sL">
+                <source>label.download_credit_note</source>
+                <target>Preuzmi odobrenje</target>
+            </trans-unit>
+            <trans-unit id="_Z0psnt">
+                <source>label.download_information</source>
+                <target>Informacije o preuzimanju</target>
+            </trans-unit>
+            <trans-unit id="0sJ4CoA">
+                <source>label.download_instructions</source>
+                <target>Datoteke preuzmite putem poveznica u nastavku. Broj dana do isteka poveznica: %days%.</target>
+            </trans-unit>
+            <trans-unit id="cgEq.1G">
+                <source>label.download_invoice</source>
+                <target>Preuzmi račun</target>
+            </trans-unit>
+            <trans-unit id="vg1gH_I">
+                <source>label.downloads_available</source>
+                <target>Vaše su digitalne kupnje dostupne.</target>
+            </trans-unit>
+            <trans-unit id="ykW6lkh">
+                <source>label.email</source>
+                <target>E-pošta</target>
+            </trans-unit>
+            <trans-unit id="Vp2aRbL">
+                <source>label.empty_basket</source>
+                <target>Isprazni košaricu</target>
+            </trans-unit>
+            <trans-unit id="qYYYhPT">
+                <source>label.environment</source>
+                <target>Okruženje</target>
+            </trans-unit>
+            <trans-unit id="7YIlu03">
+                <source>label.expected_delivery</source>
+                <target>Predviđena dostava</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Izvezi</target>
+            </trans-unit>
+            <trans-unit id="07UesxF">
+                <source>label.filter_archived</source>
+                <target>Arhivirane</target>
+            </trans-unit>
+            <trans-unit id="bVJj2UV">
+                <source>label.filter_new</source>
+                <target>Nove</target>
+            </trans-unit>
+            <trans-unit id="r.Ka0OJ">
+                <source>label.filter_paid</source>
+                <target>Plaćene</target>
+            </trans-unit>
+            <trans-unit id="G_hENuH">
+                <source>label.filter_validated</source>
+                <target>Potvrđene</target>
+            </trans-unit>
+            <trans-unit id="DCH0Xrv">
+                <source>label.follow_up</source>
+                <target>Javit ćemo vam se u najkraćem roku.</target>
+            </trans-unit>
+            <trans-unit id="LZ7Ha2O">
+                <source>label.free</source>
+                <target>Besplatno</target>
+            </trans-unit>
+            <trans-unit id="gQa2T9R">
+                <source>label.gateway</source>
+                <target>Pružatelj usluga plaćanja</target>
+            </trans-unit>
+            <trans-unit id="bHNHwZ9">
+                <source>label.gateway_revolut</source>
+                <target>Revolut</target>
+            </trans-unit>
+            <trans-unit id="ZPvwBwo">
+                <source>label.gateway_stripe</source>
+                <target>Bankovna kartica (Stripe)</target>
+            </trans-unit>
+            <trans-unit id="o4Orjtc">
+                <source>label.gift_card</source>
+                <target>Poklon-kartica</target>
+            </trans-unit>
+            <trans-unit id="6wmo4jc">
+                <source>label.gift_card_back</source>
+                <target>Stražnja strana</target>
+            </trans-unit>
+            <trans-unit id="FCszOOZ">
+                <source>label.gift_card_balance</source>
+                <target>Stanje</target>
+            </trans-unit>
+            <trans-unit id="ybKisP8">
+                <source>label.gift_card_code</source>
+                <target>Kôd</target>
+            </trans-unit>
+            <trans-unit id="NOdGSCy">
+                <source>label.gift_card_code_after_payment</source>
+                <target>Vaš će se kôd pojaviti ovdje nakon plaćanja</target>
+            </trans-unit>
+            <trans-unit id="oLJlmHU">
+                <source>label.gift_card_download</source>
+                <target>Ispiši karticu</target>
+            </trans-unit>
+            <trans-unit id="LI3ltsC">
+                <source>label.gift_card_expired</source>
+                <target>Ovoj je kartici istekao rok valjanosti.</target>
+            </trans-unit>
+            <trans-unit id="ue9XrCZ">
+                <source>label.gift_card_inactive</source>
+                <target>Ova je kartica deaktivirana. Kontaktirajte nas ako mislite da je riječ o pogrešci.</target>
+            </trans-unit>
+            <trans-unit id="kXlvk3Z">
+                <source>label.gift_card_issue</source>
+                <target>Izdaj karticu</target>
+            </trans-unit>
+            <trans-unit id="p6WpIqm">
+                <source>label.gift_card_no_expiry</source>
+                <target>Bez roka valjanosti</target>
+            </trans-unit>
+            <trans-unit id="rCzuwhA">
+                <source>label.gift_card_open</source>
+                <target>Otvori karticu</target>
+            </trans-unit>
+            <trans-unit id="Iyk3yrn">
+                <source>label.gift_card_recipient</source>
+                <target>Čeka vas poklon-kartica</target>
+            </trans-unit>
+            <trans-unit id="EVCb5Rm">
+                <source>label.gift_card_recipient_email</source>
+                <target>E-pošta primatelja</target>
+            </trans-unit>
+            <trans-unit id="y4sX4oD">
+                <source>label.gift_card_recipient_how</source>
+                <target>&lt;p&gt;Otvorite karticu kako biste vidjeli njezin izgled i otkrili kôd koji ćete upotrijebiti pri narudžbi. Sačuvajte ovu poveznicu: omogućuje vam da se vratite na svoju karticu i pratite preostalo stanje.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="bKWkMY8">
+                <source>label.gift_card_recipient_intro</source>
+                <target>&lt;p&gt;Dobra vijest: netko vam je darovao poklon-karticu.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="nwgaGkr">
+                <source>label.gift_card_recipient_message</source>
+                <target>Nekoliko riječi za primatelja</target>
+            </trans-unit>
+            <trans-unit id="QCYOQab">
+                <source>label.gift_card_scratch_it</source>
+                <target>Zagrebi i otkrij kôd</target>
+            </trans-unit>
+            <trans-unit id="wCTbnoG">
+                <source>label.gift_card_share</source>
+                <target>Adresa koju treba proslijediti primatelju:</target>
+            </trans-unit>
+            <trans-unit id="7KhNN1q">
+                <source>label.gift_card_share_url</source>
+                <target>Adresa kartice</target>
+            </trans-unit>
+            <trans-unit id="wtztRwz">
+                <source>label.gift_card_show_back</source>
+                <target>Pogledaj stražnju stranu kartice</target>
+            </trans-unit>
+            <trans-unit id="LiBkJyY">
+                <source>label.gift_card_show_front</source>
+                <target>Pogledaj prednju stranu kartice</target>
+            </trans-unit>
+            <trans-unit id="beBngi3">
+                <source>label.gift_card_spent</source>
+                <target>Ova je kartica u cijelosti iskorištena.</target>
+            </trans-unit>
+            <trans-unit id="0jGo8cU">
+                <source>label.gift_card_test_mode</source>
+                <target>Ova je kartica izrađena tijekom isprobavanja trgovine: nema stvarnu novčanu vrijednost.</target>
+            </trans-unit>
+            <trans-unit id="GQfA1k1">
+                <source>label.gift_card_valid_until</source>
+                <target>Vrijedi do</target>
+            </trans-unit>
+            <trans-unit id="njyVaZp">
+                <source>label.gift_cards</source>
+                <target>Poklon-kartice</target>
+            </trans-unit>
+            <trans-unit id="2tIhBz8">
+                <source>label.gift_cards_bought</source>
+                <target>Vaše poklon-kartice</target>
+            </trans-unit>
+            <trans-unit id="k4WpwOT">
+                <source>label.guided_project_payment_archived_invoice</source>
+                <target>Pronađi staru narudžbu i njezin račun</target>
+            </trans-unit>
+            <trans-unit id="6CFbMit">
+                <source>label.guided_project_payment_author_statement</source>
+                <target>Pročitaj obračun za autore</target>
+            </trans-unit>
+            <trans-unit id="uDn2cDu">
+                <source>label.guided_project_payment_basket_integrity</source>
+                <target>Pročitaj provjeru narudžbi</target>
+            </trans-unit>
+            <trans-unit id="Mo8tihS">
+                <source>label.guided_project_payment_charged_undelivered</source>
+                <target>Riješi naplaćenu, a neisporučenu narudžbu</target>
+            </trans-unit>
+            <trans-unit id="oO8CncP">
+                <source>label.guided_project_payment_discount_code</source>
+                <target>Napiši kôd za popust</target>
+            </trans-unit>
+            <trans-unit id="MzgGLAW">
+                <source>label.guided_project_payment_export</source>
+                <target>Izvezi narudžbe</target>
+            </trans-unit>
+            <trans-unit id="FV6Btn0">
+                <source>label.guided_project_payment_gateway_setup</source>
+                <target>Poveži pružatelja usluga plaćanja</target>
+            </trans-unit>
+            <trans-unit id="mXJ10rx">
+                <source>label.guided_project_payment_gift_card_issue</source>
+                <target>Ručno izdaj poklon-karticu</target>
+            </trans-unit>
+            <trans-unit id="tIExq3k">
+                <source>label.guided_project_payment_in_app_setup</source>
+                <target>Prodaja u mobilnoj aplikaciji</target>
+            </trans-unit>
+            <trans-unit id="WrdSa1C">
+                <source>label.guided_project_payment_order_emails</source>
+                <target>Potpiši poruke o narudžbama</target>
+            </trans-unit>
+            <trans-unit id="svPZPHX">
+                <source>label.guided_project_payment_payment_link</source>
+                <target>Naplati nešto izvan kataloga</target>
+            </trans-unit>
+            <trans-unit id="wdxstec">
+                <source>label.guided_project_payment_refund_check</source>
+                <target>Prati povrat novca</target>
+            </trans-unit>
+            <trans-unit id="eVqjepW">
+                <source>label.guided_project_payment_shipping</source>
+                <target>Pošalji današnje pošiljke</target>
+            </trans-unit>
+            <trans-unit id="t0aGm66">
+                <source>label.guided_project_payment_shipping_grid</source>
+                <target>Napiši cjenik dostave</target>
+            </trans-unit>
+            <trans-unit id="lPGr4yv">
+                <source>label.guided_project_payment_shop_identity</source>
+                <target>Predstavi trgovinu i njezine račune</target>
+            </trans-unit>
+            <trans-unit id="WqwyS0r">
+                <source>label.guided_project_payment_subscription_review</source>
+                <target>Pročitaj pretplatu člana</target>
+            </trans-unit>
+            <trans-unit id="j0f9aZ6">
+                <source>label.guided_project_payment_test_mode</source>
+                <target>Uključi testna plaćanja</target>
+            </trans-unit>
+            <trans-unit id="FZYAus7">
+                <source>label.guided_project_payment_transaction_review</source>
+                <target>Pronađi transakciju kod pružatelja</target>
+            </trans-unit>
+            <trans-unit id=".C8dpnr">
+                <source>label.guided_step_payment_archived_invoice_filter</source>
+                <target>Prikaži arhivirane</target>
+            </trans-unit>
+            <trans-unit id="WWjGhAh">
+                <source>label.guided_step_payment_archived_invoice_invoice</source>
+                <target>Otvori račun</target>
+            </trans-unit>
+            <trans-unit id="25c9MCP">
+                <source>label.guided_step_payment_archived_invoice_open</source>
+                <target>Otvori košarice</target>
+            </trans-unit>
+            <trans-unit id="n3nGlfH">
+                <source>label.guided_step_payment_archived_invoice_search</source>
+                <target>Potraži narudžbu</target>
+            </trans-unit>
+            <trans-unit id="HNetWxt">
+                <source>label.guided_step_payment_author_statement_month</source>
+                <target>Odaberi mjesec</target>
+            </trans-unit>
+            <trans-unit id="ItgjS6i">
+                <source>label.guided_step_payment_author_statement_open</source>
+                <target>Otvori obračun za autore</target>
+            </trans-unit>
+            <trans-unit id="crOk3eP">
+                <source>label.guided_step_payment_author_statement_totals</source>
+                <target>Pročitaj udio svakog autora</target>
+            </trans-unit>
+            <trans-unit id="xppHcLR">
+                <source>label.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Označi redak kao riješen</target>
+            </trans-unit>
+            <trans-unit id="bN8mDzz">
+                <source>label.guided_step_payment_basket_integrity_done</source>
+                <target>Provjera je pročitana</target>
+            </trans-unit>
+            <trans-unit id="YiZA_an">
+                <source>label.guided_step_payment_basket_integrity_offenders</source>
+                <target>Pročitaj popis narudžbi</target>
+            </trans-unit>
+            <trans-unit id="jgAek_O">
+                <source>label.guided_step_payment_basket_integrity_open</source>
+                <target>Otvori provjeru stanja</target>
+            </trans-unit>
+            <trans-unit id="E1SLFxP">
+                <source>label.guided_step_payment_basket_integrity_rows</source>
+                <target>Uoči retke s narudžbama</target>
+            </trans-unit>
+            <trans-unit id="LqLmmZT">
+                <source>label.guided_step_payment_basket_integrity_run</source>
+                <target>Ponovno pokreni provjeru</target>
+            </trans-unit>
+            <trans-unit id="DJ0QFB2">
+                <source>label.guided_step_payment_basket_integrity_status</source>
+                <target>Prikaži sve retke</target>
+            </trans-unit>
+            <trans-unit id="jmqTHvd">
+                <source>label.guided_step_payment_charged_undelivered_open</source>
+                <target>Otvori potvrđene narudžbe</target>
+            </trans-unit>
+            <trans-unit id="iGQ4b2w">
+                <source>label.guided_step_payment_charged_undelivered_refund</source>
+                <target>Ili vrati novac</target>
+            </trans-unit>
+            <trans-unit id="u05Z0ay">
+                <source>label.guided_step_payment_charged_undelivered_retry</source>
+                <target>Ponovno pokreni isporuku</target>
+            </trans-unit>
+            <trans-unit id="liDibkq">
+                <source>label.guided_step_payment_discount_code_active</source>
+                <target>Ostavi ga aktivnim</target>
+            </trans-unit>
+            <trans-unit id="UfV9AOP">
+                <source>label.guided_step_payment_discount_code_code</source>
+                <target>Odaberi sam kôd</target>
+            </trans-unit>
+            <trans-unit id="_OowT0t">
+                <source>label.guided_step_payment_discount_code_kind</source>
+                <target>Odaberi vrstu</target>
+            </trans-unit>
+            <trans-unit id="AQB3XTL">
+                <source>label.guided_step_payment_discount_code_limits</source>
+                <target>Ograniči njegov doseg</target>
+            </trans-unit>
+            <trans-unit id="G1LJ7Ko">
+                <source>label.guided_step_payment_discount_code_live</source>
+                <target>Kôd je u uporabi</target>
+            </trans-unit>
+            <trans-unit id="1.0YuXf">
+                <source>label.guided_step_payment_discount_code_new</source>
+                <target>Dodaj kôd</target>
+            </trans-unit>
+            <trans-unit id="bNC5f.Z">
+                <source>label.guided_step_payment_discount_code_open</source>
+                <target>Otvori kôdove za popust</target>
+            </trans-unit>
+            <trans-unit id="s3NTGko">
+                <source>label.guided_step_payment_discount_code_save</source>
+                <target>Spremi</target>
+            </trans-unit>
+            <trans-unit id="QUv74i3">
+                <source>label.guided_step_payment_discount_code_value</source>
+                <target>Odredi koliko se odbija</target>
+            </trans-unit>
+            <trans-unit id="fZraFlM">
+                <source>label.guided_step_payment_export_format</source>
+                <target>Odaberi format</target>
+            </trans-unit>
+            <trans-unit id="d1IQ_I5">
+                <source>label.guided_step_payment_export_open</source>
+                <target>Otvori košarice</target>
+            </trans-unit>
+            <trans-unit id="Q82Y98D">
+                <source>label.guided_step_payment_export_payments</source>
+                <target>I plaćanja također</target>
+            </trans-unit>
+            <trans-unit id="26tqXwn">
+                <source>label.guided_step_payment_gateway_setup_check</source>
+                <target>Provjeri odgovaraju li ključevi</target>
+            </trans-unit>
+            <trans-unit id="6w8mo5W">
+                <source>label.guided_step_payment_gateway_setup_default</source>
+                <target>Odaberi pružatelja koji se nudi prvi</target>
+            </trans-unit>
+            <trans-unit id="eWJ7500">
+                <source>label.guided_step_payment_gateway_setup_key</source>
+                <target>Uredi tajni ključ</target>
+            </trans-unit>
+            <trans-unit id="oZdzY_i">
+                <source>label.guided_step_payment_gateway_setup_open</source>
+                <target>Otvori ključeve skupine Plaćanje</target>
+            </trans-unit>
+            <trans-unit id="jmrL0Z4">
+                <source>label.guided_step_payment_gateway_setup_value</source>
+                <target>Zalijepi ključ</target>
+            </trans-unit>
+            <trans-unit id="mgS4mHP">
+                <source>label.guided_step_payment_gateway_setup_webhook</source>
+                <target>Spremi tajnu webhooka</target>
+            </trans-unit>
+            <trans-unit id="RTgQnIQ">
+                <source>label.guided_step_payment_gift_card_issue_amount</source>
+                <target>Odredi iznos</target>
+            </trans-unit>
+            <trans-unit id="R2NKjvo">
+                <source>label.guided_step_payment_gift_card_issue_code</source>
+                <target>Prepiši kôd</target>
+            </trans-unit>
+            <trans-unit id="B88BVbS">
+                <source>label.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Izdaj karticu</target>
+            </trans-unit>
+            <trans-unit id="TDAYJJM">
+                <source>label.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Deaktiviraj je</target>
+            </trans-unit>
+            <trans-unit id="IPVJL.w">
+                <source>label.guided_step_payment_gift_card_issue_edit</source>
+                <target>Pronađi izgubljenu ili ukradenu karticu</target>
+            </trans-unit>
+            <trans-unit id="3y0wVwC">
+                <source>label.guided_step_payment_gift_card_issue_link</source>
+                <target>Pronađi poveznicu kartice</target>
+            </trans-unit>
+            <trans-unit id="yKwKXwN">
+                <source>label.guided_step_payment_gift_card_issue_open</source>
+                <target>Otvori poklon-kartice</target>
+            </trans-unit>
+            <trans-unit id="v82mhFM">
+                <source>label.guided_step_payment_gift_card_issue_save</source>
+                <target>Spremi</target>
+            </trans-unit>
+            <trans-unit id="P1ibJDX">
+                <source>label.guided_step_payment_gift_card_issue_start</source>
+                <target>Otvori obrazac za izdavanje</target>
+            </trans-unit>
+            <trans-unit id="_bNlvel">
+                <source>label.guided_step_payment_gift_card_issue_validity</source>
+                <target>Odredi datum isteka ili ga izostavi</target>
+            </trans-unit>
+            <trans-unit id="YAizedz">
+                <source>label.guided_step_payment_in_app_setup_key</source>
+                <target>Uredi postavku trgovine aplikacija</target>
+            </trans-unit>
+            <trans-unit id="0TFp0_L">
+                <source>label.guided_step_payment_in_app_setup_notifications</source>
+                <target>Prijavi adrese za povrat novca</target>
+            </trans-unit>
+            <trans-unit id="8egMkCy">
+                <source>label.guided_step_payment_in_app_setup_open</source>
+                <target>Otvori ključeve skupine Plaćanje</target>
+            </trans-unit>
+            <trans-unit id="AETAB6H">
+                <source>label.guided_step_payment_in_app_setup_publish</source>
+                <target>Objavi proizvode</target>
+            </trans-unit>
+            <trans-unit id="RUf_4vn">
+                <source>label.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Navedi svoje testne račune</target>
+            </trans-unit>
+            <trans-unit id="0PdPhme">
+                <source>label.guided_step_payment_in_app_setup_value</source>
+                <target>Zalijepi vrijednost</target>
+            </trans-unit>
+            <trans-unit id="TgrvbnF">
+                <source>label.guided_step_payment_order_emails_done</source>
+                <target>Poruke su potpisane</target>
+            </trans-unit>
+            <trans-unit id="itqMApB">
+                <source>label.guided_step_payment_order_emails_key</source>
+                <target>Uredi adresu pošiljatelja</target>
+            </trans-unit>
+            <trans-unit id="a58rpcv">
+                <source>label.guided_step_payment_order_emails_open</source>
+                <target>Otvori postavke skupine Plaćanje</target>
+            </trans-unit>
+            <trans-unit id="mnPLB2e">
+                <source>label.guided_step_payment_order_emails_value</source>
+                <target>Unesi adresu</target>
+            </trans-unit>
+            <trans-unit id="_7abQeC">
+                <source>label.guided_step_payment_payment_link_amount</source>
+                <target>Odredi iznos</target>
+            </trans-unit>
+            <trans-unit id="Cb1Sl7_">
+                <source>label.guided_step_payment_payment_link_create</source>
+                <target>Napiši narudžbu</target>
+            </trans-unit>
+            <trans-unit id="kjy71J_">
+                <source>label.guided_step_payment_payment_link_description</source>
+                <target>Navedi što se plaća</target>
+            </trans-unit>
+            <trans-unit id="Ba3GYYX">
+                <source>label.guided_step_payment_payment_link_email</source>
+                <target>Navedi adresu kupca</target>
+            </trans-unit>
+            <trans-unit id="iGosKEr">
+                <source>label.guided_step_payment_payment_link_label</source>
+                <target>Imenuj ono što se naplaćuje</target>
+            </trans-unit>
+            <trans-unit id="V1e73rr">
+                <source>label.guided_step_payment_payment_link_open</source>
+                <target>Otvori košarice</target>
+            </trans-unit>
+            <trans-unit id="DLUGUip">
+                <source>label.guided_step_payment_payment_link_start</source>
+                <target>Otvori obrazac</target>
+            </trans-unit>
+            <trans-unit id="xhwf0i6">
+                <source>label.guided_step_payment_refund_check_detail</source>
+                <target>Otvori narudžbu s vraćenim novcem</target>
+            </trans-unit>
+            <trans-unit id="rx88bG5">
+                <source>label.guided_step_payment_refund_check_fields</source>
+                <target>Pročitaj što je povrat promijenio</target>
+            </trans-unit>
+            <trans-unit id="ZTHgJYl">
+                <source>label.guided_step_payment_refund_check_open</source>
+                <target>Otvori narudžbe s vraćenim novcem</target>
+            </trans-unit>
+            <trans-unit id="01Ctvcm">
+                <source>label.guided_step_payment_shipping_done</source>
+                <target>Tura slanja je završena</target>
+            </trans-unit>
+            <trans-unit id="BqrDqDa">
+                <source>label.guided_step_payment_shipping_filter</source>
+                <target>Ograniči se na plaćene narudžbe</target>
+            </trans-unit>
+            <trans-unit id="zR9aQoA">
+                <source>label.guided_step_payment_shipping_grid_active</source>
+                <target>Aktiviraj zonu</target>
+            </trans-unit>
+            <trans-unit id="E_gPp.0">
+                <source>label.guided_step_payment_shipping_grid_check</source>
+                <target>Daj provjeriti cjenik</target>
+            </trans-unit>
+            <trans-unit id="q1DMjxd">
+                <source>label.guided_step_payment_shipping_grid_countries</source>
+                <target>Odaberi države</target>
+            </trans-unit>
+            <trans-unit id="mDsY7oh">
+                <source>label.guided_step_payment_shipping_grid_name</source>
+                <target>Imenuj zonu</target>
+            </trans-unit>
+            <trans-unit id="7VU5DT9">
+                <source>label.guided_step_payment_shipping_grid_new</source>
+                <target>Dodaj zonu</target>
+            </trans-unit>
+            <trans-unit id="MjvWvyX">
+                <source>label.guided_step_payment_shipping_grid_open</source>
+                <target>Otvori zone dostave</target>
+            </trans-unit>
+            <trans-unit id="Mwe6hZg">
+                <source>label.guided_step_payment_shipping_grid_rates</source>
+                <target>Napiši težinske razrede</target>
+            </trans-unit>
+            <trans-unit id="R6wrbyF">
+                <source>label.guided_step_payment_shipping_labels</source>
+                <target>Ispiši naljepnice</target>
+            </trans-unit>
+            <trans-unit id="wXO0d7J">
+                <source>label.guided_step_payment_shipping_open</source>
+                <target>Otvori košarice</target>
+            </trans-unit>
+            <trans-unit id="LAsA5aU">
+                <source>label.guided_step_payment_shipping_send</source>
+                <target>Označi narudžbu kao poslanu</target>
+            </trans-unit>
+            <trans-unit id="44Wiu9j">
+                <source>label.guided_step_payment_shop_identity_invoice</source>
+                <target>Napiši napomene na računima</target>
+            </trans-unit>
+            <trans-unit id="2BnWpMa">
+                <source>label.guided_step_payment_shop_identity_key</source>
+                <target>Uredi postavku</target>
+            </trans-unit>
+            <trans-unit id="kkZT_vt">
+                <source>label.guided_step_payment_shop_identity_open</source>
+                <target>Otvori postavke skupine Trgovina</target>
+            </trans-unit>
+            <trans-unit id="WpbIKDN">
+                <source>label.guided_step_payment_shop_identity_value</source>
+                <target>Unesi vrijednost</target>
+            </trans-unit>
+            <trans-unit id="FZlNi0R">
+                <source>label.guided_step_payment_subscription_review_detail</source>
+                <target>Otvori pojedinosti pretplate</target>
+            </trans-unit>
+            <trans-unit id="V8dUZ1N">
+                <source>label.guided_step_payment_subscription_review_open</source>
+                <target>Otvori pretplate</target>
+            </trans-unit>
+            <trans-unit id="KtXTmMs">
+                <source>label.guided_step_payment_subscription_review_orders</source>
+                <target>Pronađi njezine narudžbe</target>
+            </trans-unit>
+            <trans-unit id="CxOYCi2">
+                <source>label.guided_step_payment_test_mode_check</source>
+                <target>Provjeri tijek plaćanja sa strane kupca</target>
+            </trans-unit>
+            <trans-unit id="EihjDK5">
+                <source>label.guided_step_payment_test_mode_disable</source>
+                <target>Isključi testni način rada</target>
+            </trans-unit>
+            <trans-unit id="8NbSp7o">
+                <source>label.guided_step_payment_test_mode_done</source>
+                <target>Stvarna se plaćanja nastavljaju</target>
+            </trans-unit>
+            <trans-unit id="OMVnO0q">
+                <source>label.guided_step_payment_test_mode_enable</source>
+                <target>Uključi testni način rada</target>
+            </trans-unit>
+            <trans-unit id="4HfWh43">
+                <source>label.guided_step_payment_test_mode_open</source>
+                <target>Otvori nadzornu ploču</target>
+            </trans-unit>
+            <trans-unit id="7_lnp86">
+                <source>label.guided_step_payment_transaction_review_basket</source>
+                <target>Pronađi cijelu narudžbu</target>
+            </trans-unit>
+            <trans-unit id="Igcyc2l">
+                <source>label.guided_step_payment_transaction_review_detail</source>
+                <target>Otvori pojedinosti plaćanja</target>
+            </trans-unit>
+            <trans-unit id="aIyR0Sb">
+                <source>label.guided_step_payment_transaction_review_open</source>
+                <target>Otvori plaćanja</target>
+            </trans-unit>
+            <trans-unit id="wCMXSgW">
+                <source>label.guided_step_payment_transaction_review_provider</source>
+                <target>Pogledaj transakciju kod pružatelja</target>
+            </trans-unit>
+            <trans-unit id="aXCv0Nx">
+                <source>label.health_check_advice_basket_offender</source>
+                <target>%order% – %info%</target>
+            </trans-unit>
+            <trans-unit id="xuhM4fV">
+                <source>label.health_check_advice_basket_offenders</source>
+                <target>Narudžbe o kojima je riječ: %count%</target>
+            </trans-unit>
+            <trans-unit id="PHRD_Hz">
+                <source>label.health_check_basket_amount_mismatch</source>
+                <target>Naplaćeni iznosi u usporedbi s narudžbama</target>
+            </trans-unit>
+            <trans-unit id="p.EnhFk">
+                <source>label.health_check_basket_amount_mismatch_ko</source>
+                <target>Narudžbe naplaćene u iznosu ili valuti koji nisu njihovi: %count%</target>
+            </trans-unit>
+            <trans-unit id="T.Trifm">
+                <source>label.health_check_basket_amount_mismatch_ok</source>
+                <target>Svako plaćanje odgovara iznosu svoje narudžbe</target>
+            </trans-unit>
+            <trans-unit id=".zDZQfQ">
+                <source>label.health_check_basket_charged_not_delivered</source>
+                <target>Naplaćena plaćanja bez isporučene narudžbe</target>
+            </trans-unit>
+            <trans-unit id="DLHie5D">
+                <source>label.health_check_basket_charged_not_delivered_ko</source>
+                <target>Plaćanja koja je pružatelj potvrdio, a narudžba nikad nije isporučena: %count%</target>
+            </trans-unit>
+            <trans-unit id="pcrDQgN">
+                <source>label.health_check_basket_charged_not_delivered_ok</source>
+                <target>Svako potvrđeno plaćanje ima svoju isporučenu narudžbu</target>
+            </trans-unit>
+            <trans-unit id="Mh90rI6">
+                <source>label.health_check_basket_check_failed</source>
+                <target>Provjera se nije mogla izvršiti: %message%</target>
+            </trans-unit>
+            <trans-unit id="oZFEUwz">
+                <source>label.health_check_basket_delivered_unpaid</source>
+                <target>Isporučene narudžbe bez potvrđenog plaćanja</target>
+            </trans-unit>
+            <trans-unit id="ahowYx5">
+                <source>label.health_check_basket_delivered_unpaid_ko</source>
+                <target>Isporučene narudžbe bez odgovarajućeg plaćanja: %count%</target>
+            </trans-unit>
+            <trans-unit id="_5pVPLf">
+                <source>label.health_check_basket_delivered_unpaid_ok</source>
+                <target>Svaka isporučena narudžba ima svoje potvrđeno plaćanje</target>
+            </trans-unit>
+            <trans-unit id="bQ.4H.f">
+                <source>label.health_check_basket_missing_number</source>
+                <target>Isporučene narudžbe bez broja računa</target>
+            </trans-unit>
+            <trans-unit id="fmXOfTK">
+                <source>label.health_check_basket_missing_number_ko</source>
+                <target>Isporučene narudžbe za koje se neće moći izdati račun: %count%</target>
+            </trans-unit>
+            <trans-unit id="00.FtKA">
+                <source>label.health_check_basket_missing_number_ok</source>
+                <target>Svaka isporučena narudžba ima svoj broj računa</target>
+            </trans-unit>
+            <trans-unit id="YGCzg0m">
+                <source>label.health_check_basket_total_mismatch</source>
+                <target>Retci narudžbi u usporedbi sa spremljenim ukupnim iznosima</target>
+            </trans-unit>
+            <trans-unit id="2qtG5lP">
+                <source>label.health_check_basket_total_mismatch_ko</source>
+                <target>Narudžbe čiji retci ne odgovaraju njihovu ukupnom iznosu: %count%</target>
+            </trans-unit>
+            <trans-unit id="zp1pp2z">
+                <source>label.health_check_basket_total_mismatch_ok</source>
+                <target>Svaka narudžba odgovara ukupnom iznosu spremljenom uz nju</target>
+            </trans-unit>
+            <trans-unit id="FvQFIBO">
+                <source>label.health_check_basket_unresolvable_items</source>
+                <target>Košarice s artiklom koji više ne postoji</target>
+            </trans-unit>
+            <trans-unit id="qLWPvaq">
+                <source>label.health_check_basket_unresolvable_items_ko</source>
+                <target>Košarice koje će naručivanje odbiti, a da nitko o tome ne bude obaviješten: %count%</target>
+            </trans-unit>
+            <trans-unit id="zdD8LGj">
+                <source>label.health_check_basket_unresolvable_items_ok</source>
+                <target>Svaka košarica koja čeka plaćanje još se može naručiti</target>
+            </trans-unit>
+            <trans-unit id="gJn3sOU">
+                <source>label.health_check_shipping_default_zone</source>
+                <target>Zadana zona dostave</target>
+            </trans-unit>
+            <trans-unit id="aq3sSYY">
+                <source>label.health_check_shipping_default_zone_none</source>
+                <target>Nema zadane zone: narudžba za državu koja nije navedena ni u jednoj zoni odbija se</target>
+            </trans-unit>
+            <trans-unit id="Uh8crwT">
+                <source>label.health_check_shipping_default_zone_ok</source>
+                <target>Zadana je zona „%zone%”</target>
+            </trans-unit>
+            <trans-unit id="gmd8MM4">
+                <source>label.health_check_shipping_default_zone_several</source>
+                <target>Više zadanih zona (%zones%): odlučuje ona koja se prva pročita</target>
+            </trans-unit>
+            <trans-unit id="R4wAKkG">
+                <source>label.health_check_shipping_grid</source>
+                <target>Cjenik dostave</target>
+            </trans-unit>
+            <trans-unit id="6dcoFSH">
+                <source>label.health_check_shipping_grid_empty</source>
+                <target>Nema aktivne zone dostave: sve se pošiljke šalju besplatno</target>
+            </trans-unit>
+            <trans-unit id="1pUxt_T">
+                <source>label.health_check_shipping_grid_unneeded</source>
+                <target>Nema zone dostave jer se ne prodaje ništa što se šalje</target>
+            </trans-unit>
+            <trans-unit id="hS9TSSs">
+                <source>label.health_check_shipping_zones</source>
+                <target>Zone dostave u usporedbi s onim što pokrivaju</target>
+            </trans-unit>
+            <trans-unit id="yTZr5Yt">
+                <source>label.health_check_shipping_zones_empty</source>
+                <target>Zone dostave bez cijene</target>
+            </trans-unit>
+            <trans-unit id="g_tfMtU">
+                <source>label.health_check_shipping_zones_empty_ko</source>
+                <target>Zone bez ijednog razreda, iz kojih se svaka pošiljka šalje besplatno: %count% (%names%)</target>
+            </trans-unit>
+            <trans-unit id="94Ci8Jn">
+                <source>label.health_check_shipping_zones_empty_ok</source>
+                <target>Broj zona: %count%, svaka s najmanje jednim razredom</target>
+            </trans-unit>
+            <trans-unit id="yHTHjr8">
+                <source>label.health_check_shipping_zones_ko</source>
+                <target>Zone koje odbijaju pošiljku težu od svojeg zadnjeg razreda: %count% (%names%)</target>
+            </trans-unit>
+            <trans-unit id="MDuGLOR">
+                <source>label.health_check_shipping_zones_ok</source>
+                <target>Broj zona: %count%, svaka obuhvaća i najtežu pošiljku</target>
+            </trans-unit>
+            <trans-unit id="ZS2Jcue">
+                <source>label.holder</source>
+                <target>Korisnik</target>
+            </trans-unit>
+            <trans-unit id="x86UrIw">
+                <source>label.including_vat</source>
+                <target>od toga PDV</target>
+            </trans-unit>
+            <trans-unit id="C2O5zPE">
+                <source>label.including_vat_rate</source>
+                <target>od toga PDV po stopi od %rate% %</target>
+            </trans-unit>
+            <trans-unit id="MG2va5T">
+                <source>label.increase_quantity</source>
+                <target>Povećaj količinu</target>
+            </trans-unit>
+            <trans-unit id="W7c5xwF">
+                <source>label.info_author_statement</source>
+                <target>Koliko su djela svakog autora donijela u jednom mjesecu i udio koji mu pripada. Autor ondje vidi samo svoje retke.</target>
+            </trans-unit>
+            <trans-unit id="pP.iGmX">
+                <source>label.info_basket</source>
+                <target>Sve košarice koje je kupac potvrdio, bez obzira na to je li plaćanje uspjelo.</target>
+            </trans-unit>
+            <trans-unit id="Lt_mG9O">
+                <source>label.info_discount</source>
+                <target>Kôdovi za popust koje trgovina piše i dijeli, s popustom koji svaki daje i brojem preostalih korištenja.</target>
+            </trans-unit>
+            <trans-unit id="JS_tnVE">
+                <source>label.info_gift_card</source>
+                <target>Prodane poklon-kartice, njihovo preostalo stanje i narudžba iz koje su izdane te kartice ručno izdane s ovog zaslona.</target>
+            </trans-unit>
+            <trans-unit id="V9kI0CJ">
+                <source>label.info_payment</source>
+                <target>Sva naplaćena plaćanja, s referentnom oznakom transakcije kod pružatelja.</target>
+            </trans-unit>
+            <trans-unit id="vfgwC1x">
+                <source>label.info_shipping_zone</source>
+                <target>Zone dostave i njihove cijene prema težini, koje se pri plaćanju čitaju za svaku pošiljku.</target>
+            </trans-unit>
+            <trans-unit id="be.BENV">
+                <source>label.info_store_purchase</source>
+                <target>Kupnje u mobilnoj aplikaciji, zabilježene kad ih Apple ili Google potvrdi, s računom koji ih je primio i eventualnim povratom novca.</target>
+            </trans-unit>
+            <trans-unit id="O2e9IcL">
+                <source>label.info_subscription</source>
+                <target>Pretplate članova, koje ažurira pružatelj usluga plaćanja. Svako je plaćeno razdoblje narudžba sa svojim računom.</target>
+            </trans-unit>
+            <trans-unit id="xsfKfLg">
+                <source>label.initial_amount</source>
+                <target>Početni iznos</target>
+            </trans-unit>
+            <trans-unit id="pEhmg5z">
+                <source>label.invoice</source>
+                <target>Račun</target>
+            </trans-unit>
+            <trans-unit id="UuHdw7y">
+                <source>label.is_finished</source>
+                <target>Završeno?</target>
+            </trans-unit>
+            <trans-unit id="1fYA19F">
+                <source>label.is_refunded</source>
+                <target>Vraćen novac</target>
+            </trans-unit>
+            <trans-unit id="6PGWM7c">
+                <source>label.items_shipped</source>
+                <target>Slanje naručenih artikala</target>
+            </trans-unit>
+            <trans-unit id="d9tKXhO">
+                <source>label.limited_quantity</source>
+                <target>Ograničena količina</target>
+            </trans-unit>
+            <trans-unit id="NEGWKgh">
+                <source>label.max_uses</source>
+                <target>Najveći broj korištenja</target>
+            </trans-unit>
+            <trans-unit id="Qogqhpo">
+                <source>label.message</source>
+                <target>Poruka</target>
+            </trans-unit>
+            <trans-unit id="rEc5p7e">
+                <source>label.message_user</source>
+                <target>Poruka korisnika</target>
+            </trans-unit>
+            <trans-unit id="C5gGlKy">
+                <source>label.minimum_total</source>
+                <target>Najmanji iznos košarice</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Izmjena</target>
+            </trans-unit>
+            <trans-unit id="pFQB72.">
+                <source>label.my_downloads</source>
+                <target>Moja preuzimanja</target>
+            </trans-unit>
+            <trans-unit id="unxSlSL">
+                <source>label.my_orders</source>
+                <target>Moje narudžbe</target>
+            </trans-unit>
+            <trans-unit id="KdgCmKd">
+                <source>label.my_subscriptions</source>
+                <target>Moje pretplate</target>
+            </trans-unit>
+            <trans-unit id="aSiMEIt">
+                <source>label.name</source>
+                <target>Naziv</target>
+            </trans-unit>
+            <trans-unit id="JPMryxf">
+                <source>label.offered</source>
+                <target>Besplatno</target>
+            </trans-unit>
+            <trans-unit id="MJmeESi">
+                <source>label.order</source>
+                <target>Narudžba</target>
+            </trans-unit>
+            <trans-unit id="csQwlhc">
+                <source>label.order_number</source>
+                <target>Br. narudžbe</target>
+            </trans-unit>
+            <trans-unit id="ZF1Zu4q">
+                <source>label.ordered_items</source>
+                <target>Naručeni artikli</target>
+            </trans-unit>
+            <trans-unit id="foQphvR">
+                <source>label.partial_refunds</source>
+                <target>Narudžbe s djelomičnim povratom novca</target>
+            </trans-unit>
+            <trans-unit id="CtBIYWp">
+                <source>label.pay</source>
+                <target>Plati</target>
+            </trans-unit>
+            <trans-unit id="miwkZr5">
+                <source>label.pay_for_someone</source>
+                <target>Plati narudžbu</target>
+            </trans-unit>
+            <trans-unit id="rqgdhN4">
+                <source>label.payment</source>
+                <target>Plaćanje</target>
+            </trans-unit>
+            <trans-unit id="oBMb_V0">
+                <source>label.payment_confirming</source>
+                <target>Potvrda plaćanja u tijeku</target>
+            </trans-unit>
+            <trans-unit id="QqBUjYP">
+                <source>label.payment_confirming_info</source>
+                <target>Vaše se plaćanje provjerava kod našeg pružatelja. Čim bude potvrđeno, vaša će se narudžba zabilježiti i primit ćete poruku e-pošte s potvrdom. Ništa drugo ne morate učiniti.</target>
+            </trans-unit>
+            <trans-unit id="ma8Bmbh">
+                <source>label.payment_gateway_unavailable</source>
+                <target>Nema aktivnog sustava plaćanja</target>
+            </trans-unit>
+            <trans-unit id="w..v0cE">
+                <source>label.payment_keys_missing</source>
+                <target>Nedostaju ključevi za plaćanje</target>
+            </trans-unit>
+            <trans-unit id="wk9vvea">
+                <source>label.payment_link</source>
+                <target>Poveznica za plaćanje</target>
+            </trans-unit>
+            <trans-unit id="8ezv3M_">
+                <source>label.payment_link_amount</source>
+                <target>Iznos s PDV-om</target>
+            </trans-unit>
+            <trans-unit id="8KQNOvt">
+                <source>label.payment_link_create</source>
+                <target>Izradi poveznicu</target>
+            </trans-unit>
+            <trans-unit id="HDY6aUt">
+                <source>label.payment_link_label</source>
+                <target>Oznaka</target>
+            </trans-unit>
+            <trans-unit id="LDnlUox">
+                <source>label.payment_link_url</source>
+                <target>Poveznica koju treba poslati kupcu:</target>
+            </trans-unit>
+            <trans-unit id="VEkPA.t">
+                <source>label.payment_method</source>
+                <target>Način</target>
+            </trans-unit>
+            <trans-unit id="w7ZbnjG">
+                <source>label.payment_sample_zone_around</source>
+                <target>Europska unija i Švicarska</target>
+            </trans-unit>
+            <trans-unit id="Mn09sfP">
+                <source>label.payment_sample_zone_elsewhere</source>
+                <target>Ostatak svijeta</target>
+            </trans-unit>
+            <trans-unit id="lVHkErE">
+                <source>label.payment_sample_zone_home</source>
+                <target>Kontinentalna Francuska</target>
+            </trans-unit>
+            <trans-unit id="huCp9xV">
+                <source>label.payment_test_mode_disable</source>
+                <target>Isključi testna plaćanja</target>
+            </trans-unit>
+            <trans-unit id="bBeQB6T">
+                <source>label.payment_test_mode_enable</source>
+                <target>Uključi testna plaćanja</target>
+            </trans-unit>
+            <trans-unit id="qLtY6uL">
+                <source>label.payments</source>
+                <target>Plaćanja</target>
+            </trans-unit>
+            <trans-unit id="rnEujBk">
+                <source>label.physical_item</source>
+                <target>Fizički artikl</target>
+            </trans-unit>
+            <trans-unit id="kSelYYT">
+                <source>label.product_id</source>
+                <target>Proizvod</target>
+            </trans-unit>
+            <trans-unit id="SxGGYuv">
+                <source>label.quantity</source>
+                <target>Količina</target>
+            </trans-unit>
+            <trans-unit id="jcTWDZj">
+                <source>label.refunded_amount</source>
+                <target>Vraćeni iznos</target>
+            </trans-unit>
+            <trans-unit id="J6P7XKV">
+                <source>label.refunded_at</source>
+                <target>Datum povrata novca</target>
+            </trans-unit>
+            <trans-unit id="nS4remy">
+                <source>label.reminder_pay_explanation</source>
+                <target>Vaša narudžba %number% još nije plaćena. Evo što sadrži.</target>
+            </trans-unit>
+            <trans-unit id="MggZq2i">
+                <source>label.remove</source>
+                <target>Ukloni</target>
+            </trans-unit>
+            <trans-unit id="GSgbn5M">
+                <source>label.remove_item</source>
+                <target>Ukloni iz košarice</target>
+            </trans-unit>
+            <trans-unit id="5oDnRpD">
+                <source>label.removed</source>
+                <target>uklonjeno!</target>
+            </trans-unit>
+            <trans-unit id="_KOpSTe">
+                <source>label.retry_delivery</source>
+                <target>Ponovno pokreni isporuku</target>
+            </trans-unit>
+            <trans-unit id="j5BWOdj">
+                <source>label.secure_payments_stripe</source>
+                <target>Sigurno plaćanje putem Stripea</target>
+            </trans-unit>
+            <trans-unit id="I1PqyPP">
+                <source>label.see_basket</source>
+                <target>Pogledaj košaricu</target>
+            </trans-unit>
+            <trans-unit id="Mjc72S3">
+                <source>label.seller</source>
+                <target>Prodavatelj</target>
+            </trans-unit>
+            <trans-unit id="uHUsYOm">
+                <source>label.send_counterparts</source>
+                <target>Pošalji nagrade</target>
+            </trans-unit>
+            <trans-unit id="yTT6m4W">
+                <source>label.send_items</source>
+                <target>Pošalji artikle</target>
+            </trans-unit>
+            <trans-unit id="H9wi_u.">
+                <source>label.service</source>
+                <target>Usluga</target>
+            </trans-unit>
+            <trans-unit id="Wn.V2pl">
+                <source>label.share_already_paid</source>
+                <target>Ova je narudžba već plaćena. Hvala!</target>
+            </trans-unit>
+            <trans-unit id="WPw2fwX">
+                <source>label.share_explanation</source>
+                <target>Vaša je narudžba rezervirana. Pošaljite poveznicu u nastavku osobi koja vam je daruje: vidjet će artikle i iznos, ali nikad vašu adresu. Dostava stiže k vama.</target>
+            </trans-unit>
+            <trans-unit id="HCyYbuW">
+                <source>label.share_link</source>
+                <target>Poveznica za slanje</target>
+            </trans-unit>
+            <trans-unit id="8vv41QL">
+                <source>label.share_order</source>
+                <target>Neka mi netko daruje ovu narudžbu</target>
+            </trans-unit>
+            <trans-unit id="o_BITv_">
+                <source>label.share_order_help</source>
+                <target>Vaša se narudžba rezervira, a vi dobivate poveznicu koju možete poslati osobi koja vam je želi darovati. Trajanje rezervacije u danima: %days%</target>
+            </trans-unit>
+            <trans-unit id="iEGmGsX">
+                <source>label.share_paid_explanation</source>
+                <target>Plaćanje narudžbe %number% je zabilježeno. Osoba koja ju je naručila obaviještena je i dobit će dostavu.</target>
+            </trans-unit>
+            <trans-unit id="KgdfGFq">
+                <source>label.share_pay_explanation</source>
+                <target>Zamoljeni ste da platite narudžbu %number%. Evo što sadrži.</target>
+            </trans-unit>
+            <trans-unit id="AS4poMM">
+                <source>label.share_pending</source>
+                <target>Vaše se plaćanje bilježi. Možete zatvoriti ovu stranicu.</target>
+            </trans-unit>
+            <trans-unit id="PVQF9Ak">
+                <source>label.share_unavailable</source>
+                <target>Ova narudžba više ne čeka plaćanje.</target>
+            </trans-unit>
+            <trans-unit id="UrYhtmD">
+                <source>label.shipping</source>
+                <target>Troškovi dostave</target>
+            </trans-unit>
+            <trans-unit id="W8TGL8H">
+                <source>label.shipping_countries</source>
+                <target>Države dostave</target>
+            </trans-unit>
+            <trans-unit id="8HAH_FY">
+                <source>label.shipping_free</source>
+                <target>Besplatna dostava</target>
+            </trans-unit>
+            <trans-unit id="kOCB1Dk">
+                <source>label.shipping_free_from</source>
+                <target>Besplatna dostava od %amount%</target>
+            </trans-unit>
+            <trans-unit id="iYdA640">
+                <source>label.shipping_free_missing</source>
+                <target>Do besplatne dostave nedostaje još %amount%</target>
+            </trans-unit>
+            <trans-unit id="8y0K.sW">
+                <source>label.shipping_free_reached</source>
+                <target>Dostava ove narudžbe je besplatna</target>
+            </trans-unit>
+            <trans-unit id="bKzc6sh">
+                <source>label.shipping_from</source>
+                <target>Dostava već od %amount%</target>
+            </trans-unit>
+            <trans-unit id="RvRgAhf">
+                <source>label.shipping_labels</source>
+                <target>Adresne naljepnice</target>
+            </trans-unit>
+            <trans-unit id="xHs80sb">
+                <source>label.shipping_max_weight</source>
+                <target>Do (g)</target>
+            </trans-unit>
+            <trans-unit id="5qOnsm.">
+                <source>label.shipping_max_weight_help</source>
+                <target>Najveća težina koju ovaj razred pokriva, u gramima, uključujući i nju. Ostavite prazno za razred bez gornje granice, onaj koji preuzima sve što premašuje ostale.</target>
+            </trans-unit>
+            <trans-unit id="P.pCXIM">
+                <source>label.shipping_price</source>
+                <target>Cijena</target>
+            </trans-unit>
+            <trans-unit id="NidmWUY">
+                <source>label.shipping_price_help</source>
+                <target>Koliko stoji dostava za ovaj razred. Nula je valjana cijena: tako se lagane pošiljke dostavljaju besplatno.</target>
+            </trans-unit>
+            <trans-unit id="QZT.0y3">
+                <source>label.shipping_rates</source>
+                <target>Cijene prema težini</target>
+            </trans-unit>
+            <trans-unit id="BuXlpBI">
+                <source>label.shipping_zone</source>
+                <target>Zona dostave</target>
+            </trans-unit>
+            <trans-unit id="W8g6hwA">
+                <source>label.shipping_zone_name</source>
+                <target>Naziv zone</target>
+            </trans-unit>
+            <trans-unit id="VcxciRk">
+                <source>label.shipping_zones</source>
+                <target>Zone dostave</target>
+            </trans-unit>
+            <trans-unit id="VB8ZpHn">
+                <source>label.shop</source>
+                <target>Trgovina</target>
+            </trans-unit>
+            <trans-unit id="92Luq2f">
+                <source>label.shop_email_bcc_missing</source>
+                <target>Poruke o narudžbama ne arhiviraju se</target>
+            </trans-unit>
+            <trans-unit id="Q41GLOL">
+                <source>label.shop_order_paid</source>
+                <target>Plaćena narudžba</target>
+            </trans-unit>
+            <trans-unit id="c_AZF8Q">
+                <source>label.shop_store_purchase</source>
+                <target>Kupnja u aplikaciji</target>
+            </trans-unit>
+            <trans-unit id="ugdWaGC">
+                <source>label.shop_subscription_taken</source>
+                <target>Nova pretplata</target>
+            </trans-unit>
+            <trans-unit id="iRN1Pg4">
+                <source>label.signature</source>
+                <target>Potpis</target>
+            </trans-unit>
+            <trans-unit id="8nXIScQ">
+                <source>label.status</source>
+                <target>Status</target>
+            </trans-unit>
+            <trans-unit id="J30TiPN">
+                <source>label.store</source>
+                <target>Trgovina aplikacija</target>
+            </trans-unit>
+            <trans-unit id="hEzv4K2">
+                <source>label.store_purchases</source>
+                <target>Kupnje u aplikaciji</target>
+            </trans-unit>
+            <trans-unit id="rJ3OAKB">
+                <source>label.subscribe</source>
+                <target>Pretplati se</target>
+            </trans-unit>
+            <trans-unit id="DE5fPN3">
+                <source>label.subscription_cancel</source>
+                <target>Zaustavi obnovu</target>
+            </trans-unit>
+            <trans-unit id="0yrJaXQ">
+                <source>label.subscription_cancel_at_period_end</source>
+                <target>Obnova je zaustavljena</target>
+            </trans-unit>
+            <trans-unit id="kDOcdlI">
+                <source>label.subscription_canceled</source>
+                <target>Vaša pretplata „%offer%” je završila. Hvala vam što ste bili s nama, možete se ponovno pretplatiti u svakom trenutku.</target>
+            </trans-unit>
+            <trans-unit id="xqGWM9C">
+                <source>label.subscription_canceled_subject</source>
+                <target>%site% – kraj vaše pretplate</target>
+            </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Promijeni pretplatu</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Potvrdi promjenu</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Promijeni i plati %amount%</target>
+            </trans-unit>
+            <trans-unit id="DACgcNb">
+                <source>label.subscription_change_to</source>
+                <target>Prijeđi na paket %offer%</target>
+            </trans-unit>
+            <trans-unit id="sLz1OSF">
+                <source>label.subscription_change_to_month</source>
+                <target>Prijeđi na mjesečno plaćanje</target>
+            </trans-unit>
+            <trans-unit id="n5IFirS">
+                <source>label.subscription_change_to_year</source>
+                <target>Prijeđi na godišnje plaćanje</target>
+            </trans-unit>
+            <trans-unit id="yuQEQQy">
+                <source>label.subscription_choose</source>
+                <target>Odaberi paket %offer%</target>
+            </trans-unit>
+            <trans-unit id="mrsPm9b">
+                <source>label.subscription_current</source>
+                <target>Vaš paket</target>
+            </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>Vaša pretplata „%offer%” je zabilježena. Datum početka: %date%. Od tada se naplaćuje iznos od %amount%, a prije toga vam se ništa ne naplaćuje.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>Ako se predomislite, otkažite je prije tog datuma jednim klikom na stranici „Moje pretplate” svojeg računa: nećete morati ništa platiti.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% – vaša je pretplata zabilježena</target>
+            </trans-unit>
+            <trans-unit id="dqmM7jK">
+                <source>label.subscription_interval</source>
+                <target>Razdoblje</target>
+            </trans-unit>
+            <trans-unit id="djUzB57">
+                <source>label.subscription_manage</source>
+                <target>Način plaćanja i računi</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Upravljaj u trgovini App Store</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Upravljaj u usluzi Google Play</target>
+            </trans-unit>
+            <trans-unit id="06vxw45">
+                <source>label.subscription_offer</source>
+                <target>Paket</target>
+            </trans-unit>
+            <trans-unit id="aXIM3Mw">
+                <source>label.subscription_payment_failed</source>
+                <target>Plaćanje obnove vaše pretplate „%offer%” je odbijeno. Pokušat ćemo ponovno sljedećih dana; svoj način plaćanja možete ažurirati na svojem računu.</target>
+            </trans-unit>
+            <trans-unit id=".qWxZz8">
+                <source>label.subscription_payment_failed_subject</source>
+                <target>%site% – plaćanje vaše pretplate je odbijeno</target>
+            </trans-unit>
+            <trans-unit id="Mv.xBxN">
+                <source>label.subscription_per_month</source>
+                <target>mjesec</target>
+            </trans-unit>
+            <trans-unit id="swGRjmm">
+                <source>label.subscription_per_year</source>
+                <target>godina</target>
+            </trans-unit>
+            <trans-unit id="QlRL4tN">
+                <source>label.subscription_period_end</source>
+                <target>Kraj plaćenog razdoblja</target>
+            </trans-unit>
+            <trans-unit id="RbP67X9">
+                <source>label.subscription_period_month</source>
+                <target>Mjesečno</target>
+            </trans-unit>
+            <trans-unit id="_uGQkWh">
+                <source>label.subscription_period_saving</source>
+                <target>do −%percent% %</target>
+            </trans-unit>
+            <trans-unit id="7AXC8fI">
+                <source>label.subscription_period_year</source>
+                <target>Godišnje</target>
+            </trans-unit>
+            <trans-unit id="wOrw5vW">
+                <source>label.subscription_recommended</source>
+                <target>Preporučeno</target>
+            </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>Za</target>
+            </trans-unit>
+            <trans-unit id="q4dUvXR">
+                <source>label.subscription_renewal_how_to_stop</source>
+                <target>Ako je ne želite produljiti, zaustavite obnovu prije tog datuma jednim klikom na stranici „Moje pretplate” svojeg računa: ništa se neće naplatiti, a pristup ostaje otvoren do kraja plaćenog razdoblja.</target>
+            </trans-unit>
+            <trans-unit id="ZABzVOu">
+                <source>label.subscription_renewal_notice</source>
+                <target>Vaša pretplata „%offer%” uskoro se obnavlja. Datum obnove: %date%, iznos: %amount%.</target>
+            </trans-unit>
+            <trans-unit id="4A_QUdT">
+                <source>label.subscription_renewal_notice_subject</source>
+                <target>%site% – obnova vaše pretplate</target>
+            </trans-unit>
+            <trans-unit id="f27SRrY">
+                <source>label.subscription_sign_in</source>
+                <target>Prijavi se i pretplati</target>
+            </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>Kada počinje vaša pretplata?</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Početak pretplate</target>
+            </trans-unit>
+            <trans-unit id="IGcVW9y">
+                <source>label.subscription_status_active</source>
+                <target>aktivna</target>
+            </trans-unit>
+            <trans-unit id="k1GBZ_M">
+                <source>label.subscription_status_canceled</source>
+                <target>završena</target>
+            </trans-unit>
+            <trans-unit id="yqdrkwb">
+                <source>label.subscription_status_incomplete</source>
+                <target>čeka prvo plaćanje</target>
+            </trans-unit>
+            <trans-unit id="6WhnpbG">
+                <source>label.subscription_status_past_due</source>
+                <target>plaćanje kasni</target>
+            </trans-unit>
+            <trans-unit id="nJMQi5c">
+                <source>label.subscription_status_paused</source>
+                <target>pauzirana</target>
+            </trans-unit>
+            <trans-unit id="NKHwhYm">
+                <source>label.subscription_status_trialing</source>
+                <target>u probnom razdoblju</target>
+            </trans-unit>
+            <trans-unit id=".WE8SWo">
+                <source>label.subscription_status_unpaid</source>
+                <target>neplaćena</target>
+            </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>još nije počela</target>
+            </trans-unit>
+            <trans-unit id="RDn9OEp">
+                <source>label.subscription_terms</source>
+                <target>Pretplatom prihvaćate opće uvjete prodaje, uključujući odredbe o pretplatama.</target>
+            </trans-unit>
+            <trans-unit id="jbRSn7Z">
+                <source>label.subscription_terms_link</source>
+                <target>Pročitaj opće uvjete prodaje</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Otkaži pretplatu</target>
+            </trans-unit>
+            <trans-unit id="QVi79Oe">
+                <source>label.subscription_withdrawal_waiver</source>
+                <target>Tražim trenutačni pristup sadržaju pretplate i odričem se svojeg prava odustajanja od ugovora.</target>
+            </trans-unit>
+            <trans-unit id="pxiEA2Y">
+                <source>label.subscriptions</source>
+                <target>Pretplate</target>
+            </trans-unit>
+            <trans-unit id="o3mFitM">
+                <source>label.subtotal</source>
+                <target>Međuzbroj</target>
+            </trans-unit>
+            <trans-unit id="4gqsO4y">
+                <source>label.support_message</source>
+                <target>Poruka podrške</target>
+            </trans-unit>
+            <trans-unit id="UnIjb60">
+                <source>label.test</source>
+                <target>Test</target>
+            </trans-unit>
+            <trans-unit id="2nMDj1i">
+                <source>label.test_mode</source>
+                <target>Plaćanje je u testnom načinu, ništa se neće stvarno naplatiti.</target>
+            </trans-unit>
+            <trans-unit id="AiUSzYd">
+                <source>label.test_mode_revolut_card</source>
+                <target>Testna kartica: 4929 4205 7359 5709, s budućim datumom isteka i bilo kojim sigurnosnim kodom.</target>
+            </trans-unit>
+            <trans-unit id="i_z0Dw6">
+                <source>label.test_mode_stripe_card</source>
+                <target>Testna kartica: 4242 4242 4242 4242, s budućim datumom isteka i bilo kojim sigurnosnim kodom.</target>
+            </trans-unit>
+            <trans-unit id="3B2nxZf">
+                <source>label.thanks_shopping</source>
+                <target>Hvala vam na kupnji!</target>
+            </trans-unit>
+            <trans-unit id="wPJiQJ5">
+                <source>label.total</source>
+                <target>Ukupno</target>
+            </trans-unit>
+            <trans-unit id="sRAdQrE">
+                <source>label.total_incl_vat</source>
+                <target>Ukupno s PDV-om</target>
+            </trans-unit>
+            <trans-unit id="Bsu6ghK">
+                <source>label.track_order</source>
+                <target>Praćenje narudžbe</target>
+            </trans-unit>
+            <trans-unit id="NY6LtFI">
+                <source>label.track_order_information</source>
+                <target>Vratite se na ovu stranicu kako biste pratili svoju narudžbu.</target>
+            </trans-unit>
+            <trans-unit id="zbz7WMY">
+                <source>label.transaction</source>
+                <target>Transakcija</target>
+            </trans-unit>
+            <trans-unit id="hOpDGnW">
+                <source>label.transaction_id</source>
+                <target>Transakcija</target>
+            </trans-unit>
+            <trans-unit id="TCWL3G2">
+                <source>label.unit_price</source>
+                <target>Jedinična cijena</target>
+            </trans-unit>
+            <trans-unit id="rkIvgaD">
+                <source>label.used_count</source>
+                <target>Uporaba</target>
+            </trans-unit>
+            <trans-unit id="FtObEqz">
+                <source>label.valid_from</source>
+                <target>Vrijedi od</target>
+            </trans-unit>
+            <trans-unit id="xyxHcrH">
+                <source>label.valid_until</source>
+                <target>Vrijedi do</target>
+            </trans-unit>
+            <trans-unit id="M2GHic6">
+                <source>label.validate</source>
+                <target>Potvrdi</target>
+            </trans-unit>
+            <trans-unit id="2h_NOJ_">
+                <source>label.validate_basket</source>
+                <target>Nastavi na plaćanje</target>
+            </trans-unit>
+            <trans-unit id="6ebrco4">
+                <source>label.vat</source>
+                <target>PDV</target>
+            </trans-unit>
+            <trans-unit id="PBZG1Ru">
+                <source>label.vat_number</source>
+                <target>PDV broj</target>
+            </trans-unit>
+            <trans-unit id="wjSED6i">
+                <source>label.vat_rate</source>
+                <target>PDV %rate% %</target>
+            </trans-unit>
+            <trans-unit id="KZSx1Gj">
+                <source>label.view_order</source>
+                <target>Pogledaj</target>
+            </trans-unit>
+            <trans-unit id="aqt19oY">
+                <source>label.withdrawal_waived_at</source>
+                <target>Odricanje od prava odustajanja od ugovora</target>
+            </trans-unit>
+            <trans-unit id="qiwMN2y">
+                <source>label.withdrawal_waiver</source>
+                <target><![CDATA[Tražim trenutačno izvršenje svoje narudžbe (digitalni sadržaj ili usluga) i odričem se svojeg prava odustajanja od ugovora za ono što mi se isporuči prije isteka roka od 14 dana.]]></target>
+            </trans-unit>
+            <trans-unit id="8Inlz5r">
+                <source>label.zip</source>
+                <target>Poštanski broj</target>
+            </trans-unit>
+            <trans-unit id="EwJwspd">
+                <source>text.author_statement_intro</source>
+                <target>Za svaku plaćenu narudžbu u mjesecu: iznos naplaćen za svako autorovo djelo (popust kôda raspoređen po retcima, povrati oduzeti), njegov iznos bez PDV-a i udio autora, %share% % iznosa bez PDV-a. Paket se dijeli na jednake dijelove između svojih djela; djela same kuće nisu navedena.</target>
+            </trans-unit>
+            <trans-unit id="rA8h07l">
+                <source>text.basket_reminder_unsubscribe_confirm</source>
+                <target>Ne želite više primati podsjetnike za narudžbu %number%? Potvrdite u nastavku.</target>
+            </trans-unit>
+            <trans-unit id="BY7BrsF">
+                <source>text.basket_reminder_unsubscribed</source>
+                <target>Gotovo: ovu narudžbu više nećemo spominjati. I dalje je možete platiti putem poveznice koju ste ranije primili.</target>
+            </trans-unit>
+            <trans-unit id="SSNnMcY">
+                <source>text.company_address_required</source>
+                <target>Račun za tvrtku mora sadržavati potpunu adresu tvrtke</target>
+            </trans-unit>
+            <trans-unit id="_vo3.81">
+                <source>text.counterparts_not_shipped</source>
+                <target>Nagrade još nisu poslane.</target>
+            </trans-unit>
+            <trans-unit id="ImaAV0Y">
+                <source>text.counterparts_shipped</source>
+                <target>Datum slanja nagrada: </target>
+            </trans-unit>
+            <trans-unit id="1NHAIWI">
+                <source>text.credit_note_cancels</source>
+                <target>Poništava račun %number% (%date%).</target>
+            </trans-unit>
+            <trans-unit id="8ra5UK.">
+                <source>text.discount_dates_reversed</source>
+                <target>Datum završetka mora biti nakon datuma početka</target>
+            </trans-unit>
+            <trans-unit id="QStWAeS">
+                <source>text.discount_percentage_too_high</source>
+                <target>Postotak ne može biti veći od 100</target>
+            </trans-unit>
+            <trans-unit id="1BIdF4I">
+                <source>text.download_expires_on</source>
+                <target>– poveznica vrijedi do %date%</target>
+            </trans-unit>
+            <trans-unit id="qj.dUzn">
+                <source>text.downloads_same_as_email</source>
+                <target>To su iste poveznice kao u vašoj poruci s potvrdom i istječu u isto vrijeme.</target>
+            </trans-unit>
+            <trans-unit id="Ynv7N3b">
+                <source>text.items_downloaded</source>
+                <target>Datum preuzimanja datoteka: </target>
+            </trans-unit>
+            <trans-unit id="_74iTp6">
+                <source>text.items_not_downloaded</source>
+                <target>Artikli još nisu preuzeti.</target>
+            </trans-unit>
+            <trans-unit id="j4u70Wh">
+                <source>text.items_not_shipped</source>
+                <target>Artikli još nisu poslani.</target>
+            </trans-unit>
+            <trans-unit id="uN4m0QB">
+                <source>text.items_shipped</source>
+                <target>Datum slanja artikala: </target>
+            </trans-unit>
+            <trans-unit id="V0KGz2a">
+                <source>text.no_order_yet</source>
+                <target>Još nemate nijednu narudžbu.</target>
+            </trans-unit>
+            <trans-unit id="CD1nrka">
+                <source>text.no_subscription_yet</source>
+                <target>Još nemate pretplatu.</target>
+            </trans-unit>
+            <trans-unit id="7jXivXQ">
+                <source>text.order_refunded</source>
+                <target>Novac za ovu narudžbu je vraćen (%date%): njezin sadržaj više nije dostupan.</target>
+            </trans-unit>
+            <trans-unit id="HbJiMe3">
+                <source>text.order_registered</source>
+                <target>Datum narudžbe: </target>
+            </trans-unit>
+            <trans-unit id="DemHmlA">
+                <source>text.ship_counterparts_confirm</source>
+                <target>Označiti nagrade iz ove narudžbe kao poslane i obavijestiti kupca e-poštom?</target>
+            </trans-unit>
+            <trans-unit id="rmYUj9r">
+                <source>text.ship_items_confirm</source>
+                <target>Označiti artikle iz ove narudžbe kao poslane i obavijestiti kupca e-poštom?</target>
+            </trans-unit>
+            <trans-unit id="mXilR.K">
+                <source>text.shop_order_paid</source>
+                <target>Narudžba %number% u iznosu od %amount% upravo je plaćena. Kupac: %customer%.</target>
+            </trans-unit>
+            <trans-unit id="xx4BuWw">
+                <source>text.shop_sale_test</source>
+                <target>Testna prodaja: ništa nije naplaćeno.</target>
+            </trans-unit>
+            <trans-unit id="oj9.jde">
+                <source>text.shop_store_purchase</source>
+                <target>Nova kupnja u aplikaciji (%origin%): „%product%”. Kupac: %holder%.</target>
+            </trans-unit>
+            <trans-unit id=".WsjY5I">
+                <source>text.shop_subscription_reference</source>
+                <target>Plaća se za: %reference%.</target>
+            </trans-unit>
+            <trans-unit id="VGnowcW">
+                <source>text.shop_subscription_starts</source>
+                <target>Početak i prva naplata: %date%</target>
+            </trans-unit>
+            <trans-unit id="f5Qi3VC">
+                <source>text.shop_subscription_taken</source>
+                <target>Nova pretplata „%offer%” po cijeni od %amount% (%origin%). Kupac: %customer%.</target>
+            </trans-unit>
+            <trans-unit id="BaFIzGP">
+                <source>text.subscription_billed_month</source>
+                <target>Plaća se svaki mjesec</target>
+            </trans-unit>
+            <trans-unit id="UiY1xQl">
+                <source>text.subscription_billed_year</source>
+                <target>Odnosno %price% godišnje, u jednoj uplati</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Danas se ništa ne naplaćuje: iznos od %amount% odbija se od vaših sljedećih uplata.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>Danas se naplaćuje iznos od %amount%, nakon odbitka već plaćenog, a neiskorištenog vremena.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Danas: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Moguće od %date%, po isteku već plaćenih dana.</target>
+            </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>Promjena je moguća čim se podmiri zakašnjelo plaćanje.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Danas se ništa ne naplaćuje: vaši već plaćeni dani preračunavaju se po cijeni novog paketa. Sljedeća naplata: %date%</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>Obnova, koju ste bili zaustavili, nastavlja se s ovom promjenom.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>Ubuduće: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="nZ56hoU">
+                <source>text.subscription_ends_on</source>
+                <target>Aktivna do %date%, bez obnove.</target>
+            </trans-unit>
+            <trans-unit id="83OR56p">
+                <source>text.subscription_free</source>
+                <target>Zauvijek, bez bankovne kartice</target>
+            </trans-unit>
+            <trans-unit id="nhx3ITn">
+                <source>text.subscription_includes</source>
+                <target>Sve što uključuje paket %offer%, i još:</target>
+            </trans-unit>
+            <trans-unit id="Ch2t0.8">
+                <source>text.subscription_on_its_way</source>
+                <target>Hvala! Vaša se pretplata ovdje pojavljuje čim je pružatelj usluga plaćanja potvrdi, obično u roku od nekoliko sekundi.</target>
+            </trans-unit>
+            <trans-unit id="LgBoEBd">
+                <source>text.subscription_renews_on</source>
+                <target>Datum obnove: %date%</target>
+            </trans-unit>
+            <trans-unit id="xUtdc7L">
+                <source>text.subscription_saving_month</source>
+                <target>%amount% manje u godini dana uz godišnje plaćanje</target>
+            </trans-unit>
+            <trans-unit id="QAbb056">
+                <source>text.subscription_saving_year</source>
+                <target>Uštedite %amount% (−%percent% %)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Okvir nije označen: počinje nakon 14 dana vašeg prava odustajanja od ugovora. Prije toga se ništa ne naplaćuje i dotad je možete besplatno otkazati.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Okvir je označen: počinje i naplaćuje se već danas, a vi se odričete svojeg prava odustajanja od ugovora.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Početak: %date% – prije toga se ništa ne naplaćuje.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>Otkazana prije početka: ništa se neće naplatiti.</target>
+            </trans-unit>
+            <trans-unit id="F_L9_hM">
+                <source>text.vat_number_invalid</source>
+                <target>Ovaj PDV broj nije valjan: dva slova za državu, a zatim broj</target>
+            </trans-unit>
+            <trans-unit id="HAZ.iPX">
+                <source>text.withdrawal_waived</source>
+                <target><![CDATA[Zatražili ste trenutačno izvršenje svoje narudžbe (digitalni sadržaj ili usluga) i odrekli se svojeg prava odustajanja od ugovora za ono što vam se isporuči prije isteka roka od 14 dana (%date%).]]></target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

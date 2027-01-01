@@ -70,6 +70,14 @@ class AppleCatalogWriterTest extends TestCase
         $this->assertSame(['it', 'pt-PT', 'no'], array_map(static fn (array $body): string => $body['data']['attributes']['locale'], $this->body('POST', '/v1/inAppPurchaseLocalizations')));
     }
 
+    // A language the site speaks and the App Store does not offer is left out rather than sent under a code Apple refuses
+    public function testALanguageAppleDoesNotOfferIsLeftOut(): void
+    {
+        $this->writer(self::KNOWN_PRODUCT)->write(new InAppProduct('back.a', 100, ['bg' => 'Гръб A', 'sl' => 'Hrbet A', 'is' => 'Bak A']));
+
+        $this->assertSame(['sl-SI'], array_map(static fn (array $body): string => $body['data']['attributes']['locale'], $this->body('POST', '/v1/inAppPurchaseLocalizations')));
+    }
+
     // A product bought again and again is created as such, Apple never letting its type change afterwards
     public function testAConsumableProductIsCreatedAsOne(): void
     {

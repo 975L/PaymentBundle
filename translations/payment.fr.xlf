@@ -268,7 +268,7 @@
             </trans-unit>
             <trans-unit id="3Uhjrrk">
                 <source>description.guided_step_payment_gift_card_issue_start</source>
-                <target>Le bouton Émettre, au-dessus de la liste, et aucun bouton Nouveau : le solde naît du montant au lieu d'être saisi, et ne se retouche pas ensuite.</target>
+                <target>Le bouton « Émettre une carte », au-dessus de la liste, et aucun bouton Nouveau : le solde naît du montant au lieu d'être saisi, et ne se retouche pas ensuite.</target>
             </trans-unit>
             <trans-unit id="tOpIhxB">
                 <source>description.guided_step_payment_gift_card_issue_validity</source>

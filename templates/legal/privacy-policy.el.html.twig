@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/gr/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Πληρωμή</h3>
+<div>
+	Οι πληρωμές διεκπεραιώνονται από τον πάροχο πληρωμών μας{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, που διαθέτει πιστοποίηση PCI-DSS. Τα στοιχεία της τραπεζικής κάρτας σας καταχωρίζονται στο δικό του περιβάλλον και δεν φτάνουν ποτέ σε εμάς: λαμβάνουμε μόνο την επιβεβαίωση της πληρωμής, με τη διεύθυνση email και το όνομα του πληρωτή. Η επεξεργασία των δεδομένων αυτών γίνεται σύμφωνα με την πολιτική απορρήτου του παρόχου αυτού.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Αγορές μέσα από την εφαρμογή (Apple, Google)</h3>
+<div>
+	Οι αγορές που γίνονται μέσα από την εφαρμογή για κινητά διεκπεραιώνονται από την Apple (App Store) ή την Google (Google Play), στις οποίες καταβάλλεται και η πληρωμή. Λαμβάνουμε από αυτές το αναγνωριστικό της αγοράς, το προϊόν που αγοράστηκε και, κατά περίπτωση, την επιστροφή των χρημάτων, συνδεδεμένα με τον λογαριασμό σας. Η επεξεργασία των δεδομένων αυτών γίνεται σύμφωνα με την <a href="https://www.apple.com/gr/legal/privacy/" target="_blank" rel="noopener">πολιτική απορρήτου της Apple</a> και εκείνη της <a href="https://policies.google.com/privacy?hl=el" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

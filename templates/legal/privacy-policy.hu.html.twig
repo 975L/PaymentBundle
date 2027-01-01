@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/hu/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Fizetés</h3>
+<div>
+	A fizetéseket PCI-DSS tanúsítvánnyal rendelkező fizetési szolgáltatónk dolgozza fel{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}. Bankkártyaadatait a szolgáltatónál adja meg, hozzánk soha nem jutnak el: mi csak a fizetés visszaigazolását kapjuk meg, a fizető fél e-mail-címével és nevével együtt. Ezeket az adatokat e szolgáltató adatvédelmi tájékoztatója szerint kezelik.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Alkalmazáson belüli vásárlások (Apple, Google)</h3>
+<div>
+	A mobilalkalmazásban végzett vásárlásokat az Apple (App Store) vagy a Google (Google Play) dolgozza fel, a fizetés is náluk történik. Tőlük a vásárlás azonosítóját, a megvásárolt terméket és adott esetben annak visszatérítését kapjuk meg, az Ön fiókjához kapcsolva. Ezeket az adatokat <a href="https://www.apple.com/hu/legal/privacy/" target="_blank" rel="noopener">az Apple adatvédelmi szabályzata</a>, illetve <a href="https://policies.google.com/privacy?hl=hu" target="_blank" rel="noopener">a Google</a> adatvédelmi irányelvei szerint kezelik.
+</div>
+{% endif %}

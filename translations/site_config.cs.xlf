@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="cs" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Číslo aplikace v App Store Connect (App Information), pod kterým se vytvářejí produkty pro nákupy v aplikaci</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Bundle ID aplikace v App Storu (např. com.exemple.app): transakce z jiné aplikace se odmítne</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Identifikátor klíče typu In-App Purchase, který ověřuje nákupy přes App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Obsah souboru SubscriptionKey_XXXX.p8 ke klíči In-App Purchase, od -----BEGIN po -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID uvedené v App Store Connect v části Users and Access, Integrations, společné pro oba klíče</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Identifikátor týmového klíče API (přístup Admin nebo App Manager), který zapisuje produkty pro nákupy v aplikaci</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Obsah souboru AuthKey_XXXX.p8 k týmovému klíči, od -----BEGIN po -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Tajný kód podle vašeho výběru, připojený jako ?token= k adrese URL pro push u odběru Pub/Sub: oznámení, které ho neobsahuje, se odmítne</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Název balíčku aplikace v Google Play (např. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Soubor JSON s klíčem servisního účtu, vložený celý; účet musí být v Play Console pozván k aplikaci s oprávněními pro objednávky a monetizaci</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Procento z částky bez DPH vybrané za dílo, které ve vyúčtování autorů náleží jeho autorovi (výchozí hodnota 50, rozsah 0 až 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Poskytovatel, přes kterého obchod přijímá platby, např. stripe nebo revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Doba platnosti dárkové karty v měsících od jejího nákupu (12 pro jeden rok). 0 pro kartu bez omezení platnosti. Datum musí být uvedeno na kartě předané zákazníkovi.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Sazba použitá u platebních odkazů vytvořených v administraci, např. 20 pro 20 %. 0, pokud DPH neúčtujete.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Počet dní, po které lze objednávku, kterou si zákazník nechává darovat, zaplatit přes sdílený odkaz. Její kód zůstává po tuto dobu rezervovaný a pak je znovu použitelný: odkaz funguje dál a kód znovu uplatní, pokud to jde, dokud se nezaplacená objednávka po 30 dnech nesmaže.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Identifikátory účtů, kterým se doručují testovací nákupy z App Storu nebo Google Play, oddělené čárkami: účet předaný kontrole Apple a účty vašich testerů. Je-li pole prázdné, žádný testovací nákup se nedoručí.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Nastavte na true, chcete-li platby přijímat s testovacími klíči poskytovatele: nikomu se nic nestrhne a zákazníka na to upozorní banner</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Váš ostrý tajný klíč Revolut Merchant API (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Tajný klíč Revolut Merchant API pro sandbox, který se používá při zapnutých testovacích platbách</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Podpisový tajný kód ostrého webhooku Revolut, který se zobrazí jen jednou, při vytvoření webhooku</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Podpisový tajný kód webhooku Revolut pro sandbox, který se používá při zapnutých testovacích platbách</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Písmena před rokem a pořadím, například AV pro AV2026-0001. Dobropis se vystaví, když se za fakturovanou objednávku vrátí celá částka nebo se prohraje spor, a to v číselné řadě oddělené od faktur.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Třípísmenný kód měny podle ISO, např. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>E-mailová adresa obchodu pro skrytou kopii (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Jméno k e-mailové adrese pro skrytou kopii (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>E-mailová adresa, ze které se odesílají e-maily</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Jméno k e-mailové adrese odesílatele</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>E-mailová adresa pro odpovědi</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Jméno k e-mailové adrese pro odpovědi</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Počet pracovních dní mezi objednávkou a odesláním položky poštou, jako rozmezí (např. 1-3) nebo jediné číslo. Zveřejňuje se Googlu spolu s dobou přepravy; je třeba vyplnit obojí, jinak se žádná dodací lhůta nezveřejní.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Tiskne se dole na každé faktuře: SIREN, DIČ nebo zmínka o osvobození od daně, která se vás týká. Svou situaci znáte jen vy.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Písmena před rokem a pořadím, například FA pro FA2026-0001. Číslo se přidělí při zaplacení objednávky a nikdy se nepřidělí znovu.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Název obchodu, např. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Počet dní, během kterých může zákazník vrátit položku zaslanou poštou (14 = zákonná lhůta pro odstoupení od smlouvy ve Francii a v EU). Zveřejňuje se Googlu spolu se zemí obchodu; je-li pole prázdné, nezveřejní se nic, a soubory ke stažení se vždy uvádějí jako nevratné.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Posílat e-mail na adresu webu (email-to) při každé zaplacené objednávce, novém předplatném a nákupu v aplikaci</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Kód země, podle které stránka košíku odhaduje poštovné, než zákazník zadá svou adresu (např. FR). Konečná částka se přepočítá při placení.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Částka v centech, od které je doručení zdarma</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Počet pracovních dní mezi odesláním a převzetím zákazníkem, jako rozmezí (např. 2-4) nebo jediné číslo. Zveřejňuje se Googlu spolu s dobou přípravy; soubory ke stažení se vždy uvádějí jako doručené okamžitě.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Váš tajný klíč Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Tajný klíč Stripe, který se používá při zapnutých testovacích platbách (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Váš tajný klíč webhooku Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Tajný klíč webhooku Stripe používaný, když jsou zapnuté testovací platby (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL všeobecných obchodních podmínek, např. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL podmínek používání, např. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID aplikace</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Identifikátor aplikace pro iOS</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID klíče In-App Purchase</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Soukromý klíč In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID v App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID týmového klíče</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Soukromý týmový klíč (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Token pro oznámení Google Play</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Název balíčku pro Android</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Servisní účet Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Podíl autorů (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Poskytovatel platebních služeb</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Platnost dárkových karet (v měsících)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Sazba DPH u platebních odkazů (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Platnost sdílené objednávky (ve dnech)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Účty s povolenými testovacími nákupy v obchodech s aplikacemi</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testovací platby</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Tajný klíč Revolut</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Testovací tajný klíč Revolut</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Tajný klíč webhooku Revolut</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Testovací tajný klíč webhooku Revolut</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Předpona dobropisů</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Měna obchodu</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>E-mail obchodu (skrytá kopie)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Jméno u e-mailu obchodu (skrytá kopie)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>E-mail obchodu (odesílatel)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Jméno u e-mailu obchodu (odesílatel)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>E-mail obchodu (adresa pro odpověď)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Jméno u e-mailu obchodu (adresa pro odpověď)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Doba přípravy zásilek</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Povinné údaje na fakturách</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Předpona faktur</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Název obchodu</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Lhůta pro vrácení zboží</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Upozornit obchod na každý prodej</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Výchozí země doručení</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Doprava zdarma v obchodě</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Doba přepravy</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Tajný klíč Stripe</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Testovací tajný klíč Stripe</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Tajný klíč webhooku Stripe</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Testovací tajný klíč webhooku Stripe</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL obchodních podmínek</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL podmínek používání</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

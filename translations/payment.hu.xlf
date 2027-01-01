@@ -1,0 +1,2763 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="payment.en.xlf">
+        <body>
+            <trans-unit id="tEU63kD">
+                <source>description.charged_undelivered</source>
+                <target>%count% kifizetett rendelés nem lett kézbesítve: a felhasznált kód már nem fedezi, vagy a kézbesítés nem sikerült. Hárítsa el az okot (a kártya egyenlege, a kód kerete), majd indítsa újra a kézbesítést a rendelésből, vagy térítse vissza az összeget az ügyfélnek a fizetési szolgáltatónál.</target>
+            </trans-unit>
+            <trans-unit id="6XZS.VB">
+                <source>description.gift_card_how_to_use</source>
+                <target>Írja be a kártya kódját a kosárban, amikor véglegesíti a rendelését. A fennmaradó egyenleg egy későbbi rendelésnél is felhasználható.</target>
+            </trans-unit>
+            <trans-unit id="v3WXbYt">
+                <source>description.gift_card_issue</source>
+                <target>Azokra az esetekre, amikor nem eladásból születik a kártya: méltányossági gesztus, személyesen eladott kártya, meglévő kártyák átvétele. A kódot véletlenszerűen sorsoljuk, a jóváhagyáskor megjelenik, később pedig a kártyák listájában is olvasható.</target>
+            </trans-unit>
+            <trans-unit id="K8fkUSx">
+                <source>description.gift_card_pdf</source>
+                <target>Nyomtassa ki ezt az oldalt, majd vágja ki a kártyát a szaggatott vonal mentén: először az előlapot, utána a hátlapot.</target>
+            </trans-unit>
+            <trans-unit id="GznHAbM">
+                <source>description.gift_card_recipient_email</source>
+                <target>Nem kötelező. A kártyát közvetlenül a címzettnek küldjük el; hagyja üresen, ha Ön szeretné megkapni és átadni.</target>
+            </trans-unit>
+            <trans-unit id="4eRk939">
+                <source>description.guided_project_payment_archived_invoice</source>
+                <target>Egy archivált rendelés előkeresése két év elteltével, hogy az ügyfél újra megkaphassa a számláját</target>
+            </trans-unit>
+            <trans-unit id="lwVC22A">
+                <source>description.guided_project_payment_author_statement</source>
+                <target>Annak megkeresése, mennyi jár az egyes szerzőknek egy adott hónapra, mielőtt a számlájuk alapján kifizeti őket.</target>
+            </trans-unit>
+            <trans-unit id="ZqyUp7y">
+                <source>description.guided_project_payment_basket_integrity</source>
+                <target>Szokássá tenni, hogy átolvassa a heti ellenőrzés eredményét, és megnyitja az érintett rendeléseket</target>
+            </trans-unit>
+            <trans-unit id="I8FvyoB">
+                <source>description.guided_project_payment_charged_undelivered</source>
+                <target>Olyan rendelés rendezése, amelyet az ügyfél kifizetett, de nem kapott meg: ismételt kézbesítés vagy visszatérítés</target>
+            </trans-unit>
+            <trans-unit id="XBBuu0j">
+                <source>description.guided_project_payment_discount_code</source>
+                <target>Százalék vagy rögzített összeg levonása egy rendelésből, a kódhoz megadott korlátokon belül</target>
+            </trans-unit>
+            <trans-unit id="gTxUji1">
+                <source>description.guided_project_payment_export</source>
+                <target>A webhely rendeléseinek exportálása táblázatba a könyvelőnek vagy egy másik eszközhöz</target>
+            </trans-unit>
+            <trans-unit id="QI_5IB6">
+                <source>description.guided_project_payment_gateway_setup</source>
+                <target>A Stripe vagy a Revolut kulcsainak mentése, amelyek nélkül egyetlen rendelés sem fizethető ki</target>
+            </trans-unit>
+            <trans-unit id="3KSFe5s">
+                <source>description.guided_project_payment_gift_card_issue</source>
+                <target>Olyan kártya létrehozása, amely nem eladásból származik: méltányossági gesztus, személyesen eladott kártya, meglévő kártyák átvétele</target>
+            </trans-unit>
+            <trans-unit id="PY60uBn">
+                <source>description.guided_project_payment_in_app_setup</source>
+                <target>Az Apple és a Google kulcsainak mentése, a visszatérítési értesítések címének megadása és a termékek közzététele</target>
+            </trans-unit>
+            <trans-unit id="gFRB9ZQ">
+                <source>description.guided_project_payment_order_emails</source>
+                <target>A rendelési e-mailek feladójának, a válaszok címzettjének és a másolatot kapó címnek a kiválasztása</target>
+            </trans-unit>
+            <trans-unit id="u3MnZZK">
+                <source>description.guided_project_payment_payment_link</source>
+                <target>Rendelés készítése előlegre, javításra vagy számlára, és a címének átadása annak, aki kifizeti</target>
+            </trans-unit>
+            <trans-unit id="WBV5mik">
+                <source>description.guided_project_payment_refund_check</source>
+                <target>Annak megértése, mit tesz a webhely a szolgáltatónál rögzített visszatérítéssel vagy elveszített fizetési vitával</target>
+            </trans-unit>
+            <trans-unit id="bDkghSo">
+                <source>description.guided_project_payment_shipping</source>
+                <target>A csomagot igénylő rendelésektől addig az e-mailig, amely minden ügyféllel közli, hogy a csomagja úton van</target>
+            </trans-unit>
+            <trans-unit id="feX2U_F">
+                <source>description.guided_project_payment_shipping_grid</source>
+                <target>Annak megadása, mennyibe kerül egy csomag elküldése, övezetenként és súlysávonként. Amíg semmi sincs megadva, minden szállítás ingyenes.</target>
+            </trans-unit>
+            <trans-unit id="ZVhKaMB">
+                <source>description.guided_project_payment_shop_identity</source>
+                <target>A bolt elnevezése, a pénznem kiválasztása és a számlákon szereplő adatok megírása az első rendelés előtt</target>
+            </trans-unit>
+            <trans-unit id="YCCCDRX">
+                <source>description.guided_project_payment_subscription_review</source>
+                <target>Annak megkeresése, mire fizetett elő egy tag, meddig van kifizetve, és megújul-e.</target>
+            </trans-unit>
+            <trans-unit id="wpVNuWZ">
+                <source>description.guided_project_payment_test_mode</source>
+                <target>A teljes fizetési folyamat ellenőrzése anélkül, hogy valódi ügyfelet terhelne meg</target>
+            </trans-unit>
+            <trans-unit id="20v9CiO">
+                <source>description.guided_project_payment_transaction_review</source>
+                <target>Egy itt rögzített fizetés egyeztetése a tényleges tétellel a Stripe-nál vagy egy másik szolgáltatónál</target>
+            </trans-unit>
+            <trans-unit id="i6Hno6p">
+                <source>description.guided_step_payment_archived_invoice_filter</source>
+                <target>Csak ez a gomb mutatja az archivált rendeléseket; a többi szűrő csak a folyamatban lévőkre vonatkozik.</target>
+            </trans-unit>
+            <trans-unit id="D10EUwv">
+                <source>description.guided_step_payment_archived_invoice_invoice</source>
+                <target>Ugyanaz a PDF, amelyet az ügyfél letölt. A gomb csak olyan rendelésen jelenik meg, amely számlaszámot kapott.</target>
+            </trans-unit>
+            <trans-unit id="5ktjblP">
+                <source>description.guided_step_payment_archived_invoice_open</source>
+                <target>A kifizetett vagy feladott rendelés két év után, a jogszabályban előírt szavatosság végén lekerül erről a listáról. Ettől még tíz évig megőrizzük.</target>
+            </trans-unit>
+            <trans-unit id="iOb_Ujr">
+                <source>description.guided_step_payment_archived_invoice_search</source>
+                <target>Írja be a számát vagy az ügyfél e-mail-címét: a keresés az archivált rendeléseken belül marad.</target>
+            </trans-unit>
+            <trans-unit id="jEOw3H_">
+                <source>description.guided_step_payment_author_statement_month</source>
+                <target>Az „Előző hónap” és a „Következő hónap” gomb hónapról hónapra léptet; a szerzőket rendszerint az elmúlt hónapra fizetik ki.</target>
+            </trans-unit>
+            <trans-unit id="9mrGjLW">
+                <source>description.guided_step_payment_author_statement_open</source>
+                <target>Az elszámolás a folyó hónappal nyílik meg: minden kifizetett rendelésben a szerző minden műve egy sor.</target>
+            </trans-unit>
+            <trans-unit id="fCDJyQi">
+                <source>description.guided_step_payment_author_statement_totals</source>
+                <target>Alul a szerzőnkénti összesítés mutatja az áfa nélküli összeget és a kifizetendő részt; a százalék a fizetések konfigurációjában állítható be.</target>
+            </trans-unit>
+            <trans-unit id="0n9FexF">
+                <source>description.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Ha a rendelést elintézte, jelölje meg a sort, ahelyett hogy az egész ellenőrzést újraindítaná: eltűnik az alapnézetből, és magától visszatér, ha a probléma újra előfordul.</target>
+            </trans-unit>
+            <trans-unit id="oi3uhvy">
+                <source>description.guided_step_payment_basket_integrity_done</source>
+                <target>Ezek közül semmi sem ad magától figyelmeztetést: egy kifizetett, de soha nem kézbesített rendelést sem hibaoldal, sem e-mail nem jelez. Ez a képernyő az egyetlen hely, ahol látszik, és csak akkor hasznos, ha megnyitja.</target>
+            </trans-unit>
+            <trans-unit id="GSYB1xh">
+                <source>description.guided_step_payment_basket_integrity_offenders</source>
+                <target>Egy szám még nem mondja meg, mi a teendő: minden sor alatt lista nevezi meg a mögötte álló rendeléseket, mindegyiket linkkel, amely az adminisztrációs felületen nyitja meg. Itt kezdődik a munka.</target>
+            </trans-unit>
+            <trans-unit id="eiduuiL">
+                <source>description.guided_step_payment_basket_integrity_open</source>
+                <target>A képernyő mindent összegyűjt, amit a webhely magától ellenőriz. Hat sor a rendeléseire vonatkozik: beérkezett fizetés, amelynek a rendelése soha nem ment ki; kézbesített rendelés fizetés nélkül; nem egyező összeg vagy pénznem; számlaszám nélkül kézbesített rendelés; sorok, amelyek összege nem jön ki; valamint kosár, amely a kínálatból kivont tételt tartalmaz.</target>
+            </trans-unit>
+            <trans-unit id="bWJwjeF">
+                <source>description.guided_step_payment_basket_integrity_rows</source>
+                <target>Ezek típusa „basket-integrity”, és mindegyik megmutatja, hány rendelést talált. A tesztüzemmódban leadott rendelések kimaradnak: a fizetést próbáló bolt olyan rendeléseket hoz létre, amelyeket senki sem fizet ki és nem kézbesít, és itt mind hibának látszana.</target>
+            </trans-unit>
+            <trans-unit id="Qqh3X78">
+                <source>description.guided_step_payment_basket_integrity_run</source>
+                <target>A hat ellenőrzés hetente magától lefut. Ez a gomb azonnal újraindítja őket, ha az oldal üres, vagy ha éppen kijavított valamit.</target>
+            </trans-unit>
+            <trans-unit id="YQe2I9y">
+                <source>description.guided_step_payment_basket_integrity_status</source>
+                <target>A táblázat azzal nyílik meg, ami még elintézésre vár: válassza a „Minden állapot” lehetőséget, ha azokat az ellenőrzéseket is látni szeretné, amelyek semmit sem találtak.</target>
+            </trans-unit>
+            <trans-unit id="GVdEsxs">
+                <source>description.guided_step_payment_charged_undelivered_open</source>
+                <target>A kifizetett, de nem kézbesített rendelés jóváhagyott állapotban marad, és csak ezen jelenik meg a következő lépés gombja. Előbb hárítsa el a naplóban megadott okot: a kártya egyenlege, a kód kerete vagy a kézbesítés hibája.</target>
+            </trans-unit>
+            <trans-unit id="aHWiDoj">
+                <source>description.guided_step_payment_charged_undelivered_refund</source>
+                <target>Ha nem kézbesíthető, térítse vissza az összeget az ügyfélnek a fizetési szolgáltatónál: a szolgáltató webhookja visszatérítettnek jelöli a rendelést, és visszaadja az ajándékkártyának, amit a rendelés levont róla.</target>
+            </trans-unit>
+            <trans-unit id="ZADZ.pE">
+                <source>description.guided_step_payment_charged_undelivered_retry</source>
+                <target>A kattintás újra végigviszi a teljes kézbesítést, és jelzi, hogy sikerült-e. Semmi sem kerül másodszor is terhelésre.</target>
+            </trans-unit>
+            <trans-unit id="oJE4bm6">
+                <source>description.guided_step_payment_discount_code_active</source>
+                <target>Ha törli a jelölést, a kód felfüggesztésre kerül, de nem törlődik, és a számlálója sem nullázódik.</target>
+            </trans-unit>
+            <trans-unit id="849UuDC">
+                <source>description.guided_step_payment_discount_code_code</source>
+                <target>Ezt írja be az ügyfél a kosárban. Diktálják és újra begépelik: legyen rövid, és ne tartalmazzon kétféleképpen olvasható karaktert.</target>
+            </trans-unit>
+            <trans-unit id="3DEfG44">
+                <source>description.guided_step_payment_discount_code_kind</source>
+                <target>Százalék vagy rögzített összeg. Ettől a választástól függ a következő mező jelentése, mert a kettő ugyanazt az oszlopot használja.</target>
+            </trans-unit>
+            <trans-unit id="DpPVuQw">
+                <source>description.guided_step_payment_discount_code_limits</source>
+                <target>Legfeljebb hány rendelés használhatja, mellette a rendelés elvárt legkisebb összege és a két határdátum: a rendelés véglegesítésekor mindegyik önállóan is elutasíthatja a kódot.</target>
+            </trans-unit>
+            <trans-unit id="JGtcCMX">
+                <source>description.guided_step_payment_discount_code_live</source>
+                <target>A számlálóját csak a kifizetett rendelések növelik, a Tesztüzemmód oszlop pedig azt mutatja, melyik módban működött a bolt, amikor a kód készült: egy próba során született kód soha nem használható fel valódi vásárláshoz.</target>
+            </trans-unit>
+            <trans-unit id="Dr3uDcp">
+                <source>description.guided_step_payment_discount_code_new</source>
+                <target>A megszokott Új gomb: az ajándékkártyával ellentétben a kód nem tartalmaz pénzt, és közvetlenül az űrlapon írható be.</target>
+            </trans-unit>
+            <trans-unit id="paLRBJR">
+                <source>description.guided_step_payment_discount_code_open</source>
+                <target>Itt látható a bolt összes kódja, azzal együtt, hogy mennyit vonnak le, és hányszor használták fel őket.</target>
+            </trans-unit>
+            <trans-unit id="wnKo.BR">
+                <source>description.guided_step_payment_discount_code_save</source>
+                <target>A kód a mentés pillanatától használható, a fent megadott korlátokon belül.</target>
+            </trans-unit>
+            <trans-unit id="kvKGuT6">
+                <source>description.guided_step_payment_discount_code_value</source>
+                <target>Az első típusnál százalékként, a másodiknál centben értendő: a 10 vagy a rendelés egytizedét, vagy tíz cent kedvezményt jelent.</target>
+            </trans-unit>
+            <trans-unit id="_U.pt07">
+                <source>description.guided_step_payment_export_format</source>
+                <target>CSV táblázatkezelőhöz vagy a könyvelőnek, JSON egy másik eszközhöz, SQL egy adatbázis feltöltéséhez. A rendelések hozzáférési tokenjei soha nincsenek benne.</target>
+            </trans-unit>
+            <trans-unit id="4mR90Wq">
+                <source>description.guided_step_payment_export_open</source>
+                <target>Az export a tábla összes rendelését tartalmazza, az archiváltakat is, bármilyen szűrő is van beállítva.</target>
+            </trans-unit>
+            <trans-unit id="6N_bGCl">
+                <source>description.guided_step_payment_export_payments</source>
+                <target>A fizetések képernyőjén ugyanez a gomb található: az adja meg a ténylegesen beszedett összegeket, szolgáltatónként.</target>
+            </trans-unit>
+            <trans-unit id="Vc7NPEr">
+                <source>description.guided_step_payment_gateway_setup_check</source>
+                <target>Az ellenőrzések képernyőjén minden szolgáltató sora megmutatja, hogy a kulcsai valóban működnek-e: egy visszavont vagy rosszul bemásolt kulcs jónak látszik, egészen az első fizető ügyfélig.</target>
+            </trans-unit>
+            <trans-unit id="huatacW">
+                <source>description.guided_step_payment_gateway_setup_default</source>
+                <target>Az ügyfél minden olyan szolgáltatót választhat, amelynek a kulcsai el vannak mentve. A „Fizetési szolgáltató” beállítás, ugyanennek a csoportnak a nem bizalmas beállításai között, csak azt jelöli ki, amelyik a kosárban előre ki van választva.</target>
+            </trans-unit>
+            <trans-unit id=".RLNiBx">
+                <source>description.guided_step_payment_gateway_setup_key</source>
+                <target>Válassza ki a szolgáltatója – a Stripe vagy a Revolut – titkos kulcsát: mindkettőnek van éles és tesztkulcsa. A szolgáltató vezérlőpultján találhatók meg; a Revolut-útmutató részletezi, hol.</target>
+            </trans-unit>
+            <trans-unit id="y3PeFng">
+                <source>description.guided_step_payment_gateway_setup_open</source>
+                <target>A kulcsok és a titkok bizalmas beállítások: a konfiguráció külön, elrejtve sorolja fel őket, miután bekapcsolta a „Bizalmas adatok megjelenítése” gombot.</target>
+            </trans-unit>
+            <trans-unit id="wP0C.Pt">
+                <source>description.guided_step_payment_gateway_setup_value</source>
+                <target>Illessze be pontosan úgy, ahogy a szolgáltató megadja, szóközök nélkül, majd mentse. Ismételje meg a tesztkulccsal is: a tesztüzemmód azt használja.</target>
+            </trans-unit>
+            <trans-unit id="NCe._ZM">
+                <source>description.guided_step_payment_gateway_setup_webhook</source>
+                <target>Enélkül a webhely elutasítja a szolgáltató értesítéseit, és egyetlen rendelés sem lesz kifizetettnek jelölve. A Stripe a webhook létrehozásakor adja meg a vezérlőpultján, ahol ezeket kell bejelölni: checkout.session.completed, charge.refunded és charge.dispute.closed; előfizetéseket árusító webhelyen ezeket is: customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid és invoice.payment_failed. A Revolut esetében egy parancs jelenti be az ORDER_COMPLETED és a DISPUTE_LOST eseménnyel, és el is menti (lásd az útmutatóját).</target>
+            </trans-unit>
+            <trans-unit id="pMNxMMT">
+                <source>description.guided_step_payment_gift_card_issue_amount</source>
+                <target>A bolt pénznemében kell megadni, és ez lesz a kártya teljes egyenlege, amelyet a birtokosa tetszőleges számú rendelésre költhet el.</target>
+            </trans-unit>
+            <trans-unit id="MV_WBZ1">
+                <source>description.guided_step_payment_gift_card_issue_code</source>
+                <target>A lista fölötti üzenetben jelenik meg, amikor visszatér, később pedig a kártyák listájában is olvasható: adja át annak, akinek a kártyát szánja.</target>
+            </trans-unit>
+            <trans-unit id=".kCwiia">
+                <source>description.guided_step_payment_gift_card_issue_confirm</source>
+                <target>A kódot jóváhagyáskor véletlenszerűen sorsoljuk, ugyanúgy, mint vásárláskor: semmit sem kell beírni.</target>
+            </trans-unit>
+            <trans-unit id="Zbn3t9N">
+                <source>description.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Törölje az Aktív jelölést: a kosár elutasítja a kártyát, a fennmaradó egyenlege viszont érintetlen marad. Ugyanez a kapcsoló a listában is megtalálható.</target>
+            </trans-unit>
+            <trans-unit id="7YRGF83">
+                <source>description.guided_step_payment_gift_card_issue_edit</source>
+                <target>Ha egy kártyát elveszettnek vagy ellopottnak jelentenek, keresse meg a listában a kódja alapján, és nyissa meg szerkesztésre.</target>
+            </trans-unit>
+            <trans-unit id="hTHiGYg">
+                <source>description.guided_step_payment_gift_card_issue_link</source>
+                <target>A megtekintés gomb mutatja a kártya címét, azt, amelyet a címzettje kapott: ezt küldje el újra annak az ügyfélnek, aki elveszítette az üzenetét.</target>
+            </trans-unit>
+            <trans-unit id="bR0j8lt">
+                <source>description.guided_step_payment_gift_card_issue_open</source>
+                <target>Itt minden kártya szerepel, az eladottak és a kézzel kibocsátottak is: az itt készültek arról ismerhetők fel, hogy nem tartozik hozzájuk rendelés.</target>
+            </trans-unit>
+            <trans-unit id="BCtiTRp">
+                <source>description.guided_step_payment_gift_card_issue_save</source>
+                <target>Ha később újra bejelöli, a kártya onnan folytatja, ahol abbahagyta, ugyanazzal a kóddal és egyenleggel.</target>
+            </trans-unit>
+            <trans-unit id="3Uhjrrk">
+                <source>description.guided_step_payment_gift_card_issue_start</source>
+                <target>A lista fölötti Kártya kibocsátása gomb; Új gomb nincs: az egyenleg az összegből jön létre, nem beírással, és utólag nem módosítható.</target>
+            </trans-unit>
+            <trans-unit id="tOpIhxB">
+                <source>description.guided_step_payment_gift_card_issue_validity</source>
+                <target>Ha üresen hagyja, a kártya soha nem jár le. Ha kitölti, aznap megszűnik felhasználható lenni, bármennyi egyenleg is maradt rajta.</target>
+            </trans-unit>
+            <trans-unit id="UVQR2oQ">
+                <source>description.guided_step_payment_in_app_setup_key</source>
+                <target>Az Apple két kulcsot kér: az „In-App Purchase” kulcs (apple-iap-key-id, apple-iap-private-key) ellenőrzi a vásárlásokat, a csapaté (apple-key-id, apple-private-key) pedig a katalógust írja, az apple-issuer-id, az apple-bundle-id és az apple-app-id beállítással együtt. A Google csak egyet kér: a szolgáltatásfiók JSON-fájlját, a google-play-package-name beállítással. Az „Értékesítés a mobilalkalmazásban” útmutató részletezi, hol találhatók.</target>
+            </trans-unit>
+            <trans-unit id="Z6TXewN">
+                <source>description.guided_step_payment_in_app_setup_notifications</source>
+                <target>Az App Store Connectben: App Store szerverértesítések, 2. verzió: https://votre-site/payment/store/apple. A Google-nál push típusú Pub/Sub-feliratkozás erre a címre: https://votre-site/payment/store/google?token=…, a tokent pedig a google-play-notification-token beállításba kell bemásolni. Ezek nélkül a visszatérítés semmit sem von vissza, és az áruházban leállított előfizetés nyitva marad.</target>
+            </trans-unit>
+            <trans-unit id="DzzlYGm">
+                <source>description.guided_step_payment_in_app_setup_open</source>
+                <target>Az Apple és a Google kulcsai bizalmas beállítások: a konfiguráció külön, elrejtve sorolja fel őket, miután bekapcsolta a „Bizalmas adatok megjelenítése” gombot.</target>
+            </trans-unit>
+            <trans-unit id="5GMquBf">
+                <source>description.guided_step_payment_in_app_setup_publish</source>
+                <target>A php bin/console c975l:payment:store:publish parancs naponta, magától létrehozza vagy frissíti az Apple-nél és a Google-nál mindazt, amit a webhely árusít, az előfizetéseket is beleértve (csomagonként és időszakonként egy termék): a konzolokban semmit sem kell kézzel beírni. Ezután minden vásárlás megjelenik itt: Fizetés › Alkalmazáson belüli vásárlások.</target>
+            </trans-unit>
+            <trans-unit id="fxtwo4m">
+                <source>description.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Az áruházak tesztvásárlásait csak azok kapják meg, akik szerepelnek a payment-store-sandbox-holders beállításban, vesszővel elválasztva, a csoport nem bizalmas beállításai között. Az alkalmazás beküldése előtt adja meg azt a fiókot, amelyet az Apple ellenőrének ad át, valamint a tesztelőit: elutasítják azt az alkalmazást, amelyben az ellenőrzéskor nem sikerül a vásárlás.</target>
+            </trans-unit>
+            <trans-unit id="DILkIxt">
+                <source>description.guided_step_payment_in_app_setup_value</source>
+                <target>Illessze be változtatás nélkül az Apple .p8 fájljának vagy a Google JSON-fájljának teljes tartalmát, majd mentse. Ismételje meg annak az áruháznak minden beállításánál, amelyen keresztül értékesít.</target>
+            </trans-unit>
+            <trans-unit id="D9HAEMH">
+                <source>description.guided_step_payment_order_emails_done</source>
+                <target>A következő rendelés-visszaigazolás erről a címről indul, az ügyfél válaszai pedig a kiválasztott címre érkeznek.</target>
+            </trans-unit>
+            <trans-unit id="_oh2Ttp">
+                <source>description.guided_step_payment_order_emails_key</source>
+                <target>Enélkül egyetlen rendelési e-mail sem megy ki: ezek közül ez az egyetlen kötelező beállítás.</target>
+            </trans-unit>
+            <trans-unit id="WM7T53v">
+                <source>description.guided_step_payment_order_emails_open</source>
+                <target>A csoport nem bizalmas beállításai: itt található az e-mailek feladója, az elsőként felkínált szolgáltató mellett.</target>
+            </trans-unit>
+            <trans-unit id="DlnJWWF">
+                <source>description.guided_step_payment_order_emails_value</source>
+                <target>A webhely domainjéhez tartozó cím, amelyet a levelezőkiszolgálója használhat; ezután mentse. A megjelenített név, a válaszcím és a titkos másolat ugyanígy állítható be.</target>
+            </trans-unit>
+            <trans-unit id="AN5Mf_f">
+                <source>description.guided_step_payment_payment_link_amount</source>
+                <target>A bolt pénznemében, áfával együtt kell megadni, mint itt minden árat; az áfa a payment-link-vat-rate beállításban megadott kulcs szerint kerül kiszámításra belőle.</target>
+            </trans-unit>
+            <trans-unit id="U5x.XNY">
+                <source>description.guided_step_payment_payment_link_create</source>
+                <target>A rendelés azonnal rögzül, és rövid címe megjelenik az űrlap fölött: küldje el SMS-ben vagy e-mailben, online fizethető, mint bármelyik másik.</target>
+            </trans-unit>
+            <trans-unit id="uzYpq.J">
+                <source>description.guided_step_payment_payment_link_description</source>
+                <target>Nem kötelező: néhány sor, amelyet az ügyfél a rendelésén olvas. Donovan átfogalmazhatja Önnek.</target>
+            </trans-unit>
+            <trans-unit id="xIPcgv8">
+                <source>description.guided_step_payment_payment_link_email</source>
+                <target>Ide érkezik a visszaigazolás, amint a rendelést kifizették, és ez kapcsolja a rendelést az ügyfél fiókjához, ha később létrehoz egyet.</target>
+            </trans-unit>
+            <trans-unit id="GryGAL7">
+                <source>description.guided_step_payment_payment_link_label</source>
+                <target>Ezt olvassa az ügyfél a rendelésén, a számláján és a visszaigazoló e-mailben: „Előleg parkettázásra”, „Kerékpárjavítás”.</target>
+            </trans-unit>
+            <trans-unit id="MTKQxdm">
+                <source>description.guided_step_payment_payment_link_open</source>
+                <target>A fizetési link a rendelések listájából készíthető, és a vele létrejövő rendelés is ide kerül.</target>
+            </trans-unit>
+            <trans-unit id="DSDBs8F">
+                <source>description.guided_step_payment_payment_link_start</source>
+                <target>A lista fölötti Fizetési link gomb: nem kell sort kijelölni, a rendelés a megnyíló űrlapon készül el.</target>
+            </trans-unit>
+            <trans-unit id="f4r_z3e">
+                <source>description.guided_step_payment_refund_check_detail</source>
+                <target>Itt látható az állapot, a visszatérítés dátuma és összege.</target>
+            </trans-unit>
+            <trans-unit id="nxynZ8C">
+                <source>description.guided_step_payment_refund_check_fields</source>
+                <target>A visszatérítés a szolgáltatónál történik, a webhely a webhookból értesül róla. Teljes visszatérítés vagy elveszített vita: a rendelés Visszatérítve állapotba kerül, az eladott tartalom többé nem érhető el, és az esetleg felhasznált ajándékkártya visszakapja az összeget. Részleges visszatérítés: a rendelés kifizetett marad, a vezérlőpult pedig 30 napig jelzi; ha a hozzáférést meg kell szüntetni, térítse vissza a maradékot is a szolgáltatónál.</target>
+            </trans-unit>
+            <trans-unit id="0VqV3Yl">
+                <source>description.guided_step_payment_refund_check_open</source>
+                <target>A lista azokra a rendelésekre van szűrve, amelyek összegének legalább egy részét visszakapta az ügyfél.</target>
+            </trans-unit>
+            <trans-unit id="SR8LZlo">
+                <source>description.guided_step_payment_shipping_done</source>
+                <target>A megjelölt rendelés kikerül a feladásra várók közül: a holnapi címkeíven csak az lesz, ami még hátravan. A jutalom külön, a szomszédos gombbal küldhető el.</target>
+            </trans-unit>
+            <trans-unit id="DdgTkfk">
+                <source>description.guided_step_payment_shipping_filter</source>
+                <target>Csomag csak Fizetve állapotban indul útnak: a csupán jóváhagyott rendelést még nem fizették ki, ezért semmit sem adunk fel hozzá.</target>
+            </trans-unit>
+            <trans-unit id="ojd4DBv">
+                <source>description.guided_step_payment_shipping_grid_active</source>
+                <target>Fizetéskor csak az aktív övezeteket veszi figyelembe a rendszer. Mentse el, majd ugyanígy adja meg a következő övezetet.</target>
+            </trans-unit>
+            <trans-unit id="EFVqAIn">
+                <source>description.guided_step_payment_shipping_grid_check</source>
+                <target>Az állapotellenőrzés képernyője jelzi, amit a díjtáblázat nem mond el: nincs övezet, holott a bolt csomagot árusít; nincs alapértelmezett övezet, vagy több is van; egy övezethez nem tartozik súlysáv, vagy nincs felső határ nélküli súlysávja. Akkor olvassa el, amikor a táblázat elkészült, ne egy hónapnyi rendelés után.</target>
+            </trans-unit>
+            <trans-unit id="dPyH5v5">
+                <source>description.guided_step_payment_shipping_grid_countries</source>
+                <target>Az ezen a díjon kiszolgált országok. Az alapértelmezett övezetnél hagyja üresen: oda tartozik minden ország, amely máshol nem szerepel – ezt az övezetet is hozza létre, különben az ilyen rendelést elutasítja a rendszer.</target>
+            </trans-unit>
+            <trans-unit id="ebRCRvl">
+                <source>description.guided_step_payment_shipping_grid_name</source>
+                <target>A név csak Önnek szól: „Franciaország”, „Európai Unió”, „A világ többi része”. Az ügyfél soha nem látja.</target>
+            </trans-unit>
+            <trans-unit id="AzxIXBG">
+                <source>description.guided_step_payment_shipping_grid_new</source>
+                <target>Az övezet azokat az országokat fogja össze, amelyekbe azonos díjon szállít, és a súlysávjait is tartalmazza.</target>
+            </trans-unit>
+            <trans-unit id="GTiaNuM">
+                <source>description.guided_step_payment_shipping_grid_open</source>
+                <target>A képernyő a már megadott övezeteket sorolja fel. Az üres lista azt jelenti, hogy a bolt mindent ingyen küld el.</target>
+            </trans-unit>
+            <trans-unit id="Q1Hw.jN">
+                <source>description.guided_step_payment_shipping_grid_rates</source>
+                <target>Súlysávonként egy ár; a csomag díja az első olyan sáv szerint alakul, amelybe belefér. Az utolsó sávot hagyja felső határ nélkül, különben a mindegyiknél nehezebb csomag nem rendelhető meg.</target>
+            </trans-unit>
+            <trans-unit id="m6GSizM">
+                <source>description.guided_step_payment_shipping_labels</source>
+                <target>Egyetlen címkeív az egész feladáshoz, másik lapon megnyitva: a címmel rendelkező, feladásra váró rendeléseket gyűjti össze, és jelzi, ha nincs ilyen.</target>
+            </trans-unit>
+            <trans-unit id="XNcRLfX">
+                <source>description.guided_step_payment_shipping_open</source>
+                <target>Itt minden rendelés szerepel, bármilyen állapotban van, ami több annál, mint amennyi egy feladáshoz kell.</target>
+            </trans-unit>
+            <trans-unit id="yH9irXB">
+                <source>description.guided_step_payment_shipping_send</source>
+                <target>Az imént becsomagolt rendelés sorában. Csak olyan kifizetett rendelésen jelenik meg, amelyben van feladandó tétel, és még nincs megjelölve; a kattintás megerősítést nyit meg, amely rögzíti a feladást, és e-mailben értesíti az ügyfelet.</target>
+            </trans-unit>
+            <trans-unit id="FS8I.i.">
+                <source>description.guided_step_payment_shop_identity_invoice</source>
+                <target>Az előtag minden számban az évszám és a sorszám előtt áll, például FA2026-0001. A megjegyzések minden számla alján megjelennek: cégjegyzékszám, adószám vagy az adómentesség feltüntetése. Amíg üresek, ne jelölje be a számlát a rendelési e-mailek sablonjain.</target>
+            </trans-unit>
+            <trans-unit id="g5O.uL4">
+                <source>description.guided_step_payment_shop_identity_key</source>
+                <target>Kezdje a névvel és a pénznemmel: a név az ügyfélnek küldött e-mailekben jelenik meg, a pénznem pedig – hárombetűs kód, például EUR – az, amelyben minden rendelés készül.</target>
+            </trans-unit>
+            <trans-unit id="6eG0g0F">
+                <source>description.guided_step_payment_shop_identity_open</source>
+                <target>Név, pénznem, a szállítási költség becsléséhez használt ország, az ingyenes szállítás értékhatára, a visszaküldési határidő, a számlák előtagja és megjegyzései: itt állítható be minden, ami a boltot bemutatja az ügyfélnek.</target>
+            </trans-unit>
+            <trans-unit id="jEIxymA">
+                <source>description.guided_step_payment_shop_identity_value</source>
+                <target>Írja be az értéket, majd mentse. Az összegeket, például az ingyenes szállítás értékhatárát, centben kell megadni.</target>
+            </trans-unit>
+            <trans-unit id="M87C7i9">
+                <source>description.guided_step_payment_subscription_review_detail</source>
+                <target>A csomag, az időszak, az ár, a kifizetett időszak vége, a megújítás kikapcsolása, valamint vagy az elállási jogról való lemondás dátuma, vagy az előfizetés 14 nap utánra halasztott kezdete.</target>
+            </trans-unit>
+            <trans-unit id="OAU50fq">
+                <source>description.guided_step_payment_subscription_review_open</source>
+                <target>A listát a fizetési szolgáltató tartja naprakészen: itt semmi sem hozható létre vagy módosítható kézzel.</target>
+            </trans-unit>
+            <trans-unit id="btj2amS">
+                <source>description.guided_step_payment_subscription_review_orders</source>
+                <target>Minden kifizetett időszak egy rendelés a rendelések képernyőjén, a saját számlájával: a visszatérítés is úgy látszik, mint bármely rendelésnél.</target>
+            </trans-unit>
+            <trans-unit id="LQKFQtI">
+                <source>description.guided_step_payment_test_mode_check</source>
+                <target>A kosárban megjelenik a tesztfizetés sávja; végezzen el egy teljes fizetést, hogy meggyőződjön róla, a rendelés valóban kifizetett állapotba kerül.</target>
+            </trans-unit>
+            <trans-unit id="5fp.gYP">
+                <source>description.guided_step_payment_test_mode_disable</source>
+                <target>Ugyanez a gyorsművelet, immár más felirattal, visszaállítja a boltot az éles kulcsokra.</target>
+            </trans-unit>
+            <trans-unit id="D03l6hW">
+                <source>description.guided_step_payment_test_mode_done</source>
+                <target>A tesztfizetés a fizetések között marad, és arról ismerhető fel, hogy a rendeléséhez nem tartozik számla: egy próba soha nem érinti a számlák sorszámozását.</target>
+            </trans-unit>
+            <trans-unit id="b.OhtKa">
+                <source>description.guided_step_payment_test_mode_enable</source>
+                <target>A bolt az aktív szolgáltató tesztkulcsaira vált; amíg be van kapcsolva, senkit sem terhelünk meg.</target>
+            </trans-unit>
+            <trans-unit id="VGy3T5j">
+                <source>description.guided_step_payment_test_mode_open</source>
+                <target>Itt található a tesztfizetések gyorsművelete, a karbantartásé mellett.</target>
+            </trans-unit>
+            <trans-unit id="phQo4Nv">
+                <source>description.guided_step_payment_transaction_review_basket</source>
+                <target>A Kosár mező a rendeléshez vezet, ahol a cím, a tartalom és az állapot látható.</target>
+            </trans-unit>
+            <trans-unit id="jAHoQn_">
+                <source>description.guided_step_payment_transaction_review_detail</source>
+                <target>Itt együtt látható az eredeti kosár, a pénznem és a tranzakció azonosítója.</target>
+            </trans-unit>
+            <trans-unit id="dCEEEkE">
+                <source>description.guided_step_payment_transaction_review_open</source>
+                <target>Itt minden fizetés szerepel a szolgáltatójával, az összegével és az állapotával.</target>
+            </trans-unit>
+            <trans-unit id="BkNaLjq">
+                <source>description.guided_step_payment_transaction_review_provider</source>
+                <target>Maga a tranzakció azonosítója a link a Stripe vezérlőpultjára, ha rögzítve van. A Revolut nem ad meg állandó címet a rendelésekhez, ezért ott csak az azonosító látható.</target>
+            </trans-unit>
+            <trans-unit id="50K91Az">
+                <source>description.partial_refunds</source>
+                <target>Az elmúlt 30 napban részben visszatérített %count% rendelés továbbra is hozzáférést ad ahhoz, amit eladtak vele. Ellenőrizze a fizetési szolgáltatójánál, hogy valóban ez volt-e a szándéka: csak a teljes visszatérítés szünteti meg a hozzáférést.</target>
+            </trans-unit>
+            <trans-unit id="bedYlU5">
+                <source>description.payment_gateway_unavailable</source>
+                <target>A „Fizetési szolgáltató” beállítás üres, vagy olyan szolgáltatót nevez meg, amelyet egyetlen bundle sem regisztrál: egyetlen kosár sem fizethető ki.</target>
+            </trans-unit>
+            <trans-unit id="YiSizEr">
+                <source>description.payment_keys_missing</source>
+                <target>Az éles kulcsok hiányoznak vagy olvashatatlanok, ezért a kosár jóváhagyása nem sikerül. Érintett szolgáltató: %gateway%.</target>
+            </trans-unit>
+            <trans-unit id="w24YblQ">
+                <source>description.payment_keys_missing_test</source>
+                <target>A tesztfizetések be vannak kapcsolva, de a tesztkulcsok hiányoznak vagy olvashatatlanok, ezért a kosár jóváhagyása nem sikerül. Érintett szolgáltató: %gateway%.</target>
+            </trans-unit>
+            <trans-unit id="pxD19ev">
+                <source>description.payment_link</source>
+                <target>Szedje be annak az árát, amit a katalógus nem árusít: egy előleget, egy javítást, egy számlát. A rendelés rögzítve jön létre, és a linkjén online fizethető, mint bármelyik másik.</target>
+            </trans-unit>
+            <trans-unit id="L1QL409">
+                <source>description.shop_email_bcc_missing</source>
+                <target>„A bolt e-mail-címe (titkos másolat)” beállítás üres: a rendelés-visszaigazolásokról és a letöltési linkekről nem marad másolat. Adjon meg egy címet, hogy nyomuk maradjon.</target>
+            </trans-unit>
+            <trans-unit id="Fh4ZLEx">
+                <source>description.vat_number</source>
+                <target>Közösségi adószám, a számlára nyomtatva (FR12345678901)</target>
+            </trans-unit>
+            <trans-unit id="QtEQVTk">
+                <source>error.already_ordered</source>
+                <target>Ez a rendelés már rögzítve van: a kosara újraindul</target>
+            </trans-unit>
+            <trans-unit id="rbixXQO">
+                <source>error.checkout_other_mode</source>
+                <target>Ez a rendelés a másik fizetési módban készült: a kosara újraindul</target>
+            </trans-unit>
+            <trans-unit id="3CzEeUY">
+                <source>error.code_changed</source>
+                <target>Ez a kód már nem ugyanúgy érvényes erre a rendelésre: az árat frissítettük</target>
+            </trans-unit>
+            <trans-unit id="h4gxgNh">
+                <source>error.code_exhausted</source>
+                <target>Ezt a kódot már felhasználták az engedélyezett számban</target>
+            </trans-unit>
+            <trans-unit id="Zw68nMH">
+                <source>error.code_expired</source>
+                <target>Ez a kód már nem érvényes</target>
+            </trans-unit>
+            <trans-unit id="vZgknjQ">
+                <source>error.code_live_in_test_mode</source>
+                <target>Ez egy éles kód: a bolt tesztüzemmódban van, és csak a tesztüzemmódban létrehozott kódokat fogadja el</target>
+            </trans-unit>
+            <trans-unit id="SKCoANx">
+                <source>error.code_minimum</source>
+                <target>Ehhez a kódhoz legalább %amount% € értékű kosár szükséges</target>
+            </trans-unit>
+            <trans-unit id="RsoK3pS">
+                <source>error.code_no_balance</source>
+                <target>Ennek az ajándékkártyának elfogyott az egyenlege</target>
+            </trans-unit>
+            <trans-unit id="j49DYb3">
+                <source>error.code_nothing_to_discount</source>
+                <target>Ebből a kosárból nincs mit levonni</target>
+            </trans-unit>
+            <trans-unit id="5uJUWl6">
+                <source>error.code_too_many_attempts</source>
+                <target>Túl sok kódot próbált ki: várjon néhány percet a következő előtt</target>
+            </trans-unit>
+            <trans-unit id="lkpD2cn">
+                <source>error.code_unknown</source>
+                <target>Nincs ilyen kód</target>
+            </trans-unit>
+            <trans-unit id="b1C5KYM">
+                <source>error.code_wrong_currency</source>
+                <target>Az ajándékkártya pénzneme eltér a kosárétól</target>
+            </trans-unit>
+            <trans-unit id="3gxyS_O">
+                <source>error.payment_link_not_addable</source>
+                <target>Fizetési link nem tehető a kosárba.</target>
+            </trans-unit>
+            <trans-unit id="CLPNUH3">
+                <source>error.quantity_invalid</source>
+                <target>Ez a mennyiség nem érvényes: távolítsa el ezt a sort a kosárból, vagy adjon hozzá legalább egyet</target>
+            </trans-unit>
+            <trans-unit id="9Aypio_">
+                <source>error.shipping_changed</source>
+                <target>A megadott címre történő szállítás ára eltér a kosárban becsülttől: az árat frissítettük</target>
+            </trans-unit>
+            <trans-unit id="z1oPU0i">
+                <source>error.shipping_too_heavy</source>
+                <target>Ez a csomag nehezebb annál, mint amit a bolt erre a helyre elküld: a rendelés véglegesítéséhez lépjen kapcsolatba velünk</target>
+            </trans-unit>
+            <trans-unit id="YohpwqS">
+                <source>error.shipping_unavailable</source>
+                <target>A bolt nem szállít ebbe az országba: a rendelés véglegesítéséhez lépjen kapcsolatba velünk</target>
+            </trans-unit>
+            <trans-unit id="gpfPxFn">
+                <source>error.subscription_not_addable</source>
+                <target>Előfizetni a csomagnál lehet, nem a kosárból.</target>
+            </trans-unit>
+            <trans-unit id="V4BfzVa">
+                <source>flash.age_verification_required</source>
+                <target>A kosarában csak nagykorúaknak szánt tétel van: fizetés előtt igazolja az életkorát.</target>
+            </trans-unit>
+            <trans-unit id="9l6W7jL">
+                <source>flash.basket_kept_paid</source>
+                <target>Ez a kosár nem lett törölve: kiderült, hogy a fizetése sikeres volt, ezért rendelésként megőrizzük</target>
+            </trans-unit>
+            <trans-unit id="VQae9u1">
+                <source>flash.delivery_retried</source>
+                <target>A rendelés kézbesítve</target>
+            </trans-unit>
+            <trans-unit id="fGDV01D">
+                <source>flash.delivery_still_held</source>
+                <target>A rendelést továbbra sem sikerült kézbesíteni: a kód nem fedezi, vagy a kézbesítés ismét hibába ütközött (lásd a naplót)</target>
+            </trans-unit>
+            <trans-unit id="KVIUnzj">
+                <source>flash.gift_card_issued</source>
+                <target>Az ajándékkártya kibocsátva. A kódja: %code%.</target>
+            </trans-unit>
+            <trans-unit id="FoMAdAa">
+                <source>flash.no_shipping_labels</source>
+                <target>Nincs olyan feladásra váró rendelés, amelyhez cím nyomtatható.</target>
+            </trans-unit>
+            <trans-unit id="AZ4HA_b">
+                <source>flash.order_not_deletable</source>
+                <target>A rendelés, a számla és a hozzá tartozó fizetés számviteli bizonylat: nem törölhető</target>
+            </trans-unit>
+            <trans-unit id="dvhXWqe">
+                <source>flash.payment_link_created</source>
+                <target>A fizetési link létrejött.</target>
+            </trans-unit>
+            <trans-unit id="tKqVN0W">
+                <source>flash.payment_test_mode_disabled</source>
+                <target>A tesztfizetések ki vannak kapcsolva: a bolt ismét valódi terheléseket végez.</target>
+            </trans-unit>
+            <trans-unit id="j7S84W9">
+                <source>flash.payment_test_mode_enabled</source>
+                <target>A tesztfizetések be vannak kapcsolva: a tesztkulcsok vannak használatban, és senkit sem terhelünk meg.</target>
+            </trans-unit>
+            <trans-unit id="g9gMGrm">
+                <source>flash.payment_unavailable</source>
+                <target>A fizetés jelenleg nem érhető el, a kosarát megőriztük. Próbálja újra később, vagy lépjen kapcsolatba velünk.</target>
+            </trans-unit>
+            <trans-unit id="PDyehaa">
+                <source>flash.sign_in_to_order</source>
+                <target>A rendelés véglegesítéséhez jelentkezzen be, vagy hozzon létre fiókot; a kosarát megőriztük.</target>
+            </trans-unit>
+            <trans-unit id="Ck8jCCG">
+                <source>flash.subscription_cancel_failed</source>
+                <target>A megújítást nem sikerült kikapcsolni, próbálja újra, vagy lépjen kapcsolatba velünk.</target>
+            </trans-unit>
+            <trans-unit id="EoTVyhU">
+                <source>flash.subscription_canceled</source>
+                <target>A megújítás ki van kapcsolva: az előfizetése a kifizetett időszak végéig nyitva marad.</target>
+            </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>A módosítás nem sikerült, az előfizetése változatlan maradt. Ha a bankja elutasította a fizetést, használjon másik kártyát, majd próbálja újra.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Az előfizetése megváltozott, azonnali hatállyal.</target>
+            </trans-unit>
+            <trans-unit id="TS_GxnT">
+                <source>flash.subscription_expired</source>
+                <target>Az űrlap lejárt, kezdje újra.</target>
+            </trans-unit>
+            <trans-unit id="_ju.jak">
+                <source>flash.subscription_manage_failed</source>
+                <target>A fizetési módot kezelő oldalt nem sikerült megnyitni, próbálja újra.</target>
+            </trans-unit>
+            <trans-unit id="BYkskh8">
+                <source>flash.subscription_not_available</source>
+                <target>Erre az előfizetésre jelenleg nem lehet előfizetni.</target>
+            </trans-unit>
+            <trans-unit id="KqrR67J">
+                <source>flash.subscription_waiver_required</source>
+                <target>Az előfizetés módosításához jelölje be az azonnali hozzáférés kérését és az elállási jogról való lemondást.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>Az előfizetését a kezdete előtt töröltük: semmilyen összeget nem vonunk le.</target>
+            </trans-unit>
+            <trans-unit id="HeErg7y">
+                <source>flash.withdrawal_waiver_required</source>
+                <target><![CDATA[A rendelés kifizetéséhez jelölje be az elállási jogról való lemondást.]]></target>
+            </trans-unit>
+            <trans-unit id="PoSrlv.">
+                <source>help.code_test_mode</source>
+                <target>Akkor jött létre, amikor a bolt tesztüzemmódban volt: csak tesztüzemmódban használható, valódi rendelésnél soha</target>
+            </trans-unit>
+            <trans-unit id="wsMISUb">
+                <source>help.discount_code</source>
+                <target>Amit az ügyfél a kosárban beír, nagybetűkkel</target>
+            </trans-unit>
+            <trans-unit id="rxM3zqG">
+                <source>help.discount_currency</source>
+                <target>Hagyja üresen, ha a kód a kosár pénznemétől függetlenül érvényes</target>
+            </trans-unit>
+            <trans-unit id="it3aDu8">
+                <source>help.discount_max_uses</source>
+                <target>0 = korlátlan számú felhasználás</target>
+            </trans-unit>
+            <trans-unit id="bRAdeUt">
+                <source>help.discount_minimum</source>
+                <target>A tételek kedvezmény előtti árával, szállítási költség nélkül összevetve</target>
+            </trans-unit>
+            <trans-unit id="buDuG.H">
+                <source>help.discount_value</source>
+                <target>A kiválasztott típus szerint: százalék (10 = 10%) vagy összeg centben (500 = 5 €) – mivel ugyanaz az oszlop tárolja mindkettőt, egész számként kell megadni</target>
+            </trans-unit>
+            <trans-unit id="lz.QKvF">
+                <source>help.gift_card_amount</source>
+                <target>Ennyit ér majd a kártya a birtokosának</target>
+            </trans-unit>
+            <trans-unit id="WekZCcz">
+                <source>help.gift_card_valid_until</source>
+                <target>Hagyja üresen, ha a beállításokban megadott időtartam érvényes (alapértelmezés szerint a mai naptól számított egy év)</target>
+            </trans-unit>
+            <trans-unit id="sBgTOyN">
+                <source>help.payment_link_amount</source>
+                <target>Áfával együtt. Az áfa a konfigurációban beállított kulcs szerint kerül kiszámításra belőle.</target>
+            </trans-unit>
+            <trans-unit id="zQgRYkD">
+                <source>help.payment_link_email</source>
+                <target>A cím, amelyre a fizetési visszaigazolást küldjük.</target>
+            </trans-unit>
+            <trans-unit id="qP_w3U6">
+                <source>help.payment_link_label</source>
+                <target>Ezt olvassa az ügyfél a fizetési oldalon és a bizonylatán.</target>
+            </trans-unit>
+            <trans-unit id="u9p6rCY">
+                <source>help.shipping_countries</source>
+                <target>Az ezen a díjon kiszolgált országok. Az alapértelmezett övezetnél hagyja üresen: oda tartozik minden ország, amely egyetlen másikban sem szerepel.</target>
+            </trans-unit>
+            <trans-unit id="N2PtoAX">
+                <source>help.shipping_rates</source>
+                <target>Súlysávonként egy díj. A csomag díja az első olyan sáv szerint alakul, amelybe belefér. Ha egyik sáv sem fedi le a súlyát, a rendelést elutasítja a rendszer: az utolsó sávnak ne legyen felső határa.</target>
+            </trans-unit>
+            <trans-unit id="e4OF92e">
+                <source>help.shipping_zone_name</source>
+                <target>Az Ön által adott név: „Franciaország”, „Európai Unió”, „A világ többi része”. Az ügyfél nem látja.</target>
+            </trans-unit>
+            <trans-unit id="iMFHcrw">
+                <source>label.account_invitation</source>
+                <target>Hozzon létre fiókot, hogy rendeléseit és letöltéseit bármikor megtalálja.</target>
+            </trans-unit>
+            <trans-unit id="bjeFftJ">
+                <source>label.account_invitation_link</source>
+                <target>Fiók létrehozása ennek a rendelésnek az oldaláról</target>
+            </trans-unit>
+            <trans-unit id="6xRnWtC">
+                <source>label.active</source>
+                <target>Aktív</target>
+            </trans-unit>
+            <trans-unit id="4jca4DY">
+                <source>label.added</source>
+                <target>hozzáadva!</target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Cím</target>
+            </trans-unit>
+            <trans-unit id="5Pwts.H">
+                <source>label.all_orders</source>
+                <target>Összes rendelésem</target>
+            </trans-unit>
+            <trans-unit id="tz_0QiL">
+                <source>label.amount</source>
+                <target>Összeg</target>
+            </trans-unit>
+            <trans-unit id="aOXKnhI">
+                <source>label.amount_due</source>
+                <target>Fizetendő összeg</target>
+            </trans-unit>
+            <trans-unit id="NMKPjze">
+                <source>label.archived</source>
+                <target>Archiválva</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Tétel</target>
+            </trans-unit>
+            <trans-unit id="y2lMvO3">
+                <source>label.author_statement</source>
+                <target>Szerzői elszámolás</target>
+            </trans-unit>
+            <trans-unit id="OCMHtSZ">
+                <source>label.author_statement_author</source>
+                <target>Szerző</target>
+            </trans-unit>
+            <trans-unit id="I4QtYnz">
+                <source>label.author_statement_collected</source>
+                <target>Befolyt összeg</target>
+            </trans-unit>
+            <trans-unit id="oZcFxuO">
+                <source>label.author_statement_date</source>
+                <target>Dátum</target>
+            </trans-unit>
+            <trans-unit id="fHHkUbE">
+                <source>label.author_statement_empty</source>
+                <target>Ebben a hónapban nem kelt el szerzői mű.</target>
+            </trans-unit>
+            <trans-unit id="5_7xJhU">
+                <source>label.author_statement_net</source>
+                <target>Áfa nélkül</target>
+            </trans-unit>
+            <trans-unit id="no1zJ84">
+                <source>label.author_statement_next</source>
+                <target>Következő hónap</target>
+            </trans-unit>
+            <trans-unit id="J5rtKcr">
+                <source>label.author_statement_order</source>
+                <target>Rendelés</target>
+            </trans-unit>
+            <trans-unit id="3fJ2TGO">
+                <source>label.author_statement_previous</source>
+                <target>Előző hónap</target>
+            </trans-unit>
+            <trans-unit id="ExgMSXE">
+                <source>label.author_statement_share</source>
+                <target>A szerző része</target>
+            </trans-unit>
+            <trans-unit id="vqupOnf">
+                <source>label.author_statement_title</source>
+                <target>Szerzői elszámolás, %month%</target>
+            </trans-unit>
+            <trans-unit id="zz8fXsM">
+                <source>label.author_statement_totals</source>
+                <target>Összesítés szerzőnként</target>
+            </trans-unit>
+            <trans-unit id="cOQz4QL">
+                <source>label.author_statement_work</source>
+                <target>Mű</target>
+            </trans-unit>
+            <trans-unit id="ILp1c_1">
+                <source>label.back_to_orders</source>
+                <target>Vissza a rendeléseimhez</target>
+            </trans-unit>
+            <trans-unit id="T8.rAB6">
+                <source>label.balance</source>
+                <target>Egyenleg</target>
+            </trans-unit>
+            <trans-unit id="56tqkOW">
+                <source>label.basket</source>
+                <target>Kosár</target>
+            </trans-unit>
+            <trans-unit id="sYCgnMW">
+                <source>label.basket_counterparts_reminder</source>
+                <target>A megrendelt jutalmak:</target>
+            </trans-unit>
+            <trans-unit id="0PeYSNW">
+                <source>label.basket_delivered</source>
+                <target>A rendelését a következő címre adtuk fel:</target>
+            </trans-unit>
+            <trans-unit id="mkcfkL6">
+                <source>label.basket_delivery</source>
+                <target>A rendelését a következő címre küldjük:</target>
+            </trans-unit>
+            <trans-unit id="kWNz7g9">
+                <source>label.basket_download</source>
+                <target>Digitális termékeket vásárolt; a letöltési tudnivalókat e-mailben elküldtük.</target>
+            </trans-unit>
+            <trans-unit id="HVTPZS0">
+                <source>label.basket_empty</source>
+                <target>A kosara üres</target>
+            </trans-unit>
+            <trans-unit id="KqxCJzy">
+                <source>label.basket_products_reminder</source>
+                <target>A megrendelt termékek:</target>
+            </trans-unit>
+            <trans-unit id="ASotSRN">
+                <source>label.basket_reminder</source>
+                <target>A rendelése Önre vár</target>
+            </trans-unit>
+            <trans-unit id="H34EUHn">
+                <source>label.basket_reminder_first</source>
+                <target>Jóváhagyta ezt a rendelést, de nem fizette ki. Egyetlen kattintással kifizetheti, semmit sem kell újra megadnia.</target>
+            </trans-unit>
+            <trans-unit id="VQXo.tb">
+                <source>label.basket_reminder_ignore</source>
+                <target>Ha meggondolta magát, nincs teendője: ez a rendelés %days% nap után automatikusan törlődik a megadott adatokkal együtt.</target>
+            </trans-unit>
+            <trans-unit id=".jDW_P9">
+                <source>label.basket_reminder_pay</source>
+                <target>Rendelés kifizetése</target>
+            </trans-unit>
+            <trans-unit id="CHw4Ao0">
+                <source>label.basket_reminder_second</source>
+                <target>A rendelése még mindig nincs kifizetve. Ez az utolsó üzenet, amelyet erről küldünk.</target>
+            </trans-unit>
+            <trans-unit id="2k6GVfP">
+                <source>label.basket_reminder_unsubscribe</source>
+                <target>Azért kapja ezt az üzenetet, mert leadta ezt a rendelést, de nem fizette ki. Ha nem szeretne több értesítést kapni róla: %url%</target>
+            </trans-unit>
+            <trans-unit id="LD7JcTE">
+                <source>label.basket_reminder_unsubscribe_button</source>
+                <target>Nem kérek több emlékeztetőt</target>
+            </trans-unit>
+            <trans-unit id="GilkGBL">
+                <source>label.basket_reminder_unsubscribe_confirm</source>
+                <target>Emlékeztetők leállítása</target>
+            </trans-unit>
+            <trans-unit id="PlWktlj">
+                <source>label.basket_reminder_unsubscribed</source>
+                <target>Az emlékeztetők leállítva</target>
+            </trans-unit>
+            <trans-unit id="smYk0AL">
+                <source>label.basket_status_new</source>
+                <target>Új</target>
+            </trans-unit>
+            <trans-unit id="QvVraMh">
+                <source>label.basket_status_paid</source>
+                <target>Fizetve</target>
+            </trans-unit>
+            <trans-unit id="s27dSTq">
+                <source>label.basket_status_refunded</source>
+                <target>Visszatérítve</target>
+            </trans-unit>
+            <trans-unit id="tFsSVGR">
+                <source>label.basket_status_shipped</source>
+                <target>Feladva</target>
+            </trans-unit>
+            <trans-unit id="lM7WrUI">
+                <source>label.basket_status_validated</source>
+                <target>Jóváhagyva</target>
+            </trans-unit>
+            <trans-unit id="XC.lbLS">
+                <source>label.basket_thanks</source>
+                <target>Köszönjük a rendelését és a bizalmát!</target>
+            </trans-unit>
+            <trans-unit id="WpVvGrq">
+                <source>label.baskets</source>
+                <target>Kosarak</target>
+            </trans-unit>
+            <trans-unit id="4wcJtt6">
+                <source>label.billed_to</source>
+                <target>Számlázási név</target>
+            </trans-unit>
+            <trans-unit id="ZfMfjHp">
+                <source>label.block_shipping</source>
+                <target>Szállítási költség</target>
+            </trans-unit>
+            <trans-unit id="9A7z8zX">
+                <source>label.block_shipping_description</source>
+                <target>Közli a szállítás árát: az összeg a szállítási díjtáblázatból, az ingyenesség értékhatára a bolt konfigurációjából származik</target>
+            </trans-unit>
+            <trans-unit id="0pV09w2">
+                <source>label.block_shipping_note</source>
+                <target>Megjegyzés (nem kötelező)</target>
+            </trans-unit>
+            <trans-unit id="yB865Qi">
+                <source>label.block_subscription_offers</source>
+                <target>Előfizetési csomagok</target>
+            </trans-unit>
+            <trans-unit id="FZBxsZX">
+                <source>label.block_subscription_offers_cta_help</source>
+                <target>Csak a látogatóknak jelenik meg, a csomagok alatt; az itt megadott címre vezet az egyes csomagok gombja is. Szöveg vagy cím nélkül a gombok a bejelentkezéshez vezetnek.</target>
+            </trans-unit>
+            <trans-unit id="aYBHmtn">
+                <source>label.block_subscription_offers_cta_label</source>
+                <target>A gomb szövege</target>
+            </trans-unit>
+            <trans-unit id="wPSpRvj">
+                <source>label.block_subscription_offers_description</source>
+                <target>A megvásárolható előfizetések egymás mellett, havi vagy éves díjjal, az éves fizetés megtakarításával és a csomagok tartalmával</target>
+            </trans-unit>
+            <trans-unit id="t9d9.Qz">
+                <source>label.block_title</source>
+                <target>Cím (nem kötelező)</target>
+            </trans-unit>
+            <trans-unit id="Dvjcu4f">
+                <source>label.business_invoice</source>
+                <target>Számla cég nevére (nem kötelező)</target>
+            </trans-unit>
+            <trans-unit id="pVZ2WV6">
+                <source>label.category_shop</source>
+                <target>Bolt</target>
+            </trans-unit>
+            <trans-unit id="fYt2G8k">
+                <source>label.charged_undelivered</source>
+                <target>Kifizetett, de nem kézbesített rendelések</target>
+            </trans-unit>
+            <trans-unit id="rMc4Pre">
+                <source>label.choose_gateway</source>
+                <target>Hogyan szeretne fizetni?</target>
+            </trans-unit>
+            <trans-unit id="MXpeMi7">
+                <source>label.city</source>
+                <target>Város</target>
+            </trans-unit>
+            <trans-unit id="iNYYeH9">
+                <source>label.code</source>
+                <target>Kedvezménykód vagy ajándékkártya</target>
+            </trans-unit>
+            <trans-unit id="ZFGlPbC">
+                <source>label.code_apply</source>
+                <target>Alkalmazás</target>
+            </trans-unit>
+            <trans-unit id="TTURsI7">
+                <source>label.code_placeholder</source>
+                <target>Írja be a kódját</target>
+            </trans-unit>
+            <trans-unit id="QwIPz_y">
+                <source>label.code_promotional</source>
+                <target>Kód</target>
+            </trans-unit>
+            <trans-unit id="bvur5RG">
+                <source>label.company</source>
+                <target>Cégnév</target>
+            </trans-unit>
+            <trans-unit id="soKgtX1">
+                <source>label.confirm_order</source>
+                <target>A rendelés visszaigazolása</target>
+            </trans-unit>
+            <trans-unit id="LtIzslW">
+                <source>label.confirmation_email_sent</source>
+                <target>Visszaigazoló e-mailt küldtünk Önnek.</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Tartalom</target>
+            </trans-unit>
+            <trans-unit id="O1_33s2">
+                <source>label.continue_shopping</source>
+                <target>Vásárlás folytatása</target>
+            </trans-unit>
+            <trans-unit id="fEZoz_Y">
+                <source>label.contributor_help</source>
+                <target>Ha szeretne, írjon támogató üzenetet: megjelenik a webhelyen. Közzététel esetén az aláírását is feltüntetjük.</target>
+            </trans-unit>
+            <trans-unit id="FpV5TI4">
+                <source>label.contributor_message</source>
+                <target>A támogató üzenete</target>
+            </trans-unit>
+            <trans-unit id="0oDXXjE">
+                <source>label.counterpart_with_shipping</source>
+                <target>Feladandó jutalom</target>
+            </trans-unit>
+            <trans-unit id="ntZF4vd">
+                <source>label.counterpart_without_shipping</source>
+                <target>Feladást nem igénylő jutalom</target>
+            </trans-unit>
+            <trans-unit id="UID7nSb">
+                <source>label.counterparts_shipped</source>
+                <target>A megrendelt jutalmak feladása</target>
+            </trans-unit>
+            <trans-unit id="dVpp9GV">
+                <source>label.country</source>
+                <target>Ország</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Létrehozás</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Jóváíró számla</target>
+            </trans-unit>
+            <trans-unit id="5rtvyyn">
+                <source>label.crowdfunding_information</source>
+                <target>Támogatott egy közösségi finanszírozási kampányt; a tudnivalókat e-mailben elküldtük.</target>
+            </trans-unit>
+            <trans-unit id="AdZ6CDL">
+                <source>label.currency</source>
+                <target>Pénznem</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Dátum</target>
+            </trans-unit>
+            <trans-unit id="VAiO2A1">
+                <source>label.days</source>
+                <target>nap</target>
+            </trans-unit>
+            <trans-unit id="FgT.mx7">
+                <source>label.decrease_quantity</source>
+                <target>Mennyiség csökkentése</target>
+            </trans-unit>
+            <trans-unit id="uoyeLTR">
+                <source>label.delivery</source>
+                <target>Szállítás</target>
+            </trans-unit>
+            <trans-unit id="Zb4xuOb">
+                <source>label.description</source>
+                <target>Leírás</target>
+            </trans-unit>
+            <trans-unit id="BzQ0sE9">
+                <source>label.digital_item</source>
+                <target>Digitális tétel</target>
+            </trans-unit>
+            <trans-unit id="zmXwlJ5">
+                <source>label.digital_items</source>
+                <target>Digitális termékek</target>
+            </trans-unit>
+            <trans-unit id="SEjSKCY">
+                <source>label.discount</source>
+                <target>Kedvezmény</target>
+            </trans-unit>
+            <trans-unit id="VMB8nVD">
+                <source>label.discount_amount</source>
+                <target>Rögzített összeg</target>
+            </trans-unit>
+            <trans-unit id="K4.slkF">
+                <source>label.discount_kind</source>
+                <target>Típus</target>
+            </trans-unit>
+            <trans-unit id="JKqmM3E">
+                <source>label.discount_percentage</source>
+                <target>Százalék</target>
+            </trans-unit>
+            <trans-unit id="Ot56xRJ">
+                <source>label.discount_value</source>
+                <target>Érték</target>
+            </trans-unit>
+            <trans-unit id=".QEn94j">
+                <source>label.discounts</source>
+                <target>Kedvezménykódok</target>
+            </trans-unit>
+            <trans-unit id="tLGn0en">
+                <source>label.download</source>
+                <target>Letöltés</target>
+            </trans-unit>
+            <trans-unit id="rC5b8sL">
+                <source>label.download_credit_note</source>
+                <target>Jóváíró számla letöltése</target>
+            </trans-unit>
+            <trans-unit id="_Z0psnt">
+                <source>label.download_information</source>
+                <target>Letöltési információ</target>
+            </trans-unit>
+            <trans-unit id="0sJ4CoA">
+                <source>label.download_instructions</source>
+                <target>Az alábbi linkekkel töltheti le a fájljait. A linkek %days% nap múlva lejárnak.</target>
+            </trans-unit>
+            <trans-unit id="cgEq.1G">
+                <source>label.download_invoice</source>
+                <target>Számla letöltése</target>
+            </trans-unit>
+            <trans-unit id="vg1gH_I">
+                <source>label.downloads_available</source>
+                <target>A digitális vásárlásai elérhetők.</target>
+            </trans-unit>
+            <trans-unit id="ykW6lkh">
+                <source>label.email</source>
+                <target>E-mail</target>
+            </trans-unit>
+            <trans-unit id="Vp2aRbL">
+                <source>label.empty_basket</source>
+                <target>Kosár kiürítése</target>
+            </trans-unit>
+            <trans-unit id="qYYYhPT">
+                <source>label.environment</source>
+                <target>Környezet</target>
+            </trans-unit>
+            <trans-unit id="7YIlu03">
+                <source>label.expected_delivery</source>
+                <target>Várható szállítás</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Exportálás</target>
+            </trans-unit>
+            <trans-unit id="07UesxF">
+                <source>label.filter_archived</source>
+                <target>Archivált</target>
+            </trans-unit>
+            <trans-unit id="bVJj2UV">
+                <source>label.filter_new</source>
+                <target>Új</target>
+            </trans-unit>
+            <trans-unit id="r.Ka0OJ">
+                <source>label.filter_paid</source>
+                <target>Kifizetett</target>
+            </trans-unit>
+            <trans-unit id="G_hENuH">
+                <source>label.filter_validated</source>
+                <target>Jóváhagyott</target>
+            </trans-unit>
+            <trans-unit id="DCH0Xrv">
+                <source>label.follow_up</source>
+                <target>Hamarosan jelentkezünk.</target>
+            </trans-unit>
+            <trans-unit id="LZ7Ha2O">
+                <source>label.free</source>
+                <target>Ingyenes</target>
+            </trans-unit>
+            <trans-unit id="gQa2T9R">
+                <source>label.gateway</source>
+                <target>Fizetési szolgáltató</target>
+            </trans-unit>
+            <trans-unit id="bHNHwZ9">
+                <source>label.gateway_revolut</source>
+                <target>Revolut</target>
+            </trans-unit>
+            <trans-unit id="ZPvwBwo">
+                <source>label.gateway_stripe</source>
+                <target>Bankkártya (Stripe)</target>
+            </trans-unit>
+            <trans-unit id="o4Orjtc">
+                <source>label.gift_card</source>
+                <target>Ajándékkártya</target>
+            </trans-unit>
+            <trans-unit id="6wmo4jc">
+                <source>label.gift_card_back</source>
+                <target>Hátlap</target>
+            </trans-unit>
+            <trans-unit id="FCszOOZ">
+                <source>label.gift_card_balance</source>
+                <target>Egyenleg</target>
+            </trans-unit>
+            <trans-unit id="ybKisP8">
+                <source>label.gift_card_code</source>
+                <target>Kód</target>
+            </trans-unit>
+            <trans-unit id="NOdGSCy">
+                <source>label.gift_card_code_after_payment</source>
+                <target>A kódja fizetés után itt jelenik meg</target>
+            </trans-unit>
+            <trans-unit id="oLJlmHU">
+                <source>label.gift_card_download</source>
+                <target>Kártya nyomtatása</target>
+            </trans-unit>
+            <trans-unit id="LI3ltsC">
+                <source>label.gift_card_expired</source>
+                <target>Ennek a kártyának lejárt az érvényessége.</target>
+            </trans-unit>
+            <trans-unit id="ue9XrCZ">
+                <source>label.gift_card_inactive</source>
+                <target>Ezt a kártyát letiltották. Ha úgy gondolja, hogy tévedés történt, lépjen kapcsolatba velünk.</target>
+            </trans-unit>
+            <trans-unit id="kXlvk3Z">
+                <source>label.gift_card_issue</source>
+                <target>Kártya kibocsátása</target>
+            </trans-unit>
+            <trans-unit id="p6WpIqm">
+                <source>label.gift_card_no_expiry</source>
+                <target>Lejárati dátum nélkül</target>
+            </trans-unit>
+            <trans-unit id="rCzuwhA">
+                <source>label.gift_card_open</source>
+                <target>Kártya megnyitása</target>
+            </trans-unit>
+            <trans-unit id="Iyk3yrn">
+                <source>label.gift_card_recipient</source>
+                <target>Ajándékkártya várja Önt</target>
+            </trans-unit>
+            <trans-unit id="EVCb5Rm">
+                <source>label.gift_card_recipient_email</source>
+                <target>A címzett e-mail-címe</target>
+            </trans-unit>
+            <trans-unit id="y4sX4oD">
+                <source>label.gift_card_recipient_how</source>
+                <target>&lt;p&gt;Nyissa meg a kártyát, hogy megnézze, és felfedje a rendeléskor használható kódot. Őrizze meg ezt a linket: ezzel bármikor visszatérhet a kártyájához, és követheti a fennmaradó egyenleget.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="bKWkMY8">
+                <source>label.gift_card_recipient_intro</source>
+                <target>&lt;p&gt;Jó hír: valaki ajándékkártyával lepte meg Önt.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="nwgaGkr">
+                <source>label.gift_card_recipient_message</source>
+                <target>Néhány szó a címzettnek</target>
+            </trans-unit>
+            <trans-unit id="QCYOQab">
+                <source>label.gift_card_scratch_it</source>
+                <target>Kaparja le a kód megtekintéséhez</target>
+            </trans-unit>
+            <trans-unit id="wCTbnoG">
+                <source>label.gift_card_share</source>
+                <target>A címzettnek továbbítandó cím:</target>
+            </trans-unit>
+            <trans-unit id="7KhNN1q">
+                <source>label.gift_card_share_url</source>
+                <target>A kártya címe</target>
+            </trans-unit>
+            <trans-unit id="wtztRwz">
+                <source>label.gift_card_show_back</source>
+                <target>A kártya hátlapjának megtekintése</target>
+            </trans-unit>
+            <trans-unit id="LiBkJyY">
+                <source>label.gift_card_show_front</source>
+                <target>A kártya előlapjának megtekintése</target>
+            </trans-unit>
+            <trans-unit id="beBngi3">
+                <source>label.gift_card_spent</source>
+                <target>Ezt a kártyát teljesen felhasználták.</target>
+            </trans-unit>
+            <trans-unit id="0jGo8cU">
+                <source>label.gift_card_test_mode</source>
+                <target>Ez a kártya a bolt próbája közben készült: nincs valódi pénzértéke.</target>
+            </trans-unit>
+            <trans-unit id="GQfA1k1">
+                <source>label.gift_card_valid_until</source>
+                <target>Érvényesség vége:</target>
+            </trans-unit>
+            <trans-unit id="njyVaZp">
+                <source>label.gift_cards</source>
+                <target>Ajándékkártyák</target>
+            </trans-unit>
+            <trans-unit id="2tIhBz8">
+                <source>label.gift_cards_bought</source>
+                <target>Az Ön ajándékkártyái</target>
+            </trans-unit>
+            <trans-unit id="k4WpwOT">
+                <source>label.guided_project_payment_archived_invoice</source>
+                <target>Régi rendelés és számlájának megkeresése</target>
+            </trans-unit>
+            <trans-unit id="6CFbMit">
+                <source>label.guided_project_payment_author_statement</source>
+                <target>A szerzői elszámolás értelmezése</target>
+            </trans-unit>
+            <trans-unit id="uDn2cDu">
+                <source>label.guided_project_payment_basket_integrity</source>
+                <target>A rendelések ellenőrzésének áttekintése</target>
+            </trans-unit>
+            <trans-unit id="Mo8tihS">
+                <source>label.guided_project_payment_charged_undelivered</source>
+                <target>Kifizetett, de nem kézbesített rendelés rendezése</target>
+            </trans-unit>
+            <trans-unit id="oO8CncP">
+                <source>label.guided_project_payment_discount_code</source>
+                <target>Kedvezménykód létrehozása</target>
+            </trans-unit>
+            <trans-unit id="MzgGLAW">
+                <source>label.guided_project_payment_export</source>
+                <target>A rendelések exportálása</target>
+            </trans-unit>
+            <trans-unit id="FV6Btn0">
+                <source>label.guided_project_payment_gateway_setup</source>
+                <target>A fizetési szolgáltató csatlakoztatása</target>
+            </trans-unit>
+            <trans-unit id="mXJ10rx">
+                <source>label.guided_project_payment_gift_card_issue</source>
+                <target>Ajándékkártya kézi kibocsátása</target>
+            </trans-unit>
+            <trans-unit id="tIExq3k">
+                <source>label.guided_project_payment_in_app_setup</source>
+                <target>Értékesítés a mobilalkalmazásban</target>
+            </trans-unit>
+            <trans-unit id="WrdSa1C">
+                <source>label.guided_project_payment_order_emails</source>
+                <target>A rendelési e-mailek feladójának beállítása</target>
+            </trans-unit>
+            <trans-unit id="svPZPHX">
+                <source>label.guided_project_payment_payment_link</source>
+                <target>Fizetés fogadása katalóguson kívül</target>
+            </trans-unit>
+            <trans-unit id="wdxstec">
+                <source>label.guided_project_payment_refund_check</source>
+                <target>Visszatérítés nyomon követése</target>
+            </trans-unit>
+            <trans-unit id="eVqjepW">
+                <source>label.guided_project_payment_shipping</source>
+                <target>A napi csomagok feladása</target>
+            </trans-unit>
+            <trans-unit id="t0aGm66">
+                <source>label.guided_project_payment_shipping_grid</source>
+                <target>A szállítási díjtáblázat elkészítése</target>
+            </trans-unit>
+            <trans-unit id="lPGr4yv">
+                <source>label.guided_project_payment_shop_identity</source>
+                <target>A bolt és a számlái bemutatása</target>
+            </trans-unit>
+            <trans-unit id="WqwyS0r">
+                <source>label.guided_project_payment_subscription_review</source>
+                <target>Egy tag előfizetésének áttekintése</target>
+            </trans-unit>
+            <trans-unit id="j0f9aZ6">
+                <source>label.guided_project_payment_test_mode</source>
+                <target>A tesztfizetések bekapcsolása</target>
+            </trans-unit>
+            <trans-unit id="FZYAus7">
+                <source>label.guided_project_payment_transaction_review</source>
+                <target>Tranzakció megkeresése a szolgáltatónál</target>
+            </trans-unit>
+            <trans-unit id=".C8dpnr">
+                <source>label.guided_step_payment_archived_invoice_filter</source>
+                <target>Az archivált rendelések megjelenítése</target>
+            </trans-unit>
+            <trans-unit id="WWjGhAh">
+                <source>label.guided_step_payment_archived_invoice_invoice</source>
+                <target>A számla megnyitása</target>
+            </trans-unit>
+            <trans-unit id="25c9MCP">
+                <source>label.guided_step_payment_archived_invoice_open</source>
+                <target>A kosarak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="n3nGlfH">
+                <source>label.guided_step_payment_archived_invoice_search</source>
+                <target>A rendelés keresése</target>
+            </trans-unit>
+            <trans-unit id="HNetWxt">
+                <source>label.guided_step_payment_author_statement_month</source>
+                <target>A hónap kiválasztása</target>
+            </trans-unit>
+            <trans-unit id="ItgjS6i">
+                <source>label.guided_step_payment_author_statement_open</source>
+                <target>A szerzői elszámolás megnyitása</target>
+            </trans-unit>
+            <trans-unit id="crOk3eP">
+                <source>label.guided_step_payment_author_statement_totals</source>
+                <target>Az egyes szerzők részének áttekintése</target>
+            </trans-unit>
+            <trans-unit id="xppHcLR">
+                <source>label.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Egy sor elintézettnek jelölése</target>
+            </trans-unit>
+            <trans-unit id="bN8mDzz">
+                <source>label.guided_step_payment_basket_integrity_done</source>
+                <target>Az ellenőrzés áttekintve</target>
+            </trans-unit>
+            <trans-unit id="YiZA_an">
+                <source>label.guided_step_payment_basket_integrity_offenders</source>
+                <target>A rendelések listájának átolvasása</target>
+            </trans-unit>
+            <trans-unit id="jgAek_O">
+                <source>label.guided_step_payment_basket_integrity_open</source>
+                <target>Az állapotellenőrzés megnyitása</target>
+            </trans-unit>
+            <trans-unit id="E1SLFxP">
+                <source>label.guided_step_payment_basket_integrity_rows</source>
+                <target>A rendelésekre vonatkozó sorok megkeresése</target>
+            </trans-unit>
+            <trans-unit id="LqLmmZT">
+                <source>label.guided_step_payment_basket_integrity_run</source>
+                <target>Az ellenőrzés újraindítása</target>
+            </trans-unit>
+            <trans-unit id="DJ0QFB2">
+                <source>label.guided_step_payment_basket_integrity_status</source>
+                <target>Minden sor megjelenítése</target>
+            </trans-unit>
+            <trans-unit id="jmqTHvd">
+                <source>label.guided_step_payment_charged_undelivered_open</source>
+                <target>A jóváhagyott rendelések megnyitása</target>
+            </trans-unit>
+            <trans-unit id="iGQ4b2w">
+                <source>label.guided_step_payment_charged_undelivered_refund</source>
+                <target>Vagy visszatérítés</target>
+            </trans-unit>
+            <trans-unit id="u05Z0ay">
+                <source>label.guided_step_payment_charged_undelivered_retry</source>
+                <target>A kézbesítés újraindítása</target>
+            </trans-unit>
+            <trans-unit id="liDibkq">
+                <source>label.guided_step_payment_discount_code_active</source>
+                <target>A kód aktívan hagyása</target>
+            </trans-unit>
+            <trans-unit id="UfV9AOP">
+                <source>label.guided_step_payment_discount_code_code</source>
+                <target>A kód megadása</target>
+            </trans-unit>
+            <trans-unit id="_OowT0t">
+                <source>label.guided_step_payment_discount_code_kind</source>
+                <target>A típus kiválasztása</target>
+            </trans-unit>
+            <trans-unit id="AQB3XTL">
+                <source>label.guided_step_payment_discount_code_limits</source>
+                <target>A korlátok beállítása</target>
+            </trans-unit>
+            <trans-unit id="G1LJ7Ko">
+                <source>label.guided_step_payment_discount_code_live</source>
+                <target>A kód használható</target>
+            </trans-unit>
+            <trans-unit id="1.0YuXf">
+                <source>label.guided_step_payment_discount_code_new</source>
+                <target>Kód hozzáadása</target>
+            </trans-unit>
+            <trans-unit id="bNC5f.Z">
+                <source>label.guided_step_payment_discount_code_open</source>
+                <target>A kedvezménykódok megnyitása</target>
+            </trans-unit>
+            <trans-unit id="s3NTGko">
+                <source>label.guided_step_payment_discount_code_save</source>
+                <target>Mentés</target>
+            </trans-unit>
+            <trans-unit id="QUv74i3">
+                <source>label.guided_step_payment_discount_code_value</source>
+                <target>A levonás mértékének megadása</target>
+            </trans-unit>
+            <trans-unit id="fZraFlM">
+                <source>label.guided_step_payment_export_format</source>
+                <target>A formátum kiválasztása</target>
+            </trans-unit>
+            <trans-unit id="d1IQ_I5">
+                <source>label.guided_step_payment_export_open</source>
+                <target>A kosarak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="Q82Y98D">
+                <source>label.guided_step_payment_export_payments</source>
+                <target>A fizetések exportálása is</target>
+            </trans-unit>
+            <trans-unit id="26tqXwn">
+                <source>label.guided_step_payment_gateway_setup_check</source>
+                <target>A kulcsok működésének ellenőrzése</target>
+            </trans-unit>
+            <trans-unit id="6w8mo5W">
+                <source>label.guided_step_payment_gateway_setup_default</source>
+                <target>Az elsőként felkínált szolgáltató kiválasztása</target>
+            </trans-unit>
+            <trans-unit id="eWJ7500">
+                <source>label.guided_step_payment_gateway_setup_key</source>
+                <target>A titkos kulcs szerkesztése</target>
+            </trans-unit>
+            <trans-unit id="oZdzY_i">
+                <source>label.guided_step_payment_gateway_setup_open</source>
+                <target>A Fizetés csoport kulcsainak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="jmrL0Z4">
+                <source>label.guided_step_payment_gateway_setup_value</source>
+                <target>A kulcs beillesztése</target>
+            </trans-unit>
+            <trans-unit id="mgS4mHP">
+                <source>label.guided_step_payment_gateway_setup_webhook</source>
+                <target>A webhook titkának mentése</target>
+            </trans-unit>
+            <trans-unit id="RTgQnIQ">
+                <source>label.guided_step_payment_gift_card_issue_amount</source>
+                <target>Az összeg megadása</target>
+            </trans-unit>
+            <trans-unit id="R2NKjvo">
+                <source>label.guided_step_payment_gift_card_issue_code</source>
+                <target>A kód kimásolása</target>
+            </trans-unit>
+            <trans-unit id="B88BVbS">
+                <source>label.guided_step_payment_gift_card_issue_confirm</source>
+                <target>A kártya kibocsátása</target>
+            </trans-unit>
+            <trans-unit id="TDAYJJM">
+                <source>label.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>A kártya letiltása</target>
+            </trans-unit>
+            <trans-unit id="IPVJL.w">
+                <source>label.guided_step_payment_gift_card_issue_edit</source>
+                <target>Elveszett vagy ellopott kártya megkeresése</target>
+            </trans-unit>
+            <trans-unit id="3y0wVwC">
+                <source>label.guided_step_payment_gift_card_issue_link</source>
+                <target>A kártya linkjének megkeresése</target>
+            </trans-unit>
+            <trans-unit id="yKwKXwN">
+                <source>label.guided_step_payment_gift_card_issue_open</source>
+                <target>Az ajándékkártyák megnyitása</target>
+            </trans-unit>
+            <trans-unit id="v82mhFM">
+                <source>label.guided_step_payment_gift_card_issue_save</source>
+                <target>Mentés</target>
+            </trans-unit>
+            <trans-unit id="P1ibJDX">
+                <source>label.guided_step_payment_gift_card_issue_start</source>
+                <target>A kibocsátási űrlap megnyitása</target>
+            </trans-unit>
+            <trans-unit id="_bNlvel">
+                <source>label.guided_step_payment_gift_card_issue_validity</source>
+                <target>Lejárati dátum megadása vagy elhagyása</target>
+            </trans-unit>
+            <trans-unit id="YAizedz">
+                <source>label.guided_step_payment_in_app_setup_key</source>
+                <target>Egy áruházi beállítás szerkesztése</target>
+            </trans-unit>
+            <trans-unit id="0TFp0_L">
+                <source>label.guided_step_payment_in_app_setup_notifications</source>
+                <target>A visszatérítési címek bejelentése</target>
+            </trans-unit>
+            <trans-unit id="8egMkCy">
+                <source>label.guided_step_payment_in_app_setup_open</source>
+                <target>A Fizetés csoport kulcsainak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="AETAB6H">
+                <source>label.guided_step_payment_in_app_setup_publish</source>
+                <target>A termékek közzététele</target>
+            </trans-unit>
+            <trans-unit id="RUf_4vn">
+                <source>label.guided_step_payment_in_app_setup_sandbox</source>
+                <target>A tesztfiókok megadása</target>
+            </trans-unit>
+            <trans-unit id="0PdPhme">
+                <source>label.guided_step_payment_in_app_setup_value</source>
+                <target>Az érték beillesztése</target>
+            </trans-unit>
+            <trans-unit id="TgrvbnF">
+                <source>label.guided_step_payment_order_emails_done</source>
+                <target>Az e-mailek feladója beállítva</target>
+            </trans-unit>
+            <trans-unit id="itqMApB">
+                <source>label.guided_step_payment_order_emails_key</source>
+                <target>A feladó címének szerkesztése</target>
+            </trans-unit>
+            <trans-unit id="a58rpcv">
+                <source>label.guided_step_payment_order_emails_open</source>
+                <target>A Fizetés csoport beállításainak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="mnPLB2e">
+                <source>label.guided_step_payment_order_emails_value</source>
+                <target>A cím megadása</target>
+            </trans-unit>
+            <trans-unit id="_7abQeC">
+                <source>label.guided_step_payment_payment_link_amount</source>
+                <target>Az összeg megadása</target>
+            </trans-unit>
+            <trans-unit id="Cb1Sl7_">
+                <source>label.guided_step_payment_payment_link_create</source>
+                <target>A rendelés létrehozása</target>
+            </trans-unit>
+            <trans-unit id="kjy71J_">
+                <source>label.guided_step_payment_payment_link_description</source>
+                <target>Annak részletezése, mit fizetnek ki</target>
+            </trans-unit>
+            <trans-unit id="Ba3GYYX">
+                <source>label.guided_step_payment_payment_link_email</source>
+                <target>Az ügyfél címének megadása</target>
+            </trans-unit>
+            <trans-unit id="iGosKEr">
+                <source>label.guided_step_payment_payment_link_label</source>
+                <target>A beszedendő tétel elnevezése</target>
+            </trans-unit>
+            <trans-unit id="V1e73rr">
+                <source>label.guided_step_payment_payment_link_open</source>
+                <target>A kosarak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="DLUGUip">
+                <source>label.guided_step_payment_payment_link_start</source>
+                <target>Az űrlap megnyitása</target>
+            </trans-unit>
+            <trans-unit id="xhwf0i6">
+                <source>label.guided_step_payment_refund_check_detail</source>
+                <target>Visszatérített rendelés megnyitása</target>
+            </trans-unit>
+            <trans-unit id="rx88bG5">
+                <source>label.guided_step_payment_refund_check_fields</source>
+                <target>A visszatérítés hatásának áttekintése</target>
+            </trans-unit>
+            <trans-unit id="ZTHgJYl">
+                <source>label.guided_step_payment_refund_check_open</source>
+                <target>A visszatérített rendelések megnyitása</target>
+            </trans-unit>
+            <trans-unit id="01Ctvcm">
+                <source>label.guided_step_payment_shipping_done</source>
+                <target>A feladás befejezve</target>
+            </trans-unit>
+            <trans-unit id="BqrDqDa">
+                <source>label.guided_step_payment_shipping_filter</source>
+                <target>Szűkítés a kifizetett rendelésekre</target>
+            </trans-unit>
+            <trans-unit id="zR9aQoA">
+                <source>label.guided_step_payment_shipping_grid_active</source>
+                <target>Az övezet aktiválása</target>
+            </trans-unit>
+            <trans-unit id="E_gPp.0">
+                <source>label.guided_step_payment_shipping_grid_check</source>
+                <target>A díjtáblázat ellenőrzése</target>
+            </trans-unit>
+            <trans-unit id="q1DMjxd">
+                <source>label.guided_step_payment_shipping_grid_countries</source>
+                <target>Az országok kiválasztása</target>
+            </trans-unit>
+            <trans-unit id="mDsY7oh">
+                <source>label.guided_step_payment_shipping_grid_name</source>
+                <target>Az övezet elnevezése</target>
+            </trans-unit>
+            <trans-unit id="7VU5DT9">
+                <source>label.guided_step_payment_shipping_grid_new</source>
+                <target>Övezet hozzáadása</target>
+            </trans-unit>
+            <trans-unit id="MjvWvyX">
+                <source>label.guided_step_payment_shipping_grid_open</source>
+                <target>A szállítási övezetek megnyitása</target>
+            </trans-unit>
+            <trans-unit id="Mwe6hZg">
+                <source>label.guided_step_payment_shipping_grid_rates</source>
+                <target>A súlysávok megadása</target>
+            </trans-unit>
+            <trans-unit id="R6wrbyF">
+                <source>label.guided_step_payment_shipping_labels</source>
+                <target>A címkék nyomtatása</target>
+            </trans-unit>
+            <trans-unit id="wXO0d7J">
+                <source>label.guided_step_payment_shipping_open</source>
+                <target>A kosarak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="LAsA5aU">
+                <source>label.guided_step_payment_shipping_send</source>
+                <target>Rendelés feladottnak jelölése</target>
+            </trans-unit>
+            <trans-unit id="44Wiu9j">
+                <source>label.guided_step_payment_shop_identity_invoice</source>
+                <target>A számlákon szereplő megjegyzések megírása</target>
+            </trans-unit>
+            <trans-unit id="2BnWpMa">
+                <source>label.guided_step_payment_shop_identity_key</source>
+                <target>Beállítás szerkesztése</target>
+            </trans-unit>
+            <trans-unit id="kkZT_vt">
+                <source>label.guided_step_payment_shop_identity_open</source>
+                <target>A Bolt csoport beállításainak megnyitása</target>
+            </trans-unit>
+            <trans-unit id="WpbIKDN">
+                <source>label.guided_step_payment_shop_identity_value</source>
+                <target>Az érték megadása</target>
+            </trans-unit>
+            <trans-unit id="FZlNi0R">
+                <source>label.guided_step_payment_subscription_review_detail</source>
+                <target>Egy előfizetés részleteinek megnyitása</target>
+            </trans-unit>
+            <trans-unit id="V8dUZ1N">
+                <source>label.guided_step_payment_subscription_review_open</source>
+                <target>Az előfizetések megnyitása</target>
+            </trans-unit>
+            <trans-unit id="KtXTmMs">
+                <source>label.guided_step_payment_subscription_review_orders</source>
+                <target>A hozzá tartozó rendelések megkeresése</target>
+            </trans-unit>
+            <trans-unit id="CxOYCi2">
+                <source>label.guided_step_payment_test_mode_check</source>
+                <target>A fizetési folyamat ellenőrzése az ügyfél szemével</target>
+            </trans-unit>
+            <trans-unit id="EihjDK5">
+                <source>label.guided_step_payment_test_mode_disable</source>
+                <target>A tesztüzemmód kikapcsolása</target>
+            </trans-unit>
+            <trans-unit id="8NbSp7o">
+                <source>label.guided_step_payment_test_mode_done</source>
+                <target>Ismét valódi fizetések</target>
+            </trans-unit>
+            <trans-unit id="OMVnO0q">
+                <source>label.guided_step_payment_test_mode_enable</source>
+                <target>A tesztüzemmód bekapcsolása</target>
+            </trans-unit>
+            <trans-unit id="4HfWh43">
+                <source>label.guided_step_payment_test_mode_open</source>
+                <target>Vezérlőpult megnyitása</target>
+            </trans-unit>
+            <trans-unit id="7_lnp86">
+                <source>label.guided_step_payment_transaction_review_basket</source>
+                <target>A teljes rendelés megkeresése</target>
+            </trans-unit>
+            <trans-unit id="Igcyc2l">
+                <source>label.guided_step_payment_transaction_review_detail</source>
+                <target>Egy fizetés részleteinek megnyitása</target>
+            </trans-unit>
+            <trans-unit id="aIyR0Sb">
+                <source>label.guided_step_payment_transaction_review_open</source>
+                <target>A fizetések megnyitása</target>
+            </trans-unit>
+            <trans-unit id="wCMXSgW">
+                <source>label.guided_step_payment_transaction_review_provider</source>
+                <target>A tranzakció megtekintése a szolgáltatónál</target>
+            </trans-unit>
+            <trans-unit id="aXCv0Nx">
+                <source>label.health_check_advice_basket_offender</source>
+                <target>%order% – %info%</target>
+            </trans-unit>
+            <trans-unit id="xuhM4fV">
+                <source>label.health_check_advice_basket_offenders</source>
+                <target>Az érintett %count% rendelés</target>
+            </trans-unit>
+            <trans-unit id="PHRD_Hz">
+                <source>label.health_check_basket_amount_mismatch</source>
+                <target>A beszedett összegek összevetése a rendelésekkel</target>
+            </trans-unit>
+            <trans-unit id="p.EnhFk">
+                <source>label.health_check_basket_amount_mismatch_ko</source>
+                <target>%count% rendelésnél a beszedett összeg vagy pénznem eltér a rendelésétől</target>
+            </trans-unit>
+            <trans-unit id="T.Trifm">
+                <source>label.health_check_basket_amount_mismatch_ok</source>
+                <target>Minden fizetés megegyezik a rendelése összegével</target>
+            </trans-unit>
+            <trans-unit id=".zDZQfQ">
+                <source>label.health_check_basket_charged_not_delivered</source>
+                <target>Beszedett fizetések kézbesített rendelés nélkül</target>
+            </trans-unit>
+            <trans-unit id="DLHie5D">
+                <source>label.health_check_basket_charged_not_delivered_ko</source>
+                <target>%count% fizetést a szolgáltató megerősített, de a rendelést soha nem kézbesítették</target>
+            </trans-unit>
+            <trans-unit id="pcrDQgN">
+                <source>label.health_check_basket_charged_not_delivered_ok</source>
+                <target>Minden megerősített fizetéshez tartozik kézbesített rendelés</target>
+            </trans-unit>
+            <trans-unit id="Mh90rI6">
+                <source>label.health_check_basket_check_failed</source>
+                <target>Az ellenőrzés nem futott le: %message%</target>
+            </trans-unit>
+            <trans-unit id="oZFEUwz">
+                <source>label.health_check_basket_delivered_unpaid</source>
+                <target>Kézbesített rendelések megerősített fizetés nélkül</target>
+            </trans-unit>
+            <trans-unit id="ahowYx5">
+                <source>label.health_check_basket_delivered_unpaid_ko</source>
+                <target>%count% rendelést kézbesítettek hozzá tartozó fizetés nélkül</target>
+            </trans-unit>
+            <trans-unit id="_5pVPLf">
+                <source>label.health_check_basket_delivered_unpaid_ok</source>
+                <target>Minden kézbesített rendeléshez tartozik megerősített fizetés</target>
+            </trans-unit>
+            <trans-unit id="bQ.4H.f">
+                <source>label.health_check_basket_missing_number</source>
+                <target>Kézbesített rendelések számlaszám nélkül</target>
+            </trans-unit>
+            <trans-unit id="fmXOfTK">
+                <source>label.health_check_basket_missing_number_ko</source>
+                <target>%count% kézbesített rendelés, amelyről nem állítható ki számla</target>
+            </trans-unit>
+            <trans-unit id="00.FtKA">
+                <source>label.health_check_basket_missing_number_ok</source>
+                <target>Minden kézbesített rendelésnek van számlaszáma</target>
+            </trans-unit>
+            <trans-unit id="YGCzg0m">
+                <source>label.health_check_basket_total_mismatch</source>
+                <target>A rendelések sorainak összevetése a tárolt végösszegekkel</target>
+            </trans-unit>
+            <trans-unit id="2qtG5lP">
+                <source>label.health_check_basket_total_mismatch_ko</source>
+                <target>%count% rendelésnél a sorok összege eltér a rendelés végösszegétől</target>
+            </trans-unit>
+            <trans-unit id="zp1pp2z">
+                <source>label.health_check_basket_total_mismatch_ok</source>
+                <target>Minden rendelés megegyezik a mellette tárolt végösszeggel</target>
+            </trans-unit>
+            <trans-unit id="FvQFIBO">
+                <source>label.health_check_basket_unresolvable_items</source>
+                <target>Már nem létező tételt tartalmazó kosarak</target>
+            </trans-unit>
+            <trans-unit id="qLWPvaq">
+                <source>label.health_check_basket_unresolvable_items_ko</source>
+                <target>%count% kosár, amelyet a fizetés el fog utasítani, anélkül hogy bárki értesülne róla</target>
+            </trans-unit>
+            <trans-unit id="zdD8LGj">
+                <source>label.health_check_basket_unresolvable_items_ok</source>
+                <target>Minden fizetésre váró kosár még megrendelhető</target>
+            </trans-unit>
+            <trans-unit id="gJn3sOU">
+                <source>label.health_check_shipping_default_zone</source>
+                <target>Alapértelmezett szállítási övezet</target>
+            </trans-unit>
+            <trans-unit id="aq3sSYY">
+                <source>label.health_check_shipping_default_zone_none</source>
+                <target>Nincs alapértelmezett övezet: az egyik övezetben sem szereplő országokba szóló rendeléseket elutasítja a rendszer</target>
+            </trans-unit>
+            <trans-unit id="Uh8crwT">
+                <source>label.health_check_shipping_default_zone_ok</source>
+                <target>Az alapértelmezett övezet: „%zone%”</target>
+            </trans-unit>
+            <trans-unit id="gmd8MM4">
+                <source>label.health_check_shipping_default_zone_several</source>
+                <target>Több alapértelmezett övezet van (%zones%): az dönt, amelyiket a rendszer elsőként olvassa be</target>
+            </trans-unit>
+            <trans-unit id="R4wAKkG">
+                <source>label.health_check_shipping_grid</source>
+                <target>Szállítási díjtáblázat</target>
+            </trans-unit>
+            <trans-unit id="6dcoFSH">
+                <source>label.health_check_shipping_grid_empty</source>
+                <target>Nincs aktív szállítási övezet: minden csomag ingyen megy ki</target>
+            </trans-unit>
+            <trans-unit id="1pUxt_T">
+                <source>label.health_check_shipping_grid_unneeded</source>
+                <target>Nincs szállítási övezet, mert nincs feladandó termék a kínálatban</target>
+            </trans-unit>
+            <trans-unit id="hS9TSSs">
+                <source>label.health_check_shipping_zones</source>
+                <target>A szállítási övezetek és a lefedett súlyok</target>
+            </trans-unit>
+            <trans-unit id="yTZr5Yt">
+                <source>label.health_check_shipping_zones_empty</source>
+                <target>Díj nélküli szállítási övezetek</target>
+            </trans-unit>
+            <trans-unit id="g_tfMtU">
+                <source>label.health_check_shipping_zones_empty_ko</source>
+                <target>%count% övezetnek nincs súlysávja, innen minden csomag ingyen megy ki: %names%</target>
+            </trans-unit>
+            <trans-unit id="94Ci8Jn">
+                <source>label.health_check_shipping_zones_empty_ok</source>
+                <target>%count% övezet, mindegyikben legalább egy súlysáv</target>
+            </trans-unit>
+            <trans-unit id="yHTHjr8">
+                <source>label.health_check_shipping_zones_ko</source>
+                <target>%count% övezet elutasítja az utolsó súlysávjánál nehezebb csomagokat: %names%</target>
+            </trans-unit>
+            <trans-unit id="MDuGLOR">
+                <source>label.health_check_shipping_zones_ok</source>
+                <target>%count% övezet, mindegyik a legnehezebb csomagot is lefedi</target>
+            </trans-unit>
+            <trans-unit id="ZS2Jcue">
+                <source>label.holder</source>
+                <target>Birtokos</target>
+            </trans-unit>
+            <trans-unit id="x86UrIw">
+                <source>label.including_vat</source>
+                <target>ebből áfa</target>
+            </trans-unit>
+            <trans-unit id="C2O5zPE">
+                <source>label.including_vat_rate</source>
+                <target>ebből áfa (%rate%%)</target>
+            </trans-unit>
+            <trans-unit id="MG2va5T">
+                <source>label.increase_quantity</source>
+                <target>Mennyiség növelése</target>
+            </trans-unit>
+            <trans-unit id="W7c5xwF">
+                <source>label.info_author_statement</source>
+                <target>Mennyit hoztak az egyes szerzők művei egy hónap alatt, és mennyi jár nekik belőle. Egy szerző csak a saját sorait látja.</target>
+            </trans-unit>
+            <trans-unit id="pP.iGmX">
+                <source>label.info_basket</source>
+                <target>Az ügyfelek által jóváhagyott összes kosár, akár sikerült a fizetés, akár nem.</target>
+            </trans-unit>
+            <trans-unit id="Lt_mG9O">
+                <source>label.info_discount</source>
+                <target>A bolt által létrehozott és kiosztott kedvezménykódok, azzal együtt, hogy mennyit vonnak le, és hányszor használhatók még fel.</target>
+            </trans-unit>
+            <trans-unit id="JS_tnVE">
+                <source>label.info_gift_card</source>
+                <target>Az eladott ajándékkártyák a fennmaradó egyenlegükkel és a rendeléssel, amelyből származnak, valamint az ezen a képernyőn kézzel kibocsátottak.</target>
+            </trans-unit>
+            <trans-unit id="V9kI0CJ">
+                <source>label.info_payment</source>
+                <target>Minden beszedett fizetés, a szolgáltatónál nyilvántartott tranzakcióazonosítóval.</target>
+            </trans-unit>
+            <trans-unit id="vfgwC1x">
+                <source>label.info_shipping_zone</source>
+                <target>A szállítási övezetek és súly szerinti díjaik, amelyeket fizetéskor minden csomagnál figyelembe veszünk.</target>
+            </trans-unit>
+            <trans-unit id="be.BENV">
+                <source>label.info_store_purchase</source>
+                <target>A mobilalkalmazásban végzett vásárlások, amelyeket az Apple vagy a Google megerősítésekor rögzítünk, a jogosult fiókkal és az esetleges visszatérítéssel együtt.</target>
+            </trans-unit>
+            <trans-unit id="O2e9IcL">
+                <source>label.info_subscription</source>
+                <target>A tagok előfizetései, amelyeket a fizetési szolgáltató tart naprakészen. Minden kifizetett időszak egy rendelés, a saját számlájával.</target>
+            </trans-unit>
+            <trans-unit id="xsfKfLg">
+                <source>label.initial_amount</source>
+                <target>Kezdeti összeg</target>
+            </trans-unit>
+            <trans-unit id="pEhmg5z">
+                <source>label.invoice</source>
+                <target>Számla</target>
+            </trans-unit>
+            <trans-unit id="UuHdw7y">
+                <source>label.is_finished</source>
+                <target>Befejezve?</target>
+            </trans-unit>
+            <trans-unit id="1fYA19F">
+                <source>label.is_refunded</source>
+                <target>Visszatérítve</target>
+            </trans-unit>
+            <trans-unit id="6PGWM7c">
+                <source>label.items_shipped</source>
+                <target>A megrendelt tételek feladása</target>
+            </trans-unit>
+            <trans-unit id="d9tKXhO">
+                <source>label.limited_quantity</source>
+                <target>Korlátozott mennyiség</target>
+            </trans-unit>
+            <trans-unit id="NEGWKgh">
+                <source>label.max_uses</source>
+                <target>Felhasználások legnagyobb száma</target>
+            </trans-unit>
+            <trans-unit id="Qogqhpo">
+                <source>label.message</source>
+                <target>Üzenet</target>
+            </trans-unit>
+            <trans-unit id="rEc5p7e">
+                <source>label.message_user</source>
+                <target>A felhasználó üzenete</target>
+            </trans-unit>
+            <trans-unit id="C5gGlKy">
+                <source>label.minimum_total</source>
+                <target>Legkisebb kosárérték</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Módosítás</target>
+            </trans-unit>
+            <trans-unit id="pFQB72.">
+                <source>label.my_downloads</source>
+                <target>Letöltéseim</target>
+            </trans-unit>
+            <trans-unit id="unxSlSL">
+                <source>label.my_orders</source>
+                <target>Rendeléseim</target>
+            </trans-unit>
+            <trans-unit id="KdgCmKd">
+                <source>label.my_subscriptions</source>
+                <target>Előfizetéseim</target>
+            </trans-unit>
+            <trans-unit id="aSiMEIt">
+                <source>label.name</source>
+                <target>Név</target>
+            </trans-unit>
+            <trans-unit id="JPMryxf">
+                <source>label.offered</source>
+                <target>Ajándék</target>
+            </trans-unit>
+            <trans-unit id="MJmeESi">
+                <source>label.order</source>
+                <target>Rendelés</target>
+            </trans-unit>
+            <trans-unit id="csQwlhc">
+                <source>label.order_number</source>
+                <target>Rendelésszám</target>
+            </trans-unit>
+            <trans-unit id="ZF1Zu4q">
+                <source>label.ordered_items</source>
+                <target>Megrendelt tételek</target>
+            </trans-unit>
+            <trans-unit id="foQphvR">
+                <source>label.partial_refunds</source>
+                <target>Részben visszatérített rendelések</target>
+            </trans-unit>
+            <trans-unit id="CtBIYWp">
+                <source>label.pay</source>
+                <target>Fizetés</target>
+            </trans-unit>
+            <trans-unit id="miwkZr5">
+                <source>label.pay_for_someone</source>
+                <target>Rendelés kifizetése</target>
+            </trans-unit>
+            <trans-unit id="rqgdhN4">
+                <source>label.payment</source>
+                <target>Fizetés</target>
+            </trans-unit>
+            <trans-unit id="oBMb_V0">
+                <source>label.payment_confirming</source>
+                <target>A fizetés megerősítése folyamatban</target>
+            </trans-unit>
+            <trans-unit id="QqBUjYP">
+                <source>label.payment_confirming_info</source>
+                <target>A fizetését a szolgáltatónk éppen ellenőrzi. Amint megerősíti, rögzítjük a rendelését, és visszaigazoló e-mailt küldünk. Más teendője nincs.</target>
+            </trans-unit>
+            <trans-unit id="ma8Bmbh">
+                <source>label.payment_gateway_unavailable</source>
+                <target>Nincs aktív fizetési rendszer</target>
+            </trans-unit>
+            <trans-unit id="w..v0cE">
+                <source>label.payment_keys_missing</source>
+                <target>Hiányzó fizetési kulcsok</target>
+            </trans-unit>
+            <trans-unit id="wk9vvea">
+                <source>label.payment_link</source>
+                <target>Fizetési link</target>
+            </trans-unit>
+            <trans-unit id="8ezv3M_">
+                <source>label.payment_link_amount</source>
+                <target>Összeg áfával</target>
+            </trans-unit>
+            <trans-unit id="8KQNOvt">
+                <source>label.payment_link_create</source>
+                <target>Link létrehozása</target>
+            </trans-unit>
+            <trans-unit id="HDY6aUt">
+                <source>label.payment_link_label</source>
+                <target>Felirat</target>
+            </trans-unit>
+            <trans-unit id="LDnlUox">
+                <source>label.payment_link_url</source>
+                <target>Az ügyfélnek küldendő link:</target>
+            </trans-unit>
+            <trans-unit id="VEkPA.t">
+                <source>label.payment_method</source>
+                <target>Fizetési mód</target>
+            </trans-unit>
+            <trans-unit id="w7ZbnjG">
+                <source>label.payment_sample_zone_around</source>
+                <target>Európai Unió és Svájc</target>
+            </trans-unit>
+            <trans-unit id="Mn09sfP">
+                <source>label.payment_sample_zone_elsewhere</source>
+                <target>A világ többi része</target>
+            </trans-unit>
+            <trans-unit id="lVHkErE">
+                <source>label.payment_sample_zone_home</source>
+                <target>Franciaország európai területe</target>
+            </trans-unit>
+            <trans-unit id="huCp9xV">
+                <source>label.payment_test_mode_disable</source>
+                <target>Tesztfizetések kikapcsolása</target>
+            </trans-unit>
+            <trans-unit id="bBeQB6T">
+                <source>label.payment_test_mode_enable</source>
+                <target>A tesztfizetések bekapcsolása</target>
+            </trans-unit>
+            <trans-unit id="qLtY6uL">
+                <source>label.payments</source>
+                <target>Fizetések</target>
+            </trans-unit>
+            <trans-unit id="rnEujBk">
+                <source>label.physical_item</source>
+                <target>Fizikai tétel</target>
+            </trans-unit>
+            <trans-unit id="kSelYYT">
+                <source>label.product_id</source>
+                <target>Termék</target>
+            </trans-unit>
+            <trans-unit id="SxGGYuv">
+                <source>label.quantity</source>
+                <target>Mennyiség</target>
+            </trans-unit>
+            <trans-unit id="jcTWDZj">
+                <source>label.refunded_amount</source>
+                <target>Visszatérített összeg</target>
+            </trans-unit>
+            <trans-unit id="J6P7XKV">
+                <source>label.refunded_at</source>
+                <target>Visszatérítés dátuma</target>
+            </trans-unit>
+            <trans-unit id="nS4remy">
+                <source>label.reminder_pay_explanation</source>
+                <target>A rendelése még nincs kifizetve. Rendelésszám: %number%. A tartalma a következő.</target>
+            </trans-unit>
+            <trans-unit id="MggZq2i">
+                <source>label.remove</source>
+                <target>Eltávolítás</target>
+            </trans-unit>
+            <trans-unit id="GSgbn5M">
+                <source>label.remove_item</source>
+                <target>Eltávolítás a kosárból</target>
+            </trans-unit>
+            <trans-unit id="5oDnRpD">
+                <source>label.removed</source>
+                <target>eltávolítva!</target>
+            </trans-unit>
+            <trans-unit id="_KOpSTe">
+                <source>label.retry_delivery</source>
+                <target>Kézbesítés újraindítása</target>
+            </trans-unit>
+            <trans-unit id="j5BWOdj">
+                <source>label.secure_payments_stripe</source>
+                <target>Biztonságos fizetés a Stripe rendszerében</target>
+            </trans-unit>
+            <trans-unit id="I1PqyPP">
+                <source>label.see_basket</source>
+                <target>Kosár megtekintése</target>
+            </trans-unit>
+            <trans-unit id="Mjc72S3">
+                <source>label.seller</source>
+                <target>Eladó</target>
+            </trans-unit>
+            <trans-unit id="uHUsYOm">
+                <source>label.send_counterparts</source>
+                <target>Jutalmak elküldése</target>
+            </trans-unit>
+            <trans-unit id="yTT6m4W">
+                <source>label.send_items</source>
+                <target>Tételek elküldése</target>
+            </trans-unit>
+            <trans-unit id="H9wi_u.">
+                <source>label.service</source>
+                <target>Szolgáltatás</target>
+            </trans-unit>
+            <trans-unit id="Wn.V2pl">
+                <source>label.share_already_paid</source>
+                <target>Ezt a rendelést már kifizették. Köszönjük!</target>
+            </trans-unit>
+            <trans-unit id="WPw2fwX">
+                <source>label.share_explanation</source>
+                <target>A rendelését félretettük. Küldje el az alábbi linket annak, aki megajándékozza Önt: a tételeket és az összeget látja, a címét soha. A csomag Önhöz érkezik.</target>
+            </trans-unit>
+            <trans-unit id="HCyYbuW">
+                <source>label.share_link</source>
+                <target>Elküldendő link</target>
+            </trans-unit>
+            <trans-unit id="8vv41QL">
+                <source>label.share_order</source>
+                <target>Rendelés kérése ajándékba</target>
+            </trans-unit>
+            <trans-unit id="o_BITv_">
+                <source>label.share_order_help</source>
+                <target>A rendelését %days% napra félretesszük, és kap egy linket, amelyet elküldhet annak, aki szeretné Önt megajándékozni vele</target>
+            </trans-unit>
+            <trans-unit id="iEGmGsX">
+                <source>label.share_paid_explanation</source>
+                <target>A rendelés kifizetését rögzítettük. Rendelésszám: %number%. A megrendelőt értesítettük, és neki kézbesítjük.</target>
+            </trans-unit>
+            <trans-unit id="KgdfGFq">
+                <source>label.share_pay_explanation</source>
+                <target>Egy rendelés kifizetésére kérik Önt. Rendelésszám: %number%. A tartalma a következő.</target>
+            </trans-unit>
+            <trans-unit id="AS4poMM">
+                <source>label.share_pending</source>
+                <target>A fizetését éppen rögzítjük. Ezt az oldalt bezárhatja.</target>
+            </trans-unit>
+            <trans-unit id="PVQF9Ak">
+                <source>label.share_unavailable</source>
+                <target>Ez a rendelés már nem vár fizetésre.</target>
+            </trans-unit>
+            <trans-unit id="UrYhtmD">
+                <source>label.shipping</source>
+                <target>Szállítási költség</target>
+            </trans-unit>
+            <trans-unit id="W8TGL8H">
+                <source>label.shipping_countries</source>
+                <target>Kiszolgált országok</target>
+            </trans-unit>
+            <trans-unit id="8HAH_FY">
+                <source>label.shipping_free</source>
+                <target>Ingyenes szállítás</target>
+            </trans-unit>
+            <trans-unit id="kOCB1Dk">
+                <source>label.shipping_free_from</source>
+                <target>Ingyenes szállítás %amount% értéktől</target>
+            </trans-unit>
+            <trans-unit id="iYdA640">
+                <source>label.shipping_free_missing</source>
+                <target>Már csak %amount% hiányzik az ingyenes szállításhoz</target>
+            </trans-unit>
+            <trans-unit id="8y0K.sW">
+                <source>label.shipping_free_reached</source>
+                <target>Ennek a rendelésnek a szállítása ingyenes</target>
+            </trans-unit>
+            <trans-unit id="bKzc6sh">
+                <source>label.shipping_from</source>
+                <target>Szállítás már %amount% összegtől</target>
+            </trans-unit>
+            <trans-unit id="RvRgAhf">
+                <source>label.shipping_labels</source>
+                <target>Postai címkék</target>
+            </trans-unit>
+            <trans-unit id="xHs80sb">
+                <source>label.shipping_max_weight</source>
+                <target>Legfeljebb (g)</target>
+            </trans-unit>
+            <trans-unit id="5qOnsm.">
+                <source>label.shipping_max_weight_help</source>
+                <target>Az ebbe a súlysávba tartozó legnagyobb súly grammban, a megadott értéket is beleértve. Hagyja üresen a felső határ nélküli sávnál, amely mindent lefed, ami a többinél nehezebb.</target>
+            </trans-unit>
+            <trans-unit id="P.pCXIM">
+                <source>label.shipping_price</source>
+                <target>Ár</target>
+            </trans-unit>
+            <trans-unit id="NidmWUY">
+                <source>label.shipping_price_help</source>
+                <target>A szállítás ára ebben a súlysávban. A nulla is érvényes díj: így küldhetők ingyen a könnyű csomagok.</target>
+            </trans-unit>
+            <trans-unit id="QZT.0y3">
+                <source>label.shipping_rates</source>
+                <target>Súly szerinti díjak</target>
+            </trans-unit>
+            <trans-unit id="BuXlpBI">
+                <source>label.shipping_zone</source>
+                <target>Szállítási övezet</target>
+            </trans-unit>
+            <trans-unit id="W8g6hwA">
+                <source>label.shipping_zone_name</source>
+                <target>Az övezet neve</target>
+            </trans-unit>
+            <trans-unit id="VcxciRk">
+                <source>label.shipping_zones</source>
+                <target>Szállítási övezetek</target>
+            </trans-unit>
+            <trans-unit id="VB8ZpHn">
+                <source>label.shop</source>
+                <target>Bolt</target>
+            </trans-unit>
+            <trans-unit id="92Luq2f">
+                <source>label.shop_email_bcc_missing</source>
+                <target>A rendelési e-mailekről nem készül másolat</target>
+            </trans-unit>
+            <trans-unit id="Q41GLOL">
+                <source>label.shop_order_paid</source>
+                <target>Kifizetett rendelés</target>
+            </trans-unit>
+            <trans-unit id="c_AZF8Q">
+                <source>label.shop_store_purchase</source>
+                <target>Vásárlás az alkalmazásban</target>
+            </trans-unit>
+            <trans-unit id="ugdWaGC">
+                <source>label.shop_subscription_taken</source>
+                <target>Új előfizetés</target>
+            </trans-unit>
+            <trans-unit id="iRN1Pg4">
+                <source>label.signature</source>
+                <target>Aláírás</target>
+            </trans-unit>
+            <trans-unit id="8nXIScQ">
+                <source>label.status</source>
+                <target>Állapot</target>
+            </trans-unit>
+            <trans-unit id="J30TiPN">
+                <source>label.store</source>
+                <target>Áruház</target>
+            </trans-unit>
+            <trans-unit id="hEzv4K2">
+                <source>label.store_purchases</source>
+                <target>Alkalmazáson belüli vásárlások</target>
+            </trans-unit>
+            <trans-unit id="rJ3OAKB">
+                <source>label.subscribe</source>
+                <target>Előfizetés</target>
+            </trans-unit>
+            <trans-unit id="DE5fPN3">
+                <source>label.subscription_cancel</source>
+                <target>Megújítás kikapcsolása</target>
+            </trans-unit>
+            <trans-unit id="0yrJaXQ">
+                <source>label.subscription_cancel_at_period_end</source>
+                <target>Megújítás kikapcsolva</target>
+            </trans-unit>
+            <trans-unit id="kDOcdlI">
+                <source>label.subscription_canceled</source>
+                <target>Az előfizetése véget ért: „%offer%”. Köszönjük, hogy velünk tartott; bármikor újra előfizethet.</target>
+            </trans-unit>
+            <trans-unit id="xqGWM9C">
+                <source>label.subscription_canceled_subject</source>
+                <target>%site% – Az előfizetése véget ért</target>
+            </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Előfizetés módosítása</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Módosítás megerősítése</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Módosítás és %amount% kifizetése</target>
+            </trans-unit>
+            <trans-unit id="DACgcNb">
+                <source>label.subscription_change_to</source>
+                <target>Váltás erre: %offer%</target>
+            </trans-unit>
+            <trans-unit id="sLz1OSF">
+                <source>label.subscription_change_to_month</source>
+                <target>Váltás havi fizetésre</target>
+            </trans-unit>
+            <trans-unit id="n5IFirS">
+                <source>label.subscription_change_to_year</source>
+                <target>Váltás éves fizetésre</target>
+            </trans-unit>
+            <trans-unit id="yuQEQQy">
+                <source>label.subscription_choose</source>
+                <target>Csomag kiválasztása: %offer%</target>
+            </trans-unit>
+            <trans-unit id="mrsPm9b">
+                <source>label.subscription_current</source>
+                <target>Az Ön csomagja</target>
+            </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>Az előfizetését rögzítettük: „%offer%”. Kezdete: %date% – ettől a naptól %amount% kerül levonásra. Előtte semmit sem vonunk le.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>Ha meggondolja magát, eddig a napig egyetlen kattintással törölheti a fiókja „Előfizetéseim” oldalán: semmit sem kell fizetnie.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% – Az előfizetését rögzítettük</target>
+            </trans-unit>
+            <trans-unit id="dqmM7jK">
+                <source>label.subscription_interval</source>
+                <target>Időszak</target>
+            </trans-unit>
+            <trans-unit id="djUzB57">
+                <source>label.subscription_manage</source>
+                <target>Fizetési mód és számlák</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Kezelés az App Store-ban</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Kezelés a Google Playen</target>
+            </trans-unit>
+            <trans-unit id="06vxw45">
+                <source>label.subscription_offer</source>
+                <target>Csomag</target>
+            </trans-unit>
+            <trans-unit id="aXIM3Mw">
+                <source>label.subscription_payment_failed</source>
+                <target>Az előfizetése megújításának fizetését elutasították: „%offer%”. A következő napokban újra megpróbáljuk; a fizetési módot a fiókjában frissítheti.</target>
+            </trans-unit>
+            <trans-unit id=".qWxZz8">
+                <source>label.subscription_payment_failed_subject</source>
+                <target>%site% – Az előfizetése fizetését elutasították</target>
+            </trans-unit>
+            <trans-unit id="Mv.xBxN">
+                <source>label.subscription_per_month</source>
+                <target>hónap</target>
+            </trans-unit>
+            <trans-unit id="swGRjmm">
+                <source>label.subscription_per_year</source>
+                <target>év</target>
+            </trans-unit>
+            <trans-unit id="QlRL4tN">
+                <source>label.subscription_period_end</source>
+                <target>A kifizetett időszak vége</target>
+            </trans-unit>
+            <trans-unit id="RbP67X9">
+                <source>label.subscription_period_month</source>
+                <target>Havi</target>
+            </trans-unit>
+            <trans-unit id="_uGQkWh">
+                <source>label.subscription_period_saving</source>
+                <target>akár −%percent%%</target>
+            </trans-unit>
+            <trans-unit id="7AXC8fI">
+                <source>label.subscription_period_year</source>
+                <target>Éves</target>
+            </trans-unit>
+            <trans-unit id="wOrw5vW">
+                <source>label.subscription_recommended</source>
+                <target>Ajánlott</target>
+            </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>Címzett</target>
+            </trans-unit>
+            <trans-unit id="q4dUvXR">
+                <source>label.subscription_renewal_how_to_stop</source>
+                <target>Ha nem szeretné megújítani, kapcsolja ki a megújítást egyetlen kattintással a fiókja „Előfizetéseim” oldalán eddig a napig: semmit sem vonunk le, és a hozzáférés a kifizetett időszak végéig megmarad.</target>
+            </trans-unit>
+            <trans-unit id="ZABzVOu">
+                <source>label.subscription_renewal_notice</source>
+                <target>Az előfizetése megújul: „%offer%”. Dátum: %date%, összeg: %amount%.</target>
+            </trans-unit>
+            <trans-unit id="4A_QUdT">
+                <source>label.subscription_renewal_notice_subject</source>
+                <target>%site% – Az előfizetése megújítása</target>
+            </trans-unit>
+            <trans-unit id="f27SRrY">
+                <source>label.subscription_sign_in</source>
+                <target>Bejelentkezés az előfizetéshez</target>
+            </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>Mikor kezdődik az előfizetése?</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Az előfizetés kezdete</target>
+            </trans-unit>
+            <trans-unit id="IGcVW9y">
+                <source>label.subscription_status_active</source>
+                <target>aktív</target>
+            </trans-unit>
+            <trans-unit id="k1GBZ_M">
+                <source>label.subscription_status_canceled</source>
+                <target>véget ért</target>
+            </trans-unit>
+            <trans-unit id="yqdrkwb">
+                <source>label.subscription_status_incomplete</source>
+                <target>az első fizetésre vár</target>
+            </trans-unit>
+            <trans-unit id="6WhnpbG">
+                <source>label.subscription_status_past_due</source>
+                <target>késedelmes fizetés</target>
+            </trans-unit>
+            <trans-unit id="nJMQi5c">
+                <source>label.subscription_status_paused</source>
+                <target>szüneteltetve</target>
+            </trans-unit>
+            <trans-unit id="NKHwhYm">
+                <source>label.subscription_status_trialing</source>
+                <target>próbaidőszakban</target>
+            </trans-unit>
+            <trans-unit id=".WE8SWo">
+                <source>label.subscription_status_unpaid</source>
+                <target>kifizetetlen</target>
+            </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>még nem kezdődött el</target>
+            </trans-unit>
+            <trans-unit id="RDn9OEp">
+                <source>label.subscription_terms</source>
+                <target>Az előfizetéssel elfogadja az Általános szerződési feltételeket (ÁSZF), az előfizetésekre vonatkozó részt is beleértve.</target>
+            </trans-unit>
+            <trans-unit id="jbRSn7Z">
+                <source>label.subscription_terms_link</source>
+                <target>Az Általános szerződési feltételek (ÁSZF) elolvasása</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Előfizetés törlése</target>
+            </trans-unit>
+            <trans-unit id="QVi79Oe">
+                <source>label.subscription_withdrawal_waiver</source>
+                <target>Kérem az azonnali hozzáférést az előfizetés tartalmához, és lemondok az elállási jogomról.</target>
+            </trans-unit>
+            <trans-unit id="pxiEA2Y">
+                <source>label.subscriptions</source>
+                <target>Előfizetések</target>
+            </trans-unit>
+            <trans-unit id="o3mFitM">
+                <source>label.subtotal</source>
+                <target>Részösszeg</target>
+            </trans-unit>
+            <trans-unit id="4gqsO4y">
+                <source>label.support_message</source>
+                <target>Támogató üzenet</target>
+            </trans-unit>
+            <trans-unit id="UnIjb60">
+                <source>label.test</source>
+                <target>Teszt</target>
+            </trans-unit>
+            <trans-unit id="2nMDj1i">
+                <source>label.test_mode</source>
+                <target>A fizetés tesztüzemmódban van, valódi terhelés nem történik.</target>
+            </trans-unit>
+            <trans-unit id="AiUSzYd">
+                <source>label.test_mode_revolut_card</source>
+                <target>Tesztkártya: 4929 4205 7359 5709, jövőbeli lejárati dátummal és tetszőleges biztonsági kóddal.</target>
+            </trans-unit>
+            <trans-unit id="i_z0Dw6">
+                <source>label.test_mode_stripe_card</source>
+                <target>Tesztkártya: 4242 4242 4242 4242, jövőbeli lejárati dátummal és tetszőleges biztonsági kóddal.</target>
+            </trans-unit>
+            <trans-unit id="3B2nxZf">
+                <source>label.thanks_shopping</source>
+                <target>Köszönjük a vásárlását!</target>
+            </trans-unit>
+            <trans-unit id="wPJiQJ5">
+                <source>label.total</source>
+                <target>Összesen</target>
+            </trans-unit>
+            <trans-unit id="sRAdQrE">
+                <source>label.total_incl_vat</source>
+                <target>Végösszeg áfával</target>
+            </trans-unit>
+            <trans-unit id="Bsu6ghK">
+                <source>label.track_order</source>
+                <target>Rendelés követése</target>
+            </trans-unit>
+            <trans-unit id="NY6LtFI">
+                <source>label.track_order_information</source>
+                <target>Térjen vissza erre az oldalra a rendelése követéséhez.</target>
+            </trans-unit>
+            <trans-unit id="zbz7WMY">
+                <source>label.transaction</source>
+                <target>Tranzakció</target>
+            </trans-unit>
+            <trans-unit id="hOpDGnW">
+                <source>label.transaction_id</source>
+                <target>Tranzakció</target>
+            </trans-unit>
+            <trans-unit id="TCWL3G2">
+                <source>label.unit_price</source>
+                <target>Egységár</target>
+            </trans-unit>
+            <trans-unit id="rkIvgaD">
+                <source>label.used_count</source>
+                <target>Felhasználások</target>
+            </trans-unit>
+            <trans-unit id="FtObEqz">
+                <source>label.valid_from</source>
+                <target>Érvényesség kezdete</target>
+            </trans-unit>
+            <trans-unit id="xyxHcrH">
+                <source>label.valid_until</source>
+                <target>Érvényesség vége</target>
+            </trans-unit>
+            <trans-unit id="M2GHic6">
+                <source>label.validate</source>
+                <target>Jóváhagyás</target>
+            </trans-unit>
+            <trans-unit id="2h_NOJ_">
+                <source>label.validate_basket</source>
+                <target>Tovább a fizetéshez</target>
+            </trans-unit>
+            <trans-unit id="6ebrco4">
+                <source>label.vat</source>
+                <target>Áfa</target>
+            </trans-unit>
+            <trans-unit id="PBZG1Ru">
+                <source>label.vat_number</source>
+                <target>Közösségi adószám</target>
+            </trans-unit>
+            <trans-unit id="wjSED6i">
+                <source>label.vat_rate</source>
+                <target>Áfa (%rate%%)</target>
+            </trans-unit>
+            <trans-unit id="KZSx1Gj">
+                <source>label.view_order</source>
+                <target>Megtekintés</target>
+            </trans-unit>
+            <trans-unit id="aqt19oY">
+                <source>label.withdrawal_waived_at</source>
+                <target>Lemondás az elállási jogról</target>
+            </trans-unit>
+            <trans-unit id="qiwMN2y">
+                <source>label.withdrawal_waiver</source>
+                <target><![CDATA[Kérem a rendelésem (digitális tartalom vagy szolgáltatás) azonnali teljesítését, és lemondok az elállási jogomról arra vonatkozóan, amit a 14 napos határidő vége előtt kapok meg.]]></target>
+            </trans-unit>
+            <trans-unit id="8Inlz5r">
+                <source>label.zip</source>
+                <target>Irányítószám</target>
+            </trans-unit>
+            <trans-unit id="EwJwspd">
+                <source>text.author_statement_intro</source>
+                <target>A hónap minden kifizetett rendelésére: a szerző egyes művei után befolyt összeg (a kedvezménykód a sorok között elosztva, a visszatérítések levonva), ennek áfa nélküli összege és a szerző része, az áfa nélküli összeg alapján számítva (%share%%). A csomag egyenlő arányban oszlik meg a benne lévő művek között; a kiadó saját művei nem szerepelnek.</target>
+            </trans-unit>
+            <trans-unit id="rA8h07l">
+                <source>text.basket_reminder_unsubscribe_confirm</source>
+                <target>Nem szeretne több emlékeztetőt kapni erről a rendelésről: %number%? Erősítse meg alább.</target>
+            </trans-unit>
+            <trans-unit id="BY7BrsF">
+                <source>text.basket_reminder_unsubscribed</source>
+                <target>Kész: erről a rendelésről többé nem írunk. A korábban kapott linken továbbra is kifizetheti.</target>
+            </trans-unit>
+            <trans-unit id="SSNnMcY">
+                <source>text.company_address_required</source>
+                <target>A céges számlán fel kell tüntetni a cég teljes címét</target>
+            </trans-unit>
+            <trans-unit id="_vo3.81">
+                <source>text.counterparts_not_shipped</source>
+                <target>A jutalmakat még nem adták fel.</target>
+            </trans-unit>
+            <trans-unit id="ImaAV0Y">
+                <source>text.counterparts_shipped</source>
+                <target>A jutalmak feladásának dátuma: </target>
+            </trans-unit>
+            <trans-unit id="1NHAIWI">
+                <source>text.credit_note_cancels</source>
+                <target>Érvényteleníti a következő számlát: %number% (%date%).</target>
+            </trans-unit>
+            <trans-unit id="8ra5UK.">
+                <source>text.discount_dates_reversed</source>
+                <target>A befejező dátumnak a kezdő dátum után kell lennie</target>
+            </trans-unit>
+            <trans-unit id="QStWAeS">
+                <source>text.discount_percentage_too_high</source>
+                <target>A százalék nem lehet több 100-nál</target>
+            </trans-unit>
+            <trans-unit id="1BIdF4I">
+                <source>text.download_expires_on</source>
+                <target>– a link érvényességének vége: %date%</target>
+            </trans-unit>
+            <trans-unit id="qj.dUzn">
+                <source>text.downloads_same_as_email</source>
+                <target>Ezek a linkek ugyanazok, mint a visszaigazoló e-mailben, és azokkal egy időben járnak le.</target>
+            </trans-unit>
+            <trans-unit id="Ynv7N3b">
+                <source>text.items_downloaded</source>
+                <target>A fájlok letöltésének dátuma: </target>
+            </trans-unit>
+            <trans-unit id="_74iTp6">
+                <source>text.items_not_downloaded</source>
+                <target>A tételeket még nem töltötték le.</target>
+            </trans-unit>
+            <trans-unit id="j4u70Wh">
+                <source>text.items_not_shipped</source>
+                <target>A tételeket még nem adták fel.</target>
+            </trans-unit>
+            <trans-unit id="uN4m0QB">
+                <source>text.items_shipped</source>
+                <target>A tételek feladásának dátuma: </target>
+            </trans-unit>
+            <trans-unit id="V0KGz2a">
+                <source>text.no_order_yet</source>
+                <target>Még nem adott le rendelést.</target>
+            </trans-unit>
+            <trans-unit id="CD1nrka">
+                <source>text.no_subscription_yet</source>
+                <target>Még nincs előfizetése.</target>
+            </trans-unit>
+            <trans-unit id="7jXivXQ">
+                <source>text.order_refunded</source>
+                <target>Ezt a rendelést visszatérítettük (%date%): a tartalma már nem érhető el.</target>
+            </trans-unit>
+            <trans-unit id="HbJiMe3">
+                <source>text.order_registered</source>
+                <target>A rendelés rögzítésének dátuma: </target>
+            </trans-unit>
+            <trans-unit id="DemHmlA">
+                <source>text.ship_counterparts_confirm</source>
+                <target>Elküldöttnek jelöli a rendelés jutalmait, és e-mailben értesíti erről az ügyfelet?</target>
+            </trans-unit>
+            <trans-unit id="rmYUj9r">
+                <source>text.ship_items_confirm</source>
+                <target>Feladottnak jelöli a rendelés tételeit, és e-mailben értesíti erről az ügyfelet?</target>
+            </trans-unit>
+            <trans-unit id="mXilR.K">
+                <source>text.shop_order_paid</source>
+                <target>Kifizetett rendelés: %number%, összeg: %amount%, ügyfél: %customer%.</target>
+            </trans-unit>
+            <trans-unit id="xx4BuWw">
+                <source>text.shop_sale_test</source>
+                <target>Tesztértékesítés: semmi sem került beszedésre.</target>
+            </trans-unit>
+            <trans-unit id="oj9.jde">
+                <source>text.shop_store_purchase</source>
+                <target>Új vásárlás az alkalmazásban: „%product%”, vásárló: %holder% (%origin%).</target>
+            </trans-unit>
+            <trans-unit id=".WsjY5I">
+                <source>text.shop_subscription_reference</source>
+                <target>Amire fizet: %reference%.</target>
+            </trans-unit>
+            <trans-unit id="VGnowcW">
+                <source>text.shop_subscription_starts</source>
+                <target>Kezdete és a levonás napja: %date%</target>
+            </trans-unit>
+            <trans-unit id="f5Qi3VC">
+                <source>text.shop_subscription_taken</source>
+                <target>Új előfizetés: „%offer%”, %amount%, előfizető: %customer% (%origin%).</target>
+            </trans-unit>
+            <trans-unit id="BaFIzGP">
+                <source>text.subscription_billed_month</source>
+                <target>Havonta fizetendő</target>
+            </trans-unit>
+            <trans-unit id="UiY1xQl">
+                <source>text.subscription_billed_year</source>
+                <target>Évi %price%, egy összegben fizetve</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Ma semmit sem vonunk le: a következő esedékes fizetéseiből %amount% kerül levonásra.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>Ma %amount% kerül terhelésre, a már kifizetett, de fel nem használt idő levonásával.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Ma: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Legkorábban ekkor lehetséges: %date%, a már kifizetett napok lejárta után.</target>
+            </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>A módosítás a késedelmes fizetés rendezése után lehetséges.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Ma semmit sem vonunk le: a már kifizetett napjait az új csomag árán számítjuk be. A következő terhelés dátuma: %date%</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>A korábban kikapcsolt megújítás ezzel a módosítással újra bekapcsol.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>Ezentúl: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="nZ56hoU">
+                <source>text.subscription_ends_on</source>
+                <target>A hozzáférés vége: %date% – megújítás nélkül.</target>
+            </trans-unit>
+            <trans-unit id="83OR56p">
+                <source>text.subscription_free</source>
+                <target>Örökre, bankkártya nélkül</target>
+            </trans-unit>
+            <trans-unit id="nhx3ITn">
+                <source>text.subscription_includes</source>
+                <target>Minden, ami ebben a csomagban van: %offer%, továbbá:</target>
+            </trans-unit>
+            <trans-unit id="Ch2t0.8">
+                <source>text.subscription_on_its_way</source>
+                <target>Köszönjük! Az előfizetése itt jelenik meg, amint a fizetési szolgáltató megerősíti, általában néhány másodpercen belül.</target>
+            </trans-unit>
+            <trans-unit id="LgBoEBd">
+                <source>text.subscription_renews_on</source>
+                <target>Megújítás dátuma: %date%</target>
+            </trans-unit>
+            <trans-unit id="xUtdc7L">
+                <source>text.subscription_saving_month</source>
+                <target>Éves fizetéssel egy év alatt %amount% a megtakarítás</target>
+            </trans-unit>
+            <trans-unit id="QAbb056">
+                <source>text.subscription_saving_year</source>
+                <target>Megtakarítása: %amount% (−%percent%%)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Ha nincs bejelölve: az előfizetés az elállási jog 14 napja után kezdődik. Előtte semmit sem vonunk le, és addig díjmentesen törölheti.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Ha be van jelölve: az előfizetés még ma elkezdődik, a díját is ma vonjuk le, és Ön lemond az elállási jogáról.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Kezdete: %date% – előtte semmit sem vonunk le.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>A kezdete előtt törölve: semmit sem vonunk le.</target>
+            </trans-unit>
+            <trans-unit id="F_L9_hM">
+                <source>text.vat_number_invalid</source>
+                <target>Ez a közösségi adószám nem érvényes: két betű az országnak, majd a szám</target>
+            </trans-unit>
+            <trans-unit id="HAZ.iPX">
+                <source>text.withdrawal_waived</source>
+                <target><![CDATA[Ön kérte a rendelése (digitális tartalom vagy szolgáltatás) azonnali teljesítését, és lemondott az elállási jogáról arra vonatkozóan, amit a 14 napos határidő vége előtt kap meg. Dátum: %date%]]></target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

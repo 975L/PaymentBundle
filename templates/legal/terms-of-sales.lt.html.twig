@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Pirkimai programėlėje</h2>
+	<div>
+		Už pirkimus svetainės
+		<strong>{{ legal_var('site-name') }}</strong>
+		mobiliojoje programėlėje mokama „Apple“ („App Store“) arba „Google“ („Google Play“), kurios priima mokėjimus ir išrašo sąskaitas: dėl pinigų grąžinimo reikia kreiptis į atitinkamą platformą. Už teisines atitikties garantijas, taikomas įsigytam turiniui, toliau atsakome mes, kaip nustatyta toliau esančiame skirsnyje „Teisinės garantijos“.
+		<br>
+		Įsigytas turinys naudotojo paskyroje pateikiamas, kai tik platforma patvirtina pirkimą, ir pašalinamas, jei ji grąžina pinigus. Kadangi turinys suteikiamas iš karto patvirtinus pirkimą, naudotojas, patvirtindamas pirkimą, prašo sutartį vykdyti nedelsiant ir aiškiai atsisako savo teisės atsisakyti sutarties pagal Prancūzijos vartotojų kodekso (Code de la consommation) L 221-28 straipsnį. Visais kitais atvejais taikomos šios pardavimo sąlygos.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Prenumeratos</h2>
+	<div>
+		Prenumerata, užsakyta svetainėje
+		<strong>{{ legal_var('site-name') }}</strong>,
+		kiekvienu apmokėtu laikotarpiu suteikia prieigą prie jos plane aprašyto turinio, įskaitant ir tą, kuris pridėtas po užsakymo. Už ją mokama iš anksto, kas mėnesį arba kasmet, atsižvelgiant į pasirinktą variantą, ir ji automatiškai pratęsiama už užsakymo metu rodytą kainą.
+		<br>
+		Už kiekvieną apmokėtą laikotarpį sudaromas užsakymas ir išrašoma sąskaita faktūra, kurie patvirtinami el. laišku. Užsakydamas prenumeratą naudotojas pasirenka, kada ji prasideda.
+		<br>
+		Pažymėdamas tam skirtą langelį naudotojas prašo prenumeratos sutartį vykdyti nedelsiant ir aiškiai atsisako savo teisės atsisakyti sutarties pagal Prancūzijos vartotojų kodekso L 221-28 straipsnį: prieiga suteikiama ir mokestis už pirmąjį laikotarpį nuskaitomas iš karto užsakius. Tas pats taikoma keičiant planą: pakeitimas įsigalioja iš karto.
+		<br>
+		Nepažymėjęs šio langelio naudotojas išsaugo teisę atsisakyti sutarties per keturiolika dienų: prieiga suteikiama ir mokestis už pirmąjį laikotarpį nuskaitomas tik pasibaigus šiam terminui, el. laiške nurodytą dieną. Iki tos dienos prenumeratą galima atšaukti vienu spustelėjimu paskyros puslapyje „Mano prenumeratos“, nenurodant priežasties ir nemokamai.
+		<br>
+		Naudotojas gali bet kada vienu spustelėjimu nutraukti pratęsimą savo paskyros puslapyje „Mano prenumeratos“: prieiga išlieka iki apmokėto laikotarpio pabaigos, o daugiau jokių mokesčių nenuskaitoma. Jei prenumerata metinė, ne anksčiau kaip prieš tris mėnesius ir ne vėliau kaip prieš mėnesį iki jos termino pabaigos el. laišku primenama pratęsimo data ir galimybė prenumeratos nepratęsti, kaip numatyta Prancūzijos vartotojų kodekso L 215-1 straipsnyje.
+		<br>
+		Nepavykus nuskaityti mokesčio, prieiga išlieka, kol mokėjimo paslaugų teikėjas bando jį nuskaityti iš naujo, ir panaikinama, jei nė vienas bandymas nepavyksta. Ištrynus paskyrą prenumerata nutraukiama iš karto.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Mobiliojoje programėlėje užsakytą prenumeratą pratęsia, sąskaitas už ją išrašo ir apie artėjančią termino pabaigą primena „Apple“ arba „Google“: ji keičiama ir nutraukiama „Apple“ arba „Google“ paskyros prenumeratų nustatymuose, o paskyros svetainėje ištrynimas jos nenutraukia.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

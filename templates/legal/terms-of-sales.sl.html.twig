@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Nakupi v aplikaciji</h2>
+	<div>
+		Nakupi v mobilni aplikaciji spletnega mesta
+		<strong>{{ legal_var('site-name') }}</strong>
+		se plačajo podjetju Apple (App Store) ali Google (Google Play), ki prejme plačilo in izda račun: zahtevek za vračilo plačila je treba nasloviti na zadevno platformo. Zakonsko jamstvo o skladnosti za kupljeno vsebino ostaja naša obveznost pod pogoji iz spodnjega razdelka „Zakonska jamstva“.
+		<br>
+		Kupljena vsebina je v uporabniškem računu na voljo takoj, ko platforma potrdi nakup, in se odstrani, če platforma nakup povrne. Ker se vsebina dobavi takoj po potrditvi nakupa, uporabnik s potrditvijo nakupa zahteva to takojšnjo izvedbo in se izrecno odpoveduje pravici do odstopa od pogodbe na podlagi člena L 221-28 francoskega zakonika o potrošnji. V preostalem veljajo ti splošni pogoji prodaje.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Naročnine</h2>
+	<div>
+		Naročnina, sklenjena na spletnem mestu
+		<strong>{{ legal_var('site-name') }}</strong>,
+		v vsakem plačanem obdobju omogoča dostop do vsebine, opisane v izbranem paketu, tudi do vsebine, dodane po sklenitvi naročnine. Plača se vnaprej, mesečno ali letno glede na izbrano možnost, in se samodejno podaljšuje po ceni, prikazani ob sklenitvi.
+		<br>
+		Za vsako plačano obdobje se ustvarita naročilo in račun, ki ju potrdimo po e-pošti. Uporabnik ob sklenitvi izbere, kdaj se naročnina začne.
+		<br>
+		S potrditvijo za to predvidenega polja uporabnik zahteva takojšnjo izvedbo naročnine in se izrecno odpoveduje pravici do odstopa od pogodbe na podlagi člena L 221-28 francoskega zakonika o potrošnji: dostop se odpre in prvo obdobje se zaračuna takoj ob sklenitvi. Enako velja ob spremembi paketa, ki začne učinkovati takoj.
+		<br>
+		Če uporabnik tega polja ne potrdi, ohrani pravico do odstopa od pogodbe v štirinajstih dneh: dostop se odpre in prvo obdobje se zaračuna šele po izteku tega roka, na datum, naveden v e-sporočilu. Do tega datuma je mogoče naročnino preklicati z enim klikom na strani „Moje naročnine“ v uporabniškem računu, brez navedbe razloga in brez stroškov.
+		<br>
+		Uporabnik lahko podaljševanje kadar koli ustavi z enim klikom na strani „Moje naročnine“ v svojem uporabniškem računu: dostop ostane odprt do konca plačanega obdobja, brez nadaljnjih bremenitev. Pri letni naročnini ga na podlagi člena L 215-1 francoskega zakonika o potrošnji najzgodneje tri mesece in najpozneje en mesec pred iztekom z e-sporočilom opomnimo na datum podaljšanja in na možnost, da je ne podaljša.
+		<br>
+		Če bremenitev ne uspe, ostane dostop odprt, dokler ponudnik plačilnih storitev ponavlja poskuse, nato pa se zapre, če noben ni uspešen. Z izbrisom uporabniškega računa naročnina takoj preneha.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Naročnino, sklenjeno v mobilni aplikaciji, podaljšuje in zaračunava Apple ali Google, ki pred iztekom tudi pošlje opomnik: spremeni in ustavi se v nastavitvah naročnin računa Apple ali Google, izbris uporabniškega računa na spletnem mestu pa je ne prekine.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

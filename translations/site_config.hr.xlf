@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hr" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Broj aplikacije u servisu App Store Connect (informacije o aplikaciji), pod kojim se izrađuju proizvodi unutar aplikacije</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Bundle id aplikacije u trgovini App Store (npr. com.exemple.app): transakcija druge aplikacije se odbija</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Identifikator ključa vrste In-App Purchase, koji provjerava kupnje putem sučelja App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Sadržaj datoteke SubscriptionKey_XXXX.p8 ključa In-App Purchase, od -----BEGIN do -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID prikazan u servisu App Store Connect, korisnici i pristup, integracije, zajednički za oba ključa</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Identifikator API ključa tima (pristup Admin ili App Manager), koji piše proizvode unutar aplikacije</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Sadržaj datoteke AuthKey_XXXX.p8 ključa tima, od -----BEGIN do -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Tajna po vašem izboru, dodana kao ?token= na push url Pub/Sub pretplate: obavijest koja je ne sadrži odbija se</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Paket (package) aplikacije na usluzi Google Play (npr. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>JSON datoteka ključa servisnog računa, zalijepljena u cijelosti; račun mora biti pozvan u aplikaciju u konzoli Play Console, s pravima za narudžbe i monetizaciju</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Postotak iznosa bez PDV-a naplaćenog za neko djelo koji pripada njegovu autoru, u obračunu za autore (zadano 50, između 0 i 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Pružatelj putem kojeg trgovina naplaćuje, npr. stripe ili revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Trajanje valjanosti poklon-kartice, u mjesecima od kupnje (12 za godinu dana). 0 za karticu bez roka valjanosti. Datum mora biti naveden na kartici koja se daje kupcu.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Stopa koja se primjenjuje na poveznice za plaćanje izrađene u administracijskom sučelju, npr. 20 za 20 %. 0 ako ne naplaćujete PDV.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Broj dana tijekom kojih se narudžba koju kupac želi dobiti na dar može platiti putem podijeljene poveznice. Njezin kôd za to vrijeme ostaje rezerviran, a zatim se ponovno može iskoristiti: poveznica i dalje radi i ponovno uzima kôd ako može, sve dok se narudžba ne izbriše nakon 30 dana ako nije plaćena.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Identifikatori računa čije se testne kupnje iz trgovina App Store ili Google Play isporučuju, odvojeni zarezom: onaj koji dajete Appleu za pregled i oni vaših testera. Ako je prazno, nijedna se testna kupnja ne isporučuje.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Postavite na true za naplatu testnim ključevima pružatelja: nikoga se ne tereti, a traka upozorava kupca</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Vaš produkcijski tajni ključ za Revolut Merchant API (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Tajni ključ testnog okruženja za Revolut Merchant API, rabi se kad su testna plaćanja uključena</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Tajna za potpisivanje produkcijskog Revolutova webhooka, daje se samo jednom, pri izradi webhooka</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Tajna za potpisivanje Revolutova webhooka u testnom okruženju, rabi se kad su testna plaćanja uključena</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Slova ispred godine i rednog broja, na primjer AV za AV2026-0001. Odobrenje se izdaje kad se za naplaćenu narudžbu s računom vrati cijeli iznos ili se izgubi spor, u nizu odvojenom od niza računa.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>ISO kôd valute od 3 slova, npr. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Adresa e-pošte trgovine za skrivenu kopiju (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Naziv povezan s adresom e-pošte za skrivenu kopiju (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Adresa e-pošte s koje se šalju poruke</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Naziv povezan s adresom e-pošte pošiljatelja</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>Adresa e-pošte za odgovore</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Naziv povezan s adresom e-pošte za odgovore</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Radni dani između narudžbe i slanja artikla poštom, kao raspon (npr. 1-3) ili samo broj. Objavljuje se Googleu zajedno s trajanjem prijevoza; potrebna su oba podatka jer se inače ne objavljuje nikakav rok dostave.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Ispisuje se na dnu svakog računa: matični broj tvrtke, PDV broj ili napomena o oslobođenju koja se odnosi na vas. Samo vi poznajete svoju situaciju.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Slova ispred godine i rednog broja, na primjer FA za FA2026-0001. Broj se dodjeljuje pri plaćanju narudžbe i nikad se ne dodjeljuje ponovno.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Naziv trgovine, npr. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Broj dana u kojima kupac može vratiti artikl poslan poštom (14 = zakonski rok za odustajanje od ugovora u Francuskoj i EU-u). Objavljuje se Googleu zajedno s državom trgovine; ako ostane prazno, ništa se ne objavljuje, a datoteke za preuzimanje uvijek se navode kao artikli bez mogućnosti povrata.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Pošalji poruku e-pošte na adresu web-mjesta (email-to) za svaku plaćenu narudžbu, ugovorenu pretplatu i kupnju u aplikaciji</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Kôd države za koju stranica košarice procjenjuje troškove dostave prije nego što kupac unese svoju adresu (npr. FR). Konačni se iznos ponovno izračunava pri plaćanju.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Iznos u centima od kojeg je dostava besplatna</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Radni dani između slanja i primitka kod kupca, kao raspon (npr. 2-4) ili samo broj. Objavljuje se Googleu zajedno s trajanjem pripreme; datoteke za preuzimanje uvijek se navode kao odmah isporučene.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Vaš tajni ključ za Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Tajni ključ za Stripe koji se rabi kad su testna plaćanja uključena (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Vaša tajna Stripe webhooka (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Tajni ključ Stripe webhooka koji se koristi kada su uključena testna plaćanja (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL Općih uvjeta prodaje, npr. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL uvjeta korištenja, npr. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID aplikacije</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Identifikator iOS aplikacije</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID ključa In-App Purchase</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Privatni ključ In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID za App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID timskog ključa</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Privatni timski ključ (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Token za obavijesti Google Playa</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Naziv Android paketa</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Servisni račun za Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Udio autora (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Pružatelj usluga plaćanja</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Valjanost poklon-kartica (mjeseci)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Stopa PDV-a za poveznice za plaćanje (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Valjanost podijeljene narudžbe (dani)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Računi kojima su dopuštene testne kupnje u trgovinama aplikacija</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testna plaćanja</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Tajni ključ za Revolut</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Testni tajni ključ za Revolut</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Tajni ključ Revolut webhooka</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Testni tajni ključ Revolut webhooka</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Prefiks odobrenja (storno računa)</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Valuta trgovine</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>E-pošta trgovine (skrivena kopija)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Naziv uz e-poštu trgovine (skrivena kopija)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>E-pošta trgovine (pošiljatelj)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Naziv uz e-poštu trgovine (pošiljatelj)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>E-pošta trgovine (adresa za odgovor)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Naziv uz e-poštu trgovine (adresa za odgovor)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Rok pripreme pošiljaka</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Pravne napomene na računima</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Prefiks računa</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Naziv trgovine</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Rok za povrat robe</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Obavijesti trgovinu o svakoj prodaji</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Zadana zemlja dostave</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Besplatna dostava u trgovini</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Trajanje dostave</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Tajni ključ za Stripe</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Testni tajni ključ za Stripe</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Tajni ključ Stripe webhooka</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Testni tajni ključ Stripe webhooka</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL uvjeta prodaje</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL uvjeta korištenja</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

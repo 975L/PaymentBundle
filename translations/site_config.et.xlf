@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Rakenduse number App Store Connectis (rakenduse teave), mille alla rakendusesisesed tooted luuakse</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Rakenduse bundle id App Store’is (nt com.exemple.app): mõne teise rakenduse tehing lükatakse tagasi</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>In-App Purchase’i tüüpi võtme identifikaator; see võti kontrollib oste App Store Server API kaudu</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>In-App Purchase’i võtme faili SubscriptionKey_XXXX.p8 sisu, alates -----BEGIN kuni -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID, mida näeb App Store Connecti kasutajate ja ligipääsu jaotises integratsioonide all, mõlemale võtmele ühine</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Meeskonna API-võtme (Admini või App Manageri ligipääsuga) identifikaator; see võti kirjutab rakendusesisesed tooted</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Meeskonna võtme faili AuthKey_XXXX.p8 sisu, alates -----BEGIN kuni -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Teie valitud saladus, mis lisatakse kujul ?token= Pub/Subi tellimuse push-aadressile: teavitus, millel seda pole, lükatakse tagasi</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Rakenduse pakett Google Plays (nt com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Teenusekonto JSON-võtmefail, tervikuna kleebitud; konto peab olema Play Console’is rakendusse kutsutud tellimuste ja monetiseerimise õigustega</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Protsent teose eest laekunud käibemaksuta summast, mis autorite aruandes läheb autorile (vaikimisi 50, vahemikus 0 kuni 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Pakkuja, kelle kaudu pood makseid võtab, nt stripe või revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Kinkekaardi kehtivusaeg kuudes alates ostust (12 tähendab ühte aastat). 0 tähtajatu kaardi jaoks. Kuupäev peab olema kliendile antaval kaardil.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Halduskeskkonnas loodud makselinkidele rakendatav määr, nt 20 tähendab 20%. 0, kui te käibemaksu ei arvesta.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Mitu päeva saab jagatud lingi kaudu maksta tellimuse eest, mille klient laseb endale kinkida. Selle aja on tellimuse kood reserveeritud, seejärel saab seda jälle kasutada: link töötab edasi ja võtab koodi võimaluse korral tagasi, kuni maksmata tellimus 30 päeva pärast kustutatakse.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Nende kontode identifikaatorid, mille App Store’i või Google Play testostud kohale toimetatakse, komadega eraldatult: see, mille annate Apple’i läbivaatuseks, ja teie testijate omad. Kui see on tühi, ei toimetata ühtegi testostu kohale.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Määrake väärtuseks true, et võtta makseid pakkuja testvõtmetega: kelleltki ei võeta raha ja riba hoiatab klienti</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Teie Revoluti Merchant API päris salajane võti (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Revoluti Merchant API testkeskkonna salajane võti, mida kasutatakse, kui testmaksed on sisse lülitatud</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Revoluti päris webhooki allkirjastamise saladus, mis antakse ainult üks kord, webhooki loomisel</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Revoluti testkeskkonna webhooki allkirjastamise saladus, mida kasutatakse, kui testmaksed on sisse lülitatud</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Tähed aasta ja järjekorranumbri ees, näiteks AV numbris AV2026-0001. Kreeditarve koostatakse, kui arvega tellimuse raha tagastatakse täielikult või kaotatakse maksevaidluses; selle numbriseeria on arvete omast eraldi.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Valuuta kolmetäheline ISO kood, nt EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Poe e-posti aadress pimekoopia (BCC) jaoks</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Pimekoopia (BCC) e-posti aadressiga seotud nimi</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>E-posti aadress, millelt e-kirjad saadetakse</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Saatja e-posti aadressiga seotud nimi</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>E-posti aadress vastuste jaoks</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Vastuste e-posti aadressiga seotud nimi</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Tööpäevad tellimuse ja postiga saadetava kauba väljasaatmise vahel, vahemikuna (nt 1-3) või ühe arvuna. Avaldatakse Google’ile koos transpordiajaga; vaja on mõlemat, muidu ei avaldata ühtegi tarneaega.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Trükitakse iga arve allossa: registrikood, käibemaksukohustuslase number või teid puudutav maksuvabastuse märge. Oma olukorda teate ainult teie.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Tähed aasta ja järjekorranumbri ees, näiteks FA numbris FA2026-0001. Number antakse tellimuse maksmisel ja seda ei anta kunagi uuesti.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Poe nimi, nt Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Mitu päeva on kliendil aega postiga saadetud kaup tagastada (14 = seaduslik taganemisaeg Prantsusmaal ja EL-is). Avaldatakse Google’ile koos poe riigiga; kui see on tühi, ei avaldata midagi, ja allalaaditavad failid märgitakse alati tagastamatuks.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Saada saidi aadressile (email-to) e-kiri iga makstud tellimuse, vormistatud püsitellimuse ja rakenduses tehtud ostu kohta</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Riigi kood, mille järgi ostukorvi leht hindab saatmiskulusid, enne kui klient on oma aadressi andnud (nt FR). Lõplik summa arvutatakse maksmisel uuesti.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Summa sentides, millest alates on kohaletoimetamine tasuta</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Tööpäevad väljasaatmise ja kliendini jõudmise vahel, vahemikuna (nt 2-4) või ühe arvuna. Avaldatakse Google’ile koos ettevalmistusajaga; allalaaditavad failid märgitakse alati kohe kättetoimetatuks.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Teie Stripe’i salajane võti (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Stripe’i salajane võti, mida kasutatakse, kui testmaksed on sisse lülitatud (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Teie Stripe’i webhooki salajane võti (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Stripe’i webhooki salajane võti, mida kasutatakse siis, kui testmaksed on lubatud (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>Müügitingimuste lehe URL, nt https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Kasutustingimuste URL, nt https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Rakenduse Apple ID</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>iOS-i rakenduse identifikaator</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>In-App Purchase’i võtme Key ID</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>In-App Purchase’i privaatvõti (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>App Store Connecti Issuer ID</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Meeskonna võtme Key ID</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Meeskonna privaatvõti (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Google Play teavituste pääsutõend</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Androidi paketi nimi</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Google Play teenusekonto (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Autorite osa (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Makseteenuse pakkuja</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Kinkekaartide kehtivusaeg (kuudes)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Makselinkide käibemaksumäär (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Jagatud tellimuse kehtivusaeg (päevades)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Kontod, millel on lubatud rakendusepoodide testostud</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testmaksed</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Revoluti salajane võti</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Revoluti salajane testvõti</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Revoluti webhooki saladus</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Revoluti testwebhooki saladus</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Kreeditarvete eesliide</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Poe valuuta</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Poe e-post (pimekoopia)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Poe e-posti nimi (pimekoopia)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Poe e-post (saatja)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Poe e-posti nimi (saatja)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Poe e-post (vastamiseks)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Poe e-posti nimi (vastamiseks)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Saadetiste ettevalmistusaeg</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Arvete kohustuslikud märkused</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Arvete eesliide</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Poe nimi</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Poe tagastustähtaeg</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Teavita poodi igast müügist</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Vaikimisi sihtriik</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Poe tasuta kohaletoimetamine</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Transpordiaeg</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Stripe’i salajane võti</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Stripe’i salajane testvõti</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Stripe’i webhooki salajane võti</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Stripe’i testwebhooki salajane võti</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>Müügitingimuste URL</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Kasutustingimuste URL</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

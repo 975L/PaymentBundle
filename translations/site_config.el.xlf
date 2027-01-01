@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Ο αριθμός της εφαρμογής στο App Store Connect (πληροφορίες εφαρμογής), κάτω από τον οποίο δημιουργούνται τα προϊόντα εντός εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Το bundle id της εφαρμογής στο App Store (π.χ. com.exemple.app): μια συναλλαγή άλλης εφαρμογής απορρίπτεται</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Το αναγνωριστικό του κλειδιού τύπου In-App Purchase, που επαληθεύει τις αγορές μέσω του App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Το περιεχόμενο του αρχείου SubscriptionKey_XXXX.p8 του κλειδιού In-App Purchase, από -----BEGIN έως -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Το Issuer ID που εμφανίζεται στο App Store Connect, στην ενότητα «Χρήστες και πρόσβαση», «Ενσωματώσεις», κοινό για τα δύο κλειδιά</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Το αναγνωριστικό του κλειδιού API της ομάδας (πρόσβαση Admin ή App Manager), που γράφει τα προϊόντα εντός εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Το περιεχόμενο του αρχείου AuthKey_XXXX.p8 του κλειδιού της ομάδας, από -----BEGIN έως -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Ένα μυστικό της επιλογής σας, που προστίθεται ως ?token= στο url push της συνδρομής Pub/Sub: μια ειδοποίηση που δεν το περιέχει απορρίπτεται</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Το πακέτο της εφαρμογής στο Google Play (π.χ. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Το αρχείο κλειδιού JSON του λογαριασμού υπηρεσίας, επικολλημένο ολόκληρο. Ο λογαριασμός πρέπει να έχει προσκληθεί στην εφαρμογή στο Play Console, με τα δικαιώματα παραγγελιών και δημιουργίας εσόδων</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Ποσοστό του ποσού χωρίς ΦΠΑ που εισπράχθηκε για ένα έργο και αναλογεί στον συγγραφέα του, στην εκκαθάριση συγγραφέων (50 από προεπιλογή, από 0 έως 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Ο πάροχος με τον οποίο εισπράττει το κατάστημα, π.χ. stripe ή revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Διάρκεια ισχύος μιας δωροκάρτας, σε μήνες από την αγορά της (12 για ένα έτος). 0 για κάρτα χωρίς ημερομηνία λήξης. Η ημερομηνία πρέπει να αναγράφεται στην κάρτα που παραδίδεται στον πελάτη.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Συντελεστής που εφαρμόζεται στους συνδέσμους πληρωμής που δημιουργούνται από το περιβάλλον διαχείρισης, π.χ. 20 για 20%. 0 αν δεν χρεώνετε ΦΠΑ.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Αριθμός ημερών κατά τις οποίες μια παραγγελία που ο πελάτης ζήτησε ως δώρο μπορεί να πληρωθεί μέσω του κοινοποιημένου συνδέσμου. Ο κωδικός της μένει δεσμευμένος σε αυτό το διάστημα και έπειτα μπορεί να χρησιμοποιηθεί ξανά: ο σύνδεσμος εξακολουθεί να λειτουργεί και παίρνει πίσω τον κωδικό αν μπορεί, έως τη διαγραφή της παραγγελίας μετά από 30 ημέρες, αν δεν πληρωθεί.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Αναγνωριστικά των λογαριασμών των οποίων οι δοκιμαστικές αγορές από το App Store ή το Google Play παραδίδονται, με διαχωρισμό με κόμμα: εκείνος που δίνετε στον έλεγχο της Apple και εκείνοι όσων δοκιμάζουν την εφαρμογή. Αν είναι κενό, καμία δοκιμαστική αγορά δεν παραδίδεται.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Ορίστε το σε true για είσπραξη με τα δοκιμαστικά κλειδιά του παρόχου: κανείς δεν χρεώνεται και ένα μπάνερ ενημερώνει τον πελάτη</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Το μυστικό κλειδί παραγωγής του Merchant API της Revolut (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Μυστικό κλειδί Merchant API της Revolut (sandbox), για όταν είναι ενεργές οι δοκιμαστικές πληρωμές</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Μυστικό υπογραφής του webhook παραγωγής της Revolut, που δίνεται μία μόνο φορά, κατά τη δημιουργία του webhook</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Μυστικό υπογραφής του webhook της Revolut για το δοκιμαστικό περιβάλλον (sandbox), που χρησιμοποιείται όταν είναι ενεργές οι δοκιμαστικές πληρωμές</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Τα γράμματα πριν από το έτος και τον αύξοντα αριθμό, για παράδειγμα AV για AV2026-0001. Ένα πιστωτικό τιμολόγιο εκδίδεται όταν επιστρέφεται ολόκληρο το ποσό μιας τιμολογημένης παραγγελίας ή όταν χάνεται μια αμφισβήτηση, σε σειρά ξεχωριστή από εκείνη των τιμολογίων.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Κωδικός ISO του νομίσματος με 3 γράμματα, π.χ. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Διεύθυνση email του καταστήματος για κρυφή κοινοποίηση (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Όνομα που συνοδεύει τη διεύθυνση email για κρυφή κοινοποίηση (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Διεύθυνση email από την οποία στέλνονται τα email</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Όνομα που συνοδεύει τη διεύθυνση email αποστολής</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>Διεύθυνση email για τις απαντήσεις</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Όνομα που συνοδεύει τη διεύθυνση email για τις απαντήσεις</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Εργάσιμες ημέρες από την παραγγελία έως την αποστολή ενός είδους με το ταχυδρομείο, ως εύρος (π.χ. 1-3) ή ως ένας αριθμός. Δημοσιεύεται στην Google μαζί με τον χρόνο μεταφοράς. Χρειάζονται και τα δύο, διαφορετικά δεν δημοσιεύεται κανένας χρόνος παράδοσης.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Τυπώνεται στο κάτω μέρος κάθε τιμολογίου: αριθμός μητρώου επιχείρησης (SIREN), αριθμός ΦΠΑ ή η ένδειξη απαλλαγής που σας αφορά. Μόνο εσείς γνωρίζετε την περίπτωσή σας.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Τα γράμματα πριν από το έτος και τον αύξοντα αριθμό, για παράδειγμα FA για FA2026-0001. Ο αριθμός δίνεται κατά την πληρωμή της παραγγελίας και δεν δίνεται ποτέ ξανά.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Όνομα του καταστήματος, π.χ. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Αριθμός ημερών που έχει στη διάθεσή του ο πελάτης για να επιστρέψει ένα είδος που στάλθηκε με το ταχυδρομείο (14 = νόμιμη προθεσμία υπαναχώρησης στη Γαλλία και στην ΕΕ). Δημοσιεύεται στην Google μαζί με τη χώρα του καταστήματος. Αν μείνει κενό, δεν δημοσιεύεται τίποτα, και τα αρχεία προς λήψη δηλώνονται πάντα ως μη επιστρεφόμενα.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Αποστολή email στη διεύθυνση του ιστότοπου (email-to) για κάθε πληρωμένη παραγγελία, νέα συνδρομή και αγορά στην εφαρμογή</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Ο κωδικός της χώρας με βάση την οποία η σελίδα του καλαθιού υπολογίζει τα έξοδα αποστολής πριν ο πελάτης δώσει τη διεύθυνσή του (π.χ. FR). Το τελικό ποσό υπολογίζεται ξανά κατά την πληρωμή.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Ποσό σε λεπτά από το οποίο η παράδοση είναι δωρεάν</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Εργάσιμες ημέρες από την αποστολή έως την παραλαβή από τον πελάτη, ως εύρος (π.χ. 2-4) ή ως ένας αριθμός. Δημοσιεύεται στην Google μαζί με τον χρόνο προετοιμασίας. Τα αρχεία προς λήψη δηλώνονται πάντα ως άμεσα παραδοτέα.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Το μυστικό κλειδί σας στο Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Μυστικό κλειδί του Stripe που χρησιμοποιείται όταν είναι ενεργές οι δοκιμαστικές πληρωμές (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Το μυστικό κλειδί του webhook σας στο Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Μυστικό κλειδί του webhook του Stripe που χρησιμοποιείται όταν είναι ενεργές οι δοκιμαστικές πληρωμές (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL των Γενικών όρων πώλησης, π.χ. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL των όρων χρήσης, π.χ. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID της εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Αναγνωριστικό της εφαρμογής iOS</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID του κλειδιού In-App Purchase</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Ιδιωτικό κλειδί In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID του App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID του κλειδιού ομάδας</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Ιδιωτικό κλειδί ομάδας (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Διακριτικό ειδοποιήσεων του Google Play</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Όνομα πακέτου Android</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Λογαριασμός υπηρεσίας του Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Μερίδιο των συγγραφέων (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Πάροχος πληρωμών</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Ισχύς των δωροκαρτών (μήνες)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Συντελεστής ΦΠΑ των συνδέσμων πληρωμής (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Ισχύς κοινοποιημένης παραγγελίας (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Λογαριασμοί με δικαίωμα δοκιμαστικών αγορών στα καταστήματα εφαρμογών</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Δοκιμαστικές πληρωμές</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Μυστικό κλειδί του Revolut</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Δοκιμαστικό μυστικό κλειδί του Revolut</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Μυστικό κλειδί του webhook του Revolut</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Δοκιμαστικό μυστικό κλειδί του webhook του Revolut</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Πρόθεμα των πιστωτικών τιμολογίων</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Νόμισμα του καταστήματος</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Email του καταστήματος (κρυφή κοινοποίηση)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Όνομα για το email του καταστήματος (κρυφή κοινοποίηση)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Email του καταστήματος (αποστολέας)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Όνομα για το email του καταστήματος (αποστολέας)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Email του καταστήματος (απάντηση προς)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Όνομα για το email του καταστήματος (απάντηση προς)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Χρόνος προετοιμασίας των αποστολών</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Νομικές πληροφορίες των τιμολογίων</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Πρόθεμα των τιμολογίων</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Όνομα του καταστήματος</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Προθεσμία επιστροφής του καταστήματος</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Ειδοποίηση του καταστήματος για κάθε πώληση</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Προεπιλεγμένη χώρα παράδοσης</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Δωρεάν παράδοση του καταστήματος</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Χρόνος μεταφοράς</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Μυστικό κλειδί του Stripe</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Δοκιμαστικό μυστικό κλειδί του Stripe</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Μυστικό κλειδί του webhook του Stripe</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Δοκιμαστικό μυστικό κλειδί του webhook του Stripe</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL των όρων πώλησης</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL των όρων χρήσης</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

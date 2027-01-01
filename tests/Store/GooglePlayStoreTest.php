@@ -132,9 +132,9 @@ class GooglePlayStoreTest extends TestCase
     // Google's own code of each language, which Apple shortens for some, a language the stores do not know being left out
     public function testAProductIsListedUnderGooglesLanguageCodes(): void
     {
-        $this->catalog(null, ['purchaseOptions' => [['purchaseOptionId' => 'buy', 'state' => 'DRAFT']]])->publishProduct(new InAppProduct('back.a', 900, ['it' => 'Retro A', 'no' => 'Bakside A', 'ja' => 'A']));
+        $this->catalog(null, ['purchaseOptions' => [['purchaseOptionId' => 'buy', 'state' => 'DRAFT']]])->publishProduct(new InAppProduct('back.a', 900, ['it' => 'Retro A', 'no' => 'Bakside A', 'bg' => 'Гръб A', 'is' => 'Bak A', 'ja' => 'A']));
 
-        $this->assertSame(['it-IT', 'no-NO'], array_column($this->calls[3]['body']['listings'], 'languageCode'));
+        $this->assertSame(['it-IT', 'no-NO', 'bg', 'is-IS'], array_column($this->calls[3]['body']['listings'], 'languageCode'));
     }
 
     // A product Google does not have is created with one option to buy it, the French price exact and Google converting the others from a price before its own VAT, then activated

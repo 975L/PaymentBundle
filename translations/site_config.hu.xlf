@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Az alkalmazás száma az App Store Connectben (App Information), amely alatt az alkalmazáson belüli termékek létrejönnek</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Az alkalmazás bundle ID azonosítója az App Store-ban (pl. com.example.app): más alkalmazás tranzakcióját elutasítja a rendszer</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Az In-App Purchase típusú kulcs azonosítója, amely az App Store Server API segítségével ellenőrzi a vásárlásokat</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Az In-App Purchase kulcs SubscriptionKey_XXXX.p8 fájljának tartalma, a -----BEGIN résztől a -----END részig</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Az App Store Connectben (Users and Access, Integrations) látható Issuer ID, amely a két kulcsnál azonos</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>A csapat API-kulcsának azonosítója (Admin vagy App Manager hozzáféréssel), amely az alkalmazáson belüli termékeket írja</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>A csapat kulcsához tartozó AuthKey_XXXX.p8 fájl tartalma, a -----BEGIN résztől a -----END részig</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Tetszőleges titok, amely ?token= formában a Pub/Sub-feliratkozás push URL-címéhez van fűzve: az ezt nem tartalmazó értesítést elutasítja a rendszer</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Az alkalmazás csomagneve a Google Playen (pl. com.example.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>A szolgáltatásfiók JSON-kulcsfájlja, teljes egészében beillesztve; a fiókot meg kell hívni az alkalmazáshoz a Play Console-ban, a rendelésekre és a bevételszerzésre vonatkozó jogosultsággal</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>A mű után befolyt, áfa nélküli összeg százaléka, amely a szerzőnek jár a szerzői elszámolásban (alapértelmezés: 50, 0 és 100 között).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>A szolgáltató, amellyel a bolt a fizetéseket beszedi, pl. stripe vagy revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Az ajándékkártya érvényességi ideje hónapokban, a vásárlástól számítva (12 = egy év). 0 = nincs lejárati dátum. A dátumnak szerepelnie kell az ügyfélnek átadott kártyán.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Az adminisztrációs felületen létrehozott fizetési linkekre alkalmazott áfakulcs, pl. 20 = 20%. 0, ha nem számít fel áfát.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Hány napig fizethető ki a megosztott linken az a rendelés, amelyet az ügyfél ajándékba kér. A kódja eddig le van foglalva, utána újra felhasználható: a link továbbra is működik, és ha lehet, ismét lefoglalja a kódot, amíg a kifizetetlen rendelés 30 nap után nem törlődik.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Azoknak a fiókoknak az azonosítói, amelyeknek az App Store vagy a Google Play tesztvásárlásait kézbesítjük, vesszővel elválasztva: az, amelyet az Apple ellenőrzéséhez ad meg, és a tesztelőié. Ha üres, egyetlen tesztvásárlást sem kézbesítünk.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Állítsa true értékre, ha a szolgáltató tesztkulcsaival szeretne fizetést fogadni: senkit sem terhelünk meg, és egy sáv figyelmezteti az ügyfelet</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Az éles Revolut Merchant API titkos kulcsa (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>A Revolut Merchant API tesztkörnyezetének titkos kulcsa, bekapcsolt tesztfizetések esetén használatos</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Az éles Revolut-webhook aláírási titka, amelyet a szolgáltató csak egyszer, a webhook létrehozásakor ad meg</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>A tesztkörnyezet Revolut-webhookjának aláírási titka, bekapcsolt tesztfizetések esetén használatos</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Az évszám és a sorszám elé kerülő betűk, például AV: AV2026-0001. Jóváíró számla akkor készül, ha egy kiszámlázott rendelést teljes egészében visszatérítenek, vagy egy vitában elveszítenek, a számlákétól külön sorozatban.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>A pénznem hárombetűs ISO-kódja, pl. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>A bolt titkos másolatot (BCC) kapó e-mail-címe</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>A titkos másolat (BCC) e-mail-címéhez tartozó név</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Az e-mail-cím, amelyről az e-mailek indulnak</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>A feladó e-mail-címéhez tartozó név</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>E-mail-cím a válaszokhoz</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>A válaszcímhez tartozó név</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Munkanapok a rendelés és a postázott tétel feladása között, tartományként (pl. 1-3) vagy egyetlen számként. A Google-nak a kézbesítési idővel együtt adjuk át; mindkettő szükséges, különben semmilyen szállítási idő nem jelenik meg.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Minden számla alján megjelenik: cégjegyzékszám, adószám vagy az Önre vonatkozó adómentesség feltüntetése. A helyzetét csak Ön ismeri.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Az évszám és a sorszám elé kerülő betűk, például FA: FA2026-0001. A szám a rendelés kifizetésekor kerül kiosztásra, és soha nem kerül újra felhasználásra.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>A bolt neve, pl. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Hány napja van az ügyfélnek a postán küldött tétel visszaküldésére (14 = az elállás jogszabályban előírt határideje Franciaországban és az EU-ban). A Google-nak a bolt országával együtt adjuk át; ha üres, semmi sem jelenik meg, a letölthető fájlokat pedig mindig vissza nem küldhetőként tüntetjük fel.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>E-mail küldése a webhely címére (email-to) minden kifizetett rendelésről, új előfizetésről és alkalmazáson belüli vásárlásról</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Annak az országnak a kódja, amelyre a kosár oldala a szállítási költséget becsüli, mielőtt az ügyfél megadná a címét (pl. FR). A végleges összeget fizetéskor újraszámítjuk.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Az az összeg centben, amelytől a szállítás ingyenes</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Munkanapok a feladás és az ügyfélhez érkezés között, tartományként (pl. 2-4) vagy egyetlen számként. A Google-nak az előkészítési idővel együtt adjuk át; a letölthető fájlokat mindig azonnal kézbesítettként tüntetjük fel.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>A Stripe titkos kulcsa (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Bekapcsolt tesztfizetések esetén használt titkos Stripe-kulcs (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>A Stripe-webhook titkos kulcsa (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>A Stripe-webhook titkos kulcsa bekapcsolt tesztfizetések esetén (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>Az általános szerződési feltételek URL-címe, pl. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>A felhasználási feltételek URL-je, pl. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Az alkalmazás Apple ID-ja</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Az iOS-alkalmazás azonosítója</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Az In-App Purchase kulcs azonosítója (Key ID)</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>In-App Purchase privát kulcs (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>App Store Connect kibocsátóazonosító (Issuer ID)</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>A csapatkulcs azonosítója (Key ID)</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>A csapat privát kulcsa (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>A Google Play-értesítések tokenje</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Android-csomagnév</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Google Play-szolgáltatásfiók (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>A szerzők részesedése (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Fizetési szolgáltató</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Az ajándékkártyák érvényessége (hónap)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>A fizetési linkek áfakulcsa (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>A megosztott rendelés érvényessége (nap)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Az alkalmazásboltokban tesztvásárlásra jogosult fiókok</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Tesztfizetések</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Revolut titkos kulcs</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Revolut titkos kulcs (teszt)</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>A Revolut-webhook titkos kulcsa</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>A Revolut-webhook titkos kulcsa (teszt)</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>A jóváíró számlák előtagja</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>A bolt pénzneme</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>A bolt e-mail-címe (titkos másolat)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>A bolt e-mail-címéhez tartozó név (titkos másolat)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>A bolt e-mail-címe (feladó)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>A bolt e-mail-címéhez tartozó név (feladó)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>A bolt e-mail-címe (válaszcím)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>A bolt e-mail-címéhez tartozó név (válaszcím)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>A küldemények előkészítési ideje</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>A számlák kötelező jogi szövegei</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>A számlák előtagja</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>A bolt neve</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Visszaküldési határidő a boltban</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>A bolt értesítése minden eladásról</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Alapértelmezett szállítási ország</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Ingyenes szállítás a boltban</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Szállítási idő</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Stripe titkos kulcs</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Stripe titkos kulcs (teszt)</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>A Stripe-webhook titkos kulcsa</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>A Stripe-webhook titkos kulcsa (teszt)</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>Az általános szerződési feltételek URL-címe</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>A felhasználási feltételek URL-je</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

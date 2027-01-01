@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/ro/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Plată</h3>
+<div>
+	Plățile sunt prelucrate de procesatorul nostru de plăți{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, certificat PCI-DSS. Datele cardului dumneavoastră bancar sunt introduse în sistemul acestuia și nu ajung niciodată la noi: primim doar confirmarea plății, împreună cu adresa de e-mail și numele plătitorului. Aceste date sunt prelucrate conform politicii de confidențialitate a acestui procesator.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Achiziții în aplicație (Apple, Google)</h3>
+<div>
+	Achizițiile efectuate în aplicația mobilă sunt prelucrate de Apple (App Store) sau de Google (Google Play), cărora le sunt plătite. Primim de la aceștia identificatorul achiziției, produsul cumpărat și, dacă este cazul, rambursarea acestuia, asociate contului dumneavoastră. Aceste date sunt prelucrate conform <a href="https://www.apple.com/legal/privacy/ro/" target="_blank" rel="noopener">politicii de confidențialitate Apple</a> și celei a companiei <a href="https://policies.google.com/privacy?hl=ro" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/ee/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Maksmine</h3>
+<div>
+	Makseid töötleb meie makseteenuse pakkuja{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, kellel on PCI-DSS-sertifikaat. Oma pangakaardi andmed sisestate tema juures ja need ei jõua kunagi meieni: meie saame ainult makse kinnituse koos maksja e-posti aadressi ja nimega. Neid andmeid töödeldakse selle teenusepakkuja privaatsuspoliitika kohaselt.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Rakendusesisesed ostud (Apple, Google)</h3>
+<div>
+	Mobiilirakenduses tehtud oste töötlevad Apple (App Store) või Google (Google Play), kellele nende eest ka makstakse. Nemad edastavad meile ostu tunnuse, ostetud toote ja vajaduse korral selle tagasimakse, mis seotakse teie kontoga. Neid andmeid töödeldakse <a href="https://www.apple.com/legal/privacy/ee/" target="_blank" rel="noopener">Apple’i privaatsuspoliitika</a> ja <a href="https://policies.google.com/privacy?hl=et" target="_blank" rel="noopener">Google’i</a> privaatsuspoliitika kohaselt.
+</div>
+{% endif %}

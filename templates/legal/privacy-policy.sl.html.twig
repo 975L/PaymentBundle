@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/si/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Plačilo</h3>
+<div>
+	Plačila obdeluje naš ponudnik plačilnih storitev{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, ki ima certifikat PCI-DSS. Podatke svoje plačilne kartice vnesete pri njem in jih mi nikoli ne prejmemo: prejmemo samo potrditev plačila z e-poštnim naslovom in imenom plačnika. Ti podatki se obdelujejo v skladu s politiko zasebnosti tega ponudnika.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Nakupi v aplikaciji (Apple, Google)</h3>
+<div>
+	Nakupe v mobilni aplikaciji obdeluje Apple (App Store) ali Google (Google Play), pri katerem se tudi plačajo. Od njiju prejmemo identifikator nakupa, kupljeni izdelek in morebitno vračilo denarja, kar povežemo z vašim uporabniškim računom. Ti podatki se obdelujejo v skladu s <a href="https://www.apple.com/legal/privacy/sl/" target="_blank" rel="noopener">politiko zasebnosti družbe Apple</a> in politiko družbe <a href="https://policies.google.com/privacy?hl=sl" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

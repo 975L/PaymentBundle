@@ -1,0 +1,2763 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="payment.en.xlf">
+        <body>
+            <trans-unit id="tEU63kD">
+                <source>description.charged_undelivered</source>
+                <target>Παραγγελίες που πλήρωσε ο πελάτης αλλά δεν παραδόθηκαν: %count%. Ο κωδικός που χρησιμοποιούσαν δεν τις καλύπτει πλέον ή η παράδοση απέτυχε. Αντιμετωπίστε την αιτία (υπόλοιπο της κάρτας, όριο χρήσεων του κωδικού) και έπειτα επαναλάβετε την παράδοση από την παραγγελία ή επιστρέψτε τα χρήματα στον πελάτη μέσω του παρόχου πληρωμών.</target>
+            </trans-unit>
+            <trans-unit id="6XZS.VB">
+                <source>description.gift_card_how_to_use</source>
+                <target>Πληκτρολογήστε τον κωδικό αυτής της κάρτας στο καλάθι σας, όταν ολοκληρώνετε την παραγγελία σας. Το υπόλοιπο που απομένει μπορεί να χρησιμοποιηθεί σε επόμενη παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="v3WXbYt">
+                <source>description.gift_card_issue</source>
+                <target>Μόνο για τις περιπτώσεις όπου η κάρτα δεν δημιουργείται από πώληση: χειρονομία καλής θέλησης, κάρτα που πωλήθηκε χέρι με χέρι, μεταφορά υπαρχουσών καρτών. Ο κωδικός επιλέγεται τυχαία, εμφανίζεται μετά την επιβεβαίωση και παραμένει αναγνώσιμος στη λίστα των καρτών.</target>
+            </trans-unit>
+            <trans-unit id="K8fkUSx">
+                <source>description.gift_card_pdf</source>
+                <target>Τυπώστε αυτή τη σελίδα και έπειτα κόψτε την κάρτα κατά μήκος της διακεκομμένης γραμμής: πρώτα την μπροστινή όψη και ύστερα την πίσω.</target>
+            </trans-unit>
+            <trans-unit id="GznHAbM">
+                <source>description.gift_card_recipient_email</source>
+                <target>Προαιρετικό. Η κάρτα θα σταλεί απευθείας σε αυτή τη διεύθυνση. Αφήστε το κενό για να τη λάβετε εσείς και να την παραδώσετε.</target>
+            </trans-unit>
+            <trans-unit id="4eRk939">
+                <source>description.guided_project_payment_archived_invoice</source>
+                <target>Βρείτε μια αρχειοθετημένη παραγγελία, δύο χρόνια μετά, για να δώσετε ξανά το τιμολόγιό της στον πελάτη</target>
+            </trans-unit>
+            <trans-unit id="lwVC22A">
+                <source>description.guided_project_payment_author_statement</source>
+                <target>Βρείτε τι πρέπει να λάβει κάθε συγγραφέας για έναν μήνα, πριν τον πληρώσετε με βάση το τιμολόγιό του.</target>
+            </trans-unit>
+            <trans-unit id="ZqyUp7y">
+                <source>description.guided_project_payment_basket_integrity</source>
+                <target>Συνηθίστε να διαβάζετε τι βρήκε ο εβδομαδιαίος έλεγχος και να ανοίγετε τις παραγγελίες που αφορά</target>
+            </trans-unit>
+            <trans-unit id="I8FvyoB">
+                <source>description.guided_project_payment_charged_undelivered</source>
+                <target>Διευθετήστε μια παραγγελία που πλήρωσε ο πελάτης σας και δεν έλαβε: επαναλάβετε την παράδοση ή επιστρέψτε του τα χρήματα</target>
+            </trans-unit>
+            <trans-unit id="XBBuu0j">
+                <source>description.guided_project_payment_discount_code</source>
+                <target>Αφαιρέστε ένα ποσοστό ή ένα σταθερό ποσό από μια παραγγελία, μέσα στα όρια που ορίζει ο ίδιος ο κωδικός</target>
+            </trans-unit>
+            <trans-unit id="gTxUji1">
+                <source>description.guided_project_payment_export</source>
+                <target>Εξαγάγετε τις παραγγελίες του ιστότοπου σε πίνακα, για το λογιστήριο ή άλλο εργαλείο</target>
+            </trans-unit>
+            <trans-unit id="QI_5IB6">
+                <source>description.guided_project_payment_gateway_setup</source>
+                <target>Αποθηκεύστε τα κλειδιά του Stripe ή του Revolut, χωρίς τα οποία καμία παραγγελία δεν εισπράττεται</target>
+            </trans-unit>
+            <trans-unit id="3KSFe5s">
+                <source>description.guided_project_payment_gift_card_issue</source>
+                <target>Δημιουργήστε μια κάρτα που δεν προέκυψε από πώληση: χειρονομία καλής θέλησης, κάρτα που πωλήθηκε χέρι με χέρι, μεταφορά υπαρχουσών καρτών</target>
+            </trans-unit>
+            <trans-unit id="PY60uBn">
+                <source>description.guided_project_payment_in_app_setup</source>
+                <target>Αποθηκεύστε τα κλειδιά της Apple και της Google, δηλώστε πού ανακοινώνουν μια επιστροφή χρημάτων και δημοσιεύστε τα προϊόντα</target>
+            </trans-unit>
+            <trans-unit id="gFRB9ZQ">
+                <source>description.guided_project_payment_order_emails</source>
+                <target>Επιλέξτε τη διεύθυνση από την οποία φεύγουν τα email παραγγελιών, εκείνη που λαμβάνει τις απαντήσεις και εκείνη που κρατά αντίγραφο</target>
+            </trans-unit>
+            <trans-unit id="u3MnZZK">
+                <source>description.guided_project_payment_payment_link</source>
+                <target>Γράψτε μια παραγγελία για προκαταβολή, επισκευή ή τιμολόγιο και δώστε τη διεύθυνσή της σε όποιον την πληρώνει</target>
+            </trans-unit>
+            <trans-unit id="WBV5mik">
+                <source>description.guided_project_payment_refund_check</source>
+                <target>Κατανοήστε τι κάνει ο ιστότοπος με μια επιστροφή χρημάτων ή μια χαμένη αμφισβήτηση που καταγράφηκε στον πάροχο</target>
+            </trans-unit>
+            <trans-unit id="bDkghSo">
+                <source>description.guided_project_payment_shipping</source>
+                <target>Ξεκινήστε από τις παραγγελίες που περιμένουν δέμα και φτάστε στο email που ενημερώνει κάθε πελάτη ότι το δικό του έφυγε</target>
+            </trans-unit>
+            <trans-unit id="feX2U_F">
+                <source>description.guided_project_payment_shipping_grid</source>
+                <target>Ορίστε πόσο κοστίζει η αποστολή ενός δέματος, ανά ζώνη και ανά κλιμάκιο βάρους. Όσο δεν έχει οριστεί τίποτα, όλες οι παραδόσεις είναι δωρεάν.</target>
+            </trans-unit>
+            <trans-unit id="ZVhKaMB">
+                <source>description.guided_project_payment_shop_identity</source>
+                <target>Ονομάστε το κατάστημα, επιλέξτε το νόμισμά του και γράψτε τι αναφέρουν τα τιμολόγιά του, πριν από την πρώτη παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="YCCCDRX">
+                <source>description.guided_project_payment_subscription_review</source>
+                <target>Βρείτε σε τι έχει εγγραφεί ένα μέλος, έως πότε έχει πληρωθεί και αν ανανεώνεται.</target>
+            </trans-unit>
+            <trans-unit id="wpVNuWZ">
+                <source>description.guided_project_payment_test_mode</source>
+                <target>Ελέγξτε ολόκληρη τη διαδικασία πληρωμής χωρίς να χρεωθεί πραγματικός πελάτης</target>
+            </trans-unit>
+            <trans-unit id="20v9CiO">
+                <source>description.guided_project_payment_transaction_review</source>
+                <target>Αντιστοιχίστε μια πληρωμή που έχει καταγραφεί εδώ με την πραγματική της εγγραφή στο Stripe ή σε άλλον πάροχο</target>
+            </trans-unit>
+            <trans-unit id="i6Hno6p">
+                <source>description.guided_step_payment_archived_invoice_filter</source>
+                <target>Αυτό το κουμπί είναι το μόνο που δείχνει τις αρχειοθετημένες παραγγελίες. Τα άλλα φίλτρα αφορούν μόνο τις τρέχουσες.</target>
+            </trans-unit>
+            <trans-unit id="D10EUwv">
+                <source>description.guided_step_payment_archived_invoice_invoice</source>
+                <target>Το ίδιο PDF που κατεβάζει ο πελάτης. Το κουμπί εμφανίζεται μόνο σε παραγγελία που έχει λάβει αριθμό τιμολογίου.</target>
+            </trans-unit>
+            <trans-unit id="5ktjblP">
+                <source>description.guided_step_payment_archived_invoice_open</source>
+                <target>Μια πληρωμένη ή απεσταλμένη παραγγελία φεύγει από αυτή τη λίστα μετά από δύο χρόνια, στη λήξη της νόμιμης εγγύησης. Ωστόσο, διατηρείται για δέκα χρόνια.</target>
+            </trans-unit>
+            <trans-unit id="iOb_Ujr">
+                <source>description.guided_step_payment_archived_invoice_search</source>
+                <target>Πληκτρολογήστε τον αριθμό της ή τη διεύθυνση email του πελάτη: η αναζήτηση περιορίζεται στις αρχειοθετημένες.</target>
+            </trans-unit>
+            <trans-unit id="jEOw3H_">
+                <source>description.guided_step_payment_author_statement_month</source>
+                <target>Τα κουμπιά «Προηγούμενος μήνας» και «Επόμενος μήνας» σας μεταφέρουν από μήνα σε μήνα. Συνήθως οι συγγραφείς πληρώνονται για τον μήνα που μόλις έληξε.</target>
+            </trans-unit>
+            <trans-unit id="9mrGjLW">
+                <source>description.guided_step_payment_author_statement_open</source>
+                <target>Η εκκαθάριση ανοίγει στον τρέχοντα μήνα: μία γραμμή για κάθε έργο ενός συγγραφέα σε κάθε πληρωμένη παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="fCDJyQi">
+                <source>description.guided_step_payment_author_statement_totals</source>
+                <target>Τα σύνολα ανά συγγραφέα, στο κάτω μέρος, δείχνουν το ποσό χωρίς ΦΠΑ και το μερίδιο προς καταβολή. Το ποσοστό ορίζεται στη διαμόρφωση των πληρωμών.</target>
+            </trans-unit>
+            <trans-unit id="0n9FexF">
+                <source>description.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Μόλις διεκπεραιωθεί η παραγγελία, σημάνετε τη γραμμή αντί να επαναλάβετε ολόκληρο τον έλεγχο: φεύγει από την προεπιλεγμένη προβολή και επιστρέφει αυτόματα αν το πρόβλημα επανεμφανιστεί.</target>
+            </trans-unit>
+            <trans-unit id="oi3uhvy">
+                <source>description.guided_step_payment_basket_integrity_done</source>
+                <target>Τίποτα από αυτά δεν στέλνει ειδοποίηση από μόνο του: μια παραγγελία που εισπράχθηκε και δεν παραδόθηκε ποτέ δεν έχει ούτε σελίδα σφάλματος ούτε email για να γίνει αντιληπτή. Αυτή η οθόνη είναι το μόνο σημείο όπου φαίνεται, και χρησιμεύει μόνο αν την ανοίγετε.</target>
+            </trans-unit>
+            <trans-unit id="GSYB1xh">
+                <source>description.guided_step_payment_basket_integrity_offenders</source>
+                <target>Ένας αριθμός δεν λέει τι να κάνετε: κάτω από κάθε γραμμή, η λίστα αναφέρει τις παραγγελίες που βρίσκονται πίσω από αυτόν, καθεμία με τον σύνδεσμο που την ανοίγει στο περιβάλλον διαχείρισης. Από εκεί ξεκινά η δουλειά.</target>
+            </trans-unit>
+            <trans-unit id="eiduuiL">
+                <source>description.guided_step_payment_basket_integrity_open</source>
+                <target>Η οθόνη συγκεντρώνει όλα όσα ελέγχει μόνος του ο ιστότοπος. Έξι από αυτές τις γραμμές αφορούν τις παραγγελίες σας: μια πληρωμή που εισπράχθηκε χωρίς να φύγει ποτέ η παραγγελία της, μια παραγγελία που παραδόθηκε χωρίς αντίστοιχη πληρωμή, ένα ποσό ή ένα νόμισμα που δεν συμφωνεί, μια παραγγελία που παραδόθηκε χωρίς αριθμό τιμολογίου, γραμμές που δεν δίνουν το σωστό άθροισμα, ένα καλάθι με είδος που αποσύρθηκε από τον κατάλογο.</target>
+            </trans-unit>
+            <trans-unit id="bWJwjeF">
+                <source>description.guided_step_payment_basket_integrity_rows</source>
+                <target>Έχουν τον τύπο «basket-integrity» και καθεμία αναφέρει πόσες παραγγελίες βρήκε. Οι παραγγελίες που έγιναν σε δοκιμαστική λειτουργία εξαιρούνται: ένα κατάστημα που δοκιμάζει τις πωλήσεις του γράφει παραγγελίες που κανείς δεν πληρώνει ούτε παραδίδει, και όλες θα εμφανίζονταν εδώ ως σφάλματα.</target>
+            </trans-unit>
+            <trans-unit id="Qqh3X78">
+                <source>description.guided_step_payment_basket_integrity_run</source>
+                <target>Οι έξι έλεγχοι εκτελούνται αυτόματα κάθε εβδομάδα. Αυτό το κουμπί τους επαναλαμβάνει αμέσως, αν η σελίδα είναι κενή ή αν μόλις διορθώσατε κάτι.</target>
+            </trans-unit>
+            <trans-unit id="YQe2I9y">
+                <source>description.guided_step_payment_basket_integrity_status</source>
+                <target>Ο πίνακας ανοίγει με όσα μένουν προς διεκπεραίωση: επιλέξτε «Όλες οι καταστάσεις» για να δείτε και τους ελέγχους που δεν βρήκαν τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="GVdEsxs">
+                <source>description.guided_step_payment_charged_undelivered_open</source>
+                <target>Μια παραγγελία που εισπράχθηκε αλλά δεν παραδόθηκε παραμένει επιβεβαιωμένη, και μόνο αυτή έχει το κουμπί του επόμενου βήματος. Αντιμετωπίστε πρώτα την αιτία που αναφέρει το αρχείο καταγραφής: υπόλοιπο της κάρτας, όριο χρήσεων του κωδικού ή σφάλμα της παράδοσης.</target>
+            </trans-unit>
+            <trans-unit id="aHWiDoj">
+                <source>description.guided_step_payment_charged_undelivered_refund</source>
+                <target>Αν δεν μπορεί να παραδοθεί, επιστρέψτε τα χρήματα στον πελάτη μέσω του παρόχου πληρωμών: το webhook του καταγράφει την επιστροφή στην παραγγελία και αποδίδει στη δωροκάρτα ό,τι της είχε αφαιρέσει η παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="ZADZ.pE">
+                <source>description.guided_step_payment_charged_undelivered_retry</source>
+                <target>Το κλικ επαναλαμβάνει ολόκληρη την παράδοση και αναφέρει αν ολοκληρώθηκε. Τίποτα δεν χρεώνεται δεύτερη φορά.</target>
+            </trans-unit>
+            <trans-unit id="oJE4bm6">
+                <source>description.guided_step_payment_discount_code_active</source>
+                <target>Αν το πλαίσιο δεν είναι επιλεγμένο, ο κωδικός αναστέλλεται χωρίς να διαγραφεί και χωρίς να μηδενιστεί ο μετρητής του.</target>
+            </trans-unit>
+            <trans-unit id="849UuDC">
+                <source>description.guided_step_payment_discount_code_code</source>
+                <target>Αυτό που πληκτρολογεί ο πελάτης στο καλάθι του. Υπαγορεύεται και πληκτρολογείται ξανά: κρατήστε τον σύντομο και χωρίς χαρακτήρες που διαβάζονται με δύο τρόπους.</target>
+            </trans-unit>
+            <trans-unit id="3DEfG44">
+                <source>description.guided_step_payment_discount_code_kind</source>
+                <target>Ποσοστό ή σταθερό ποσό. Αυτή η επιλογή δίνει το νόημα στο επόμενο πεδίο, καθώς οι δύο τύποι μοιράζονται μία μόνο στήλη.</target>
+            </trans-unit>
+            <trans-unit id="DpPVuQw">
+                <source>description.guided_step_payment_discount_code_limits</source>
+                <target>Πόσες παραγγελίες μπορούν να τον χρησιμοποιήσουν το πολύ, δίπλα στο ελάχιστο ποσό που πρέπει να φτάσει μια παραγγελία και στις δύο ημερομηνίες που τον οριοθετούν: το καθένα απορρίπτει ξεχωριστά τον κωδικό, τη στιγμή που οριστικοποιείται η παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="JGtcCMX">
+                <source>description.guided_step_payment_discount_code_live</source>
+                <target>Ο μετρητής του αυξάνεται μόνο από τις πληρωμένες παραγγελίες και η στήλη «Δοκιμαστική λειτουργία» δείχνει με ποιον τρόπο εισέπραττε το κατάστημα την ημέρα που γράφτηκε: ένας κωδικός που γεννήθηκε σε δοκιμή δεν θα μπορεί ποτέ να χρησιμοποιηθεί στ’ αλήθεια.</target>
+            </trans-unit>
+            <trans-unit id="Dr3uDcp">
+                <source>description.guided_step_payment_discount_code_new</source>
+                <target>Το συνηθισμένο κουμπί «Νέο»: σε αντίθεση με μια δωροκάρτα, ένας κωδικός δεν περιέχει κανένα ποσό και γράφεται απευθείας στη φόρμα.</target>
+            </trans-unit>
+            <trans-unit id="paLRBJR">
+                <source>description.guided_step_payment_discount_code_open</source>
+                <target>Εκεί εμφανίζονται όλοι οι κωδικοί που έγραψε το κατάστημα, με το ποσό που αφαιρούν και πόσες φορές χρησιμοποιήθηκαν.</target>
+            </trans-unit>
+            <trans-unit id="wnKo.BR">
+                <source>description.guided_step_payment_discount_code_save</source>
+                <target>Ο κωδικός μπορεί να χρησιμοποιηθεί αμέσως μετά την αποθήκευση, μέσα στα όρια που ορίστηκαν παραπάνω.</target>
+            </trans-unit>
+            <trans-unit id="kvKGuT6">
+                <source>description.guided_step_payment_discount_code_value</source>
+                <target>Διαβάζεται ως ποσοστό για τον πρώτο τύπο και σε λεπτά για τον δεύτερο: το 10 σημαίνει είτε το ένα δέκατο της παραγγελίας είτε δέκα λεπτά λιγότερα.</target>
+            </trans-unit>
+            <trans-unit id="_U.pt07">
+                <source>description.guided_step_payment_export_format</source>
+                <target>CSV για υπολογιστικό φύλλο ή για το λογιστήριο, JSON για άλλο εργαλείο, SQL για φόρτωση σε βάση δεδομένων. Τα διακριτικά πρόσβασης στις παραγγελίες δεν περιλαμβάνονται ποτέ.</target>
+            </trans-unit>
+            <trans-unit id="4mR90Wq">
+                <source>description.guided_step_payment_export_open</source>
+                <target>Η εξαγωγή περιλαμβάνει όλες τις παραγγελίες του πίνακα, ακόμη και τις αρχειοθετημένες, όποιο φίλτρο κι αν εμφανίζεται.</target>
+            </trans-unit>
+            <trans-unit id="6N_bGCl">
+                <source>description.guided_step_payment_export_payments</source>
+                <target>Η οθόνη των πληρωμών έχει το ίδιο κουμπί: αυτό δίνει τα ποσά που εισπράχθηκαν πραγματικά, ανά πάροχο.</target>
+            </trans-unit>
+            <trans-unit id="Vc7NPEr">
+                <source>description.guided_step_payment_gateway_setup_check</source>
+                <target>Στην οθόνη των ελέγχων, η γραμμή κάθε παρόχου δείχνει αν τα κλειδιά του όντως ταυτοποιούνται: ένα κλειδί που ανακλήθηκε ή αντιγράφηκε λάθος μοιάζει με σωστό μέχρι τον πρώτο πελάτη που πληρώνει.</target>
+            </trans-unit>
+            <trans-unit id="huatacW">
+                <source>description.guided_step_payment_gateway_setup_default</source>
+                <target>Κάθε πάροχος με αποθηκευμένα κλειδιά προτείνεται στον πελάτη. Το «Πάροχος πληρωμών», στις μη ευαίσθητες ρυθμίσεις της ίδιας ομάδας, ορίζει μόνο εκείνον που προεπιλέγει το καλάθι.</target>
+            </trans-unit>
+            <trans-unit id=".RLNiBx">
+                <source>description.guided_step_payment_gateway_setup_key</source>
+                <target>Επιλέξτε το μυστικό κλειδί του παρόχου σας, Stripe ή Revolut: ο καθένας έχει ένα πραγματικό και ένα δοκιμαστικό. Θα τα βρείτε στον πίνακα ελέγχου του, και η διαδικασία για το Revolut εξηγεί πού ακριβώς.</target>
+            </trans-unit>
+            <trans-unit id="y3PeFng">
+                <source>description.guided_step_payment_gateway_setup_open</source>
+                <target>Τα κλειδιά και τα μυστικά είναι ευαίσθητες ρυθμίσεις: η διαμόρφωση τα εμφανίζει χωριστά και με απόκρυψη, αφού ενεργοποιηθεί το κουμπί «Εμφάνιση ευαίσθητων δεδομένων».</target>
+            </trans-unit>
+            <trans-unit id="wP0C.Pt">
+                <source>description.guided_step_payment_gateway_setup_value</source>
+                <target>Επικολλήστε το όπως σας το δίνει ο πάροχος, χωρίς κενά γύρω του, και αποθηκεύστε. Κάντε το ίδιο για το δοκιμαστικό κλειδί: αυτό χρησιμοποιεί η δοκιμαστική λειτουργία.</target>
+            </trans-unit>
+            <trans-unit id="NCe._ZM">
+                <source>description.guided_step_payment_gateway_setup_webhook</source>
+                <target>Χωρίς αυτό, ο ιστότοπος απορρίπτει τις ειδοποιήσεις του παρόχου και καμία παραγγελία δεν σημειώνεται ως πληρωμένη. Το Stripe το δίνει κατά τη δημιουργία του webhook στον πίνακα ελέγχου του, όπου επιλέγετε checkout.session.completed, charge.refunded και charge.dispute.closed. Σε ιστότοπο που πουλά συνδρομές, επιλέξτε επίσης customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid και invoice.payment_failed. Για το Revolut, μια εντολή το δηλώνει με ORDER_COMPLETED και DISPUTE_LOST και το αποθηκεύει (δείτε τη διαδικασία του).</target>
+            </trans-unit>
+            <trans-unit id="pMNxMMT">
+                <source>description.guided_step_payment_gift_card_issue_amount</source>
+                <target>Πληκτρολογείται στο νόμισμα του καταστήματος και γίνεται το συνολικό υπόλοιπο της κάρτας, που ο κάτοχός της ξοδεύει σε όσες παραγγελίες χρειαστεί.</target>
+            </trans-unit>
+            <trans-unit id="MV_WBZ1">
+                <source>description.guided_step_payment_gift_card_issue_code</source>
+                <target>Εμφανίζεται στο μήνυμα πάνω από τη λίστα στην οποία επιστρέφετε και παραμένει αναγνώσιμος στη λίστα των καρτών: δώστε τον στο άτομο για το οποίο προορίζεται η κάρτα.</target>
+            </trans-unit>
+            <trans-unit id=".kCwiia">
+                <source>description.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Ο κωδικός επιλέγεται τυχαία κατά την επιβεβαίωση, όπως ακριβώς και σε μια αγορά: δεν πληκτρολογείται τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="Zbn3t9N">
+                <source>description.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Αποεπιλέξτε το «Ενεργό»: η κάρτα απορρίπτεται στο καλάθι, ενώ το υπόλοιπό της μένει ανέπαφο. Ο ίδιος διακόπτης υπάρχει και στη λίστα.</target>
+            </trans-unit>
+            <trans-unit id="7YRGF83">
+                <source>description.guided_step_payment_gift_card_issue_edit</source>
+                <target>Την ημέρα που θα δηλωθεί απώλεια ή κλοπή μιας κάρτας, βρείτε τη στη λίστα με τον κωδικό της και ανοίξτε τη για τροποποίηση.</target>
+            </trans-unit>
+            <trans-unit id="hTHiGYg">
+                <source>description.guided_step_payment_gift_card_issue_link</source>
+                <target>Το κουμπί προβολής δείχνει τη διεύθυνση της κάρτας, εκείνη που έλαβε ο παραλήπτης της: αυτήν στέλνετε ξανά στον πελάτη που έχασε το μήνυμά του.</target>
+            </trans-unit>
+            <trans-unit id="bR0j8lt">
+                <source>description.guided_step_payment_gift_card_issue_open</source>
+                <target>Εκεί εμφανίζονται όλες οι κάρτες, είτε πωλήθηκαν είτε εκδόθηκαν χειροκίνητα: όσες γράφτηκαν εδώ ξεχωρίζουν επειδή δεν αναφέρουν καμία παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="BCtiTRp">
+                <source>description.guided_step_payment_gift_card_issue_save</source>
+                <target>Αν την ενεργοποιήσετε ξανά αργότερα, η κάρτα συνεχίζει από εκεί που είχε μείνει, με τον ίδιο κωδικό και το ίδιο υπόλοιπο.</target>
+            </trans-unit>
+            <trans-unit id="3Uhjrrk">
+                <source>description.guided_step_payment_gift_card_issue_start</source>
+                <target>Το κουμπί «Έκδοση κάρτας», πάνω από τη λίστα, χωρίς κανένα κουμπί «Νέο»: το υπόλοιπο προκύπτει από το ποσό αντί να πληκτρολογείται, και δεν αλλάζει μετά.</target>
+            </trans-unit>
+            <trans-unit id="tOpIhxB">
+                <source>description.guided_step_payment_gift_card_issue_validity</source>
+                <target>Αν μείνει κενό, η κάρτα δεν λήγει ποτέ. Αν συμπληρωθεί, η κάρτα παύει να ισχύει εκείνη την ημέρα, όποιο υπόλοιπο κι αν απομένει.</target>
+            </trans-unit>
+            <trans-unit id="UVQR2oQ">
+                <source>description.guided_step_payment_in_app_setup_key</source>
+                <target>Η Apple ζητά δύο κλειδιά: το «In-App Purchase» (apple-iap-key-id, apple-iap-private-key) επαληθεύει τις αγορές και το κλειδί της ομάδας (apple-key-id, apple-private-key) γράφει τον κατάλογο, μαζί με τα apple-issuer-id, apple-bundle-id και apple-app-id. Η Google ζητά μόνο ένα: το αρχείο JSON του λογαριασμού υπηρεσίας, μαζί με το google-play-package-name. Η διαδικασία «Πώληση στην εφαρμογή για κινητά» εξηγεί πού θα τα βρείτε.</target>
+            </trans-unit>
+            <trans-unit id="Z6TXewN">
+                <source>description.guided_step_payment_in_app_setup_notifications</source>
+                <target>Στο App Store Connect, στις ειδοποιήσεις διακομιστή του App Store, έκδοση 2: https://votre-site/payment/store/apple. Στην Google, μια συνδρομή push Pub/Sub προς https://votre-site/payment/store/google?token=…, με το διακριτικό αντιγραμμένο στο google-play-notification-token. Χωρίς αυτές, μια επιστροφή χρημάτων δεν αφαιρεί τίποτα και μια συνδρομή που διακόπηκε στο κατάστημα εφαρμογών παραμένει ενεργή.</target>
+            </trans-unit>
+            <trans-unit id="DzzlYGm">
+                <source>description.guided_step_payment_in_app_setup_open</source>
+                <target>Τα κλειδιά της Apple και της Google είναι ευαίσθητες ρυθμίσεις: η διαμόρφωση τα εμφανίζει χωριστά και με απόκρυψη, αφού ενεργοποιηθεί το κουμπί «Εμφάνιση ευαίσθητων δεδομένων».</target>
+            </trans-unit>
+            <trans-unit id="5GMquBf">
+                <source>description.guided_step_payment_in_app_setup_publish</source>
+                <target>Η εντολή php bin/console c975l:payment:store:publish δημιουργεί ή ενημερώνει αυτόματα κάθε ημέρα, στην Apple και στην Google, όσα πουλά ο ιστότοπος, μαζί με τις συνδρομές (ένα προϊόν ανά πρόγραμμα και περίοδο): τίποτα δεν πληκτρολογείται με το χέρι στις κονσόλες. Κάθε αγορά εμφανίζεται έπειτα στο Πληρωμή › Αγορές εντός εφαρμογής.</target>
+            </trans-unit>
+            <trans-unit id="fxtwo4m">
+                <source>description.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Μια δοκιμαστική αγορά των καταστημάτων εφαρμογών παραδίδεται μόνο σε κάτοχο που αναφέρεται στο payment-store-sandbox-holders, με διαχωρισμό με κόμμα, στις μη ευαίσθητες ρυθμίσεις της ομάδας. Δηλώστε τον λογαριασμό που δίνετε στον έλεγχο της Apple πριν υποβάλετε την εφαρμογή, καθώς και όσους τη δοκιμάζουν: μια εφαρμογή της οποίας οι αγορές αποτυγχάνουν στον έλεγχο απορρίπτεται.</target>
+            </trans-unit>
+            <trans-unit id="DILkIxt">
+                <source>description.guided_step_payment_in_app_setup_value</source>
+                <target>Επικολλήστε ολόκληρο το περιεχόμενο του αρχείου .p8 της Apple ή του αρχείου JSON της Google, όπως είναι, και αποθηκεύστε. Επαναλάβετε για κάθε ρύθμιση του καταστήματος εφαρμογών στο οποίο πουλάτε.</target>
+            </trans-unit>
+            <trans-unit id="D9HAEMH">
+                <source>description.guided_step_payment_order_emails_done</source>
+                <target>Η επόμενη επιβεβαίωση παραγγελίας θα φύγει από αυτή τη διεύθυνση και οι απαντήσεις του πελάτη θα φτάνουν σε εκείνη που επιλέξατε.</target>
+            </trans-unit>
+            <trans-unit id="_oh2Ttp">
+                <source>description.guided_step_payment_order_emails_key</source>
+                <target>Χωρίς αυτήν, δεν φεύγει κανένα email παραγγελίας: είναι η μόνη υποχρεωτική από αυτές τις ρυθμίσεις.</target>
+            </trans-unit>
+            <trans-unit id="WM7T53v">
+                <source>description.guided_step_payment_order_emails_open</source>
+                <target>Οι μη ευαίσθητες ρυθμίσεις της ομάδας: εκεί βρίσκεται ο αποστολέας των email, δίπλα στον πάροχο που προτείνεται από προεπιλογή.</target>
+            </trans-unit>
+            <trans-unit id="DlnJWWF">
+                <source>description.guided_step_payment_order_emails_value</source>
+                <target>Μια διεύθυνση στον τομέα του ιστότοπου, την οποία ο διακομιστής αποστολής του επιτρέπεται να χρησιμοποιεί. Έπειτα αποθηκεύστε. Το εμφανιζόμενο όνομα, η διεύθυνση απάντησης και η κρυφή κοινοποίηση ρυθμίζονται με τον ίδιο τρόπο.</target>
+            </trans-unit>
+            <trans-unit id="AN5Mf_f">
+                <source>description.guided_step_payment_payment_link_amount</source>
+                <target>Πληκτρολογείται στο νόμισμα του καταστήματος και με ΦΠΑ, όπως όλες οι τιμές εδώ. Ο ΦΠΑ αφαιρείται από αυτό με τον συντελεστή της ρύθμισης payment-link-vat-rate.</target>
+            </trans-unit>
+            <trans-unit id="U5x.XNY">
+                <source>description.guided_step_payment_payment_link_create</source>
+                <target>Η παραγγελία οριστικοποιείται αμέσως και η σύντομη διεύθυνσή της εμφανίζεται πάνω από τη φόρμα: στείλτε την με SMS ή με email, πληρώνεται διαδικτυακά όπως οποιαδήποτε άλλη.</target>
+            </trans-unit>
+            <trans-unit id="uzYpq.J">
+                <source>description.guided_step_payment_payment_link_description</source>
+                <target>Προαιρετικό: μερικές γραμμές που θα διαβάσει ο πελάτης στην παραγγελία του. Ο Donovan μπορεί να τις αναδιατυπώσει για εσάς.</target>
+            </trans-unit>
+            <trans-unit id="xIPcgv8">
+                <source>description.guided_step_payment_payment_link_email</source>
+                <target>Σε αυτήν στέλνεται η επιβεβαίωση μόλις πληρωθεί η παραγγελία, και αυτή θα συνδέσει την παραγγελία με τον λογαριασμό του πελάτη, αν δημιουργήσει έναν.</target>
+            </trans-unit>
+            <trans-unit id="GryGAL7">
+                <source>description.guided_step_payment_payment_link_label</source>
+                <target>Αυτό που θα διαβάσει ο πελάτης στην παραγγελία, στο τιμολόγιο και στο email επιβεβαίωσης: «Προκαταβολή για τοποθέτηση παρκέ», «Επισκευή ποδηλάτου».</target>
+            </trans-unit>
+            <trans-unit id="MTKQxdm">
+                <source>description.guided_step_payment_payment_link_open</source>
+                <target>Ο σύνδεσμος πληρωμής γράφεται από τη λίστα των παραγγελιών, όπου τοποθετείται και η παραγγελία που δημιουργεί.</target>
+            </trans-unit>
+            <trans-unit id="DSDBs8F">
+                <source>description.guided_step_payment_payment_link_start</source>
+                <target>Το κουμπί «Σύνδεσμος πληρωμής», πάνω από τη λίστα: δεν χρειάζεται να επιλέξετε καμία γραμμή, η παραγγελία γράφεται από τη φόρμα που ανοίγει.</target>
+            </trans-unit>
+            <trans-unit id="f4r_z3e">
+                <source>description.guided_step_payment_refund_check_detail</source>
+                <target>Εκεί εμφανίζονται η κατάσταση, η ημερομηνία και το ποσό της επιστροφής.</target>
+            </trans-unit>
+            <trans-unit id="nxynZ8C">
+                <source>description.guided_step_payment_refund_check_fields</source>
+                <target>Η επιστροφή χρημάτων γίνεται στον πάροχο και ο ιστότοπος τη διαβάζει από το webhook του. Ολική επιστροφή ή χαμένη αμφισβήτηση: η παραγγελία περνά στην κατάσταση «Επιστράφηκε το ποσό», όσα πούλησε δεν παραδίδονται πλέον και πιστώνεται ξανά η δωροκάρτα που τυχόν χρησιμοποιήθηκε. Μερική επιστροφή: η παραγγελία παραμένει πληρωμένη και ο πίνακας ελέγχου την επισημαίνει για 30 ημέρες. Αν πρέπει να διακοπεί η πρόσβαση, επιστρέψτε και το υπόλοιπο μέσω του παρόχου.</target>
+            </trans-unit>
+            <trans-unit id="0VqV3Yl">
+                <source>description.guided_step_payment_refund_check_open</source>
+                <target>Η λίστα φιλτράρεται στις παραγγελίες για τις οποίες επιστράφηκε στον πελάτη τουλάχιστον ένα μέρος του ποσού.</target>
+            </trans-unit>
+            <trans-unit id="SR8LZlo">
+                <source>description.guided_step_payment_shipping_done</source>
+                <target>Μια παραγγελία με αυτή τη σήμανση φεύγει από όσες περιμένουν αποστολή: το αυριανό φύλλο θα περιέχει μόνο όσα εκκρεμούν. Μια ανταμοιβή αποστέλλεται χωριστά, με το διπλανό κουμπί.</target>
+            </trans-unit>
+            <trans-unit id="DdgTkfk">
+                <source>description.guided_step_payment_shipping_filter</source>
+                <target>Το «πληρωμένη» είναι η μόνη κατάσταση στην οποία φεύγει ένα δέμα: μια απλώς επιβεβαιωμένη παραγγελία δεν έχει πληρωθεί και δεν αποστέλλεται τίποτα για αυτήν.</target>
+            </trans-unit>
+            <trans-unit id="ojd4DBv">
+                <source>description.guided_step_payment_shipping_grid_active</source>
+                <target>Κατά την πληρωμή λαμβάνεται υπόψη μόνο μια ενεργή ζώνη. Αποθηκεύστε και έπειτα γράψτε την επόμενη ζώνη με τον ίδιο τρόπο.</target>
+            </trans-unit>
+            <trans-unit id="EFVqAIn">
+                <source>description.guided_step_payment_shipping_grid_check</source>
+                <target>Η οθόνη του ελέγχου κατάστασης επισημαίνει όσα δεν λέει ο πίνακας εξόδων: καμία ζώνη ενώ το κατάστημα πουλά δέματα, καμία προεπιλεγμένη ζώνη ή περισσότερες από μία, ζώνη χωρίς κανένα κλιμάκιο, ζώνη χωρίς κλιμάκιο δίχως ανώτατο όριο. Διαβάστε την μόλις γράψετε τον πίνακα, αντί να το ανακαλύψετε μετά από έναν μήνα παραγγελιών.</target>
+            </trans-unit>
+            <trans-unit id="dPyH5v5">
+                <source>description.guided_step_payment_shipping_grid_countries</source>
+                <target>Οι χώρες στις οποίες γίνεται παράδοση με αυτή την τιμή. Αφήστε το κενό για την προεπιλεγμένη ζώνη, εκεί όπου υπάγεται κάθε χώρα που δεν αναφέρεται πουθενά αλλού. Γράψτε και αυτή τη ζώνη, διαφορετικά μια τέτοια παραγγελία απορρίπτεται.</target>
+            </trans-unit>
+            <trans-unit id="ebRCRvl">
+                <source>description.guided_step_payment_shipping_grid_name</source>
+                <target>Το όνομα είναι μόνο για εσάς: «Γαλλία», «Ευρωπαϊκή Ένωση», «Υπόλοιπος κόσμος». Ο πελάτης δεν το διαβάζει ποτέ.</target>
+            </trans-unit>
+            <trans-unit id="AzxIXBG">
+                <source>description.guided_step_payment_shipping_grid_new</source>
+                <target>Μια ζώνη συγκεντρώνει τις χώρες στις οποίες παραδίδετε με την ίδια τιμή και περιέχει τα κλιμάκια βάρους της.</target>
+            </trans-unit>
+            <trans-unit id="GTiaNuM">
+                <source>description.guided_step_payment_shipping_grid_open</source>
+                <target>Η οθόνη εμφανίζει τις ζώνες που έχουν ήδη γραφτεί. Κενή λίστα σημαίνει κατάστημα που αποστέλλει τα πάντα δωρεάν.</target>
+            </trans-unit>
+            <trans-unit id="Q1Hw.jN">
+                <source>description.guided_step_payment_shipping_grid_rates</source>
+                <target>Μία τιμή ανά κλιμάκιο βάρους: το δέμα χρεώνεται με το πρώτο κλιμάκιο στο οποίο χωρά. Ολοκληρώστε με ένα κλιμάκιο χωρίς ανώτατο όριο, διαφορετικά ένα δέμα βαρύτερο από όλα τα άλλα δεν μπορεί να παραγγελθεί.</target>
+            </trans-unit>
+            <trans-unit id="m6GSizM">
+                <source>description.guided_step_payment_shipping_labels</source>
+                <target>Ένα φύλλο για όλη την αποστολή, που ανοίγει σε άλλη καρτέλα: συγκεντρώνει τις παραγγελίες που περιμένουν αποστολή και έχουν διεύθυνση, και σας ενημερώνει όταν δεν υπάρχει καμία.</target>
+            </trans-unit>
+            <trans-unit id="XNcRLfX">
+                <source>description.guided_step_payment_shipping_open</source>
+                <target>Εκεί εμφανίζονται όλες οι παραγγελίες, όποια κι αν είναι η κατάστασή τους, δηλαδή περισσότερες από όσες χρειάζεται μια ημερήσια αποστολή.</target>
+            </trans-unit>
+            <trans-unit id="yH9irXB">
+                <source>description.guided_step_payment_shipping_send</source>
+                <target>Στη γραμμή της παραγγελίας που μόλις συσκευάσατε. Εμφανίζεται μόνο σε πληρωμένη παραγγελία που περιέχει κάτι προς αποστολή και δεν έχει ακόμη σημανθεί. Το κλικ ανοίγει ένα παράθυρο επιβεβαίωσης, που καταγράφει την αποστολή και ενημερώνει τον πελάτη με email.</target>
+            </trans-unit>
+            <trans-unit id="FS8I.i.">
+                <source>description.guided_step_payment_shop_identity_invoice</source>
+                <target>Το πρόθεμα προηγείται του έτους και του αύξοντα αριθμού, για παράδειγμα FA2026-0001. Οι ενδείξεις τυπώνονται στο κάτω μέρος κάθε τιμολογίου: αριθμός μητρώου επιχείρησης (SIREN), αριθμός ΦΠΑ ή ένδειξη απαλλαγής. Όσο είναι κενές, μην επιλέγετε το τιμολόγιο στα πρότυπα email παραγγελίας.</target>
+            </trans-unit>
+            <trans-unit id="g5O.uL4">
+                <source>description.guided_step_payment_shop_identity_key</source>
+                <target>Ξεκινήστε από το όνομα και το νόμισμα: το όνομα εμφανίζεται στα email που λαμβάνει ο πελάτης, ενώ το νόμισμα, ένας κωδικός τριών γραμμάτων όπως EUR, είναι εκείνο στο οποίο γράφεται κάθε παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="6eG0g0F">
+                <source>description.guided_step_payment_shop_identity_open</source>
+                <target>Όνομα, νόμισμα, χώρα για την εκτίμηση των εξόδων αποστολής, όριο δωρεάν παράδοσης, προθεσμία επιστροφής, πρόθεμα και ενδείξεις τιμολογίων: όλα όσα παρουσιάζουν το κατάστημα στον πελάτη ρυθμίζονται εδώ.</target>
+            </trans-unit>
+            <trans-unit id="jEIxymA">
+                <source>description.guided_step_payment_shop_identity_value</source>
+                <target>Γράψτε την τιμή και έπειτα αποθηκεύστε. Τα χρηματικά ποσά, όπως το όριο δωρεάν παράδοσης, γράφονται σε λεπτά.</target>
+            </trans-unit>
+            <trans-unit id="M87C7i9">
+                <source>description.guided_step_payment_subscription_review_detail</source>
+                <target>Το πρόγραμμα, η περίοδος, η τιμή, η λήξη της πληρωμένης περιόδου, η διακοπή της ανανέωσης και είτε η ημερομηνία παραίτησης από την υπαναχώρηση είτε η έναρξη της συνδρομής μετά τις 14 ημέρες.</target>
+            </trans-unit>
+            <trans-unit id="OAU50fq">
+                <source>description.guided_step_payment_subscription_review_open</source>
+                <target>Η λίστα ενημερώνεται από τον πάροχο πληρωμών: τίποτα δεν δημιουργείται ούτε τροποποιείται με το χέρι.</target>
+            </trans-unit>
+            <trans-unit id="btj2amS">
+                <source>description.guided_step_payment_subscription_review_orders</source>
+                <target>Κάθε πληρωμένη περίοδος είναι μια παραγγελία, με το τιμολόγιό της, στην οθόνη των παραγγελιών: εκεί φαίνεται και μια επιστροφή χρημάτων, όπως για κάθε παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="LQKFQtI">
+                <source>description.guided_step_payment_test_mode_check</source>
+                <target>Το καλάθι εμφανίζει το μπάνερ δοκιμαστικής πληρωμής. Κάντε μια πλήρη πληρωμή για να βεβαιωθείτε ότι η παραγγελία περνά όντως σε πληρωμένη.</target>
+            </trans-unit>
+            <trans-unit id="5fp.gYP">
+                <source>description.guided_step_payment_test_mode_disable</source>
+                <target>Η ίδια συντόμευση, με διαφορετική πλέον ετικέτα, επαναφέρει το κατάστημα στα πραγματικά κλειδιά.</target>
+            </trans-unit>
+            <trans-unit id="D03l6hW">
+                <source>description.guided_step_payment_test_mode_done</source>
+                <target>Η δοκιμαστική πληρωμή μένει στη λίστα των πληρωμών και ξεχωρίζει επειδή η παραγγελία της δεν έχει κανένα τιμολόγιο: μια δοκιμή δεν επηρεάζει ποτέ την αρίθμηση των τιμολογίων.</target>
+            </trans-unit>
+            <trans-unit id="b.OhtKa">
+                <source>description.guided_step_payment_test_mode_enable</source>
+                <target>Το κατάστημα περνά στα δοκιμαστικά κλειδιά του ενεργού παρόχου. Κανείς δεν χρεώνεται όσο η λειτουργία παραμένει ενεργή.</target>
+            </trans-unit>
+            <trans-unit id="VGy3T5j">
+                <source>description.guided_step_payment_test_mode_open</source>
+                <target>Εκεί βρίσκεται η συντόμευση των δοκιμαστικών πληρωμών, δίπλα σε εκείνη της συντήρησης.</target>
+            </trans-unit>
+            <trans-unit id="phQo4Nv">
+                <source>description.guided_step_payment_transaction_review_basket</source>
+                <target>Το πεδίο «Καλάθι» οδηγεί στην παραγγελία, όπου φαίνονται η διεύθυνση, το περιεχόμενο και η κατάσταση.</target>
+            </trans-unit>
+            <trans-unit id="jAHoQn_">
+                <source>description.guided_step_payment_transaction_review_detail</source>
+                <target>Εκεί συγκεντρώνονται το αρχικό καλάθι, το νόμισμα και το αναγνωριστικό συναλλαγής.</target>
+            </trans-unit>
+            <trans-unit id="dCEEEkE">
+                <source>description.guided_step_payment_transaction_review_open</source>
+                <target>Εκεί εμφανίζεται κάθε πληρωμή με τον πάροχο, το ποσό και την κατάστασή της.</target>
+            </trans-unit>
+            <trans-unit id="BkNaLjq">
+                <source>description.guided_step_payment_transaction_review_provider</source>
+                <target>Το ίδιο το αναγνωριστικό συναλλαγής είναι ο σύνδεσμος προς τον πίνακα ελέγχου του Stripe, εφόσον έχει καταγραφεί. Επειδή το Revolut δεν δημοσιεύει σταθερή διεύθυνση για μια παραγγελία, εμφανίζεται μόνο το αναγνωριστικό.</target>
+            </trans-unit>
+            <trans-unit id="50K91Az">
+                <source>description.partial_refunds</source>
+                <target>Παραγγελίες με μερική επιστροφή χρημάτων τις τελευταίες 30 ημέρες, που δίνουν ακόμη πρόσβαση σε όσα πούλησαν: %count%. Βεβαιωθείτε στον πάροχο πληρωμών ότι αυτό θέλατε: μόνο η ολική επιστροφή αφαιρεί την πρόσβαση.</target>
+            </trans-unit>
+            <trans-unit id="bedYlU5">
+                <source>description.payment_gateway_unavailable</source>
+                <target>Η ρύθμιση «Πάροχος πληρωμών» είναι κενή ή αναφέρει πάροχο που δεν έχει καταχωρίσει κανένα bundle: κανένα καλάθι δεν μπορεί να πληρωθεί.</target>
+            </trans-unit>
+            <trans-unit id="YiSizEr">
+                <source>description.payment_keys_missing</source>
+                <target>Τα πραγματικά κλειδιά του παρόχου %gateway% δεν έχουν συμπληρωθεί ή δεν μπορούν να διαβαστούν: η επιβεβαίωση του καλαθιού αποτυγχάνει.</target>
+            </trans-unit>
+            <trans-unit id="w24YblQ">
+                <source>description.payment_keys_missing_test</source>
+                <target>Οι δοκιμαστικές πληρωμές είναι ενεργές και τα δοκιμαστικά κλειδιά του παρόχου %gateway% δεν έχουν συμπληρωθεί ή δεν μπορούν να διαβαστούν: η επιβεβαίωση του καλαθιού αποτυγχάνει.</target>
+            </trans-unit>
+            <trans-unit id="pxD19ev">
+                <source>description.payment_link</source>
+                <target>Εισπράξτε όσα δεν πουλά ο κατάλογος: μια προκαταβολή, μια επισκευή, ένα τιμολόγιο. Η παραγγελία γράφεται απευθείας οριστικοποιημένη και ο σύνδεσμός της πληρώνεται διαδικτυακά όπως οποιοσδήποτε άλλος.</target>
+            </trans-unit>
+            <trans-unit id="L1QL409">
+                <source>description.shop_email_bcc_missing</source>
+                <target>Το πεδίο «Email του καταστήματος (κρυφή κοινοποίηση)» είναι κενό: δεν διατηρείται κανένα αντίγραφο των επιβεβαιώσεων παραγγελίας και των συνδέσμων λήψης. Συμπληρώστε μια διεύθυνση για να τα κρατάτε στο αρχείο σας.</target>
+            </trans-unit>
+            <trans-unit id="Fh4ZLEx">
+                <source>description.vat_number</source>
+                <target>Ενδοκοινοτικός αριθμός ΦΠΑ, που τυπώνεται στο τιμολόγιο (FR12345678901)</target>
+            </trans-unit>
+            <trans-unit id="QtEQVTk">
+                <source>error.already_ordered</source>
+                <target>Αυτή η παραγγελία έχει ήδη καταχωριστεί: το καλάθι σας ξεκινά από την αρχή</target>
+            </trans-unit>
+            <trans-unit id="rbixXQO">
+                <source>error.checkout_other_mode</source>
+                <target>Αυτή η παραγγελία έγινε με την άλλη λειτουργία πληρωμής: το καλάθι σας ξεκινά από την αρχή</target>
+            </trans-unit>
+            <trans-unit id="3CzEeUY">
+                <source>error.code_changed</source>
+                <target>Αυτός ο κωδικός δεν ισχύει πλέον για αυτή την παραγγελία όπως πριν: η τιμή ενημερώθηκε</target>
+            </trans-unit>
+            <trans-unit id="h4gxgNh">
+                <source>error.code_exhausted</source>
+                <target>Αυτός ο κωδικός έχει ήδη χρησιμοποιηθεί όσες φορές προβλεπόταν</target>
+            </trans-unit>
+            <trans-unit id="Zw68nMH">
+                <source>error.code_expired</source>
+                <target>Αυτός ο κωδικός δεν ισχύει πλέον</target>
+            </trans-unit>
+            <trans-unit id="vZgknjQ">
+                <source>error.code_live_in_test_mode</source>
+                <target>Αυτός είναι πραγματικός κωδικός: το κατάστημα βρίσκεται σε δοκιμαστική λειτουργία και δέχεται μόνο κωδικούς που δημιουργήθηκαν σε δοκιμαστική λειτουργία</target>
+            </trans-unit>
+            <trans-unit id="SKCoANx">
+                <source>error.code_minimum</source>
+                <target>Αυτός ο κωδικός απαιτεί καλάθι τουλάχιστον %amount% €</target>
+            </trans-unit>
+            <trans-unit id="RsoK3pS">
+                <source>error.code_no_balance</source>
+                <target>Το υπόλοιπο αυτής της δωροκάρτας έχει εξαντληθεί</target>
+            </trans-unit>
+            <trans-unit id="j49DYb3">
+                <source>error.code_nothing_to_discount</source>
+                <target>Δεν υπάρχει τίποτα να αφαιρεθεί από αυτό το καλάθι</target>
+            </trans-unit>
+            <trans-unit id="5uJUWl6">
+                <source>error.code_too_many_attempts</source>
+                <target>Δοκιμάστηκαν πάρα πολλοί κωδικοί: περιμένετε λίγα λεπτά πριν δοκιμάσετε άλλον</target>
+            </trans-unit>
+            <trans-unit id="lkpD2cn">
+                <source>error.code_unknown</source>
+                <target>Αυτός ο κωδικός δεν υπάρχει</target>
+            </trans-unit>
+            <trans-unit id="b1C5KYM">
+                <source>error.code_wrong_currency</source>
+                <target>Αυτή η δωροκάρτα είναι σε διαφορετικό νόμισμα από αυτό το καλάθι</target>
+            </trans-unit>
+            <trans-unit id="3gxyS_O">
+                <source>error.payment_link_not_addable</source>
+                <target>Ένας σύνδεσμος πληρωμής δεν προστίθεται στο καλάθι.</target>
+            </trans-unit>
+            <trans-unit id="CLPNUH3">
+                <source>error.quantity_invalid</source>
+                <target>Αυτή η ποσότητα δεν είναι έγκυρη: αφαιρέστε αυτή τη γραμμή από το καλάθι ή προσθέστε τουλάχιστον ένα τεμάχιο</target>
+            </trans-unit>
+            <trans-unit id="9Aypio_">
+                <source>error.shipping_changed</source>
+                <target>Η παράδοση στη διεύθυνση που δηλώθηκε δεν κοστίζει όσο υπολόγιζε το καλάθι: η τιμή ενημερώθηκε</target>
+            </trans-unit>
+            <trans-unit id="z1oPU0i">
+                <source>error.shipping_too_heavy</source>
+                <target>Αυτό το δέμα υπερβαίνει το βάρος που αποστέλλει το κατάστημα σε αυτόν τον προορισμό: επικοινωνήστε μαζί μας για να ολοκληρωθεί η παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="YohpwqS">
+                <source>error.shipping_unavailable</source>
+                <target>Το κατάστημα δεν αποστέλλει σε αυτή τη χώρα: επικοινωνήστε μαζί μας για να ολοκληρωθεί η παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="gpfPxFn">
+                <source>error.subscription_not_addable</source>
+                <target>Η εγγραφή σε συνδρομή γίνεται από το πρόγραμμά της, όχι από το καλάθι.</target>
+            </trans-unit>
+            <trans-unit id="V4BfzVa">
+                <source>flash.age_verification_required</source>
+                <target>Το καλάθι σας περιέχει ένα είδος μόνο για ενηλίκους: επαληθεύστε την ηλικία σας πριν πληρώσετε.</target>
+            </trans-unit>
+            <trans-unit id="9l6W7jL">
+                <source>flash.basket_kept_paid</source>
+                <target>Αυτό το καλάθι δεν διαγράφηκε: η πληρωμή του αποδείχθηκε επιτυχής και διατηρείται ως παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="VQae9u1">
+                <source>flash.delivery_retried</source>
+                <target>Η παραγγελία παραδόθηκε</target>
+            </trans-unit>
+            <trans-unit id="fGDV01D">
+                <source>flash.delivery_still_held</source>
+                <target>Η παραγγελία δεν ήταν και πάλι δυνατό να παραδοθεί: ο κωδικός δεν την καλύπτει ή η παράδοση εξακολουθεί να αποτυγχάνει (δείτε το αρχείο καταγραφής)</target>
+            </trans-unit>
+            <trans-unit id="KVIUnzj">
+                <source>flash.gift_card_issued</source>
+                <target>Η δωροκάρτα εκδόθηκε. Κωδικός: %code%.</target>
+            </trans-unit>
+            <trans-unit id="FoMAdAa">
+                <source>flash.no_shipping_labels</source>
+                <target>Καμία παραγγελία σε αναμονή αποστολής με διεύθυνση προς εκτύπωση.</target>
+            </trans-unit>
+            <trans-unit id="AZ4HA_b">
+                <source>flash.order_not_deletable</source>
+                <target>Μια παραγγελία, ένα τιμολόγιο ή η πληρωμή τους είναι λογιστικό παραστατικό: δεν διαγράφεται</target>
+            </trans-unit>
+            <trans-unit id="dvhXWqe">
+                <source>flash.payment_link_created</source>
+                <target>Ο σύνδεσμος πληρωμής δημιουργήθηκε.</target>
+            </trans-unit>
+            <trans-unit id="tKqVN0W">
+                <source>flash.payment_test_mode_disabled</source>
+                <target>Οι δοκιμαστικές πληρωμές απενεργοποιήθηκαν: το κατάστημα κάνει και πάλι πραγματικές χρεώσεις.</target>
+            </trans-unit>
+            <trans-unit id="j7S84W9">
+                <source>flash.payment_test_mode_enabled</source>
+                <target>Οι δοκιμαστικές πληρωμές ενεργοποιήθηκαν: χρησιμοποιούνται τα δοκιμαστικά κλειδιά και κανείς δεν χρεώνεται.</target>
+            </trans-unit>
+            <trans-unit id="g9gMGrm">
+                <source>flash.payment_unavailable</source>
+                <target>Η πληρωμή δεν είναι διαθέσιμη αυτή τη στιγμή, αλλά το καλάθι σας διατηρείται. Δοκιμάστε ξανά αργότερα ή επικοινωνήστε μαζί μας.</target>
+            </trans-unit>
+            <trans-unit id="PDyehaa">
+                <source>flash.sign_in_to_order</source>
+                <target>Συνδεθείτε ή δημιουργήστε τον λογαριασμό σας για να ολοκληρώσετε την παραγγελία σας, το καλάθι σας διατηρείται.</target>
+            </trans-unit>
+            <trans-unit id="Ck8jCCG">
+                <source>flash.subscription_cancel_failed</source>
+                <target>Δεν ήταν δυνατή η διακοπή της ανανέωσης. Δοκιμάστε ξανά ή επικοινωνήστε μαζί μας.</target>
+            </trans-unit>
+            <trans-unit id="EoTVyhU">
+                <source>flash.subscription_canceled</source>
+                <target>Η ανανέωση διακόπηκε: η συνδρομή σας παραμένει ενεργή έως το τέλος της πληρωμένης περιόδου.</target>
+            </trans-unit>
+            <trans-unit id="z_Phfvc">
+                <source>flash.subscription_change_failed</source>
+                <target>Δεν ήταν δυνατή η αλλαγή και η συνδρομή σας παραμένει ίδια. Αν η τράπεζά σας απέρριψε την πληρωμή, αλλάξτε κάρτα και δοκιμάστε ξανά.</target>
+            </trans-unit>
+            <trans-unit id="q.gDo0x">
+                <source>flash.subscription_changed</source>
+                <target>Η συνδρομή σας άλλαξε, με άμεση ισχύ.</target>
+            </trans-unit>
+            <trans-unit id="TS_GxnT">
+                <source>flash.subscription_expired</source>
+                <target>Η φόρμα έληξε, ξεκινήστε από την αρχή.</target>
+            </trans-unit>
+            <trans-unit id="_ju.jak">
+                <source>flash.subscription_manage_failed</source>
+                <target>Δεν ήταν δυνατό το άνοιγμα της σελίδας διαχείρισης του τρόπου πληρωμής σας. Δοκιμάστε ξανά.</target>
+            </trans-unit>
+            <trans-unit id="BYkskh8">
+                <source>flash.subscription_not_available</source>
+                <target>Η εγγραφή σε αυτή τη συνδρομή δεν είναι δυνατή αυτή τη στιγμή.</target>
+            </trans-unit>
+            <trans-unit id="KqrR67J">
+                <source>flash.subscription_waiver_required</source>
+                <target>Επιλέξτε το αίτημα άμεσης πρόσβασης και την παραίτηση από το δικαίωμα υπαναχώρησης για να αλλάξετε συνδρομή.</target>
+            </trans-unit>
+            <trans-unit id="RE14ULp">
+                <source>flash.subscription_withdrawn</source>
+                <target>Η συνδρομή σας ακυρώθηκε πριν ξεκινήσει: δεν χρεώνεστε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="HeErg7y">
+                <source>flash.withdrawal_waiver_required</source>
+                <target><![CDATA[Επιλέξτε την παραίτηση από το δικαίωμα υπαναχώρησης για να πληρώσετε αυτή την παραγγελία.]]></target>
+            </trans-unit>
+            <trans-unit id="PoSrlv.">
+                <source>help.code_test_mode</source>
+                <target>Δημιουργήθηκε ενώ το κατάστημα ήταν σε δοκιμαστική λειτουργία: χρησιμοποιείται μόνο σε δοκιμαστική λειτουργία και ποτέ σε πραγματική παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="wsMISUb">
+                <source>help.discount_code</source>
+                <target>Αυτό που πληκτρολογεί ο πελάτης στο καλάθι, με κεφαλαία</target>
+            </trans-unit>
+            <trans-unit id="rxM3zqG">
+                <source>help.discount_currency</source>
+                <target>Αφήστε το κενό για να ισχύει ο κωδικός όποιο κι αν είναι το νόμισμα του καλαθιού</target>
+            </trans-unit>
+            <trans-unit id="it3aDu8">
+                <source>help.discount_max_uses</source>
+                <target>0 για απεριόριστο αριθμό χρήσεων</target>
+            </trans-unit>
+            <trans-unit id="bRAdeUt">
+                <source>help.discount_minimum</source>
+                <target>Συγκρίνεται με την αξία των ειδών πριν από την έκπτωση, χωρίς τα έξοδα αποστολής</target>
+            </trans-unit>
+            <trans-unit id="buDuG.H">
+                <source>help.discount_value</source>
+                <target>Ανάλογα με τον τύπο που επιλέξατε: ένα ποσοστό (10 για 10%) ή ένα ποσό σε λεπτά (500 για 5 €). Καθώς η ίδια στήλη περιέχει και τα δύο, η τιμή γράφεται ως ακέραιος αριθμός</target>
+            </trans-unit>
+            <trans-unit id="lz.QKvF">
+                <source>help.gift_card_amount</source>
+                <target>Η αξία που θα έχει η κάρτα για τον κάτοχό της</target>
+            </trans-unit>
+            <trans-unit id="WekZCcz">
+                <source>help.gift_card_valid_until</source>
+                <target>Αφήστε το κενό για τη διάρκεια που ορίζεται στις ρυθμίσεις (από προεπιλογή ένα έτος από σήμερα)</target>
+            </trans-unit>
+            <trans-unit id="sBgTOyN">
+                <source>help.payment_link_amount</source>
+                <target>Με ΦΠΑ. Ο ΦΠΑ αφαιρείται από αυτό με τον συντελεστή που ορίζεται στη διαμόρφωση.</target>
+            </trans-unit>
+            <trans-unit id="zQgRYkD">
+                <source>help.payment_link_email</source>
+                <target>Η διεύθυνση στην οποία θα σταλεί η επιβεβαίωση πληρωμής.</target>
+            </trans-unit>
+            <trans-unit id="qP_w3U6">
+                <source>help.payment_link_label</source>
+                <target>Αυτό που θα διαβάσει ο πελάτης στη σελίδα πληρωμής και στην απόδειξή του.</target>
+            </trans-unit>
+            <trans-unit id="u9p6rCY">
+                <source>help.shipping_countries</source>
+                <target>Οι χώρες στις οποίες γίνεται παράδοση με αυτή την τιμή. Αφήστε το κενό για την προεπιλεγμένη ζώνη, εκεί όπου υπάγεται κάθε χώρα που δεν αναφέρεται σε καμία άλλη.</target>
+            </trans-unit>
+            <trans-unit id="N2PtoAX">
+                <source>help.shipping_rates</source>
+                <target>Μία τιμή ανά κλιμάκιο βάρους. Το δέμα χρεώνεται με το πρώτο κλιμάκιο στο οποίο χωρά. Αν κανένα κλιμάκιο δεν καλύπτει το βάρος του, η παραγγελία απορρίπτεται: ολοκληρώστε με ένα κλιμάκιο χωρίς ανώτατο όριο.</target>
+            </trans-unit>
+            <trans-unit id="e4OF92e">
+                <source>help.shipping_zone_name</source>
+                <target>Το όνομα που της δίνετε: «Γαλλία», «Ευρωπαϊκή Ένωση», «Υπόλοιπος κόσμος». Δεν εμφανίζεται στον πελάτη.</target>
+            </trans-unit>
+            <trans-unit id="iMFHcrw">
+                <source>label.account_invitation</source>
+                <target>Δημιουργήστε λογαριασμό για να βρίσκετε τις παραγγελίες και τις λήψεις σας ανά πάσα στιγμή.</target>
+            </trans-unit>
+            <trans-unit id="bjeFftJ">
+                <source>label.account_invitation_link</source>
+                <target>Δημιουργία του λογαριασμού μου από τη σελίδα αυτής της παραγγελίας</target>
+            </trans-unit>
+            <trans-unit id="6xRnWtC">
+                <source>label.active</source>
+                <target>Ενεργό</target>
+            </trans-unit>
+            <trans-unit id="4jca4DY">
+                <source>label.added</source>
+                <target>προστέθηκε!</target>
+            </trans-unit>
+            <trans-unit id="CEVgeJ7">
+                <source>label.address</source>
+                <target>Διεύθυνση</target>
+            </trans-unit>
+            <trans-unit id="5Pwts.H">
+                <source>label.all_orders</source>
+                <target>Όλες οι παραγγελίες μου</target>
+            </trans-unit>
+            <trans-unit id="tz_0QiL">
+                <source>label.amount</source>
+                <target>Ποσό</target>
+            </trans-unit>
+            <trans-unit id="aOXKnhI">
+                <source>label.amount_due</source>
+                <target>Πληρωτέο ποσό</target>
+            </trans-unit>
+            <trans-unit id="NMKPjze">
+                <source>label.archived</source>
+                <target>Αρχειοθετημένη</target>
+            </trans-unit>
+            <trans-unit id="TUImAIH">
+                <source>label.article</source>
+                <target>Είδος</target>
+            </trans-unit>
+            <trans-unit id="y2lMvO3">
+                <source>label.author_statement</source>
+                <target>Εκκαθάριση συγγραφέων</target>
+            </trans-unit>
+            <trans-unit id="OCMHtSZ">
+                <source>label.author_statement_author</source>
+                <target>Συγγραφέας</target>
+            </trans-unit>
+            <trans-unit id="I4QtYnz">
+                <source>label.author_statement_collected</source>
+                <target>Εισπραχθέν ποσό</target>
+            </trans-unit>
+            <trans-unit id="oZcFxuO">
+                <source>label.author_statement_date</source>
+                <target>Ημερομηνία</target>
+            </trans-unit>
+            <trans-unit id="fHHkUbE">
+                <source>label.author_statement_empty</source>
+                <target>Καμία πώληση έργου συγγραφέα αυτόν τον μήνα.</target>
+            </trans-unit>
+            <trans-unit id="5_7xJhU">
+                <source>label.author_statement_net</source>
+                <target>Χωρίς ΦΠΑ</target>
+            </trans-unit>
+            <trans-unit id="no1zJ84">
+                <source>label.author_statement_next</source>
+                <target>Επόμενος μήνας</target>
+            </trans-unit>
+            <trans-unit id="J5rtKcr">
+                <source>label.author_statement_order</source>
+                <target>Παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="3fJ2TGO">
+                <source>label.author_statement_previous</source>
+                <target>Προηγούμενος μήνας</target>
+            </trans-unit>
+            <trans-unit id="ExgMSXE">
+                <source>label.author_statement_share</source>
+                <target>Μερίδιο συγγραφέα</target>
+            </trans-unit>
+            <trans-unit id="vqupOnf">
+                <source>label.author_statement_title</source>
+                <target>Εκκαθάριση συγγραφέων, %month%</target>
+            </trans-unit>
+            <trans-unit id="zz8fXsM">
+                <source>label.author_statement_totals</source>
+                <target>Σύνολα ανά συγγραφέα</target>
+            </trans-unit>
+            <trans-unit id="cOQz4QL">
+                <source>label.author_statement_work</source>
+                <target>Έργο</target>
+            </trans-unit>
+            <trans-unit id="ILp1c_1">
+                <source>label.back_to_orders</source>
+                <target>Επιστροφή στις παραγγελίες μου</target>
+            </trans-unit>
+            <trans-unit id="T8.rAB6">
+                <source>label.balance</source>
+                <target>Υπόλοιπο</target>
+            </trans-unit>
+            <trans-unit id="56tqkOW">
+                <source>label.basket</source>
+                <target>Καλάθι</target>
+            </trans-unit>
+            <trans-unit id="sYCgnMW">
+                <source>label.basket_counterparts_reminder</source>
+                <target>Υπενθύμιση των ανταμοιβών που παραγγείλατε:</target>
+            </trans-unit>
+            <trans-unit id="0PeYSNW">
+                <source>label.basket_delivered</source>
+                <target>Η παραγγελία σας εστάλη στη διεύθυνση:</target>
+            </trans-unit>
+            <trans-unit id="mkcfkL6">
+                <source>label.basket_delivery</source>
+                <target>Η παραγγελία σας θα αποσταλεί στη διεύθυνση:</target>
+            </trans-unit>
+            <trans-unit id="kWNz7g9">
+                <source>label.basket_download</source>
+                <target>Αγοράσατε ψηφιακά προϊόντα: σας στάλθηκε email με τις οδηγίες λήψης.</target>
+            </trans-unit>
+            <trans-unit id="HVTPZS0">
+                <source>label.basket_empty</source>
+                <target>Το καλάθι σας είναι κενό</target>
+            </trans-unit>
+            <trans-unit id="KqxCJzy">
+                <source>label.basket_products_reminder</source>
+                <target>Υπενθύμιση των προϊόντων που παραγγείλατε:</target>
+            </trans-unit>
+            <trans-unit id="ASotSRN">
+                <source>label.basket_reminder</source>
+                <target>Η παραγγελία σας σας περιμένει</target>
+            </trans-unit>
+            <trans-unit id="H34EUHn">
+                <source>label.basket_reminder_first</source>
+                <target>Επιβεβαιώσατε αυτή την παραγγελία χωρίς να την πληρώσετε. Μπορείτε να την πληρώσετε με ένα κλικ, χωρίς να συμπληρώσετε ξανά τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="VQXo.tb">
+                <source>label.basket_reminder_ignore</source>
+                <target>Αν αλλάξατε γνώμη, δεν χρειάζεται να κάνετε τίποτα: αυτή η παραγγελία διαγράφεται αυτόματα μετά από %days% ημέρες, μαζί με τα στοιχεία που συμπληρώσατε.</target>
+            </trans-unit>
+            <trans-unit id=".jDW_P9">
+                <source>label.basket_reminder_pay</source>
+                <target>Πληρωμή της παραγγελίας μου</target>
+            </trans-unit>
+            <trans-unit id="CHw4Ao0">
+                <source>label.basket_reminder_second</source>
+                <target>Η παραγγελία σας δεν έχει ακόμη πληρωθεί. Αυτό είναι το τελευταίο μήνυμα που σας στέλνουμε σχετικά με αυτήν.</target>
+            </trans-unit>
+            <trans-unit id="2k6GVfP">
+                <source>label.basket_reminder_unsubscribe</source>
+                <target>Λαμβάνετε αυτό το μήνυμα επειδή κάνατε αυτή την παραγγελία χωρίς να την πληρώσετε. Για να μην ενημερώνεστε πλέον για αυτήν: %url%</target>
+            </trans-unit>
+            <trans-unit id="LD7JcTE">
+                <source>label.basket_reminder_unsubscribe_button</source>
+                <target>Διακοπή λήψης υπενθυμίσεων</target>
+            </trans-unit>
+            <trans-unit id="GilkGBL">
+                <source>label.basket_reminder_unsubscribe_confirm</source>
+                <target>Διακοπή των υπενθυμίσεων</target>
+            </trans-unit>
+            <trans-unit id="PlWktlj">
+                <source>label.basket_reminder_unsubscribed</source>
+                <target>Οι υπενθυμίσεις διακόπηκαν</target>
+            </trans-unit>
+            <trans-unit id="smYk0AL">
+                <source>label.basket_status_new</source>
+                <target>Νέο</target>
+            </trans-unit>
+            <trans-unit id="QvVraMh">
+                <source>label.basket_status_paid</source>
+                <target>Πληρωμένη</target>
+            </trans-unit>
+            <trans-unit id="s27dSTq">
+                <source>label.basket_status_refunded</source>
+                <target>Επιστράφηκε το ποσό</target>
+            </trans-unit>
+            <trans-unit id="tFsSVGR">
+                <source>label.basket_status_shipped</source>
+                <target>Απεσταλμένη</target>
+            </trans-unit>
+            <trans-unit id="lM7WrUI">
+                <source>label.basket_status_validated</source>
+                <target>Επιβεβαιωμένη</target>
+            </trans-unit>
+            <trans-unit id="XC.lbLS">
+                <source>label.basket_thanks</source>
+                <target>Σας ευχαριστούμε για την παραγγελία και την εμπιστοσύνη σας!</target>
+            </trans-unit>
+            <trans-unit id="WpVvGrq">
+                <source>label.baskets</source>
+                <target>Καλάθια</target>
+            </trans-unit>
+            <trans-unit id="4wcJtt6">
+                <source>label.billed_to</source>
+                <target>Τιμολόγηση προς</target>
+            </trans-unit>
+            <trans-unit id="ZfMfjHp">
+                <source>label.block_shipping</source>
+                <target>Έξοδα αποστολής</target>
+            </trans-unit>
+            <trans-unit id="9A7z8zX">
+                <source>label.block_shipping_description</source>
+                <target>Αναφέρει πόσο κοστίζει η παράδοση: το ποσό διαβάζεται από τον πίνακα εξόδων αποστολής και το όριο δωρεάν παράδοσης από τη διαμόρφωση του καταστήματος</target>
+            </trans-unit>
+            <trans-unit id="0pV09w2">
+                <source>label.block_shipping_note</source>
+                <target>Διευκρίνιση (προαιρετικά)</target>
+            </trans-unit>
+            <trans-unit id="yB865Qi">
+                <source>label.block_subscription_offers</source>
+                <target>Προγράμματα συνδρομής</target>
+            </trans-unit>
+            <trans-unit id="FZBxsZX">
+                <source>label.block_subscription_offers_cta_help</source>
+                <target>Εμφανίζεται μόνο στους επισκέπτες, κάτω από τα προγράμματα, και στη διεύθυνσή του οδηγεί και το κουμπί κάθε προγράμματος. Χωρίς κείμενο ή χωρίς διεύθυνση, τα κουμπιά οδηγούν στη σύνδεση.</target>
+            </trans-unit>
+            <trans-unit id="aYBHmtn">
+                <source>label.block_subscription_offers_cta_label</source>
+                <target>Κείμενο του κουμπιού</target>
+            </trans-unit>
+            <trans-unit id="wPSpRvj">
+                <source>label.block_subscription_offers_description</source>
+                <target>Οι συνδρομές προς πώληση δίπλα δίπλα, με τον μήνα ή με το έτος, μαζί με όσα εξοικονομούνται σε ετήσια βάση και όσα περιλαμβάνει η καθεμία</target>
+            </trans-unit>
+            <trans-unit id="t9d9.Qz">
+                <source>label.block_title</source>
+                <target>Τίτλος (προαιρετικά)</target>
+            </trans-unit>
+            <trans-unit id="Dvjcu4f">
+                <source>label.business_invoice</source>
+                <target>Τιμολόγιο στο όνομα επιχείρησης (προαιρετικά)</target>
+            </trans-unit>
+            <trans-unit id="pVZ2WV6">
+                <source>label.category_shop</source>
+                <target>Κατάστημα</target>
+            </trans-unit>
+            <trans-unit id="fYt2G8k">
+                <source>label.charged_undelivered</source>
+                <target>Παραγγελίες που εισπράχθηκαν αλλά δεν παραδόθηκαν</target>
+            </trans-unit>
+            <trans-unit id="rMc4Pre">
+                <source>label.choose_gateway</source>
+                <target>Πώς θέλετε να πληρώσετε;</target>
+            </trans-unit>
+            <trans-unit id="MXpeMi7">
+                <source>label.city</source>
+                <target>Πόλη</target>
+            </trans-unit>
+            <trans-unit id="iNYYeH9">
+                <source>label.code</source>
+                <target>Εκπτωτικός κωδικός ή δωροκάρτα</target>
+            </trans-unit>
+            <trans-unit id="ZFGlPbC">
+                <source>label.code_apply</source>
+                <target>Εφαρμογή</target>
+            </trans-unit>
+            <trans-unit id="TTURsI7">
+                <source>label.code_placeholder</source>
+                <target>Πληκτρολογήστε τον κωδικό σας</target>
+            </trans-unit>
+            <trans-unit id="QwIPz_y">
+                <source>label.code_promotional</source>
+                <target>Κωδικός</target>
+            </trans-unit>
+            <trans-unit id="bvur5RG">
+                <source>label.company</source>
+                <target>Επωνυμία επιχείρησης</target>
+            </trans-unit>
+            <trans-unit id="soKgtX1">
+                <source>label.confirm_order</source>
+                <target>Επιβεβαίωση της παραγγελίας σας</target>
+            </trans-unit>
+            <trans-unit id="LtIzslW">
+                <source>label.confirmation_email_sent</source>
+                <target>Σας στάλθηκε ένα email επιβεβαίωσης.</target>
+            </trans-unit>
+            <trans-unit id="f7w7ZE0">
+                <source>label.content</source>
+                <target>Περιεχόμενο</target>
+            </trans-unit>
+            <trans-unit id="O1_33s2">
+                <source>label.continue_shopping</source>
+                <target>Συνέχεια αγορών</target>
+            </trans-unit>
+            <trans-unit id="fEZoz_Y">
+                <source>label.contributor_help</source>
+                <target>Αφήστε ένα μήνυμα υποστήριξης αν το επιθυμείτε, θα εμφανιστεί στον ιστότοπο. Η υπογραφή θα χρησιμοποιηθεί σε περίπτωση δημοσίευσης.</target>
+            </trans-unit>
+            <trans-unit id="FpV5TI4">
+                <source>label.contributor_message</source>
+                <target>Μήνυμα του υποστηρικτή</target>
+            </trans-unit>
+            <trans-unit id="0oDXXjE">
+                <source>label.counterpart_with_shipping</source>
+                <target>Ανταμοιβή προς αποστολή</target>
+            </trans-unit>
+            <trans-unit id="ntZF4vd">
+                <source>label.counterpart_without_shipping</source>
+                <target>Ανταμοιβή χωρίς αποστολή</target>
+            </trans-unit>
+            <trans-unit id="UID7nSb">
+                <source>label.counterparts_shipped</source>
+                <target>Αποστολή των ανταμοιβών που παραγγέλθηκαν</target>
+            </trans-unit>
+            <trans-unit id="dVpp9GV">
+                <source>label.country</source>
+                <target>Χώρα</target>
+            </trans-unit>
+            <trans-unit id="emPIlPf">
+                <source>label.creation</source>
+                <target>Δημιουργία</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Πιστωτικό τιμολόγιο</target>
+            </trans-unit>
+            <trans-unit id="5rtvyyn">
+                <source>label.crowdfunding_information</source>
+                <target>Συμμετείχατε σε μια συμμετοχική χρηματοδότηση: σας στάλθηκε email με τις σχετικές πληροφορίες.</target>
+            </trans-unit>
+            <trans-unit id="AdZ6CDL">
+                <source>label.currency</source>
+                <target>Νόμισμα</target>
+            </trans-unit>
+            <trans-unit id="QkYrM9J">
+                <source>label.date</source>
+                <target>Ημερομηνία</target>
+            </trans-unit>
+            <trans-unit id="VAiO2A1">
+                <source>label.days</source>
+                <target>ημέρες</target>
+            </trans-unit>
+            <trans-unit id="FgT.mx7">
+                <source>label.decrease_quantity</source>
+                <target>Μείωση ποσότητας</target>
+            </trans-unit>
+            <trans-unit id="uoyeLTR">
+                <source>label.delivery</source>
+                <target>Παράδοση</target>
+            </trans-unit>
+            <trans-unit id="Zb4xuOb">
+                <source>label.description</source>
+                <target>Περιγραφή</target>
+            </trans-unit>
+            <trans-unit id="BzQ0sE9">
+                <source>label.digital_item</source>
+                <target>Ψηφιακό είδος</target>
+            </trans-unit>
+            <trans-unit id="zmXwlJ5">
+                <source>label.digital_items</source>
+                <target>Ψηφιακά προϊόντα</target>
+            </trans-unit>
+            <trans-unit id="SEjSKCY">
+                <source>label.discount</source>
+                <target>Έκπτωση</target>
+            </trans-unit>
+            <trans-unit id="VMB8nVD">
+                <source>label.discount_amount</source>
+                <target>Σταθερό ποσό</target>
+            </trans-unit>
+            <trans-unit id="K4.slkF">
+                <source>label.discount_kind</source>
+                <target>Τύπος</target>
+            </trans-unit>
+            <trans-unit id="JKqmM3E">
+                <source>label.discount_percentage</source>
+                <target>Ποσοστό</target>
+            </trans-unit>
+            <trans-unit id="Ot56xRJ">
+                <source>label.discount_value</source>
+                <target>Τιμή</target>
+            </trans-unit>
+            <trans-unit id=".QEn94j">
+                <source>label.discounts</source>
+                <target>Εκπτωτικοί κωδικοί</target>
+            </trans-unit>
+            <trans-unit id="tLGn0en">
+                <source>label.download</source>
+                <target>Λήψη</target>
+            </trans-unit>
+            <trans-unit id="rC5b8sL">
+                <source>label.download_credit_note</source>
+                <target>Λήψη πιστωτικού τιμολογίου</target>
+            </trans-unit>
+            <trans-unit id="_Z0psnt">
+                <source>label.download_information</source>
+                <target>Πληροφορίες λήψης</target>
+            </trans-unit>
+            <trans-unit id="0sJ4CoA">
+                <source>label.download_instructions</source>
+                <target>Χρησιμοποιήστε τους παρακάτω συνδέσμους για τη λήψη των αρχείων σας. Αυτοί οι σύνδεσμοι λήγουν σε %days% ημέρες.</target>
+            </trans-unit>
+            <trans-unit id="cgEq.1G">
+                <source>label.download_invoice</source>
+                <target>Λήψη τιμολογίου</target>
+            </trans-unit>
+            <trans-unit id="vg1gH_I">
+                <source>label.downloads_available</source>
+                <target>Οι ψηφιακές αγορές σας είναι διαθέσιμες.</target>
+            </trans-unit>
+            <trans-unit id="ykW6lkh">
+                <source>label.email</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="Vp2aRbL">
+                <source>label.empty_basket</source>
+                <target>Άδειασμα καλαθιού</target>
+            </trans-unit>
+            <trans-unit id="qYYYhPT">
+                <source>label.environment</source>
+                <target>Περιβάλλον</target>
+            </trans-unit>
+            <trans-unit id="7YIlu03">
+                <source>label.expected_delivery</source>
+                <target>Αναμενόμενη παράδοση</target>
+            </trans-unit>
+            <trans-unit id="J2sBc_e">
+                <source>label.export</source>
+                <target>Εξαγωγή</target>
+            </trans-unit>
+            <trans-unit id="07UesxF">
+                <source>label.filter_archived</source>
+                <target>Αρχειοθετημένες</target>
+            </trans-unit>
+            <trans-unit id="bVJj2UV">
+                <source>label.filter_new</source>
+                <target>Νέες</target>
+            </trans-unit>
+            <trans-unit id="r.Ka0OJ">
+                <source>label.filter_paid</source>
+                <target>Πληρωμένες</target>
+            </trans-unit>
+            <trans-unit id="G_hENuH">
+                <source>label.filter_validated</source>
+                <target>Επιβεβαιωμένες</target>
+            </trans-unit>
+            <trans-unit id="DCH0Xrv">
+                <source>label.follow_up</source>
+                <target>Θα επανέλθουμε πολύ σύντομα.</target>
+            </trans-unit>
+            <trans-unit id="LZ7Ha2O">
+                <source>label.free</source>
+                <target>Δωρεάν</target>
+            </trans-unit>
+            <trans-unit id="gQa2T9R">
+                <source>label.gateway</source>
+                <target>Πάροχος πληρωμών</target>
+            </trans-unit>
+            <trans-unit id="bHNHwZ9">
+                <source>label.gateway_revolut</source>
+                <target>Revolut</target>
+            </trans-unit>
+            <trans-unit id="ZPvwBwo">
+                <source>label.gateway_stripe</source>
+                <target>Τραπεζική κάρτα (Stripe)</target>
+            </trans-unit>
+            <trans-unit id="o4Orjtc">
+                <source>label.gift_card</source>
+                <target>Δωροκάρτα</target>
+            </trans-unit>
+            <trans-unit id="6wmo4jc">
+                <source>label.gift_card_back</source>
+                <target>Πίσω όψη</target>
+            </trans-unit>
+            <trans-unit id="FCszOOZ">
+                <source>label.gift_card_balance</source>
+                <target>Υπόλοιπο</target>
+            </trans-unit>
+            <trans-unit id="ybKisP8">
+                <source>label.gift_card_code</source>
+                <target>Κωδικός</target>
+            </trans-unit>
+            <trans-unit id="NOdGSCy">
+                <source>label.gift_card_code_after_payment</source>
+                <target>Ο κωδικός σας θα εμφανιστεί εδώ μετά την πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="oLJlmHU">
+                <source>label.gift_card_download</source>
+                <target>Εκτύπωση κάρτας</target>
+            </trans-unit>
+            <trans-unit id="LI3ltsC">
+                <source>label.gift_card_expired</source>
+                <target>Η ημερομηνία ισχύος αυτής της κάρτας έχει παρέλθει.</target>
+            </trans-unit>
+            <trans-unit id="ue9XrCZ">
+                <source>label.gift_card_inactive</source>
+                <target>Αυτή η κάρτα απενεργοποιήθηκε. Επικοινωνήστε μαζί μας αν πιστεύετε ότι πρόκειται για λάθος.</target>
+            </trans-unit>
+            <trans-unit id="kXlvk3Z">
+                <source>label.gift_card_issue</source>
+                <target>Έκδοση κάρτας</target>
+            </trans-unit>
+            <trans-unit id="p6WpIqm">
+                <source>label.gift_card_no_expiry</source>
+                <target>Χωρίς ημερομηνία λήξης</target>
+            </trans-unit>
+            <trans-unit id="rCzuwhA">
+                <source>label.gift_card_open</source>
+                <target>Άνοιγμα κάρτας</target>
+            </trans-unit>
+            <trans-unit id="Iyk3yrn">
+                <source>label.gift_card_recipient</source>
+                <target>Μια δωροκάρτα σας περιμένει</target>
+            </trans-unit>
+            <trans-unit id="EVCb5Rm">
+                <source>label.gift_card_recipient_email</source>
+                <target>Email του παραλήπτη</target>
+            </trans-unit>
+            <trans-unit id="y4sX4oD">
+                <source>label.gift_card_recipient_how</source>
+                <target>&lt;p&gt;Ανοίξτε την κάρτα για να δείτε την εικόνα της και να αποκαλύψετε τον κωδικό που θα χρησιμοποιήσετε στην παραγγελία σας. Κρατήστε αυτόν τον σύνδεσμο: με αυτόν επιστρέφετε στην κάρτα σας και παρακολουθείτε το υπόλοιπο που απομένει.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="bKWkMY8">
+                <source>label.gift_card_recipient_intro</source>
+                <target>&lt;p&gt;Καλά νέα: κάποιος σας χάρισε μια δωροκάρτα.&lt;br&gt;&lt;/p&gt;</target>
+            </trans-unit>
+            <trans-unit id="nwgaGkr">
+                <source>label.gift_card_recipient_message</source>
+                <target>Λίγα λόγια για τον παραλήπτη</target>
+            </trans-unit>
+            <trans-unit id="QCYOQab">
+                <source>label.gift_card_scratch_it</source>
+                <target>Ξύστε για να δείτε τον κωδικό</target>
+            </trans-unit>
+            <trans-unit id="wCTbnoG">
+                <source>label.gift_card_share</source>
+                <target>Διεύθυνση που θα δώσετε στον παραλήπτη:</target>
+            </trans-unit>
+            <trans-unit id="7KhNN1q">
+                <source>label.gift_card_share_url</source>
+                <target>Διεύθυνση της κάρτας</target>
+            </trans-unit>
+            <trans-unit id="wtztRwz">
+                <source>label.gift_card_show_back</source>
+                <target>Προβολή της πίσω όψης της κάρτας</target>
+            </trans-unit>
+            <trans-unit id="LiBkJyY">
+                <source>label.gift_card_show_front</source>
+                <target>Προβολή της μπροστινής όψης της κάρτας</target>
+            </trans-unit>
+            <trans-unit id="beBngi3">
+                <source>label.gift_card_spent</source>
+                <target>Το υπόλοιπο αυτής της κάρτας έχει εξαντληθεί.</target>
+            </trans-unit>
+            <trans-unit id="0jGo8cU">
+                <source>label.gift_card_test_mode</source>
+                <target>Αυτή η κάρτα δημιουργήθηκε κατά τη διάρκεια δοκιμής του καταστήματος: δεν αντιστοιχεί σε κανένα πραγματικό ποσό.</target>
+            </trans-unit>
+            <trans-unit id="GQfA1k1">
+                <source>label.gift_card_valid_until</source>
+                <target>Ισχύει έως</target>
+            </trans-unit>
+            <trans-unit id="njyVaZp">
+                <source>label.gift_cards</source>
+                <target>Δωροκάρτες</target>
+            </trans-unit>
+            <trans-unit id="2tIhBz8">
+                <source>label.gift_cards_bought</source>
+                <target>Οι δωροκάρτες σας</target>
+            </trans-unit>
+            <trans-unit id="k4WpwOT">
+                <source>label.guided_project_payment_archived_invoice</source>
+                <target>Εύρεση παλιάς παραγγελίας και του τιμολογίου της</target>
+            </trans-unit>
+            <trans-unit id="6CFbMit">
+                <source>label.guided_project_payment_author_statement</source>
+                <target>Ανάγνωση της εκκαθάρισης συγγραφέων</target>
+            </trans-unit>
+            <trans-unit id="uDn2cDu">
+                <source>label.guided_project_payment_basket_integrity</source>
+                <target>Ανάγνωση του ελέγχου των παραγγελιών</target>
+            </trans-unit>
+            <trans-unit id="Mo8tihS">
+                <source>label.guided_project_payment_charged_undelivered</source>
+                <target>Διευθέτηση παραγγελίας που εισπράχθηκε αλλά δεν παραδόθηκε</target>
+            </trans-unit>
+            <trans-unit id="oO8CncP">
+                <source>label.guided_project_payment_discount_code</source>
+                <target>Δημιουργία εκπτωτικού κωδικού</target>
+            </trans-unit>
+            <trans-unit id="MzgGLAW">
+                <source>label.guided_project_payment_export</source>
+                <target>Εξαγωγή των παραγγελιών</target>
+            </trans-unit>
+            <trans-unit id="FV6Btn0">
+                <source>label.guided_project_payment_gateway_setup</source>
+                <target>Σύνδεση του παρόχου πληρωμών</target>
+            </trans-unit>
+            <trans-unit id="mXJ10rx">
+                <source>label.guided_project_payment_gift_card_issue</source>
+                <target>Χειροκίνητη έκδοση δωροκάρτας</target>
+            </trans-unit>
+            <trans-unit id="tIExq3k">
+                <source>label.guided_project_payment_in_app_setup</source>
+                <target>Πώληση στην εφαρμογή για κινητά</target>
+            </trans-unit>
+            <trans-unit id="WrdSa1C">
+                <source>label.guided_project_payment_order_emails</source>
+                <target>Ορισμός αποστολέα στα email παραγγελιών</target>
+            </trans-unit>
+            <trans-unit id="svPZPHX">
+                <source>label.guided_project_payment_payment_link</source>
+                <target>Είσπραξη εκτός καταλόγου</target>
+            </trans-unit>
+            <trans-unit id="wdxstec">
+                <source>label.guided_project_payment_refund_check</source>
+                <target>Παρακολούθηση επιστροφής χρημάτων</target>
+            </trans-unit>
+            <trans-unit id="eVqjepW">
+                <source>label.guided_project_payment_shipping</source>
+                <target>Αποστολή των δεμάτων της ημέρας</target>
+            </trans-unit>
+            <trans-unit id="t0aGm66">
+                <source>label.guided_project_payment_shipping_grid</source>
+                <target>Σύνταξη του πίνακα εξόδων αποστολής</target>
+            </trans-unit>
+            <trans-unit id="lPGr4yv">
+                <source>label.guided_project_payment_shop_identity</source>
+                <target>Παρουσίαση του καταστήματος και των τιμολογίων του</target>
+            </trans-unit>
+            <trans-unit id="WqwyS0r">
+                <source>label.guided_project_payment_subscription_review</source>
+                <target>Ανάγνωση της συνδρομής ενός μέλους</target>
+            </trans-unit>
+            <trans-unit id="j0f9aZ6">
+                <source>label.guided_project_payment_test_mode</source>
+                <target>Ενεργοποίηση δοκιμαστικών πληρωμών</target>
+            </trans-unit>
+            <trans-unit id="FZYAus7">
+                <source>label.guided_project_payment_transaction_review</source>
+                <target>Εύρεση συναλλαγής στον πάροχό της</target>
+            </trans-unit>
+            <trans-unit id=".C8dpnr">
+                <source>label.guided_step_payment_archived_invoice_filter</source>
+                <target>Εμφανίστε τις αρχειοθετημένες</target>
+            </trans-unit>
+            <trans-unit id="WWjGhAh">
+                <source>label.guided_step_payment_archived_invoice_invoice</source>
+                <target>Ανοίξτε το τιμολόγιο</target>
+            </trans-unit>
+            <trans-unit id="25c9MCP">
+                <source>label.guided_step_payment_archived_invoice_open</source>
+                <target>Ανοίξτε τα καλάθια</target>
+            </trans-unit>
+            <trans-unit id="n3nGlfH">
+                <source>label.guided_step_payment_archived_invoice_search</source>
+                <target>Αναζητήστε την παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="HNetWxt">
+                <source>label.guided_step_payment_author_statement_month</source>
+                <target>Επιλέξτε τον μήνα</target>
+            </trans-unit>
+            <trans-unit id="ItgjS6i">
+                <source>label.guided_step_payment_author_statement_open</source>
+                <target>Ανοίξτε την εκκαθάριση συγγραφέων</target>
+            </trans-unit>
+            <trans-unit id="crOk3eP">
+                <source>label.guided_step_payment_author_statement_totals</source>
+                <target>Διαβάστε το μερίδιο κάθε συγγραφέα</target>
+            </trans-unit>
+            <trans-unit id="xppHcLR">
+                <source>label.guided_step_payment_basket_integrity_acknowledge</source>
+                <target>Σημάνετε μια γραμμή ως διευθετημένη</target>
+            </trans-unit>
+            <trans-unit id="bN8mDzz">
+                <source>label.guided_step_payment_basket_integrity_done</source>
+                <target>Ο έλεγχος διαβάστηκε</target>
+            </trans-unit>
+            <trans-unit id="YiZA_an">
+                <source>label.guided_step_payment_basket_integrity_offenders</source>
+                <target>Διαβάστε τη λίστα των παραγγελιών</target>
+            </trans-unit>
+            <trans-unit id="jgAek_O">
+                <source>label.guided_step_payment_basket_integrity_open</source>
+                <target>Ανοίξτε τον έλεγχο κατάστασης</target>
+            </trans-unit>
+            <trans-unit id="E1SLFxP">
+                <source>label.guided_step_payment_basket_integrity_rows</source>
+                <target>Εντοπίστε τις γραμμές των παραγγελιών</target>
+            </trans-unit>
+            <trans-unit id="LqLmmZT">
+                <source>label.guided_step_payment_basket_integrity_run</source>
+                <target>Επαναλάβετε τον έλεγχο</target>
+            </trans-unit>
+            <trans-unit id="DJ0QFB2">
+                <source>label.guided_step_payment_basket_integrity_status</source>
+                <target>Εμφανίστε όλες τις γραμμές</target>
+            </trans-unit>
+            <trans-unit id="jmqTHvd">
+                <source>label.guided_step_payment_charged_undelivered_open</source>
+                <target>Ανοίξτε τις επιβεβαιωμένες παραγγελίες</target>
+            </trans-unit>
+            <trans-unit id="iGQ4b2w">
+                <source>label.guided_step_payment_charged_undelivered_refund</source>
+                <target>Ή επιστρέψτε τα χρήματα</target>
+            </trans-unit>
+            <trans-unit id="u05Z0ay">
+                <source>label.guided_step_payment_charged_undelivered_retry</source>
+                <target>Επαναλάβετε την παράδοση</target>
+            </trans-unit>
+            <trans-unit id="liDibkq">
+                <source>label.guided_step_payment_discount_code_active</source>
+                <target>Αφήστε τον ενεργό</target>
+            </trans-unit>
+            <trans-unit id="UfV9AOP">
+                <source>label.guided_step_payment_discount_code_code</source>
+                <target>Επιλέξτε τον ίδιο τον κωδικό</target>
+            </trans-unit>
+            <trans-unit id="_OowT0t">
+                <source>label.guided_step_payment_discount_code_kind</source>
+                <target>Επιλέξτε τον τύπο</target>
+            </trans-unit>
+            <trans-unit id="AQB3XTL">
+                <source>label.guided_step_payment_discount_code_limits</source>
+                <target>Ορίστε τα όριά του</target>
+            </trans-unit>
+            <trans-unit id="G1LJ7Ko">
+                <source>label.guided_step_payment_discount_code_live</source>
+                <target>Ο κωδικός ισχύει</target>
+            </trans-unit>
+            <trans-unit id="1.0YuXf">
+                <source>label.guided_step_payment_discount_code_new</source>
+                <target>Προσθέστε έναν κωδικό</target>
+            </trans-unit>
+            <trans-unit id="bNC5f.Z">
+                <source>label.guided_step_payment_discount_code_open</source>
+                <target>Ανοίξτε τους εκπτωτικούς κωδικούς</target>
+            </trans-unit>
+            <trans-unit id="s3NTGko">
+                <source>label.guided_step_payment_discount_code_save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="QUv74i3">
+                <source>label.guided_step_payment_discount_code_value</source>
+                <target>Ορίστε πόσο αφαιρεί</target>
+            </trans-unit>
+            <trans-unit id="fZraFlM">
+                <source>label.guided_step_payment_export_format</source>
+                <target>Επιλέξτε τη μορφή</target>
+            </trans-unit>
+            <trans-unit id="d1IQ_I5">
+                <source>label.guided_step_payment_export_open</source>
+                <target>Ανοίξτε τα καλάθια</target>
+            </trans-unit>
+            <trans-unit id="Q82Y98D">
+                <source>label.guided_step_payment_export_payments</source>
+                <target>Και οι πληρωμές</target>
+            </trans-unit>
+            <trans-unit id="26tqXwn">
+                <source>label.guided_step_payment_gateway_setup_check</source>
+                <target>Βεβαιωθείτε ότι τα κλειδιά λειτουργούν</target>
+            </trans-unit>
+            <trans-unit id="6w8mo5W">
+                <source>label.guided_step_payment_gateway_setup_default</source>
+                <target>Επιλέξτε τον πάροχο που προτείνεται πρώτος</target>
+            </trans-unit>
+            <trans-unit id="eWJ7500">
+                <source>label.guided_step_payment_gateway_setup_key</source>
+                <target>Τροποποιήστε το μυστικό κλειδί</target>
+            </trans-unit>
+            <trans-unit id="oZdzY_i">
+                <source>label.guided_step_payment_gateway_setup_open</source>
+                <target>Ανοίξτε τα κλειδιά της ομάδας «Πληρωμή»</target>
+            </trans-unit>
+            <trans-unit id="jmrL0Z4">
+                <source>label.guided_step_payment_gateway_setup_value</source>
+                <target>Επικολλήστε το κλειδί</target>
+            </trans-unit>
+            <trans-unit id="mgS4mHP">
+                <source>label.guided_step_payment_gateway_setup_webhook</source>
+                <target>Αποθηκεύστε το μυστικό του webhook</target>
+            </trans-unit>
+            <trans-unit id="RTgQnIQ">
+                <source>label.guided_step_payment_gift_card_issue_amount</source>
+                <target>Ορίστε το ποσό</target>
+            </trans-unit>
+            <trans-unit id="R2NKjvo">
+                <source>label.guided_step_payment_gift_card_issue_code</source>
+                <target>Αντιγράψτε τον κωδικό</target>
+            </trans-unit>
+            <trans-unit id="B88BVbS">
+                <source>label.guided_step_payment_gift_card_issue_confirm</source>
+                <target>Εκδώστε την κάρτα</target>
+            </trans-unit>
+            <trans-unit id="TDAYJJM">
+                <source>label.guided_step_payment_gift_card_issue_deactivate</source>
+                <target>Απενεργοποιήστε την</target>
+            </trans-unit>
+            <trans-unit id="IPVJL.w">
+                <source>label.guided_step_payment_gift_card_issue_edit</source>
+                <target>Βρείτε μια κάρτα που χάθηκε ή κλάπηκε</target>
+            </trans-unit>
+            <trans-unit id="3y0wVwC">
+                <source>label.guided_step_payment_gift_card_issue_link</source>
+                <target>Βρείτε τον σύνδεσμο της κάρτας</target>
+            </trans-unit>
+            <trans-unit id="yKwKXwN">
+                <source>label.guided_step_payment_gift_card_issue_open</source>
+                <target>Ανοίξτε τις δωροκάρτες</target>
+            </trans-unit>
+            <trans-unit id="v82mhFM">
+                <source>label.guided_step_payment_gift_card_issue_save</source>
+                <target>Αποθηκεύστε</target>
+            </trans-unit>
+            <trans-unit id="P1ibJDX">
+                <source>label.guided_step_payment_gift_card_issue_start</source>
+                <target>Ανοίξτε τη φόρμα έκδοσης</target>
+            </trans-unit>
+            <trans-unit id="_bNlvel">
+                <source>label.guided_step_payment_gift_card_issue_validity</source>
+                <target>Ορίστε ημερομηνία λήξης ή καμία</target>
+            </trans-unit>
+            <trans-unit id="YAizedz">
+                <source>label.guided_step_payment_in_app_setup_key</source>
+                <target>Τροποποιήστε μια ρύθμιση του καταστήματος εφαρμογών</target>
+            </trans-unit>
+            <trans-unit id="0TFp0_L">
+                <source>label.guided_step_payment_in_app_setup_notifications</source>
+                <target>Δηλώστε τις διευθύνσεις για τις επιστροφές χρημάτων</target>
+            </trans-unit>
+            <trans-unit id="8egMkCy">
+                <source>label.guided_step_payment_in_app_setup_open</source>
+                <target>Ανοίξτε τα κλειδιά της ομάδας «Πληρωμή»</target>
+            </trans-unit>
+            <trans-unit id="AETAB6H">
+                <source>label.guided_step_payment_in_app_setup_publish</source>
+                <target>Δημοσιεύστε τα προϊόντα</target>
+            </trans-unit>
+            <trans-unit id="RUf_4vn">
+                <source>label.guided_step_payment_in_app_setup_sandbox</source>
+                <target>Ορίστε τους δοκιμαστικούς λογαριασμούς σας</target>
+            </trans-unit>
+            <trans-unit id="0PdPhme">
+                <source>label.guided_step_payment_in_app_setup_value</source>
+                <target>Επικολλήστε την τιμή</target>
+            </trans-unit>
+            <trans-unit id="TgrvbnF">
+                <source>label.guided_step_payment_order_emails_done</source>
+                <target>Τα email έχουν τον αποστολέα σας</target>
+            </trans-unit>
+            <trans-unit id="itqMApB">
+                <source>label.guided_step_payment_order_emails_key</source>
+                <target>Τροποποιήστε τη διεύθυνση αποστολής</target>
+            </trans-unit>
+            <trans-unit id="a58rpcv">
+                <source>label.guided_step_payment_order_emails_open</source>
+                <target>Ανοίξτε τις ρυθμίσεις της ομάδας «Πληρωμή»</target>
+            </trans-unit>
+            <trans-unit id="mnPLB2e">
+                <source>label.guided_step_payment_order_emails_value</source>
+                <target>Πληκτρολογήστε τη διεύθυνση</target>
+            </trans-unit>
+            <trans-unit id="_7abQeC">
+                <source>label.guided_step_payment_payment_link_amount</source>
+                <target>Ορίστε το ποσό</target>
+            </trans-unit>
+            <trans-unit id="Cb1Sl7_">
+                <source>label.guided_step_payment_payment_link_create</source>
+                <target>Γράψτε την παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="kjy71J_">
+                <source>label.guided_step_payment_payment_link_description</source>
+                <target>Διευκρινίστε τι πληρώνεται</target>
+            </trans-unit>
+            <trans-unit id="Ba3GYYX">
+                <source>label.guided_step_payment_payment_link_email</source>
+                <target>Συμπληρώστε τη διεύθυνση του πελάτη</target>
+            </trans-unit>
+            <trans-unit id="iGosKEr">
+                <source>label.guided_step_payment_payment_link_label</source>
+                <target>Ονομάστε αυτό που εισπράττεται</target>
+            </trans-unit>
+            <trans-unit id="V1e73rr">
+                <source>label.guided_step_payment_payment_link_open</source>
+                <target>Ανοίξτε τα καλάθια</target>
+            </trans-unit>
+            <trans-unit id="DLUGUip">
+                <source>label.guided_step_payment_payment_link_start</source>
+                <target>Ανοίξτε τη φόρμα</target>
+            </trans-unit>
+            <trans-unit id="xhwf0i6">
+                <source>label.guided_step_payment_refund_check_detail</source>
+                <target>Ανοίξτε μια παραγγελία με επιστροφή χρημάτων</target>
+            </trans-unit>
+            <trans-unit id="rx88bG5">
+                <source>label.guided_step_payment_refund_check_fields</source>
+                <target>Διαβάστε τι άλλαξε η επιστροφή χρημάτων</target>
+            </trans-unit>
+            <trans-unit id="ZTHgJYl">
+                <source>label.guided_step_payment_refund_check_open</source>
+                <target>Ανοίξτε τις παραγγελίες με επιστροφή χρημάτων</target>
+            </trans-unit>
+            <trans-unit id="01Ctvcm">
+                <source>label.guided_step_payment_shipping_done</source>
+                <target>Η αποστολή της ημέρας ολοκληρώθηκε</target>
+            </trans-unit>
+            <trans-unit id="BqrDqDa">
+                <source>label.guided_step_payment_shipping_filter</source>
+                <target>Περιοριστείτε στις πληρωμένες παραγγελίες</target>
+            </trans-unit>
+            <trans-unit id="zR9aQoA">
+                <source>label.guided_step_payment_shipping_grid_active</source>
+                <target>Ενεργοποιήστε τη ζώνη</target>
+            </trans-unit>
+            <trans-unit id="E_gPp.0">
+                <source>label.guided_step_payment_shipping_grid_check</source>
+                <target>Ελέγξτε τον πίνακα εξόδων αποστολής</target>
+            </trans-unit>
+            <trans-unit id="q1DMjxd">
+                <source>label.guided_step_payment_shipping_grid_countries</source>
+                <target>Επιλέξτε τις χώρες</target>
+            </trans-unit>
+            <trans-unit id="mDsY7oh">
+                <source>label.guided_step_payment_shipping_grid_name</source>
+                <target>Ονομάστε τη ζώνη</target>
+            </trans-unit>
+            <trans-unit id="7VU5DT9">
+                <source>label.guided_step_payment_shipping_grid_new</source>
+                <target>Προσθέστε μια ζώνη</target>
+            </trans-unit>
+            <trans-unit id="MjvWvyX">
+                <source>label.guided_step_payment_shipping_grid_open</source>
+                <target>Ανοίξτε τις ζώνες παράδοσης</target>
+            </trans-unit>
+            <trans-unit id="Mwe6hZg">
+                <source>label.guided_step_payment_shipping_grid_rates</source>
+                <target>Γράψτε τα κλιμάκια βάρους</target>
+            </trans-unit>
+            <trans-unit id="R6wrbyF">
+                <source>label.guided_step_payment_shipping_labels</source>
+                <target>Εκτυπώστε τις ετικέτες</target>
+            </trans-unit>
+            <trans-unit id="wXO0d7J">
+                <source>label.guided_step_payment_shipping_open</source>
+                <target>Ανοίξτε τα καλάθια</target>
+            </trans-unit>
+            <trans-unit id="LAsA5aU">
+                <source>label.guided_step_payment_shipping_send</source>
+                <target>Σημάνετε μια παραγγελία ως απεσταλμένη</target>
+            </trans-unit>
+            <trans-unit id="44Wiu9j">
+                <source>label.guided_step_payment_shop_identity_invoice</source>
+                <target>Γράψτε τις ενδείξεις των τιμολογίων</target>
+            </trans-unit>
+            <trans-unit id="2BnWpMa">
+                <source>label.guided_step_payment_shop_identity_key</source>
+                <target>Τροποποιήστε μια ρύθμιση</target>
+            </trans-unit>
+            <trans-unit id="kkZT_vt">
+                <source>label.guided_step_payment_shop_identity_open</source>
+                <target>Ανοίξτε τις ρυθμίσεις της ομάδας «Κατάστημα»</target>
+            </trans-unit>
+            <trans-unit id="WpbIKDN">
+                <source>label.guided_step_payment_shop_identity_value</source>
+                <target>Εισαγάγετε την τιμή</target>
+            </trans-unit>
+            <trans-unit id="FZlNi0R">
+                <source>label.guided_step_payment_subscription_review_detail</source>
+                <target>Ανοίξτε τις λεπτομέρειες μιας συνδρομής</target>
+            </trans-unit>
+            <trans-unit id="V8dUZ1N">
+                <source>label.guided_step_payment_subscription_review_open</source>
+                <target>Ανοίξτε τις συνδρομές</target>
+            </trans-unit>
+            <trans-unit id="KtXTmMs">
+                <source>label.guided_step_payment_subscription_review_orders</source>
+                <target>Βρείτε τις παραγγελίες της</target>
+            </trans-unit>
+            <trans-unit id="CxOYCi2">
+                <source>label.guided_step_payment_test_mode_check</source>
+                <target>Ελέγξτε τη διαδικασία πληρωμής από την πλευρά του πελάτη</target>
+            </trans-unit>
+            <trans-unit id="EihjDK5">
+                <source>label.guided_step_payment_test_mode_disable</source>
+                <target>Απενεργοποιήστε τη δοκιμαστική λειτουργία</target>
+            </trans-unit>
+            <trans-unit id="8NbSp7o">
+                <source>label.guided_step_payment_test_mode_done</source>
+                <target>Οι πραγματικές πληρωμές συνεχίζονται</target>
+            </trans-unit>
+            <trans-unit id="OMVnO0q">
+                <source>label.guided_step_payment_test_mode_enable</source>
+                <target>Ενεργοποιήστε τη δοκιμαστική λειτουργία</target>
+            </trans-unit>
+            <trans-unit id="4HfWh43">
+                <source>label.guided_step_payment_test_mode_open</source>
+                <target>Ανοίξτε τον πίνακα ελέγχου</target>
+            </trans-unit>
+            <trans-unit id="7_lnp86">
+                <source>label.guided_step_payment_transaction_review_basket</source>
+                <target>Βρείτε ολόκληρη την παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="Igcyc2l">
+                <source>label.guided_step_payment_transaction_review_detail</source>
+                <target>Ανοίξτε τις λεπτομέρειες μιας πληρωμής</target>
+            </trans-unit>
+            <trans-unit id="aIyR0Sb">
+                <source>label.guided_step_payment_transaction_review_open</source>
+                <target>Ανοίξτε τις πληρωμές</target>
+            </trans-unit>
+            <trans-unit id="wCMXSgW">
+                <source>label.guided_step_payment_transaction_review_provider</source>
+                <target>Δείτε τη συναλλαγή στον πάροχο</target>
+            </trans-unit>
+            <trans-unit id="aXCv0Nx">
+                <source>label.health_check_advice_basket_offender</source>
+                <target>%order% - %info%</target>
+            </trans-unit>
+            <trans-unit id="xuhM4fV">
+                <source>label.health_check_advice_basket_offenders</source>
+                <target>Παραγγελίες που αφορά: %count%</target>
+            </trans-unit>
+            <trans-unit id="PHRD_Hz">
+                <source>label.health_check_basket_amount_mismatch</source>
+                <target>Εισπραχθέντα ποσά σε σύγκριση με τις παραγγελίες</target>
+            </trans-unit>
+            <trans-unit id="p.EnhFk">
+                <source>label.health_check_basket_amount_mismatch_ko</source>
+                <target>Παραγγελίες που εισπράχθηκαν με ποσό ή νόμισμα διαφορετικό από το δικό τους: %count%</target>
+            </trans-unit>
+            <trans-unit id="T.Trifm">
+                <source>label.health_check_basket_amount_mismatch_ok</source>
+                <target>Κάθε πληρωμή αντιστοιχεί στο ποσό της παραγγελίας της</target>
+            </trans-unit>
+            <trans-unit id=".zDZQfQ">
+                <source>label.health_check_basket_charged_not_delivered</source>
+                <target>Πληρωμές που εισπράχθηκαν χωρίς να παραδοθεί η παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="DLHie5D">
+                <source>label.health_check_basket_charged_not_delivered_ko</source>
+                <target>Πληρωμές που επιβεβαίωσε ο πάροχος, αλλά η παραγγελία τους δεν παραδόθηκε ποτέ: %count%</target>
+            </trans-unit>
+            <trans-unit id="pcrDQgN">
+                <source>label.health_check_basket_charged_not_delivered_ok</source>
+                <target>Για κάθε επιβεβαιωμένη πληρωμή η παραγγελία έχει παραδοθεί</target>
+            </trans-unit>
+            <trans-unit id="Mh90rI6">
+                <source>label.health_check_basket_check_failed</source>
+                <target>Δεν ήταν δυνατή η εκτέλεση του ελέγχου: %message%</target>
+            </trans-unit>
+            <trans-unit id="oZFEUwz">
+                <source>label.health_check_basket_delivered_unpaid</source>
+                <target>Παραγγελίες που παραδόθηκαν χωρίς επιβεβαιωμένη πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="ahowYx5">
+                <source>label.health_check_basket_delivered_unpaid_ko</source>
+                <target>Παραγγελίες που παραδόθηκαν χωρίς αντίστοιχη πληρωμή: %count%</target>
+            </trans-unit>
+            <trans-unit id="_5pVPLf">
+                <source>label.health_check_basket_delivered_unpaid_ok</source>
+                <target>Για κάθε παραγγελία που παραδόθηκε η πληρωμή έχει επιβεβαιωθεί</target>
+            </trans-unit>
+            <trans-unit id="bQ.4H.f">
+                <source>label.health_check_basket_missing_number</source>
+                <target>Παραγγελίες που παραδόθηκαν χωρίς αριθμό τιμολογίου</target>
+            </trans-unit>
+            <trans-unit id="fmXOfTK">
+                <source>label.health_check_basket_missing_number_ko</source>
+                <target>Παραγγελίες που παραδόθηκαν και για τις οποίες δεν θα μπορεί να εκδοθεί τιμολόγιο: %count%</target>
+            </trans-unit>
+            <trans-unit id="00.FtKA">
+                <source>label.health_check_basket_missing_number_ok</source>
+                <target>Κάθε παραγγελία που παραδόθηκε έχει τον αριθμό τιμολογίου της</target>
+            </trans-unit>
+            <trans-unit id="YGCzg0m">
+                <source>label.health_check_basket_total_mismatch</source>
+                <target>Γραμμές παραγγελίας σε σύγκριση με τα αποθηκευμένα σύνολα</target>
+            </trans-unit>
+            <trans-unit id="2qtG5lP">
+                <source>label.health_check_basket_total_mismatch_ko</source>
+                <target>Παραγγελίες των οποίων οι γραμμές δεν συμφωνούν με το δικό τους σύνολο: %count%</target>
+            </trans-unit>
+            <trans-unit id="zp1pp2z">
+                <source>label.health_check_basket_total_mismatch_ok</source>
+                <target>Κάθε παραγγελία συμφωνεί με το σύνολο που έχει αποθηκευτεί δίπλα της</target>
+            </trans-unit>
+            <trans-unit id="FvQFIBO">
+                <source>label.health_check_basket_unresolvable_items</source>
+                <target>Καλάθια με είδος που δεν υπάρχει πλέον</target>
+            </trans-unit>
+            <trans-unit id="qLWPvaq">
+                <source>label.health_check_basket_unresolvable_items_ko</source>
+                <target>Καλάθια που θα απορριφθούν κατά την παραγγελία χωρίς να ειδοποιηθεί κανείς: %count%</target>
+            </trans-unit>
+            <trans-unit id="zdD8LGj">
+                <source>label.health_check_basket_unresolvable_items_ok</source>
+                <target>Κάθε καλάθι σε αναμονή πληρωμής μπορεί ακόμη να παραγγελθεί</target>
+            </trans-unit>
+            <trans-unit id="gJn3sOU">
+                <source>label.health_check_shipping_default_zone</source>
+                <target>Προεπιλεγμένη ζώνη παράδοσης</target>
+            </trans-unit>
+            <trans-unit id="aq3sSYY">
+                <source>label.health_check_shipping_default_zone_none</source>
+                <target>Καμία προεπιλεγμένη ζώνη: μια παραγγελία προς χώρα που δεν αναφέρεται σε καμία ζώνη απορρίπτεται</target>
+            </trans-unit>
+            <trans-unit id="Uh8crwT">
+                <source>label.health_check_shipping_default_zone_ok</source>
+                <target>Η προεπιλεγμένη ζώνη είναι «%zone%»</target>
+            </trans-unit>
+            <trans-unit id="gmd8MM4">
+                <source>label.health_check_shipping_default_zone_several</source>
+                <target>Περισσότερες από μία προεπιλεγμένες ζώνες (%zones%): αποφασίζει εκείνη που διαβάζεται πρώτη</target>
+            </trans-unit>
+            <trans-unit id="R4wAKkG">
+                <source>label.health_check_shipping_grid</source>
+                <target>Πίνακας εξόδων αποστολής</target>
+            </trans-unit>
+            <trans-unit id="6dcoFSH">
+                <source>label.health_check_shipping_grid_empty</source>
+                <target>Καμία ενεργή ζώνη παράδοσης: όλα τα δέματα φεύγουν με δωρεάν αποστολή</target>
+            </trans-unit>
+            <trans-unit id="1pUxt_T">
+                <source>label.health_check_shipping_grid_unneeded</source>
+                <target>Καμία ζώνη παράδοσης, καθώς δεν πωλείται τίποτα που να αποστέλλεται</target>
+            </trans-unit>
+            <trans-unit id="hS9TSSs">
+                <source>label.health_check_shipping_zones</source>
+                <target>Ζώνες παράδοσης σε σύγκριση με όσα καλύπτουν</target>
+            </trans-unit>
+            <trans-unit id="yTZr5Yt">
+                <source>label.health_check_shipping_zones_empty</source>
+                <target>Ζώνες παράδοσης χωρίς τιμή</target>
+            </trans-unit>
+            <trans-unit id="g_tfMtU">
+                <source>label.health_check_shipping_zones_empty_ko</source>
+                <target>Ζώνες χωρίς κανένα κλιμάκιο, από τις οποίες κάθε δέμα φεύγει με δωρεάν αποστολή (πλήθος: %count%): %names%</target>
+            </trans-unit>
+            <trans-unit id="94Ci8Jn">
+                <source>label.health_check_shipping_zones_empty_ok</source>
+                <target>Ζώνες, καθεμία με τουλάχιστον ένα κλιμάκιο: %count%</target>
+            </trans-unit>
+            <trans-unit id="yHTHjr8">
+                <source>label.health_check_shipping_zones_ko</source>
+                <target>Ζώνες που απορρίπτουν δέμα βαρύτερο από το τελευταίο κλιμάκιό τους (πλήθος: %count%): %names%</target>
+            </trans-unit>
+            <trans-unit id="MDuGLOR">
+                <source>label.health_check_shipping_zones_ok</source>
+                <target>Ζώνες που καλύπτουν όλες και το βαρύτερο δέμα: %count%</target>
+            </trans-unit>
+            <trans-unit id="ZS2Jcue">
+                <source>label.holder</source>
+                <target>Κάτοχος</target>
+            </trans-unit>
+            <trans-unit id="x86UrIw">
+                <source>label.including_vat</source>
+                <target>εκ των οποίων ΦΠΑ</target>
+            </trans-unit>
+            <trans-unit id="C2O5zPE">
+                <source>label.including_vat_rate</source>
+                <target>εκ των οποίων ΦΠΑ %rate%%</target>
+            </trans-unit>
+            <trans-unit id="MG2va5T">
+                <source>label.increase_quantity</source>
+                <target>Αύξηση ποσότητας</target>
+            </trans-unit>
+            <trans-unit id="W7c5xwF">
+                <source>label.info_author_statement</source>
+                <target>Όσα απέφεραν τα έργα κάθε συγγραφέα σε έναν μήνα και το μερίδιο που του αναλογεί. Κάθε συγγραφέας βλέπει μόνο τις δικές του γραμμές.</target>
+            </trans-unit>
+            <trans-unit id="pP.iGmX">
+                <source>label.info_basket</source>
+                <target>Όλα τα καλάθια που επιβεβαίωσε ένας πελάτης, είτε η πληρωμή ολοκληρώθηκε είτε όχι.</target>
+            </trans-unit>
+            <trans-unit id="Lt_mG9O">
+                <source>label.info_discount</source>
+                <target>Οι εκπτωτικοί κωδικοί που γράφει και διανέμει το κατάστημα, με το ποσό που αφαιρεί ο καθένας και πόσες φορές μπορεί ακόμη να χρησιμοποιηθεί.</target>
+            </trans-unit>
+            <trans-unit id="JS_tnVE">
+                <source>label.info_gift_card</source>
+                <target>Οι δωροκάρτες που πωλήθηκαν, με το υπόλοιπό τους και την παραγγελία που τις εξέδωσε, καθώς και όσες εκδόθηκαν χειροκίνητα από αυτή την οθόνη.</target>
+            </trans-unit>
+            <trans-unit id="V9kI0CJ">
+                <source>label.info_payment</source>
+                <target>Όλες οι πληρωμές που εισπράχθηκαν, με το αναγνωριστικό της συναλλαγής στον πάροχο.</target>
+            </trans-unit>
+            <trans-unit id="vfgwC1x">
+                <source>label.info_shipping_zone</source>
+                <target>Οι ζώνες παράδοσης και οι τιμές τους ανά βάρος, που διαβάζονται κατά την πληρωμή για κάθε δέμα.</target>
+            </trans-unit>
+            <trans-unit id="be.BENV">
+                <source>label.info_store_purchase</source>
+                <target>Οι αγορές που έγιναν στην εφαρμογή για κινητά, που καταγράφονται όταν τις επιβεβαιώσει η Apple ή η Google, με τον λογαριασμό που τις έλαβε και τυχόν επιστροφή χρημάτων.</target>
+            </trans-unit>
+            <trans-unit id="O2e9IcL">
+                <source>label.info_subscription</source>
+                <target>Οι συνδρομές των μελών, που ενημερώνονται από τον πάροχο πληρωμών. Κάθε πληρωμένη περίοδος είναι μια παραγγελία, με το τιμολόγιό της.</target>
+            </trans-unit>
+            <trans-unit id="xsfKfLg">
+                <source>label.initial_amount</source>
+                <target>Αρχικό ποσό</target>
+            </trans-unit>
+            <trans-unit id="pEhmg5z">
+                <source>label.invoice</source>
+                <target>Τιμολόγιο</target>
+            </trans-unit>
+            <trans-unit id="UuHdw7y">
+                <source>label.is_finished</source>
+                <target>Ολοκληρώθηκε;</target>
+            </trans-unit>
+            <trans-unit id="1fYA19F">
+                <source>label.is_refunded</source>
+                <target>Επιστράφηκε το ποσό</target>
+            </trans-unit>
+            <trans-unit id="6PGWM7c">
+                <source>label.items_shipped</source>
+                <target>Αποστολή των ειδών που παραγγέλθηκαν</target>
+            </trans-unit>
+            <trans-unit id="d9tKXhO">
+                <source>label.limited_quantity</source>
+                <target>Περιορισμένη ποσότητα</target>
+            </trans-unit>
+            <trans-unit id="NEGWKgh">
+                <source>label.max_uses</source>
+                <target>Μέγιστος αριθμός χρήσεων</target>
+            </trans-unit>
+            <trans-unit id="Qogqhpo">
+                <source>label.message</source>
+                <target>Μήνυμα</target>
+            </trans-unit>
+            <trans-unit id="rEc5p7e">
+                <source>label.message_user</source>
+                <target>Μήνυμα του χρήστη</target>
+            </trans-unit>
+            <trans-unit id="C5gGlKy">
+                <source>label.minimum_total</source>
+                <target>Ελάχιστο καλάθι</target>
+            </trans-unit>
+            <trans-unit id="baXk6pr">
+                <source>label.modification</source>
+                <target>Τροποποίηση</target>
+            </trans-unit>
+            <trans-unit id="pFQB72.">
+                <source>label.my_downloads</source>
+                <target>Οι λήψεις μου</target>
+            </trans-unit>
+            <trans-unit id="unxSlSL">
+                <source>label.my_orders</source>
+                <target>Οι παραγγελίες μου</target>
+            </trans-unit>
+            <trans-unit id="KdgCmKd">
+                <source>label.my_subscriptions</source>
+                <target>Οι συνδρομές μου</target>
+            </trans-unit>
+            <trans-unit id="aSiMEIt">
+                <source>label.name</source>
+                <target>Όνομα</target>
+            </trans-unit>
+            <trans-unit id="JPMryxf">
+                <source>label.offered</source>
+                <target>Δωρεάν</target>
+            </trans-unit>
+            <trans-unit id="MJmeESi">
+                <source>label.order</source>
+                <target>Παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="csQwlhc">
+                <source>label.order_number</source>
+                <target>Αρ. παραγγελίας</target>
+            </trans-unit>
+            <trans-unit id="ZF1Zu4q">
+                <source>label.ordered_items</source>
+                <target>Είδη που παραγγέλθηκαν</target>
+            </trans-unit>
+            <trans-unit id="foQphvR">
+                <source>label.partial_refunds</source>
+                <target>Παραγγελίες με μερική επιστροφή χρημάτων</target>
+            </trans-unit>
+            <trans-unit id="CtBIYWp">
+                <source>label.pay</source>
+                <target>Πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="miwkZr5">
+                <source>label.pay_for_someone</source>
+                <target>Πληρωμή παραγγελίας</target>
+            </trans-unit>
+            <trans-unit id="rqgdhN4">
+                <source>label.payment</source>
+                <target>Πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="oBMb_V0">
+                <source>label.payment_confirming</source>
+                <target>Επιβεβαίωση της πληρωμής σε εξέλιξη</target>
+            </trans-unit>
+            <trans-unit id="QqBUjYP">
+                <source>label.payment_confirming_info</source>
+                <target>Η πληρωμή σας ελέγχεται από τον πάροχό μας. Μόλις επιβεβαιωθεί, η παραγγελία σας καταχωρίζεται και λαμβάνετε ένα email επιβεβαίωσης. Δεν χρειάζεται να κάνετε τίποτα άλλο.</target>
+            </trans-unit>
+            <trans-unit id="ma8Bmbh">
+                <source>label.payment_gateway_unavailable</source>
+                <target>Κανένα ενεργό σύστημα πληρωμής</target>
+            </trans-unit>
+            <trans-unit id="w..v0cE">
+                <source>label.payment_keys_missing</source>
+                <target>Λείπουν τα κλειδιά πληρωμής</target>
+            </trans-unit>
+            <trans-unit id="wk9vvea">
+                <source>label.payment_link</source>
+                <target>Σύνδεσμος πληρωμής</target>
+            </trans-unit>
+            <trans-unit id="8ezv3M_">
+                <source>label.payment_link_amount</source>
+                <target>Ποσό με ΦΠΑ</target>
+            </trans-unit>
+            <trans-unit id="8KQNOvt">
+                <source>label.payment_link_create</source>
+                <target>Δημιουργία συνδέσμου</target>
+            </trans-unit>
+            <trans-unit id="HDY6aUt">
+                <source>label.payment_link_label</source>
+                <target>Ετικέτα</target>
+            </trans-unit>
+            <trans-unit id="LDnlUox">
+                <source>label.payment_link_url</source>
+                <target>Σύνδεσμος προς αποστολή στον πελάτη:</target>
+            </trans-unit>
+            <trans-unit id="VEkPA.t">
+                <source>label.payment_method</source>
+                <target>Τρόπος</target>
+            </trans-unit>
+            <trans-unit id="w7ZbnjG">
+                <source>label.payment_sample_zone_around</source>
+                <target>Ευρωπαϊκή Ένωση και Ελβετία</target>
+            </trans-unit>
+            <trans-unit id="Mn09sfP">
+                <source>label.payment_sample_zone_elsewhere</source>
+                <target>Υπόλοιπος κόσμος</target>
+            </trans-unit>
+            <trans-unit id="lVHkErE">
+                <source>label.payment_sample_zone_home</source>
+                <target>Μητροπολιτική Γαλλία</target>
+            </trans-unit>
+            <trans-unit id="huCp9xV">
+                <source>label.payment_test_mode_disable</source>
+                <target>Απενεργοποίηση δοκιμαστικών πληρωμών</target>
+            </trans-unit>
+            <trans-unit id="bBeQB6T">
+                <source>label.payment_test_mode_enable</source>
+                <target>Ενεργοποίηση δοκιμαστικών πληρωμών</target>
+            </trans-unit>
+            <trans-unit id="qLtY6uL">
+                <source>label.payments</source>
+                <target>Πληρωμές</target>
+            </trans-unit>
+            <trans-unit id="rnEujBk">
+                <source>label.physical_item</source>
+                <target>Υλικό είδος</target>
+            </trans-unit>
+            <trans-unit id="kSelYYT">
+                <source>label.product_id</source>
+                <target>Προϊόν</target>
+            </trans-unit>
+            <trans-unit id="SxGGYuv">
+                <source>label.quantity</source>
+                <target>Ποσότητα</target>
+            </trans-unit>
+            <trans-unit id="jcTWDZj">
+                <source>label.refunded_amount</source>
+                <target>Ποσό που επιστράφηκε</target>
+            </trans-unit>
+            <trans-unit id="J6P7XKV">
+                <source>label.refunded_at</source>
+                <target>Επιστροφή στις</target>
+            </trans-unit>
+            <trans-unit id="nS4remy">
+                <source>label.reminder_pay_explanation</source>
+                <target>Η παραγγελία σας %number% δεν έχει πληρωθεί ακόμη. Δείτε τι περιέχει.</target>
+            </trans-unit>
+            <trans-unit id="MggZq2i">
+                <source>label.remove</source>
+                <target>Αφαίρεση</target>
+            </trans-unit>
+            <trans-unit id="GSgbn5M">
+                <source>label.remove_item</source>
+                <target>Αφαίρεση από το καλάθι</target>
+            </trans-unit>
+            <trans-unit id="5oDnRpD">
+                <source>label.removed</source>
+                <target>αφαιρέθηκε!</target>
+            </trans-unit>
+            <trans-unit id="_KOpSTe">
+                <source>label.retry_delivery</source>
+                <target>Επανάληψη παράδοσης</target>
+            </trans-unit>
+            <trans-unit id="j5BWOdj">
+                <source>label.secure_payments_stripe</source>
+                <target>Ασφαλείς πληρωμές μέσω Stripe</target>
+            </trans-unit>
+            <trans-unit id="I1PqyPP">
+                <source>label.see_basket</source>
+                <target>Προβολή καλαθιού</target>
+            </trans-unit>
+            <trans-unit id="Mjc72S3">
+                <source>label.seller</source>
+                <target>Πωλητής</target>
+            </trans-unit>
+            <trans-unit id="uHUsYOm">
+                <source>label.send_counterparts</source>
+                <target>Αποστολή ανταμοιβών</target>
+            </trans-unit>
+            <trans-unit id="yTT6m4W">
+                <source>label.send_items</source>
+                <target>Αποστολή ειδών</target>
+            </trans-unit>
+            <trans-unit id="H9wi_u.">
+                <source>label.service</source>
+                <target>Υπηρεσία</target>
+            </trans-unit>
+            <trans-unit id="Wn.V2pl">
+                <source>label.share_already_paid</source>
+                <target>Αυτή η παραγγελία έχει ήδη πληρωθεί. Ευχαριστούμε!</target>
+            </trans-unit>
+            <trans-unit id="WPw2fwX">
+                <source>label.share_explanation</source>
+                <target>Η παραγγελία σας κρατήθηκε. Στείλτε τον παρακάτω σύνδεσμο στο άτομο που σας την κάνει δώρο: θα δει τα είδη και το ποσό, ποτέ τη διεύθυνσή σας. Η παράδοση θα γίνει σε εσάς.</target>
+            </trans-unit>
+            <trans-unit id="HCyYbuW">
+                <source>label.share_link</source>
+                <target>Σύνδεσμος προς αποστολή</target>
+            </trans-unit>
+            <trans-unit id="8vv41QL">
+                <source>label.share_order</source>
+                <target>Ζητήστε αυτή την παραγγελία ως δώρο</target>
+            </trans-unit>
+            <trans-unit id="o_BITv_">
+                <source>label.share_order_help</source>
+                <target>Η παραγγελία σας κρατείται για %days% ημέρες και λαμβάνετε έναν σύνδεσμο για να τον στείλετε στο άτομο που θέλει να σας την κάνει δώρο</target>
+            </trans-unit>
+            <trans-unit id="iEGmGsX">
+                <source>label.share_paid_explanation</source>
+                <target>Η πληρωμή της παραγγελίας %number% καταχωρίστηκε. Το άτομο που την έκανε ενημερώθηκε και θα την παραλάβει.</target>
+            </trans-unit>
+            <trans-unit id="KgdfGFq">
+                <source>label.share_pay_explanation</source>
+                <target>Σας ζητούν να πληρώσετε την παραγγελία %number%. Δείτε τι περιέχει.</target>
+            </trans-unit>
+            <trans-unit id="AS4poMM">
+                <source>label.share_pending</source>
+                <target>Η πληρωμή σας καταχωρίζεται. Μπορείτε να κλείσετε αυτή τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="PVQF9Ak">
+                <source>label.share_unavailable</source>
+                <target>Αυτή η παραγγελία δεν περιμένει πλέον πληρωμή.</target>
+            </trans-unit>
+            <trans-unit id="UrYhtmD">
+                <source>label.shipping</source>
+                <target>Έξοδα αποστολής</target>
+            </trans-unit>
+            <trans-unit id="W8TGL8H">
+                <source>label.shipping_countries</source>
+                <target>Χώρες που εξυπηρετούνται</target>
+            </trans-unit>
+            <trans-unit id="8HAH_FY">
+                <source>label.shipping_free</source>
+                <target>Δωρεάν παράδοση</target>
+            </trans-unit>
+            <trans-unit id="kOCB1Dk">
+                <source>label.shipping_free_from</source>
+                <target>Δωρεάν παράδοση από %amount%</target>
+            </trans-unit>
+            <trans-unit id="iYdA640">
+                <source>label.shipping_free_missing</source>
+                <target>Μόνο %amount% ακόμη για δωρεάν παράδοση</target>
+            </trans-unit>
+            <trans-unit id="8y0K.sW">
+                <source>label.shipping_free_reached</source>
+                <target>Η παράδοση αυτής της παραγγελίας είναι δωρεάν</target>
+            </trans-unit>
+            <trans-unit id="bKzc6sh">
+                <source>label.shipping_from</source>
+                <target>Παράδοση από %amount%</target>
+            </trans-unit>
+            <trans-unit id="RvRgAhf">
+                <source>label.shipping_labels</source>
+                <target>Ετικέτες διευθύνσεων</target>
+            </trans-unit>
+            <trans-unit id="xHs80sb">
+                <source>label.shipping_max_weight</source>
+                <target>Έως (g)</target>
+            </trans-unit>
+            <trans-unit id="5qOnsm.">
+                <source>label.shipping_max_weight_help</source>
+                <target>Το μέγιστο βάρος που καλύπτει αυτό το κλιμάκιο, σε γραμμάρια, συμπεριλαμβανομένου. Αφήστε το κενό για το κλιμάκιο χωρίς ανώτατο όριο, εκείνο που καλύπτει ό,τι ξεπερνά τα υπόλοιπα.</target>
+            </trans-unit>
+            <trans-unit id="P.pCXIM">
+                <source>label.shipping_price</source>
+                <target>Τιμή πώλησης</target>
+            </trans-unit>
+            <trans-unit id="NidmWUY">
+                <source>label.shipping_price_help</source>
+                <target>Πόσο κοστίζει η παράδοση για αυτό το κλιμάκιο. Το μηδέν είναι έγκυρη τιμή: έτσι αποστέλλονται δωρεάν τα ελαφριά δέματα.</target>
+            </trans-unit>
+            <trans-unit id="QZT.0y3">
+                <source>label.shipping_rates</source>
+                <target>Τιμές ανά βάρος</target>
+            </trans-unit>
+            <trans-unit id="BuXlpBI">
+                <source>label.shipping_zone</source>
+                <target>Ζώνη παράδοσης</target>
+            </trans-unit>
+            <trans-unit id="W8g6hwA">
+                <source>label.shipping_zone_name</source>
+                <target>Όνομα της ζώνης</target>
+            </trans-unit>
+            <trans-unit id="VcxciRk">
+                <source>label.shipping_zones</source>
+                <target>Ζώνες παράδοσης</target>
+            </trans-unit>
+            <trans-unit id="VB8ZpHn">
+                <source>label.shop</source>
+                <target>Κατάστημα</target>
+            </trans-unit>
+            <trans-unit id="92Luq2f">
+                <source>label.shop_email_bcc_missing</source>
+                <target>Τα email παραγγελιών δεν αρχειοθετούνται</target>
+            </trans-unit>
+            <trans-unit id="Q41GLOL">
+                <source>label.shop_order_paid</source>
+                <target>Πληρωμένη παραγγελία</target>
+            </trans-unit>
+            <trans-unit id="c_AZF8Q">
+                <source>label.shop_store_purchase</source>
+                <target>Αγορά στην εφαρμογή</target>
+            </trans-unit>
+            <trans-unit id="ugdWaGC">
+                <source>label.shop_subscription_taken</source>
+                <target>Νέα συνδρομή</target>
+            </trans-unit>
+            <trans-unit id="iRN1Pg4">
+                <source>label.signature</source>
+                <target>Υπογραφή</target>
+            </trans-unit>
+            <trans-unit id="8nXIScQ">
+                <source>label.status</source>
+                <target>Κατάσταση</target>
+            </trans-unit>
+            <trans-unit id="J30TiPN">
+                <source>label.store</source>
+                <target>Κατάστημα εφαρμογών</target>
+            </trans-unit>
+            <trans-unit id="hEzv4K2">
+                <source>label.store_purchases</source>
+                <target>Αγορές εντός εφαρμογής</target>
+            </trans-unit>
+            <trans-unit id="rJ3OAKB">
+                <source>label.subscribe</source>
+                <target>Εγγραφή σε συνδρομή</target>
+            </trans-unit>
+            <trans-unit id="DE5fPN3">
+                <source>label.subscription_cancel</source>
+                <target>Διακοπή ανανέωσης</target>
+            </trans-unit>
+            <trans-unit id="0yrJaXQ">
+                <source>label.subscription_cancel_at_period_end</source>
+                <target>Η ανανέωση διακόπηκε</target>
+            </trans-unit>
+            <trans-unit id="kDOcdlI">
+                <source>label.subscription_canceled</source>
+                <target>Η συνδρομή σας «%offer%» έληξε. Σας ευχαριστούμε που ήσασταν μαζί μας, μπορείτε να εγγραφείτε ξανά ανά πάσα στιγμή.</target>
+            </trans-unit>
+            <trans-unit id="xqGWM9C">
+                <source>label.subscription_canceled_subject</source>
+                <target>%site% - Λήξη της συνδρομής σας</target>
+            </trans-unit>
+            <trans-unit id="5yZ8v28">
+                <source>label.subscription_change</source>
+                <target>Αλλαγή συνδρομής</target>
+            </trans-unit>
+            <trans-unit id="hHYDPud">
+                <source>label.subscription_change_confirm</source>
+                <target>Επιβεβαίωση αλλαγής</target>
+            </trans-unit>
+            <trans-unit id="j6UUwfv">
+                <source>label.subscription_change_pay</source>
+                <target>Αλλαγή και πληρωμή %amount%</target>
+            </trans-unit>
+            <trans-unit id="DACgcNb">
+                <source>label.subscription_change_to</source>
+                <target>Μετάβαση στο πρόγραμμα %offer%</target>
+            </trans-unit>
+            <trans-unit id="sLz1OSF">
+                <source>label.subscription_change_to_month</source>
+                <target>Μετάβαση σε μηνιαία πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="n5IFirS">
+                <source>label.subscription_change_to_year</source>
+                <target>Μετάβαση σε ετήσια πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="yuQEQQy">
+                <source>label.subscription_choose</source>
+                <target>Επιλογή του προγράμματος %offer%</target>
+            </trans-unit>
+            <trans-unit id="mrsPm9b">
+                <source>label.subscription_current</source>
+                <target>Το πρόγραμμά σας</target>
+            </trans-unit>
+            <trans-unit id="zOMn2jZ">
+                <source>label.subscription_deferred</source>
+                <target>Η συνδρομή σας «%offer%» καταχωρίστηκε: θα ξεκινήσει στις %date% και από εκείνη την ημερομηνία θα χρεωθείτε %amount%. Πριν από αυτήν δεν χρεώνεστε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="zxh.pQx">
+                <source>label.subscription_deferred_how_to_stop</source>
+                <target>Αν αλλάξετε γνώμη, ακυρώστε την με ένα κλικ πριν από αυτή την ημερομηνία, από τη σελίδα «Οι συνδρομές μου» του λογαριασμού σας: δεν θα έχετε να πληρώσετε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="vwJAzCm">
+                <source>label.subscription_deferred_subject</source>
+                <target>%site% - Η συνδρομή σας καταχωρίστηκε</target>
+            </trans-unit>
+            <trans-unit id="dqmM7jK">
+                <source>label.subscription_interval</source>
+                <target>Περίοδος</target>
+            </trans-unit>
+            <trans-unit id="djUzB57">
+                <source>label.subscription_manage</source>
+                <target>Τρόπος πληρωμής και τιμολόγια</target>
+            </trans-unit>
+            <trans-unit id="71RVboj">
+                <source>label.subscription_manage_apple</source>
+                <target>Διαχείριση στο App Store</target>
+            </trans-unit>
+            <trans-unit id="8tIMYDT">
+                <source>label.subscription_manage_google</source>
+                <target>Διαχείριση στο Google Play</target>
+            </trans-unit>
+            <trans-unit id="06vxw45">
+                <source>label.subscription_offer</source>
+                <target>Πρόγραμμα</target>
+            </trans-unit>
+            <trans-unit id="aXIM3Mw">
+                <source>label.subscription_payment_failed</source>
+                <target>Η πληρωμή για την ανανέωση της συνδρομής σας «%offer%» απορρίφθηκε. Θα επαναληφθεί τις επόμενες ημέρες. Μπορείτε να ενημερώσετε τον τρόπο πληρωμής σας από τον λογαριασμό σας.</target>
+            </trans-unit>
+            <trans-unit id=".qWxZz8">
+                <source>label.subscription_payment_failed_subject</source>
+                <target>%site% - Η πληρωμή της συνδρομής σας απορρίφθηκε</target>
+            </trans-unit>
+            <trans-unit id="Mv.xBxN">
+                <source>label.subscription_per_month</source>
+                <target>μήνας</target>
+            </trans-unit>
+            <trans-unit id="swGRjmm">
+                <source>label.subscription_per_year</source>
+                <target>έτος</target>
+            </trans-unit>
+            <trans-unit id="QlRL4tN">
+                <source>label.subscription_period_end</source>
+                <target>Τέλος της πληρωμένης περιόδου</target>
+            </trans-unit>
+            <trans-unit id="RbP67X9">
+                <source>label.subscription_period_month</source>
+                <target>Μηνιαία</target>
+            </trans-unit>
+            <trans-unit id="_uGQkWh">
+                <source>label.subscription_period_saving</source>
+                <target>έως −%percent%%</target>
+            </trans-unit>
+            <trans-unit id="7AXC8fI">
+                <source>label.subscription_period_year</source>
+                <target>Ετήσια</target>
+            </trans-unit>
+            <trans-unit id="wOrw5vW">
+                <source>label.subscription_recommended</source>
+                <target>Προτείνεται</target>
+            </trans-unit>
+            <trans-unit id="NzMXC5c">
+                <source>label.subscription_reference</source>
+                <target>Για</target>
+            </trans-unit>
+            <trans-unit id="q4dUvXR">
+                <source>label.subscription_renewal_how_to_stop</source>
+                <target>Αν δεν θέλετε να ανανεωθεί, διακόψτε την ανανέωση με ένα κλικ από τη σελίδα «Οι συνδρομές μου» του λογαριασμού σας πριν από αυτή την ημερομηνία: δεν θα χρεωθείτε τίποτα και η πρόσβαση θα παραμείνει ανοιχτή έως το τέλος της πληρωμένης περιόδου.</target>
+            </trans-unit>
+            <trans-unit id="ZABzVOu">
+                <source>label.subscription_renewal_notice</source>
+                <target>Η συνδρομή σας «%offer%» θα ανανεωθεί στις %date% για %amount%.</target>
+            </trans-unit>
+            <trans-unit id="4A_QUdT">
+                <source>label.subscription_renewal_notice_subject</source>
+                <target>%site% - Ανανέωση της συνδρομής σας</target>
+            </trans-unit>
+            <trans-unit id="f27SRrY">
+                <source>label.subscription_sign_in</source>
+                <target>Σύνδεση για εγγραφή σε συνδρομή</target>
+            </trans-unit>
+            <trans-unit id="yklpY5O">
+                <source>label.subscription_start</source>
+                <target>Πότε ξεκινά η συνδρομή σας;</target>
+            </trans-unit>
+            <trans-unit id="NstpA3_">
+                <source>label.subscription_starts_at</source>
+                <target>Έναρξη της συνδρομής</target>
+            </trans-unit>
+            <trans-unit id="IGcVW9y">
+                <source>label.subscription_status_active</source>
+                <target>ενεργή</target>
+            </trans-unit>
+            <trans-unit id="k1GBZ_M">
+                <source>label.subscription_status_canceled</source>
+                <target>έληξε</target>
+            </trans-unit>
+            <trans-unit id="yqdrkwb">
+                <source>label.subscription_status_incomplete</source>
+                <target>σε αναμονή της πρώτης πληρωμής</target>
+            </trans-unit>
+            <trans-unit id="6WhnpbG">
+                <source>label.subscription_status_past_due</source>
+                <target>εκπρόθεσμη πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="nJMQi5c">
+                <source>label.subscription_status_paused</source>
+                <target>σε παύση</target>
+            </trans-unit>
+            <trans-unit id="NKHwhYm">
+                <source>label.subscription_status_trialing</source>
+                <target>σε δοκιμαστική περίοδο</target>
+            </trans-unit>
+            <trans-unit id=".WE8SWo">
+                <source>label.subscription_status_unpaid</source>
+                <target>ανεξόφλητη</target>
+            </trans-unit>
+            <trans-unit id="N.dbsy5">
+                <source>label.subscription_status_waiting</source>
+                <target>δεν έχει ξεκινήσει ακόμη</target>
+            </trans-unit>
+            <trans-unit id="RDn9OEp">
+                <source>label.subscription_terms</source>
+                <target>Με την εγγραφή σας αποδέχεστε τους γενικούς όρους πώλησης, που καλύπτουν και τις συνδρομές.</target>
+            </trans-unit>
+            <trans-unit id="jbRSn7Z">
+                <source>label.subscription_terms_link</source>
+                <target>Ανάγνωση των γενικών όρων πώλησης</target>
+            </trans-unit>
+            <trans-unit id="kE4po1h">
+                <source>label.subscription_withdraw</source>
+                <target>Ακύρωση συνδρομής</target>
+            </trans-unit>
+            <trans-unit id="QVi79Oe">
+                <source>label.subscription_withdrawal_waiver</source>
+                <target>Ζητώ άμεση πρόσβαση στο περιεχόμενο της συνδρομής και παραιτούμαι από το δικαίωμα υπαναχώρησης.</target>
+            </trans-unit>
+            <trans-unit id="pxiEA2Y">
+                <source>label.subscriptions</source>
+                <target>Συνδρομές</target>
+            </trans-unit>
+            <trans-unit id="o3mFitM">
+                <source>label.subtotal</source>
+                <target>Μερικό σύνολο</target>
+            </trans-unit>
+            <trans-unit id="4gqsO4y">
+                <source>label.support_message</source>
+                <target>Μήνυμα υποστήριξης</target>
+            </trans-unit>
+            <trans-unit id="UnIjb60">
+                <source>label.test</source>
+                <target>Δοκιμή</target>
+            </trans-unit>
+            <trans-unit id="2nMDj1i">
+                <source>label.test_mode</source>
+                <target>Η πληρωμή είναι δοκιμαστική, δεν θα γίνει καμία πραγματική χρέωση.</target>
+            </trans-unit>
+            <trans-unit id="AiUSzYd">
+                <source>label.test_mode_revolut_card</source>
+                <target>Δοκιμαστική κάρτα: 4929 4205 7359 5709, με μελλοντική ημερομηνία λήξης και οποιονδήποτε κωδικό ασφαλείας.</target>
+            </trans-unit>
+            <trans-unit id="i_z0Dw6">
+                <source>label.test_mode_stripe_card</source>
+                <target>Δοκιμαστική κάρτα: 4242 4242 4242 4242, με μελλοντική ημερομηνία λήξης και οποιονδήποτε κωδικό ασφαλείας.</target>
+            </trans-unit>
+            <trans-unit id="3B2nxZf">
+                <source>label.thanks_shopping</source>
+                <target>Ευχαριστούμε για τις αγορές σας!</target>
+            </trans-unit>
+            <trans-unit id="wPJiQJ5">
+                <source>label.total</source>
+                <target>Σύνολο</target>
+            </trans-unit>
+            <trans-unit id="sRAdQrE">
+                <source>label.total_incl_vat</source>
+                <target>Σύνολο με ΦΠΑ</target>
+            </trans-unit>
+            <trans-unit id="Bsu6ghK">
+                <source>label.track_order</source>
+                <target>Παρακολούθηση παραγγελίας</target>
+            </trans-unit>
+            <trans-unit id="NY6LtFI">
+                <source>label.track_order_information</source>
+                <target>Επιστρέψτε σε αυτή τη σελίδα για να παρακολουθήσετε την παραγγελία σας.</target>
+            </trans-unit>
+            <trans-unit id="zbz7WMY">
+                <source>label.transaction</source>
+                <target>Συναλλαγή</target>
+            </trans-unit>
+            <trans-unit id="hOpDGnW">
+                <source>label.transaction_id</source>
+                <target>Συναλλαγή</target>
+            </trans-unit>
+            <trans-unit id="TCWL3G2">
+                <source>label.unit_price</source>
+                <target>Τιμή μονάδας</target>
+            </trans-unit>
+            <trans-unit id="rkIvgaD">
+                <source>label.used_count</source>
+                <target>Χρήσεις</target>
+            </trans-unit>
+            <trans-unit id="FtObEqz">
+                <source>label.valid_from</source>
+                <target>Ισχύει από</target>
+            </trans-unit>
+            <trans-unit id="xyxHcrH">
+                <source>label.valid_until</source>
+                <target>Ισχύει έως</target>
+            </trans-unit>
+            <trans-unit id="M2GHic6">
+                <source>label.validate</source>
+                <target>Επιβεβαίωση</target>
+            </trans-unit>
+            <trans-unit id="2h_NOJ_">
+                <source>label.validate_basket</source>
+                <target>Επιβεβαίωση καλαθιού</target>
+            </trans-unit>
+            <trans-unit id="6ebrco4">
+                <source>label.vat</source>
+                <target>ΦΠΑ</target>
+            </trans-unit>
+            <trans-unit id="PBZG1Ru">
+                <source>label.vat_number</source>
+                <target>Αριθμός ΦΠΑ</target>
+            </trans-unit>
+            <trans-unit id="wjSED6i">
+                <source>label.vat_rate</source>
+                <target>ΦΠΑ %rate%%</target>
+            </trans-unit>
+            <trans-unit id="KZSx1Gj">
+                <source>label.view_order</source>
+                <target>Προβολή</target>
+            </trans-unit>
+            <trans-unit id="aqt19oY">
+                <source>label.withdrawal_waived_at</source>
+                <target>Παραίτηση από την υπαναχώρηση</target>
+            </trans-unit>
+            <trans-unit id="qiwMN2y">
+                <source>label.withdrawal_waiver</source>
+                <target><![CDATA[Ζητώ την άμεση εκτέλεση της παραγγελίας μου (ψηφιακό περιεχόμενο ή υπηρεσία) και παραιτούμαι από το δικαίωμα υπαναχώρησης για όσα μου παρέχονται πριν από τη λήξη της προθεσμίας των 14 ημερών.]]></target>
+            </trans-unit>
+            <trans-unit id="8Inlz5r">
+                <source>label.zip</source>
+                <target>Ταχυδρομικός κώδικας</target>
+            </trans-unit>
+            <trans-unit id="EwJwspd">
+                <source>text.author_statement_intro</source>
+                <target>Για κάθε πληρωμένη παραγγελία του μήνα: το εισπραχθέν ποσό για κάθε έργο ενός συγγραφέα (με τον εκπτωτικό κωδικό κατανεμημένο στις γραμμές και τις επιστροφές χρημάτων αφαιρεμένες), το ποσό αυτό χωρίς ΦΠΑ και το μερίδιο του συγγραφέα, %share%% του ποσού χωρίς ΦΠΑ. Ένα πακέτο μοιράζεται εξίσου ανάμεσα στα έργα του. Τα έργα του ίδιου του οίκου δεν περιλαμβάνονται.</target>
+            </trans-unit>
+            <trans-unit id="rA8h07l">
+                <source>text.basket_reminder_unsubscribe_confirm</source>
+                <target>Δεν θέλετε πλέον να λαμβάνετε υπενθυμίσεις για την παραγγελία %number%; Επιβεβαιώστε παρακάτω.</target>
+            </trans-unit>
+            <trans-unit id="BY7BrsF">
+                <source>text.basket_reminder_unsubscribed</source>
+                <target>Έγινε: δεν θα σας ενοχλήσουμε ξανά για αυτή την παραγγελία. Μπορείτε πάντα να την πληρώσετε από τον σύνδεσμο που λάβατε προηγουμένως.</target>
+            </trans-unit>
+            <trans-unit id="SSNnMcY">
+                <source>text.company_address_required</source>
+                <target>Ένα τιμολόγιο επιχείρησης πρέπει να αναφέρει την πλήρη διεύθυνση της επιχείρησης</target>
+            </trans-unit>
+            <trans-unit id="_vo3.81">
+                <source>text.counterparts_not_shipped</source>
+                <target>Οι ανταμοιβές δεν έχουν αποσταλεί ακόμη.</target>
+            </trans-unit>
+            <trans-unit id="ImaAV0Y">
+                <source>text.counterparts_shipped</source>
+                <target>Οι ανταμοιβές εστάλησαν στις </target>
+            </trans-unit>
+            <trans-unit id="1NHAIWI">
+                <source>text.credit_note_cancels</source>
+                <target>Ακυρώνει το τιμολόγιο %number% της %date%.</target>
+            </trans-unit>
+            <trans-unit id="8ra5UK.">
+                <source>text.discount_dates_reversed</source>
+                <target>Η ημερομηνία λήξης πρέπει να έπεται της έναρξης</target>
+            </trans-unit>
+            <trans-unit id="QStWAeS">
+                <source>text.discount_percentage_too_high</source>
+                <target>Ένα ποσοστό δεν μπορεί να υπερβαίνει το 100</target>
+            </trans-unit>
+            <trans-unit id="1BIdF4I">
+                <source>text.download_expires_on</source>
+                <target>— ο σύνδεσμος ισχύει έως %date%</target>
+            </trans-unit>
+            <trans-unit id="qj.dUzn">
+                <source>text.downloads_same_as_email</source>
+                <target>Αυτοί οι σύνδεσμοι είναι ακριβώς εκείνοι του email επιβεβαίωσης που λάβατε και λήγουν ταυτόχρονα.</target>
+            </trans-unit>
+            <trans-unit id="Ynv7N3b">
+                <source>text.items_downloaded</source>
+                <target>Η λήψη των αρχείων έγινε στις </target>
+            </trans-unit>
+            <trans-unit id="_74iTp6">
+                <source>text.items_not_downloaded</source>
+                <target>Δεν έχει γίνει ακόμη λήψη των ειδών.</target>
+            </trans-unit>
+            <trans-unit id="j4u70Wh">
+                <source>text.items_not_shipped</source>
+                <target>Τα είδη δεν έχουν αποσταλεί ακόμη.</target>
+            </trans-unit>
+            <trans-unit id="uN4m0QB">
+                <source>text.items_shipped</source>
+                <target>Τα είδη εστάλησαν στις </target>
+            </trans-unit>
+            <trans-unit id="V0KGz2a">
+                <source>text.no_order_yet</source>
+                <target>Δεν έχετε κάνει ακόμη καμία παραγγελία.</target>
+            </trans-unit>
+            <trans-unit id="CD1nrka">
+                <source>text.no_subscription_yet</source>
+                <target>Δεν έχετε ακόμη συνδρομή.</target>
+            </trans-unit>
+            <trans-unit id="7jXivXQ">
+                <source>text.order_refunded</source>
+                <target>Το ποσό αυτής της παραγγελίας επιστράφηκε στις %date%: το περιεχόμενό της δεν είναι πλέον προσβάσιμο.</target>
+            </trans-unit>
+            <trans-unit id="HbJiMe3">
+                <source>text.order_registered</source>
+                <target>Η παραγγελία καταχωρίστηκε στις </target>
+            </trans-unit>
+            <trans-unit id="DemHmlA">
+                <source>text.ship_counterparts_confirm</source>
+                <target>Να σημανθούν οι ανταμοιβές αυτής της παραγγελίας ως απεσταλμένες και να ενημερωθεί ο πελάτης με email;</target>
+            </trans-unit>
+            <trans-unit id="rmYUj9r">
+                <source>text.ship_items_confirm</source>
+                <target>Να σημανθούν τα είδη αυτής της παραγγελίας ως απεσταλμένα και να ενημερωθεί ο πελάτης με email;</target>
+            </trans-unit>
+            <trans-unit id="mXilR.K">
+                <source>text.shop_order_paid</source>
+                <target>Η παραγγελία %number%, ύψους %amount%, μόλις πληρώθηκε. Πελάτης: %customer%.</target>
+            </trans-unit>
+            <trans-unit id="xx4BuWw">
+                <source>text.shop_sale_test</source>
+                <target>Δοκιμαστική πώληση: δεν εισπράχθηκε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="oj9.jde">
+                <source>text.shop_store_purchase</source>
+                <target>Νέα αγορά στην εφαρμογή: «%product%» (%origin%). Κάτοχος: %holder%.</target>
+            </trans-unit>
+            <trans-unit id=".WsjY5I">
+                <source>text.shop_subscription_reference</source>
+                <target>Η πληρωμή αφορά: %reference%.</target>
+            </trans-unit>
+            <trans-unit id="VGnowcW">
+                <source>text.shop_subscription_starts</source>
+                <target>Η συνδρομή ξεκινά και χρεώνεται στις %date%.</target>
+            </trans-unit>
+            <trans-unit id="f5Qi3VC">
+                <source>text.shop_subscription_taken</source>
+                <target>Νέα συνδρομή «%offer%» προς %amount% (%origin%). Πελάτης: %customer%.</target>
+            </trans-unit>
+            <trans-unit id="BaFIzGP">
+                <source>text.subscription_billed_month</source>
+                <target>Πληρωμή κάθε μήνα</target>
+            </trans-unit>
+            <trans-unit id="UiY1xQl">
+                <source>text.subscription_billed_year</source>
+                <target>Δηλαδή %price% τον χρόνο, με μία πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="rDf2MFI">
+                <source>text.subscription_change_credit</source>
+                <target>Σήμερα δεν χρεώνεστε τίποτα: %amount% αφαιρούνται από τις επόμενες χρεώσεις σας.</target>
+            </trans-unit>
+            <trans-unit id="iSZfKUt">
+                <source>text.subscription_change_due</source>
+                <target>Σήμερα χρεώνεστε %amount%, αφού αφαιρεθεί ο χρόνος που έχετε ήδη πληρώσει και δεν έχετε χρησιμοποιήσει.</target>
+            </trans-unit>
+            <trans-unit id="MY9gLtQ">
+                <source>text.subscription_change_from</source>
+                <target>Σήμερα: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="g8ldMgG">
+                <source>text.subscription_change_from_date</source>
+                <target>Η αλλαγή είναι δυνατή από %date%, μόλις τελειώσουν οι ημέρες που έχουν ήδη πληρωθεί.</target>
+            </trans-unit>
+            <trans-unit id="oU3lcBj">
+                <source>text.subscription_change_past_due</source>
+                <target>Η αλλαγή θα είναι δυνατή μόλις εξοφληθεί η εκπρόθεσμη πληρωμή σας.</target>
+            </trans-unit>
+            <trans-unit id="sno.sRO">
+                <source>text.subscription_change_prepaid</source>
+                <target>Σήμερα δεν χρεώνεστε τίποτα: οι ημέρες που έχετε ήδη πληρώσει μεταφέρονται στην τιμή του νέου προγράμματος και η επόμενη χρέωση θα γίνει στις %date%.</target>
+            </trans-unit>
+            <trans-unit id="0aDfBPF">
+                <source>text.subscription_change_renews</source>
+                <target>Η ανανέωση, που είχατε διακόψει, ξεκινά ξανά με αυτή την αλλαγή.</target>
+            </trans-unit>
+            <trans-unit id="4lcVSNi">
+                <source>text.subscription_change_to</source>
+                <target>Στο εξής: %offer%, %price% / %period%.</target>
+            </trans-unit>
+            <trans-unit id="nZ56hoU">
+                <source>text.subscription_ends_on</source>
+                <target>Ενεργή έως %date%, χωρίς ανανέωση.</target>
+            </trans-unit>
+            <trans-unit id="83OR56p">
+                <source>text.subscription_free</source>
+                <target>Για πάντα, χωρίς τραπεζική κάρτα</target>
+            </trans-unit>
+            <trans-unit id="nhx3ITn">
+                <source>text.subscription_includes</source>
+                <target>Όλα όσα περιλαμβάνει το πρόγραμμα %offer%, και επιπλέον:</target>
+            </trans-unit>
+            <trans-unit id="Ch2t0.8">
+                <source>text.subscription_on_its_way</source>
+                <target>Ευχαριστούμε! Η συνδρομή σας θα εμφανιστεί εδώ μόλις την επιβεβαιώσει ο πάροχος πληρωμών, συνήθως σε λίγα δευτερόλεπτα.</target>
+            </trans-unit>
+            <trans-unit id="LgBoEBd">
+                <source>text.subscription_renews_on</source>
+                <target>Ανανεώνεται στις %date%.</target>
+            </trans-unit>
+            <trans-unit id="xUtdc7L">
+                <source>text.subscription_saving_month</source>
+                <target>%amount% λιγότερα σε έναν χρόνο με ετήσια πληρωμή</target>
+            </trans-unit>
+            <trans-unit id="QAbb056">
+                <source>text.subscription_saving_year</source>
+                <target>Εξοικονομείτε %amount% (−%percent%%)</target>
+            </trans-unit>
+            <trans-unit id="d4dnCQ6">
+                <source>text.subscription_start_deferred</source>
+                <target>Χωρίς επιλογή του πλαισίου: η συνδρομή ξεκινά μετά τις 14 ημέρες του δικαιώματος υπαναχώρησης. Πριν από αυτό δεν χρεώνεστε τίποτα και μπορείτε έως τότε να την ακυρώσετε δωρεάν.</target>
+            </trans-unit>
+            <trans-unit id="_PnQ43s">
+                <source>text.subscription_start_now</source>
+                <target>Με επιλογή του πλαισίου: η συνδρομή ξεκινά και χρεώνεται από σήμερα, και παραιτείστε από το δικαίωμα υπαναχώρησης.</target>
+            </trans-unit>
+            <trans-unit id="mUgDHuU">
+                <source>text.subscription_starts_on</source>
+                <target>Ξεκινά στις %date%: πριν από αυτό δεν χρεώνεστε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="XsklQmh">
+                <source>text.subscription_stopped_before_start</source>
+                <target>Ακυρώθηκε πριν ξεκινήσει: δεν θα χρεωθείτε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id="F_L9_hM">
+                <source>text.vat_number_invalid</source>
+                <target>Αυτός ο αριθμός ΦΠΑ δεν είναι έγκυρος: δύο γράμματα για τη χώρα και έπειτα ο αριθμός</target>
+            </trans-unit>
+            <trans-unit id="HAZ.iPX">
+                <source>text.withdrawal_waived</source>
+                <target><![CDATA[Ζητήσατε την άμεση εκτέλεση της παραγγελίας σας (ψηφιακό περιεχόμενο ή υπηρεσία) και παραιτηθήκατε από το δικαίωμα υπαναχώρησης για όσα σας παρέχονται πριν από τη λήξη της προθεσμίας των 14 ημερών, στις %date%.]]></target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

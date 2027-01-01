@@ -1,0 +1,34 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Alkalmazáson belüli vásárlások</h2>
+	<div>
+		A webhely (<strong>{{ legal_var('site-name') }}</strong>) mobilalkalmazásában végzett vásárlások ellenértékét az Apple (App Store) vagy a Google (Google Play) részére kell megfizetni, amely gondoskodik a beszedésről és a számlázásról: a fizetés visszatérítését az érintett platformtól kell kérni. A megvásárolt tartalomra vonatkozó, jogszabályban előírt megfelelőségi szavatosság továbbra is minket terhel, az alábbi „Jogszabályban előírt szavatosság” szakaszban foglalt feltételek szerint.
+		<br>
+		A megvásárolt tartalom a felhasználó fiókjában azonnal elérhetővé válik, amint a platform visszaigazolja a vásárlást, és visszavonásra kerül, ha a platform visszatéríti annak árát. Mivel a tartalmat a vásárlás visszaigazolásakor azonnal rendelkezésre bocsátjuk, a felhasználó a vásárlás jóváhagyásával ezt az azonnali teljesítést kéri, és a francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L 221-28. cikke alapján kifejezetten lemond elállási jogáról. Minden egyéb tekintetben a jelen ÁSZF alkalmazandó.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Előfizetések</h2>
+	<div>
+		A webhelyen (<strong>{{ legal_var('site-name') }}</strong>) kötött előfizetés minden kifizetett időszakban hozzáférést biztosít a csomag leírásában szereplő tartalomhoz, beleértve az előfizetés megkötése után hozzáadott tartalmat is. Díja előre fizetendő, a választott konstrukció szerint havonta vagy évente, és az előfizetés a megkötésekor feltüntetett áron hallgatólagosan megújul.
+		<br>
+		Minden kifizetett időszakról megrendelés és számla készül, amelyeket e-mailben igazolunk vissza. A felhasználó az előfizetés megkötésekor választja meg, hogy az előfizetés mikor kezdődjön.
+		<br>
+		Az erre szolgáló jelölőnégyzet bejelölésével a felhasználó az előfizetés azonnali teljesítését kéri, és a francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L 221-28. cikke alapján kifejezetten lemond elállási jogáról: a hozzáférés az előfizetés megkötésekor azonnal megnyílik, és ekkor szedjük be az első időszak díját. Ugyanez érvényes a csomag váltására is, amely azonnal hatályba lép.
+		<br>
+		Ha a felhasználó nem jelöli be ezt a jelölőnégyzetet, megőrzi tizennégy napos elállási jogát: a hozzáférés csak e határidő lejártakor, az e-mailben megadott napon nyílik meg, és az első időszak díját is csak ekkor szedjük be. Eddig a napig az előfizetés a fiók „Előfizetéseim” oldalán egyetlen kattintással, indokolás nélkül és díjmentesen lemondható.
+		<br>
+		A felhasználó a megújítást bármikor, egyetlen kattintással megszüntetheti a fiókja „Előfizetéseim” oldalán: a hozzáférés a kifizetett időszak végéig megmarad, további díj beszedése nélkül. Éves előfizetés esetén a lejárat előtt legkorábban három hónappal, legkésőbb egy hónappal e-mailben emlékeztetjük a felhasználót a megújítás időpontjára és arra a lehetőségre, hogy az előfizetést nem kell megújítania, a francia fogyasztóvédelmi törvénykönyv (Code de la consommation) L 215-1. cikke alapján.
+		<br>
+		Sikertelen beszedés esetén a hozzáférés a fizetési szolgáltató újabb kísérletei alatt megmarad, majd megszűnik, ha egyik kísérlet sem jár sikerrel. A fiók törlése az előfizetést azonnal megszünteti.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		A mobilalkalmazásban kötött előfizetést az Apple vagy a Google újítja meg és számlázza ki, és a lejárat előtt is ők küldenek emlékeztetőt: az előfizetés az Apple- vagy Google-fiók előfizetési beállításaiban módosítható és állítható le, a webhelyen lévő fiók törlése pedig nem szünteti meg.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

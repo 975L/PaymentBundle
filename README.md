@@ -581,7 +581,8 @@ Six e-mails follow an order: its confirmation, the two shipping notices, the dow
 for one left unpaid. Every one of them is composed from an `EmailTemplate` an admin edits in the back-office -
 this bundle ships no Twig body beside them. `PaymentEmailTemplateProvider` declares all six in each language the site
 offers (`framework.enabled_locales`) that has a `translations/payment.*.xlf` (English, French, Spanish, Italian,
-German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish and Polish are shipped), reading each sentence from it;
+German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish, Polish, Greek, Romanian, Czech, Slovak, Hungarian,
+Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic are shipped), reading each sentence from it;
 `c975l:ui:email-templates:ensure` seeds the ones a site does not have yet, and `EmailTemplateRenderer` renders that
 same declaration if a row is ever deleted, so a deleted order confirmation is an uneditable one rather than a missing
 one.

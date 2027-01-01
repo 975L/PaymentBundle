@@ -1,5 +1,15 @@
 [
     {
+        "date": "2027-01-01",
+        "description": [
+            {
+                "en": "Payment: the basket, the orders, the e-mails and the legal texts can now be offered in twelve more languages, from Greek to Icelandic. The spoken tutorials stay in English, French and Spanish.",
+                "fr": "Paiement : le panier, les commandes, les e-mails et les textes légaux peuvent désormais être proposés dans douze langues de plus, du grec à l'islandais. Les tutoriels parlés restent en français, anglais et espagnol.",
+                "es": "Pago: el carrito, los pedidos, los correos y los textos legales ya se pueden ofrecer en doce idiomas más, del griego al islandés. Los tutoriales hablados siguen en español, inglés y francés."
+            }
+        ]
+    },
+    {
         "date": "2026-12-31",
         "description": [
             {

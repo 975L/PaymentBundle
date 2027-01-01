@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/sk/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Platba</h3>
+<div>
+	Platby spracúva náš poskytovateľ platobných služieb{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %} s certifikáciou PCI-DSS. Údaje o svojej platobnej karte zadávate priamo u neho a k nám sa nikdy nedostanú: dostávame iba potvrdenie platby spolu s e-mailovou adresou a menom platiteľa. Tieto údaje sa spracúvajú podľa zásad ochrany osobných údajov tohto poskytovateľa.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Nákupy v aplikácii (Apple, Google)</h3>
+<div>
+	Nákupy uskutočnené v mobilnej aplikácii spracúva spoločnosť Apple (App Store) alebo Google (Google Play), u ktorej sa aj platia. Dostávame od nej identifikátor nákupu, zakúpený produkt a prípadne informáciu o vrátení peňazí, priradené k vášmu účtu. Tieto údaje sa spracúvajú podľa <a href="https://www.apple.com/legal/privacy/sk/" target="_blank" rel="noopener">zásad ochrany osobných údajov spoločnosti Apple</a> a zásad spoločnosti <a href="https://policies.google.com/privacy?hl=sk" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

@@ -13,8 +13,8 @@ namespace c975L\PaymentBundle\Contract;
 // A product sold in the app for the stores: $consumable fixed at Apple, $price in French euro cents, names by locale, $screenshot
 final readonly class InAppProduct
 {
-    // The code each site locale is published under, Apple and Google naming several languages differently
-    /** @var array<string, array{apple: string, google: string}> */
+    // The code each site locale is published under, Apple and Google naming several languages differently and Apple lacking some
+    /** @var array<string, array{apple: ?string, google: string}> */
     public const array STORE_LOCALES = [
         'fr' => ['apple' => 'fr-FR', 'google' => 'fr-FR'],
         'en' => ['apple' => 'en-US', 'google' => 'en-US'],
@@ -28,6 +28,18 @@ final readonly class InAppProduct
         'fi' => ['apple' => 'fi', 'google' => 'fi-FI'],
         'da' => ['apple' => 'da', 'google' => 'da-DK'],
         'pl' => ['apple' => 'pl', 'google' => 'pl-PL'],
+        'el' => ['apple' => 'el', 'google' => 'el-GR'],
+        'ro' => ['apple' => 'ro', 'google' => 'ro'],
+        'cs' => ['apple' => 'cs', 'google' => 'cs-CZ'],
+        'sk' => ['apple' => 'sk', 'google' => 'sk'],
+        'hu' => ['apple' => 'hu', 'google' => 'hu-HU'],
+        'bg' => ['apple' => null, 'google' => 'bg'],
+        'hr' => ['apple' => 'hr', 'google' => 'hr'],
+        'sl' => ['apple' => 'sl-SI', 'google' => 'sl'],
+        'et' => ['apple' => null, 'google' => 'et'],
+        'lv' => ['apple' => null, 'google' => 'lv'],
+        'lt' => ['apple' => null, 'google' => 'lt'],
+        'is' => ['apple' => null, 'google' => 'is-IS'],
     ];
 
     /**

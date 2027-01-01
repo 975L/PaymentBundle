@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Nákupy v aplikaci</h2>
+	<div>
+		Nákupy uskutečněné v mobilní aplikaci webu
+		<strong>{{ legal_var('site-name') }}</strong>
+		se platí u společnosti Apple (App Store) nebo Google (Google Play), která zajišťuje příjem platby a fakturaci: žádost o vrácení platby se podává u příslušné platformy. Zákonné záruky za soulad zakoupeného obsahu se smlouvou nadále neseme my, za podmínek uvedených níže v oddíle „Zákonné záruky“.
+		<br>
+		Zakoupený obsah je v účtu uživatele zpřístupněn, jakmile platforma nákup potvrdí, a odebrán, pokud za něj platforma vrátí peníze. Protože je obsah poskytnut ihned po potvrzení nákupu, uživatel potvrzením nákupu žádá o toto okamžité plnění a výslovně se vzdává svého práva odstoupit od smlouvy podle článku L 221-28 francouzského spotřebitelského zákoníku (Code de la consommation). Ve zbytku platí tyto VOP.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Předplatné</h2>
+	<div>
+		Předplatné sjednané na webu
+		<strong>{{ legal_var('site-name') }}</strong>
+		poskytuje během každého zaplaceného období přístup k obsahu popsanému v příslušném tarifu, včetně obsahu přidaného po sjednání předplatného. Platí se předem, každý měsíc nebo každý rok podle zvolené varianty, a automaticky se obnovuje za cenu zobrazenou při sjednání.
+		<br>
+		Ke každému zaplacenému období se vystavuje objednávka a faktura, které se potvrzují e-mailem. Uživatel si při sjednání zvolí, kdy předplatné začne.
+		<br>
+		Zaškrtnutím políčka určeného k tomuto účelu uživatel žádá o okamžité plnění předplatného a výslovně se vzdává svého práva odstoupit od smlouvy podle článku L 221-28 francouzského spotřebitelského zákoníku: přístup je otevřen a platba za první období stržena ihned při sjednání. Totéž platí při změně tarifu, která nabývá účinnosti okamžitě.
+		<br>
+		Pokud uživatel toto políčko nezaškrtne, zachovává si právo odstoupit od smlouvy ve lhůtě čtrnácti dnů: přístup je otevřen a platba za první období stržena až po uplynutí této lhůty, k datu uvedenému v e-mailu. Do tohoto data lze předplatné zrušit jedním kliknutím na stránce „Moje předplatné“ v účtu, bez udání důvodu a bez poplatků.
+		<br>
+		Uživatel může obnovování kdykoli ukončit jedním kliknutím na stránce „Moje předplatné“ ve svém účtu: přístup zůstává otevřený do konce zaplaceného období a žádná další platba se nestrhne. U ročního předplatného se uživateli nejdříve tři měsíce a nejpozději jeden měsíc před koncem období e-mailem připomene datum obnovení a možnost předplatné neobnovit, v souladu s článkem L 215-1 francouzského spotřebitelského zákoníku.
+		<br>
+		Pokud se platbu nepodaří strhnout, přístup zůstává otevřený po dobu dalších pokusů poskytovatele platebních služeb a uzavře se, pokud žádný z nich neuspěje. Smazáním účtu předplatné okamžitě končí.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Předplatné sjednané v mobilní aplikaci obnovuje, účtuje a před koncem období připomíná Apple nebo Google: mění se a ukončuje v nastavení předplatného v účtu Apple nebo Google a smazáním účtu na webu nekončí.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

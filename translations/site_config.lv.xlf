@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lv" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Lietotnes numurs App Store Connect vietnē (sadaļā ar lietotnes informāciju), ar kuru tiek izveidoti lietotnē pērkamie produkti</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Lietotnes bundle id App Store (piem., com.exemple.app): citas lietotnes darījums tiek noraidīts</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>In-App Purchase tipa atslēgas identifikators; šī atslēga pārbauda pirkumus ar App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>In-App Purchase atslēgas faila SubscriptionKey_XXXX.p8 saturs no -----BEGIN līdz -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID, kas redzams App Store Connect lietotāju un piekļuves sadaļas integrācijās, abām atslēgām kopīgs</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Komandas API atslēgas identifikators (piekļuve Admin vai App Manager); šī atslēga raksta lietotnē pērkamos produktus</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Komandas atslēgas faila AuthKey_XXXX.p8 saturs no -----BEGIN līdz -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Jūsu izvēlēts noslēpums, ko kā ?token= pievieno Pub/Sub abonementa push URL: paziņojums bez tā tiek noraidīts</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Lietotnes pakotnes nosaukums Google Play (piem., com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Pakalpojuma konta atslēgas JSON fails, ielīmēts pilnībā; kontam jābūt uzaicinātam uz lietotni Play Console vidē ar pasūtījumu un monetizācijas tiesībām</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Cik procentu no summas bez PVN, kas saņemta par darbu, pienākas tā autoram autoru pārskatā (pēc noklusējuma 50, no 0 līdz 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Pakalpojumu sniedzējs, ar kura starpniecību veikals saņem maksājumus, piem., stripe vai revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Dāvanu kartes derīguma termiņš mēnešos no iegādes brīža (12 nozīmē vienu gadu). 0 kartei bez termiņa. Datumam jābūt norādītam uz klientam izsniegtās kartes.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Likme, ko piemēro administrēšanas vidē izveidotajām maksājuma saitēm, piem., 20 nozīmē 20 %. 0, ja PVN nepiemērojat.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Cik dienu pasūtījumu, ko klients vēlas saņemt dāvanā, var apmaksāt ar kopīgoto saiti. Šajā laikā tā kods paliek rezervēts, pēc tam to atkal var izmantot: saite joprojām darbojas un, ja iespējams, atkal piemēro kodu, līdz neapmaksāts pasūtījums pēc 30 dienām tiek dzēsts.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>To kontu identifikatori, atdalīti ar komatiem, kuriem tiek piegādāti App Store vai Google Play testa pirkumi: Apple pārbaudei nodotais konts un jūsu testētāju konti. Ja lauks ir tukšs, testa pirkumi netiek piegādāti.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Iestatiet true, lai maksājumiem izmantotu pakalpojumu sniedzēja testa atslēgas: nevienam netiek iekasēta nauda, un baneris par to brīdina klientu</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Jūsu īstās vides Revolut Merchant API slepenā atslēga (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Revolut Merchant API smilškastes slepenā atslēga, ko izmanto, kad ir ieslēgti testa maksājumi</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Īstās vides Revolut tīmekļa aizķeres paraksta noslēpums, ko izsniedz tikai vienreiz, izveidojot tīmekļa aizķeri</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Smilškastes Revolut tīmekļa aizķeres paraksta noslēpums, ko izmanto, kad ir ieslēgti testa maksājumi</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Burti pirms gada un kārtas numura, piemēram, AV numurā AV2026-0001. Kredītrēķins tiek izrakstīts, ja par pasūtījumu ar rēķinu nauda ir pilnībā atmaksāta vai zaudēta strīdā, un tam ir sava, no rēķiniem atsevišķa numerācija.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Valūtas ISO kods ar 3 burtiem, piem., EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Veikala e-pasta adrese diskrētajai kopijai (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Vārds, kas saistīts ar diskrētās kopijas (BCC) e-pasta adresi</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>E-pasta adrese, no kuras tiek sūtīti e-pasti</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Vārds, kas saistīts ar sūtītāja e-pasta adresi</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>E-pasta adrese atbildēm</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Vārds, kas saistīts ar atbilžu e-pasta adresi</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Darbdienas no pasūtījuma līdz sūtāmās preces nosūtīšanai: diapazons (piem., 1-3) vai viens skaitlis. Publicē Google kopā ar pārvadāšanas laiku; vajadzīgi abi, citādi piegādes laiks netiek publicēts.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Drukā katra rēķina apakšā: reģistrācijas numurs, PVN numurs vai norāde par atbrīvojumu no nodokļa, kas attiecas uz jums. Savu situāciju zināt tikai jūs.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Burti pirms gada un kārtas numura, piemēram, FA numurā FA2026-0001. Numurs tiek piešķirts pasūtījuma apmaksas brīdī un nekad netiek piešķirts atkārtoti.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Veikala nosaukums, piem., Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Cik dienu klientam ir, lai atgrieztu pa pastu nosūtītu preci (14 = likumiskais atteikuma termiņš Francijā un ES). Publicē Google kopā ar veikala valsti; ja lauks ir tukšs, nekas netiek publicēts, un lejupielādējamie faili vienmēr tiek deklarēti kā neatgriežami.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Sūtīt e-pastu uz vietnes adresi (email-to) par katru apmaksātu pasūtījumu, noformētu abonementu un pirkumu lietotnē</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Valsts kods, pēc kura groza lapa aplēš piegādes maksu, pirms klients norādījis adresi (piem., FR). Galīgo summu pārrēķina apmaksas brīdī.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Summa centos, no kuras piegāde ir bez maksas</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Darbdienas no nosūtīšanas līdz brīdim, kad klients preci saņem: diapazons (piem., 2-4) vai viens skaitlis. Publicē Google kopā ar sagatavošanas laiku; lejupielādējamie faili vienmēr tiek deklarēti kā piegādāti nekavējoties.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Jūsu Stripe slepenā atslēga (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Stripe slepenā atslēga, ko izmanto, kad ir ieslēgti testa maksājumi (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Jūsu Stripe tīmekļa aizķeres slepenā atslēga (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Stripe tīmekļa aizķeres (webhook) slepenā atslēga, ko izmanto, kad ieslēgti testa maksājumi (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>Pārdošanas noteikumu URL, piem., https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Lietošanas noteikumu URL, piem., https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Lietotnes Apple ID</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>iOS lietotnes identifikators</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>In-App Purchase atslēgas Key ID</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>In-App Purchase privātā atslēga (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>App Store Connect Issuer ID</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Komandas atslēgas Key ID</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Komandas privātā atslēga (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Google Play paziņojumu marķieris</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Android pakotnes nosaukums</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Google Play pakalpojuma konts (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Autoru daļa (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Maksājumu pakalpojumu sniedzējs</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Dāvanu karšu derīgums (mēneši)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Maksājuma saišu PVN likme (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Kopīgota pasūtījuma derīgums (dienas)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Konti, kuriem atļauti testa pirkumi lietotņu veikalos</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Testa maksājumi</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Revolut slepenā atslēga</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Revolut testa slepenā atslēga</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Revolut tīmekļa aizķeres noslēpums</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Revolut testa tīmekļa aizķeres noslēpums</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Kredītrēķinu prefikss</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Veikala valūta</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Veikala e-pasts (diskrētā kopija)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Veikala e-pasta nosaukums (diskrētā kopija)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Veikala e-pasts (sūtītājs)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Veikala e-pasta nosaukums (sūtītājs)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Veikala e-pasts (atbildēm)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Veikala e-pasta nosaukums (atbildēm)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Sūtījumu sagatavošanas laiks</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Juridiskā informācija rēķinos</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Rēķinu prefikss</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Veikala nosaukums</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Preču atgriešanas termiņš veikalā</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Informēt veikalu par katru pārdošanu</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Noklusējuma piegādes valsts</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Veikala bezmaksas piegāde</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Piegādes laiks ceļā</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Stripe slepenā atslēga</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Stripe testa slepenā atslēga</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Stripe tīmekļa aizķeres slepenā atslēga</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Stripe testa tīmekļa aizķeres slepenā atslēga</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>Pārdošanas noteikumu URL</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Lietošanas noteikumu URL</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

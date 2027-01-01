@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lt" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Programėlės numeris „App Store Connect“ (programėlės informacijos skiltyje), kuriam priskiriami programėlėje parduodami produktai</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Programėlės „bundle id“ parduotuvėje „App Store“ (pvz., com.exemple.app): kitos programėlės operacija atmetama</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>„In-App Purchase“ tipo rakto identifikatorius; šiuo raktu pirkimai tikrinami per „App Store Server API“</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>„In-App Purchase“ rakto failo SubscriptionKey_XXXX.p8 turinys, nuo -----BEGIN iki -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>„Issuer ID“, rodomas „App Store Connect“ naudotojų ir prieigos skiltyje, integracijų dalyje; bendras abiem raktams</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Komandos API rakto (su „Admin“ arba „App Manager“ prieiga), kuriuo įrašomi programėlėje parduodami produktai, identifikatorius</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Komandos rakto failo AuthKey_XXXX.p8 turinys, nuo -----BEGIN iki -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Jūsų pasirinktas slaptasis kodas, kaip ?token= pridedamas prie „Pub/Sub“ prenumeratos „push“ adreso: pranešimas be šio kodo atmetamas</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Programėlės paketo pavadinimas parduotuvėje „Google Play“ (pvz., com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Visas įklijuotas paslaugos paskyros JSON rakto failas; paskyra turi būti pakviesta prie programėlės „Play Console“, su užsakymų ir pajamų gavimo teisėmis</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Už kūrinį gautos sumos be PVM procentas, autorių ataskaitoje tenkantis jo autoriui (numatytoji reikšmė – 50, nuo 0 iki 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Teikėjas, per kurį parduotuvė priima mokėjimus, pvz., stripe arba revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Dovanų kortelės galiojimo trukmė mėnesiais nuo jos įsigijimo (12 – vieni metai). 0 – neterminuota kortelė. Data turi būti nurodyta klientui įteikiamoje kortelėje.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Tarifas, taikomas administravimo aplinkoje sukurtoms mokėjimo nuorodoms, pvz., 20 reiškia 20 %. 0, jei PVM netaikote.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Kiek dienų dovanų prašomą kliento užsakymą galima apmokėti bendrinama nuoroda. Tiek laiko jo kodas lieka rezervuotas, paskui juo vėl galima naudotis: nuoroda vis tiek veikia ir, jei įmanoma, vėl pritaiko kodą, kol neapmokėtas užsakymas po 30 dienų ištrinamas.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Paskyrų, kurioms pristatomi bandomieji „App Store“ arba „Google Play“ pirkimai, identifikatoriai, atskirti kableliais: paskyros, kurią suteikiate „Apple“ peržiūrai, ir jūsų testuotojų paskyrų. Jei tuščia, joks bandomasis pirkimas nepristatomas.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Nurodykite true, kad mokėjimai būtų priimami naudojant bandomuosius teikėjo raktus: pinigai niekam nenuskaičiuojami, o klientą įspėja juosta</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Jūsų tikrasis „Revolut“ „Merchant API“ slaptasis raktas (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>„Revolut“ bandomosios aplinkos „Merchant API“ slaptasis raktas, naudojamas įjungus bandomuosius mokėjimus</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Tikrosios „Revolut“ aplinkos „webhook“ parašo slaptasis kodas, pateikiamas tik vieną kartą – kuriant „webhook“</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>„Revolut“ bandomosios aplinkos „webhook“ parašo slaptasis kodas, naudojamas įjungus bandomuosius mokėjimus</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Raidės prieš metus ir eilės numerį, pavyzdžiui, AV numeryje AV2026-0001. Kreditinė sąskaita faktūra išrašoma, kai grąžinami visi pinigai už užsakymą, kuriam išrašyta sąskaita faktūra, arba kai dėl jo pralaimimas ginčas; jos numeruojamos atskira serija nuo sąskaitų faktūrų.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>3 raidžių ISO valiutos kodas, pvz., EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Parduotuvės el. pašto adresas slaptai kopijai (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Su slaptos kopijos (BCC) el. pašto adresu susietas vardas</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>El. pašto adresas, iš kurio siunčiami el. laiškai</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Su siuntėjo el. pašto adresu susietas vardas</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>El. pašto adresas atsakymams</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Su atsakymų el. pašto adresu susietas vardas</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Darbo dienos nuo užsakymo iki paštu siunčiamos prekės išsiuntimo: intervalas (pvz., 1-3) arba vienas skaičius. Skelbiama „Google“ kartu su pristatymo trukme; reikia abiejų reikšmių, kitaip pristatymo terminas neskelbiamas.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Spausdinama kiekvienos sąskaitos faktūros apačioje: įmonės kodas, PVM mokėtojo kodas arba jums taikoma atleidimo nuo mokesčio nuostata. Savo padėtį žinote tik jūs.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Raidės prieš metus ir eilės numerį, pavyzdžiui, FA numeryje FA2026-0001. Numeris suteikiamas apmokėjus užsakymą ir niekada nesuteikiamas pakartotinai.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Parduotuvės pavadinimas, pvz., Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Per kiek dienų klientas gali grąžinti paštu išsiųstą prekę (14 – įstatyme nustatytas sutarties atsisakymo laikotarpis Prancūzijoje ir ES). Skelbiama „Google“ kartu su parduotuvės šalimi; palikus tuščią, nieko neskelbiama, o atsisiunčiami failai visada nurodomi kaip negrąžinami.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Siųsti el. laišką svetainės adresu (email-to) apie kiekvieną apmokėtą užsakymą, užsakytą prenumeratą ir pirkimą programėlėje</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Kodas šalies, pagal kurią krepšelio puslapyje apytiksliai apskaičiuojamas pristatymo mokestis, kol klientas dar nenurodė adreso (pvz., FR). Galutinė suma perskaičiuojama mokant.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Suma centais, nuo kurios pristatymas nemokamas</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Darbo dienos nuo išsiuntimo iki tada, kai klientas gauna siuntą: intervalas (pvz., 2-4) arba vienas skaičius. Skelbiama „Google“ kartu su paruošimo trukme; atsisiunčiami failai visada nurodomi kaip pristatomi iš karto.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Jūsų „Stripe“ slaptasis raktas (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>„Stripe“ slaptasis raktas, naudojamas įjungus bandomuosius mokėjimus (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Jūsų „Stripe“ „webhook“ slaptasis raktas (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Slaptasis „Stripe“ webhook raktas, naudojamas, kai įjungti bandomieji mokėjimai (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>Pardavimo sąlygų puslapio URL, pvz., https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Naudojimo sąlygų URL, pvz., https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Programėlės „Apple ID“</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>„iOS“ programėlės identifikatorius</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>„In-App Purchase“ rakto „Key ID“</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Privatusis „In-App Purchase“ raktas (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>„App Store Connect“ „Issuer ID“</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Komandos rakto „Key ID“</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Privatusis komandos raktas (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>„Google Play“ pranešimų atpažinimo ženklas</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>„Android“ paketo pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>„Google Play“ tarnybinė paskyra (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Autorių dalis (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Mokėjimo paslaugų teikėjas</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Dovanų kortelių galiojimas (mėnesiais)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Mokėjimo nuorodų PVM tarifas (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Bendrinamo užsakymo galiojimas (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Paskyros bandomiesiems pirkimams parduotuvėse</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Bandomieji mokėjimai</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Slaptasis „Revolut“ raktas</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Slaptasis bandomasis „Revolut“ raktas</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Slaptasis „Revolut“ webhook raktas</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Slaptasis bandomasis „Revolut“ webhook raktas</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Kreditinių sąskaitų faktūrų priešdėlis</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Parduotuvės valiuta</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Parduotuvės el. paštas (slapta kopija)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Parduotuvės el. pašto pavadinimas (slapta kopija)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Parduotuvės el. paštas (siuntėjas)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Parduotuvės el. pašto pavadinimas (siuntėjas)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Parduotuvės el. paštas (atsakymams)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Parduotuvės el. pašto pavadinimas (atsakymams)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Siuntų parengimo laikas</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Teisinė informacija sąskaitose faktūrose</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Sąskaitų faktūrų priešdėlis</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Parduotuvės pavadinimas</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Prekių grąžinimo terminas</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Pranešti parduotuvei apie kiekvieną pardavimą</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Numatytoji pristatymo šalis</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Nemokamas parduotuvės pristatymas</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Gabenimo laikas</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Slaptasis „Stripe“ raktas</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Slaptasis bandomasis „Stripe“ raktas</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Slaptasis „Stripe“ webhook raktas</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Slaptasis bandomasis „Stripe“ webhook raktas</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>Pardavimo sąlygų URL</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Naudojimo sąlygų URL</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,5 +1,11 @@
 # UPGRADE
 
+## v6.46 > v6.47
+
+**Products sold in the app.** `InAppProduct::STORE_LOCALES[$locale]['apple']` is `null` for a language the App Store
+does not offer (Bulgarian, Estonian, Latvian, Lithuanian, Icelandic): code reading it skips that language. A site using
+its keys only has nothing to do.
+
 ## v6.44 > v6.45
 
 **Products sold in the app.** `InAppProduct::STORE_LOCALES` gives an array per language instead of a string: read

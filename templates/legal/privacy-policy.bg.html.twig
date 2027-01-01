@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/bg/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Плащане</h3>
+<div>
+	Плащанията се обработват от нашия доставчик на платежни услуги{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, сертифициран по PCI-DSS. Данните на банковата ви карта се въвеждат при него и никога не достигат до нас: получаваме само потвърждението на плащането с имейл адреса и името на платеца. Тези данни се обработват съгласно политиката за поверителност на този доставчик.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Покупки в приложението (Apple, Google)</h3>
+<div>
+	Покупките, направени в мобилното приложение, се обработват от Apple (App Store) или Google (Google Play), на които се заплащат. От тях получаваме идентификатора на покупката, закупения продукт и, ако е приложимо, възстановяването на сумата, свързани с вашия акаунт. Тези данни се обработват съгласно <a href="https://www.apple.com/legal/privacy/bg/" target="_blank" rel="noopener">политиката за поверителност на Apple</a> и тази на <a href="https://policies.google.com/privacy?hl=bg" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

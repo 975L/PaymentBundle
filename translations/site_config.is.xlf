@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="is" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Númer appsins í App Store Connect (App Information), sem in-app vörurnar eru stofnaðar undir</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Bundle ID appsins í App Store (t.d. com.exemple.app): færslu úr öðru appi er hafnað</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Auðkenni lykils af gerðinni In-App Purchase, sem sannreynir kaup hjá App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Innihald skrárinnar SubscriptionKey_XXXX.p8 fyrir In-App Purchase lykilinn, frá -----BEGIN til -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID sem birtist í App Store Connect, undir Users and Access, Integrations, sameiginlegt báðum lyklunum</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Auðkenni API-lykils teymisins (aðgangur Admin eða App Manager), sem skrifar in-app vörurnar</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Innihald skrárinnar AuthKey_XXXX.p8 fyrir lykil teymisins, frá -----BEGIN til -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Leyniorð að eigin vali, bætt við sem ?token= aftan við push-slóð Pub/Sub-áskriftarinnar: tilkynningu án þess er hafnað</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Pakkaheiti appsins á Google Play (t.d. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>JSON-lykilskrá þjónustuaðgangsins, límd inn í heilu lagi; bjóða þarf aðganginum að appinu í Play Console, með réttindum fyrir pantanir og tekjuöflun</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Hlutfall af upphæðinni án VSK sem innheimtist fyrir verk og rennur til höfundar þess, í höfundauppgjörinu (sjálfgefið 50, á milli 0 og 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Greiðslumiðlunin sem verslunin innheimtir með, t.d. stripe eða revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Gildistími gjafakorts, í mánuðum frá kaupum (12 fyrir eitt ár). 0 fyrir kort án lokadags. Dagsetningin þarf að standa á kortinu sem viðskiptavinurinn fær.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Hlutfall sem á við greiðslutengla sem búnir eru til í umsjónarkerfinu, t.d. 20 fyrir 20%. 0 ef þú innheimtir ekki VSK.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Fjöldi daga sem hægt er að greiða með deilda tenglinum pöntun sem viðskiptavinurinn fær að gjöf. Kóðinn í henni er frátekinn þann tíma en verður síðan aftur nothæfur: tengillinn virkar áfram og tekur kóðann aftur ef hægt er, þar til pöntuninni er eytt eftir 30 daga ef hún er ógreidd.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Auðkenni þeirra aðganga sem fá prófunarkaup úr App Store eða Google Play afhent, aðskilin með kommum: aðgangurinn sem þú lætur Apple fá fyrir yfirferðina og aðgangar prófenda þinna. Ef reiturinn er auður eru engin prófunarkaup afhent.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Settu á true til að innheimta með prófunarlyklum greiðslumiðlunarinnar: ekkert er tekið af neinum og borði lætur viðskiptavininn vita</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Leynilykill þinn að Revolut Merchant API í raunumhverfi (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Leynilykill að Revolut Merchant API í prófunarumhverfi, notaður þegar kveikt er á prófunargreiðslum</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Undirritunarlykill Revolut-webhooksins í raunumhverfi, afhentur aðeins einu sinni, þegar webhookið er stofnað</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Undirritunarlykill Revolut-webhooksins í prófunarumhverfi, notaður þegar kveikt er á prófunargreiðslum</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Stafirnir á undan árinu og raðnúmerinu, til dæmis AV fyrir AV2026-0001. Kreditreikningur er gefinn út þegar pöntun með reikningi er endurgreidd að fullu eða tapast í greiðsluágreiningi, í sérstakri númeraröð, aðskilinni frá reikningunum.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Þriggja stafa ISO-kóði gjaldmiðilsins, t.d. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Netfang verslunarinnar sem fær falið afrit (BCC)</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Nafn sem fylgir netfanginu fyrir falið afrit (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Netfangið sem tölvupóstur er sendur frá</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Nafn sem fylgir netfangi sendanda</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>Netfang fyrir svör</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Nafn sem fylgir netfanginu fyrir svör</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Virkir dagar frá pöntun þar til vara er póstlögð, sem bil (t.d. 1-3) eða ein tala. Birt Google ásamt flutningstímanum; hvort tveggja þarf, annars er enginn afhendingartími birtur.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Prentað neðst á hvern reikning: fyrirtækjanúmer (SIREN), VSK-númer eða undanþáguákvæðið sem á við þig. Enginn þekkir stöðu þína betur en þú.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Stafirnir á undan árinu og raðnúmerinu, til dæmis FA fyrir FA2026-0001. Númerinu er úthlutað þegar pöntunin er greidd og því er aldrei úthlutað aftur.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Heiti verslunarinnar, t.d. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Fjöldi daga sem viðskiptavinurinn hefur til að skila vöru sem send var með pósti (14 = lögbundinn frestur til að falla frá samningi í Frakklandi og ESB). Birt Google ásamt landi verslunarinnar; ef reiturinn er auður er ekkert birt, og skrár til niðurhals eru alltaf sagðar óskilanlegar.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Senda tölvupóst á netfang vefsins (email-to) fyrir hverja greidda pöntun, nýja áskrift og kaup í appinu</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Kóði landsins sem körfusíðan miðar við þegar hún áætlar sendingarkostnað, áður en viðskiptavinurinn hefur gefið upp heimilisfang sitt (t.d. FR). Endanleg upphæð er reiknuð aftur þegar greitt er.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Upphæð í sentum sem afhending verður ókeypis frá</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Virkir dagar frá sendingu þar til viðskiptavinurinn fær vöruna, sem bil (t.d. 2-4) eða ein tala. Birt Google ásamt afgreiðslutímanum; skrár til niðurhals eru alltaf sagðar afhentar samstundis.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Leynilykillinn þinn hjá Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Leynilykill Stripe sem er notaður þegar kveikt er á prófunargreiðslum (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Leynilykillinn þinn fyrir Stripe-webhook (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Leynilykill Stripe-webhooksins sem er notaður þegar kveikt er á prófunargreiðslum (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>Vefslóð söluskilmálanna, t.d. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>Vefslóð notkunarskilmálanna, t.d. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID appsins</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Auðkenni iOS-appsins</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID In-App Purchase-lykilsins</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>In-App Purchase-einkalykill (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID úr App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID teymislykilsins</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Einkalykill teymisins (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Tóki fyrir tilkynningar frá Google Play</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Heiti Android-pakkans</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Google Play-þjónustuaðgangur (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Hlutur höfunda (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Greiðslumiðlun</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Gildistími gjafakorta (mánuðir)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>VSK-hlutfall greiðslutengla (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Gildistími deildrar pöntunar (dagar)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Aðgangar sem mega gera prófunarkaup í appverslunum</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Prófunargreiðslur</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Leynilykill Revolut</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Leynilykill Revolut fyrir prófanir</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Leynilykill Revolut-webhooksins</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Leynilykill Revolut-webhooksins fyrir prófanir</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Forskeyti kreditreikninga</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Gjaldmiðill verslunarinnar</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>Netfang verslunarinnar (falið afrit)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Nafn við netfang verslunarinnar (falið afrit)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>Netfang verslunarinnar (sendandi)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Nafn við netfang verslunarinnar (sendandi)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>Netfang verslunarinnar (svar til)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Nafn við netfang verslunarinnar (svar til)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Afgreiðslutími sendinga</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Lögbundnar upplýsingar á reikningum</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Forskeyti reikninga</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Nafn verslunarinnar</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Skilafrestur verslunarinnar</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Láta verslunina vita af hverri sölu</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Sjálfgefið afhendingarland</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Ókeypis afhending hjá versluninni</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Flutningstími</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Leynilykill Stripe</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Leynilykill Stripe fyrir prófanir</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Leynilykill Stripe-webhooksins</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Leynilykill Stripe-webhooksins fyrir prófanir</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>Vefslóð söluskilmálanna</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>Vefslóð notkunarskilmála</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

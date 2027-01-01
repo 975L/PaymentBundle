@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Kupnje u aplikaciji</h2>
+	<div>
+		Kupnje izvršene u mobilnoj aplikaciji web-mjesta
+		<strong>{{ legal_var('site-name') }}</strong>
+		plaćaju se Appleu (App Store) ili Googleu (Google Play), koji provode naplatu i izdaju račun: povrat plaćenog iznosa traži se od dotične platforme. Zakonska jamstva usklađenosti za kupljeni sadržaj i dalje su naša obveza, pod uvjetima iz odjeljka „Zakonska jamstva” u nastavku.
+		<br>
+		Kupljeni sadržaj stavlja se na raspolaganje na korisničkom računu čim platforma potvrdi kupnju, a uklanja se ako platforma za nju vrati novac. Budući da se sadržaj isporučuje čim je kupnja potvrđena, korisnik potvrđivanjem kupnje traži to trenutačno izvršenje i izričito se odriče svojeg prava odustajanja od ugovora, u skladu s člankom L 221-28 francuskog Zakonika o potrošnji (Code de la consommation). U svemu ostalom primjenjuju se ovi Opći uvjeti prodaje.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Pretplate</h2>
+	<div>
+		Pretplata sklopljena na web-mjestu
+		<strong>{{ legal_var('site-name') }}</strong>
+		tijekom svakog plaćenog razdoblja daje pristup sadržaju opisanom u odabranom paketu, uključujući sadržaj dodan nakon sklapanja pretplate. Plaća se unaprijed, svaki mjesec ili svaku godinu, ovisno o odabranoj mogućnosti, i prešutno se obnavlja po cijeni prikazanoj pri sklapanju pretplate.
+		<br>
+		Za svako plaćeno razdoblje izrađuju se narudžba i račun za narudžbu, koji se potvrđuju e-poštom. Korisnik pri sklapanju pretplate bira kada ona počinje.
+		<br>
+		Označavanjem za to predviđenog potvrdnog okvira korisnik traži trenutačno izvršenje pretplate i izričito se odriče svojeg prava odustajanja od ugovora, u skladu s člankom L 221-28 francuskog Zakonika o potrošnji (Code de la consommation): pristup se otvara i prvo se razdoblje naplaćuje odmah pri sklapanju pretplate. Isto vrijedi i za promjenu paketa, koja odmah proizvodi učinke.
+		<br>
+		Ako ne označi taj okvir, korisnik zadržava svoje pravo odustajanja od ugovora u roku od četrnaest dana: pristup se otvara i prvo se razdoblje naplaćuje tek po isteku tog roka, na datum naveden u poruci e-pošte. Do tog se datuma pretplata može otkazati jednim klikom na stranici „Moje pretplate” korisničkog računa, bez navođenja razloga i bez troškova.
+		<br>
+		Korisnik može u svakom trenutku zaustaviti obnovu, jednim klikom, na stranici „Moje pretplate” svojeg korisničkog računa: pristup ostaje otvoren do kraja plaćenog razdoblja, bez daljnje naplate. Za godišnju pretplatu poruka e-pošte najranije tri mjeseca, a najkasnije mjesec dana prije njezina isteka podsjeća na datum obnove i na mogućnost da se pretplata ne produlji, u skladu s člankom L 215-1 Zakonika o potrošnji.
+		<br>
+		Ako naplata ne uspije, pristup ostaje otvoren dok pružatelj usluga plaćanja ponavlja pokušaje, a zatim se zatvara ako nijedan ne uspije. Brisanjem korisničkog računa pretplata odmah prestaje.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Pretplatu sklopljenu u mobilnoj aplikaciji obnavlja i naplaćuje Apple ili Google, koji na nju i podsjeća prije isteka: mijenja se i zaustavlja u postavkama pretplata na Appleovu ili Googleovu računu, a brisanjem korisničkog računa na web-mjestu ona ne prestaje.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

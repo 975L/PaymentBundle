@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Pirkumi lietotnē</h2>
+	<div>
+		Par pirkumiem, kas veikti vietnes
+		<strong>{{ legal_var('site-name') }}</strong>
+		mobilajā lietotnē, tiek maksāts Apple (App Store) vai Google (Google Play), kas iekasē maksājumu un izraksta rēķinu: maksājuma atmaksa jāpieprasa attiecīgajā platformā. Par juridiskajām atbilstības garantijām attiecībā uz nopirkto saturu joprojām atbildam mēs saskaņā ar tālāk iekļautās sadaļas “Juridiskās garantijas” nosacījumiem.
+		<br>
+		Nopirktais saturs kļūst pieejams lietotāja kontā, tiklīdz platforma apstiprina pirkumu, un tiek noņemts, ja platforma atmaksā naudu. Tā kā saturs tiek sniegts uzreiz pēc pirkuma apstiprināšanas, lietotājs, apstiprinot pirkumu, pieprasa šo tūlītējo izpildi un skaidri atsakās no savām atteikuma tiesībām saskaņā ar Francijas Patērētāju tiesību kodeksa (Code de la consommation) L 221-28. pantu. Pārējos jautājumos ir piemērojami šie pārdošanas noteikumi.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abonementi</h2>
+	<div>
+		Abonements, kas noformēts vietnē
+		<strong>{{ legal_var('site-name') }}</strong>,
+		katrā apmaksātajā periodā dod piekļuvi saturam, kas aprakstīts tā plānā, tostarp saturam, kas pievienots pēc abonēšanas. Par to maksā iepriekš – katru mēnesi vai katru gadu atkarībā no izvēlētā plāna –, un tas tiek automātiski pagarināts par cenu, kas bija norādīta abonēšanas brīdī.
+		<br>
+		Par katru apmaksāto periodu tiek izveidots pasūtījums un rēķins, kas tiek apstiprināti e-pastā. Abonējot lietotājs izvēlas, kad abonements sākas.
+		<br>
+		Atzīmējot šim nolūkam paredzēto izvēles rūtiņu, lietotājs pieprasa tūlītēju abonementa izpildi un skaidri atsakās no savām atteikuma tiesībām saskaņā ar Francijas Patērētāju tiesību kodeksa L 221-28. pantu: piekļuve tiek atvērta un maksa par pirmo periodu tiek iekasēta uzreiz pēc abonēšanas. Tas pats attiecas uz plāna maiņu, kas stājas spēkā nekavējoties.
+		<br>
+		Ja šī izvēles rūtiņa netiek atzīmēta, lietotājs saglabā atteikuma tiesības, kuru termiņš ir četrpadsmit dienas: piekļuve tiek atvērta un maksa par pirmo periodu tiek iekasēta tikai pēc šī termiņa beigām, e-pastā norādītajā datumā. Līdz šim datumam abonementu var atcelt ar vienu klikšķi konta lapā “Mani abonementi”, nenorādot iemeslu un bez maksas.
+		<br>
+		Lietotājs jebkurā laikā var ar vienu klikšķi pārtraukt pagarināšanu sava konta lapā “Mani abonementi”: piekļuve paliek atvērta līdz apmaksātā perioda beigām, un maksa vairs netiek iekasēta. Gada abonementa gadījumā ne agrāk kā trīs mēnešus un ne vēlāk kā vienu mēnesi pirms tā termiņa beigām tiek nosūtīts e-pasts, kurā atgādināts par pagarināšanas datumu un iespēju abonementu nepagarināt, saskaņā ar Francijas Patērētāju tiesību kodeksa L 215-1. pantu.
+		<br>
+		Ja maksu neizdodas iekasēt, piekļuve paliek atvērta, kamēr maksājumu pakalpojumu sniedzējs mēģina to izdarīt atkārtoti, un tiek slēgta, ja neviens mēģinājums neizdodas. Dzēšot kontu, abonements tiek izbeigts nekavējoties.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Mobilajā lietotnē noformētu abonementu pagarina Apple vai Google, kas arī izraksta rēķinu un pirms termiņa beigām nosūta atgādinājumu: to var mainīt un pārtraukt Apple vai Google konta abonementu iestatījumos, un konta dzēšana vietnē to neizbeidz.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

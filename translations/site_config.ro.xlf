@@ -1,0 +1,359 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="ro" datatype="plaintext" original="site_config.fr.xlf">
+        <body>
+            <trans-unit id="elctTGN">
+                <source>description.apple_app_id</source>
+                <target>Numărul aplicației în App Store Connect (informațiile aplicației), sub care sunt create produsele in-app</target>
+            </trans-unit>
+            <trans-unit id="VL8DzOy">
+                <source>description.apple_bundle_id</source>
+                <target>Bundle id-ul aplicației în App Store (de ex. com.exemple.app): o tranzacție a altei aplicații este refuzată</target>
+            </trans-unit>
+            <trans-unit id="h1APydX">
+                <source>description.apple_iap_key_id</source>
+                <target>Identificatorul cheii de tip In-App Purchase, care verifică achizițiile la App Store Server API</target>
+            </trans-unit>
+            <trans-unit id="boipf6t">
+                <source>description.apple_iap_private_key</source>
+                <target>Conținutul fișierului SubscriptionKey_XXXX.p8 al cheii In-App Purchase, de la -----BEGIN până la -----END</target>
+            </trans-unit>
+            <trans-unit id="i1Ax27L">
+                <source>description.apple_issuer_id</source>
+                <target>Issuer ID-ul afișat în App Store Connect, la utilizatori și acces, integrări, comun celor două chei</target>
+            </trans-unit>
+            <trans-unit id="sbvtbHG">
+                <source>description.apple_key_id</source>
+                <target>Identificatorul cheii API a echipei (acces Admin sau App Manager), care scrie produsele in-app</target>
+            </trans-unit>
+            <trans-unit id="sSuhCbD">
+                <source>description.apple_private_key</source>
+                <target>Conținutul fișierului AuthKey_XXXX.p8 al cheii echipei, de la -----BEGIN până la -----END</target>
+            </trans-unit>
+            <trans-unit id="qlnZ1e8">
+                <source>description.google_play_notification_token</source>
+                <target>Un secret la alegerea dumneavoastră, adăugat ca ?token= la url-ul push al abonamentului Pub/Sub: o notificare care nu îl conține este refuzată</target>
+            </trans-unit>
+            <trans-unit id="E1X1PFu">
+                <source>description.google_play_package_name</source>
+                <target>Pachetul aplicației în Google Play (de ex. com.exemple.app)</target>
+            </trans-unit>
+            <trans-unit id="fmBpVu3">
+                <source>description.google_play_service_account</source>
+                <target>Fișierul cheii JSON a contului de serviciu, lipit în întregime; contul trebuie invitat la aplicație în Play Console, cu drepturile pentru comenzi și monetizare</target>
+            </trans-unit>
+            <trans-unit id="VjJEtKN">
+                <source>description.payment_author_share</source>
+                <target>Procentul din suma fără TVA încasată pentru o operă care îi revine autorului ei, în situația autorilor (implicit 50, între 0 și 100).</target>
+            </trans-unit>
+            <trans-unit id=".WVUEkd">
+                <source>description.payment_gateway</source>
+                <target>Procesatorul prin care încasează magazinul, de ex. stripe sau revolut</target>
+            </trans-unit>
+            <trans-unit id="URSfS7x">
+                <source>description.payment_gift_card_validity</source>
+                <target>Durata de valabilitate a unui card cadou, în luni de la cumpărare (12 pentru un an). 0 pentru un card fără dată limită. Data trebuie să apară pe cardul dat clientului.</target>
+            </trans-unit>
+            <trans-unit id="R2..YBF">
+                <source>description.payment_link_vat_rate</source>
+                <target>Cota aplicată linkurilor de plată create din zona de administrare, de ex. 20 pentru 20%. 0 dacă nu facturați TVA.</target>
+            </trans-unit>
+            <trans-unit id="wgKNCR_">
+                <source>description.payment_share_validity</source>
+                <target>Numărul de zile în care o comandă pe care clientul o primește cadou poate fi plătită prin linkul distribuit. Codul ei rămâne rezervat în acest termen, apoi poate fi folosit din nou: linkul răspunde în continuare și reia codul dacă poate, până la ștergerea comenzii după 30 de zile, dacă nu este plătită.</target>
+            </trans-unit>
+            <trans-unit id="hiuGO.g">
+                <source>description.payment_store_sandbox_holders</source>
+                <target>Identificatorii conturilor ale căror achiziții de testare din App Store sau Google Play sunt livrate, separați prin virgule: cel pe care îl dați pentru evaluarea Apple, cele ale testerilor. Gol, nu se livrează nicio achiziție de testare.</target>
+            </trans-unit>
+            <trans-unit id="i415WZO">
+                <source>description.payment_test_mode</source>
+                <target>Setați pe true pentru a încasa cu cheile de testare ale procesatorului: nimeni nu este debitat, iar un banner anunță clientul</target>
+            </trans-unit>
+            <trans-unit id="IMPOxrd">
+                <source>description.revolut_secret</source>
+                <target>Cheia dumneavoastră secretă Merchant API Revolut de producție (sk_...)</target>
+            </trans-unit>
+            <trans-unit id="quFPKra">
+                <source>description.revolut_secret_test</source>
+                <target>Cheia secretă Merchant API Revolut din sandbox, folosită când plățile de testare sunt activate</target>
+            </trans-unit>
+            <trans-unit id="uJ9hn3Q">
+                <source>description.revolut_webhook_secret</source>
+                <target>Secretul de semnare al webhookului Revolut de producție, returnat o singură dată, la crearea webhookului</target>
+            </trans-unit>
+            <trans-unit id="NKfeKKm">
+                <source>description.revolut_webhook_secret_test</source>
+                <target>Secretul de semnare al webhookului Revolut din sandbox, folosit când plățile de testare sunt activate</target>
+            </trans-unit>
+            <trans-unit id="4lepQOA">
+                <source>description.shop_credit_note_prefix</source>
+                <target>Literele puse înaintea anului și a poziției, de exemplu AV pentru AV2026-0001. O factură de stornare este emisă când o comandă facturată este rambursată integral sau pierdută într-un litigiu, într-o serie separată de cea a facturilor.</target>
+            </trans-unit>
+            <trans-unit id="OkQCTnA">
+                <source>description.shop_currency</source>
+                <target>Codul ISO din 3 litere al monedei, de ex. EUR</target>
+            </trans-unit>
+            <trans-unit id="XiiF70c">
+                <source>description.shop_email_bcc</source>
+                <target>Adresa de e-mail în copie ascunsă (BCC) a magazinului</target>
+            </trans-unit>
+            <trans-unit id="WDXIVjK">
+                <source>description.shop_email_bcc_name</source>
+                <target>Numele asociat adresei de e-mail în copie ascunsă (BCC)</target>
+            </trans-unit>
+            <trans-unit id="wf5xcq5">
+                <source>description.shop_email_from</source>
+                <target>Adresa de e-mail de la care sunt trimise e-mailurile</target>
+            </trans-unit>
+            <trans-unit id="3EbsHJJ">
+                <source>description.shop_email_from_name</source>
+                <target>Numele asociat adresei de e-mail a expeditorului</target>
+            </trans-unit>
+            <trans-unit id="S2UaTZl">
+                <source>description.shop_email_reply_to</source>
+                <target>Adresa de e-mail pentru răspunsuri</target>
+            </trans-unit>
+            <trans-unit id="a7Ru.8w">
+                <source>description.shop_email_reply_to_name</source>
+                <target>Numele asociat adresei de e-mail pentru răspunsuri</target>
+            </trans-unit>
+            <trans-unit id="rxS7bvu">
+                <source>description.shop_handling_days</source>
+                <target>Zilele lucrătoare dintre comandă și trimiterea unui articol expediat, ca interval (de ex. 1-3) sau ca număr simplu. Se publică la Google împreună cu durata transportului; sunt necesare amândouă, altfel nu se publică niciun termen de livrare.</target>
+            </trans-unit>
+            <trans-unit id="80nApHW">
+                <source>description.shop_invoice_mentions</source>
+                <target>Imprimat în josul fiecărei facturi: SIREN, cod de TVA sau mențiunea de scutire care vi se aplică. Doar dumneavoastră vă cunoașteți situația.</target>
+            </trans-unit>
+            <trans-unit id="u.REqA6">
+                <source>description.shop_invoice_prefix</source>
+                <target>Literele puse înaintea anului și a poziției, de exemplu FA pentru FA2026-0001. Numărul este atribuit la plata comenzii și nu este niciodată reatribuit.</target>
+            </trans-unit>
+            <trans-unit id="On_lHpH">
+                <source>description.shop_name</source>
+                <target>Numele magazinului, de ex. Example Shop</target>
+            </trans-unit>
+            <trans-unit id="eKUXkJx">
+                <source>description.shop_return_days</source>
+                <target>Numărul de zile de care dispune clientul pentru a returna un articol trimis prin poștă (14 = termenul legal de retragere în Franța și în UE). Se publică la Google împreună cu țara magazinului; lăsat gol, nu se publică nimic, iar fișierele descărcabile sunt declarate întotdeauna nereturnabile.</target>
+            </trans-unit>
+            <trans-unit id="cOolIYc">
+                <source>description.shop_sale_notification</source>
+                <target>Trimite un e-mail la adresa site-ului (email-to) pentru fiecare comandă plătită, abonament contractat și achiziție în aplicație</target>
+            </trans-unit>
+            <trans-unit id="RTd7nAT">
+                <source>description.shop_shipping_country</source>
+                <target>Codul țării pentru care pagina coșului estimează costul de livrare, înainte să fie cunoscută adresa clientului (de ex. FR). Suma finală este recalculată în momentul plății.</target>
+            </trans-unit>
+            <trans-unit id="I.C46rC">
+                <source>description.shop_shipping_free</source>
+                <target>Suma în cenți de la care livrarea este gratuită</target>
+            </trans-unit>
+            <trans-unit id="rTOMO2M">
+                <source>description.shop_transit_days</source>
+                <target>Zilele lucrătoare dintre trimitere și primirea de către client, ca interval (de ex. 2-4) sau ca număr simplu. Se publică la Google împreună cu durata de pregătire; fișierele descărcabile sunt declarate întotdeauna ca livrate imediat.</target>
+            </trans-unit>
+            <trans-unit id=".Ukoz6J">
+                <source>description.stripe_secret</source>
+                <target>Cheia dumneavoastră secretă Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="lWcP6s0">
+                <source>description.stripe_secret_test</source>
+                <target>Cheia secretă Stripe folosită când plățile de testare sunt activate (sk_test_...)</target>
+            </trans-unit>
+            <trans-unit id="acHpLDg">
+                <source>description.stripe_webhook_secret</source>
+                <target>Cheia dumneavoastră secretă de webhook Stripe (test|live)</target>
+            </trans-unit>
+            <trans-unit id="feVi4UN">
+                <source>description.stripe_webhook_secret_test</source>
+                <target>Cheia secretă a webhookului Stripe, folosită când plățile de test sunt activate (whsec_...)</target>
+            </trans-unit>
+            <trans-unit id="TLysCGR">
+                <source>description.url_terms_of_sales</source>
+                <target>URL-ul condițiilor generale de vânzare, de ex. https://example.com/terms-of-sales</target>
+            </trans-unit>
+            <trans-unit id="UfelsWV">
+                <source>description.url_terms_of_use</source>
+                <target>URL-ul condițiilor generale de utilizare, ex. https://example.com/pages/terms-of-use</target>
+            </trans-unit>
+            <trans-unit id="XH1vW4D">
+                <source>label.apple_app_id</source>
+                <target>Apple ID-ul aplicației</target>
+            </trans-unit>
+            <trans-unit id="kdog2hW">
+                <source>label.apple_bundle_id</source>
+                <target>Identificatorul aplicației iOS</target>
+            </trans-unit>
+            <trans-unit id="0IZcJro">
+                <source>label.apple_iap_key_id</source>
+                <target>Key ID al cheii In-App Purchase</target>
+            </trans-unit>
+            <trans-unit id="QeZ0.Hw">
+                <source>label.apple_iap_private_key</source>
+                <target>Cheie privată In-App Purchase (.p8)</target>
+            </trans-unit>
+            <trans-unit id="nqQ6U73">
+                <source>label.apple_issuer_id</source>
+                <target>Issuer ID din App Store Connect</target>
+            </trans-unit>
+            <trans-unit id="0w6PVPD">
+                <source>label.apple_key_id</source>
+                <target>Key ID al cheii de echipă</target>
+            </trans-unit>
+            <trans-unit id="HdXaUxQ">
+                <source>label.apple_private_key</source>
+                <target>Cheie privată de echipă (.p8)</target>
+            </trans-unit>
+            <trans-unit id="y9rCRxf">
+                <source>label.google_play_notification_token</source>
+                <target>Tokenul notificărilor Google Play</target>
+            </trans-unit>
+            <trans-unit id="XZz41kB">
+                <source>label.google_play_package_name</source>
+                <target>Numele pachetului Android</target>
+            </trans-unit>
+            <trans-unit id="6wr9Amz">
+                <source>label.google_play_service_account</source>
+                <target>Cont de serviciu Google Play (JSON)</target>
+            </trans-unit>
+            <trans-unit id="HISsYU8">
+                <source>label.payment_author_share</source>
+                <target>Partea autorilor (%)</target>
+            </trans-unit>
+            <trans-unit id="JAhMYFJ">
+                <source>label.payment_gateway</source>
+                <target>Procesator de plăți</target>
+            </trans-unit>
+            <trans-unit id="vWzjucH">
+                <source>label.payment_gift_card_validity</source>
+                <target>Valabilitatea cardurilor cadou (luni)</target>
+            </trans-unit>
+            <trans-unit id="r08WXeQ">
+                <source>label.payment_link_vat_rate</source>
+                <target>Cota de TVA a linkurilor de plată (%)</target>
+            </trans-unit>
+            <trans-unit id="8WjAZqT">
+                <source>label.payment_share_validity</source>
+                <target>Valabilitatea unei comenzi partajate (zile)</target>
+            </trans-unit>
+            <trans-unit id="jTm31Gs">
+                <source>label.payment_store_sandbox_holders</source>
+                <target>Conturi autorizate pentru achizițiile de test din magazinele de aplicații</target>
+            </trans-unit>
+            <trans-unit id="KlPswTP">
+                <source>label.payment_test_mode</source>
+                <target>Plăți de test</target>
+            </trans-unit>
+            <trans-unit id="hU9V4tn">
+                <source>label.revolut_secret</source>
+                <target>Cheie secretă Revolut</target>
+            </trans-unit>
+            <trans-unit id="oakR7Ia">
+                <source>label.revolut_secret_test</source>
+                <target>Cheie secretă Revolut de test</target>
+            </trans-unit>
+            <trans-unit id="hZZ7qFS">
+                <source>label.revolut_webhook_secret</source>
+                <target>Secretul webhookului Revolut</target>
+            </trans-unit>
+            <trans-unit id="jIPZSfz">
+                <source>label.revolut_webhook_secret_test</source>
+                <target>Secretul webhookului Revolut de test</target>
+            </trans-unit>
+            <trans-unit id="3.1PnJN">
+                <source>label.shop_credit_note_prefix</source>
+                <target>Prefixul facturilor de stornare</target>
+            </trans-unit>
+            <trans-unit id="QXc9sdb">
+                <source>label.shop_currency</source>
+                <target>Moneda magazinului</target>
+            </trans-unit>
+            <trans-unit id="5DgmSGb">
+                <source>label.shop_email_bcc</source>
+                <target>E-mailul magazinului (copie ascunsă)</target>
+            </trans-unit>
+            <trans-unit id="De__v8.">
+                <source>label.shop_email_bcc_name</source>
+                <target>Numele e-mailului magazinului (copie ascunsă)</target>
+            </trans-unit>
+            <trans-unit id="SCodZrM">
+                <source>label.shop_email_from</source>
+                <target>E-mailul magazinului (expeditor)</target>
+            </trans-unit>
+            <trans-unit id="b7cl0TF">
+                <source>label.shop_email_from_name</source>
+                <target>Numele e-mailului magazinului (expeditor)</target>
+            </trans-unit>
+            <trans-unit id="TajW88g">
+                <source>label.shop_email_reply_to</source>
+                <target>E-mailul magazinului (răspuns la)</target>
+            </trans-unit>
+            <trans-unit id="weeDbSy">
+                <source>label.shop_email_reply_to_name</source>
+                <target>Numele e-mailului magazinului (răspuns la)</target>
+            </trans-unit>
+            <trans-unit id=".9ZYcJa">
+                <source>label.shop_handling_days</source>
+                <target>Termen de pregătire a expedierilor</target>
+            </trans-unit>
+            <trans-unit id="92aRyER">
+                <source>label.shop_invoice_mentions</source>
+                <target>Mențiuni legale pe facturi</target>
+            </trans-unit>
+            <trans-unit id="P_dYhzv">
+                <source>label.shop_invoice_prefix</source>
+                <target>Prefixul facturilor</target>
+            </trans-unit>
+            <trans-unit id="0sQJX9Z">
+                <source>label.shop_name</source>
+                <target>Numele magazinului</target>
+            </trans-unit>
+            <trans-unit id="7vtIBDd">
+                <source>label.shop_return_days</source>
+                <target>Termenul de retur al magazinului</target>
+            </trans-unit>
+            <trans-unit id="QMhjI_U">
+                <source>label.shop_sale_notification</source>
+                <target>Anunță magazinul la fiecare vânzare</target>
+            </trans-unit>
+            <trans-unit id="c95RrYu">
+                <source>label.shop_shipping_country</source>
+                <target>Țara de livrare implicită</target>
+            </trans-unit>
+            <trans-unit id="Pe3xc4W">
+                <source>label.shop_shipping_free</source>
+                <target>Livrare gratuită în magazin</target>
+            </trans-unit>
+            <trans-unit id="ve4wOQb">
+                <source>label.shop_transit_days</source>
+                <target>Durata transportului</target>
+            </trans-unit>
+            <trans-unit id="z65mQvI">
+                <source>label.stripe_secret</source>
+                <target>Cheie secretă Stripe</target>
+            </trans-unit>
+            <trans-unit id="plG0EcM">
+                <source>label.stripe_secret_test</source>
+                <target>Cheie secretă Stripe de test</target>
+            </trans-unit>
+            <trans-unit id="q8qywJw">
+                <source>label.stripe_webhook_secret</source>
+                <target>Cheia secretă a webhookului Stripe</target>
+            </trans-unit>
+            <trans-unit id="MVMRdk3">
+                <source>label.stripe_webhook_secret_test</source>
+                <target>Cheia secretă a webhookului Stripe de test</target>
+            </trans-unit>
+            <trans-unit id="qqPabjg">
+                <source>label.url_terms_of_sales</source>
+                <target>URL-ul condițiilor de vânzare</target>
+            </trans-unit>
+            <trans-unit id="jkiAkco">
+                <source>label.url_terms_of_use</source>
+                <target>URL-ul condițiilor de utilizare</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

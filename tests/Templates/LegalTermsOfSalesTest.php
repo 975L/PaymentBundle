@@ -35,6 +35,18 @@ class LegalTermsOfSalesTest extends TestCase
         yield ['fi', '<h2>Sovellusostot</h2>'];
         yield ['da', '<h2>Køb i appen</h2>'];
         yield ['pl', '<h2>Zakupy w aplikacji</h2>'];
+        yield ['el', '<h2>Αγορές μέσα από την εφαρμογή</h2>'];
+        yield ['cs', '<h2>Nákupy v aplikaci</h2>'];
+        yield ['hu', '<h2>Alkalmazáson belüli vásárlások</h2>'];
+        yield ['ro', '<h2>Achiziții în aplicație</h2>'];
+        yield ['sk', '<h2>Nákupy v aplikácii</h2>'];
+        yield ['bg', '<h2>Покупки в приложението</h2>'];
+        yield ['hr', '<h2>Kupnje u aplikaciji</h2>'];
+        yield ['sl', '<h2>Nakupi v aplikaciji</h2>'];
+        yield ['et', '<h2>Rakendusesisesed ostud</h2>'];
+        yield ['lv', '<h2>Pirkumi lietotnē</h2>'];
+        yield ['lt', '<h2>Pirkimai programėlėje</h2>'];
+        yield ['is', '<h2>Kaup í appinu</h2>'];
     }
 
     #[DataProvider('locales')]
@@ -74,6 +86,18 @@ class LegalTermsOfSalesTest extends TestCase
     #[TestWith(['fi', 'neljäntoista päivän'])]
     #[TestWith(['da', 'fjorten dage'])]
     #[TestWith(['pl', 'czternastu dni'])]
+    #[TestWith(['el', 'δεκατεσσάρων ημερών'])]
+    #[TestWith(['cs', 'čtrnácti dnů'])]
+    #[TestWith(['hu', 'tizennégy nap'])]
+    #[TestWith(['ro', 'paisprezece zile'])]
+    #[TestWith(['sk', 'štrnástich dní'])]
+    #[TestWith(['bg', 'четиринадесет дни'])]
+    #[TestWith(['hr', 'četrnaest dana'])]
+    #[TestWith(['sl', 'štirinajstih dneh'])]
+    #[TestWith(['et', 'neljateistkümne päeva'])]
+    #[TestWith(['lv', 'četrpadsmit dienas'])]
+    #[TestWith(['lt', 'keturiolika dienų'])]
+    #[TestWith(['is', 'fjórtán daga'])]
     public function testTheTwoStartsAreTold(string $locale, string $period): void
     {
         $html = $this->render($locale, [], true, 'subscriptions');

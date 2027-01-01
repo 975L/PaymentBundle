@@ -34,7 +34,7 @@ class ProcedureProviderTest extends TestCase
         $rawEntries = json_decode(file_get_contents(\dirname(__DIR__, 2) . '/config/procedures.json'), true);
 
         foreach ($rawEntries as $entry) {
-            foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'] as $locale) {
+            foreach (['fr', 'en', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl', 'el', 'cs', 'hu', 'ro', 'sk', 'bg', 'hr', 'sl', 'et', 'lv', 'lt', 'is'] as $locale) {
                 $this->assertArrayHasKey($locale, $entry['title'], $entry['slug']);
                 $this->assertArrayHasKey($locale, $entry['body'], $entry['slug']);
             }

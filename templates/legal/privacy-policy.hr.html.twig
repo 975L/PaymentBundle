@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/hr/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Plaćanje</h3>
+<div>
+	Plaćanja obrađuje naš pružatelj usluga plaćanja{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, koji ima certifikat PCI-DSS. Podaci o vašoj bankovnoj kartici unose se kod njega i nikada ne dolaze do nas: primamo samo potvrdu plaćanja s adresom e-pošte i imenom platitelja. Ti se podaci obrađuju u skladu s pravilima o privatnosti tog pružatelja usluga.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Kupnje u aplikaciji (Apple, Google)</h3>
+<div>
+	Kupnje izvršene u mobilnoj aplikaciji obrađuje Apple (App Store) ili Google (Google Play), kojemu se i plaćaju. Od njih primamo identifikator kupnje, kupljeni proizvod i, ako je do njega došlo, podatak o povratu novca, povezane s vašim korisničkim računom. Ti se podaci obrađuju u skladu s <a href="https://www.apple.com/legal/privacy/hr/" target="_blank" rel="noopener">Appleovim pravilima o privatnosti</a> i pravilima o privatnosti društva <a href="https://policies.google.com/privacy?hl=hr" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

@@ -20,7 +20,7 @@ One service implementing `InAppProductProviderInterface` — autoconfigured, no 
 
 | Method | Role |
 | --- | --- |
-| `getProducts()` | `InAppProduct` objects: id, price in cents for France, names and descriptions per site locale (the keys of `InAppProduct::STORE_LOCALES`, twelve languages; any other is skipped), review screenshot path |
+| `getProducts()` | `InAppProduct` objects: id, price in cents for France, names and descriptions per site locale (the keys of `InAppProduct::STORE_LOCALES`, twenty-four languages, five of them unknown to the App Store and sent to Google Play alone; any other is skipped), review screenshot path |
 | `supports($productId)` | whether this provider sells it |
 | `deliver($holder, $productId, $store)` | gives what was bought — **called again on a restore, a retry or a refund reversed, so it must be harmless** |
 | `revoke($holder, $productId, $store)` | takes back what a refund cancelled |

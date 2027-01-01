@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Rakendusesisesed ostud</h2>
+	<div>
+		Saidi
+		<strong>{{ legal_var('site-name') }}</strong>
+		mobiilirakenduses tehtud ostude eest makstakse Apple’ile (App Store) või Google’ile (Google Play), kes võtavad makse vastu ja väljastavad arve: makse tagastamise taotlus tuleb esitada asjaomasele platvormile. Ostetud sisu kohta seadusest tulenevate vastavusgarantiide eest vastutame endiselt meie, järgides allpool jaotises „Seadusest tulenevad garantiid“ esitatud tingimusi.
+		<br>
+		Ostetud sisu tehakse kasutaja kontol kättesaadavaks kohe, kui platvorm ostu kinnitab, ja eemaldatakse, kui platvorm ostu eest raha tagastab. Kuna sisu antakse üle kohe pärast ostu kinnitamist, taotleb kasutaja ostu kinnitades lepingu kohest täitmist ja loobub sõnaselgelt oma taganemisõigusest vastavalt Prantsuse tarbijaseadustiku (Code de la consommation) artiklile L 221-28. Muus osas kohaldatakse käesolevaid müügitingimusi.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Püsitellimused</h2>
+	<div>
+		Püsitellimus, mis on vormistatud saidil
+		<strong>{{ legal_var('site-name') }}</strong>,
+		annab iga makstud perioodi jooksul juurdepääsu paketis kirjeldatud sisule, sealhulgas pärast vormistamist lisatud sisule. Selle eest makstakse ette, olenevalt valitud paketist iga kuu või iga aasta, ja see pikeneb automaatselt vormistamise ajal näidatud hinnaga.
+		<br>
+		Iga makstud perioodi kohta koostatakse tellimus ja arve, mis kinnitatakse e-postiga. Kasutaja valib vormistamisel, millal püsitellimus algab.
+		<br>
+		Selleks ette nähtud märkeruutu märkides taotleb kasutaja püsitellimuse kohest täitmist ja loobub sõnaselgelt oma taganemisõigusest vastavalt Prantsuse tarbijaseadustiku artiklile L 221-28: juurdepääs avatakse ja esimese perioodi tasu võetakse kohe vormistamisel. Sama kehtib paketi vahetamisel, mis jõustub kohe.
+		<br>
+		Kui kasutaja seda ruutu ei märgi, säilib tal neljateistkümne päeva pikkune taganemisõigus: juurdepääs avatakse ja esimese perioodi tasu võetakse alles pärast selle tähtaja möödumist, e-kirjas märgitud kuupäeval. Kuni selle kuupäevani saab püsitellimuse tühistada ühe klõpsuga konto lehel „Minu püsitellimused“, põhjust esitamata ja tasuta.
+		<br>
+		Kasutaja võib pikendamise igal ajal ühe klõpsuga lõpetada oma konto lehel „Minu püsitellimused“: juurdepääs jääb avatuks makstud perioodi lõpuni ja rohkem tasu ei võeta. Aastase püsitellimuse puhul tuletatakse e-kirjaga kõige varem kolm kuud ja hiljemalt üks kuu enne tähtpäeva meelde pikendamise kuupäeva ja võimalust püsitellimust mitte pikendada, vastavalt Prantsuse tarbijaseadustiku artiklile L 215-1.
+		<br>
+		Kui tasu võtmine ebaõnnestub, jääb juurdepääs makseteenuse pakkuja uute katsete ajaks avatuks ja suletakse seejärel, kui ükski katse ei õnnestu. Konto kustutamine lõpetab püsitellimuse kohe.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Mobiilirakenduses vormistatud püsitellimust pikendab, selle kohta esitab arve ja enne tähtpäeva saadab meeldetuletuse Apple või Google: püsitellimust saab muuta ja lõpetada Apple’i või Google’i konto püsitellimuste seadetes ning konto kustutamine saidil seda ei lõpeta.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

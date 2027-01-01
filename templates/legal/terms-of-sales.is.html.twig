@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Kaup í appinu</h2>
+	<div>
+		Kaup í appi vefsins
+		<strong>{{ legal_var('site-name') }}</strong>
+		eru greidd hjá Apple (App Store) eða Google (Google Play), sem annast innheimtu og reikningagerð: beiðni um endurgreiðslu skal því beint til viðkomandi þjónustu. Lögbundin samræmisábyrgð á keyptu efni hvílir áfram á okkur, með þeim skilmálum sem fram koma í hlutanum „Lögbundin ábyrgð“ hér á eftir.
+		<br>
+		Keypt efni er gert aðgengilegt á aðgangi notandans um leið og þjónustan staðfestir kaupin og tekið til baka ef hún endurgreiðir þau. Þar sem efnið er látið í té um leið og kaupin eru staðfest óskar notandinn eftir þessari tafarlausu afhendingu þegar hann staðfestir kaupin og afsalar sér berum orðum rétti sínum til að falla frá samningi, samkvæmt grein L 221-28 í frönsku neytendalögunum (Code de la consommation). Að öðru leyti gilda þessir söluskilmálar.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Áskriftir</h2>
+	<div>
+		Áskrift sem keypt er á vefnum
+		<strong>{{ legal_var('site-name') }}</strong>
+		veitir, á hverju greiddu tímabili, aðgang að því efni sem lýst er í áskriftarleiðinni, þar á meðal efni sem bætist við eftir að áskriftin er keypt. Hún er greidd fyrir fram, mánaðarlega eða árlega eftir því hvaða leið er valin, og endurnýjast sjálfkrafa á því verði sem birt var þegar hún var keypt.
+		<br>
+		Fyrir hvert greitt tímabil verða til pöntun og reikningur sem staðfest eru með tölvupósti. Notandinn velur við kaupin hvenær áskriftin hefst.
+		<br>
+		Með því að haka í þar til gerðan reit óskar notandinn eftir því að áskriftin hefjist tafarlaust og afsalar sér berum orðum rétti sínum til að falla frá samningi, samkvæmt grein L 221-28 í frönsku neytendalögunum (Code de la consommation): opnað er fyrir aðganginn og fyrsta tímabilið innheimt um leið og áskriftin er keypt. Hið sama gildir þegar skipt er um áskriftarleið, en sú breyting tekur gildi þegar í stað.
+		<br>
+		Ef ekki er hakað í reitinn heldur notandinn rétti sínum til að falla frá samningi innan fjórtán daga: þá er fyrst opnað fyrir aðganginn og fyrsta tímabilið innheimt þegar sá frestur er liðinn, á þeim degi sem tilgreindur er í tölvupósti. Fram að þeim degi er hægt að hætta við áskriftina með einum smelli á síðunni „Áskriftirnar mínar“ á aðganginum, án ástæðu og án kostnaðar.
+		<br>
+		Notandinn getur hvenær sem er stöðvað endurnýjunina með einum smelli á síðunni „Áskriftirnar mínar“ á aðgangi sínum: efnið er þá aðgengilegt til loka greidda tímabilsins og ekkert frekar er innheimt. Þegar um ársáskrift er að ræða er sendur tölvupóstur, í fyrsta lagi þremur mánuðum og í síðasta lagi einum mánuði fyrir lok tímabilsins, til að minna á endurnýjunardaginn og möguleikann á að endurnýja ekki, samkvæmt grein L 215-1 í frönsku neytendalögunum (Code de la consommation).
+		<br>
+		Ef innheimta tekst ekki helst aðgangurinn opinn á meðan greiðslumiðlunin reynir aftur, en lokast síðan ef engin tilraun tekst. Sé aðgangi notandans eytt lýkur áskriftinni samstundis.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Apple eða Google sjá um endurnýjun áskriftar sem keypt er í appinu, reikninga og áminningu fyrir lok tímabilsins: áskriftinni er breytt og henni sagt upp í áskriftarstillingum Apple- eða Google-aðgangsins, og henni lýkur ekki þótt aðgangi á vefnum sé eytt.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

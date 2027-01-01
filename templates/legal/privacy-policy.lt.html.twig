@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/lt/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Mokėjimas</h3>
+<div>
+	Mokėjimus tvarko mūsų mokėjimo paslaugų teikėjas{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, turintis PCI-DSS sertifikatą. Mokėjimo kortelės duomenis įvedate jo sistemoje ir jie mūsų niekada nepasiekia: gauname tik mokėjimo patvirtinimą su mokėtojo el. pašto adresu ir vardu bei pavarde. Šie duomenys tvarkomi pagal to paslaugų teikėjo privatumo politiką.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Pirkimai programėlėje („Apple“, „Google“)</h3>
+<div>
+	Mobiliojoje programėlėje atliktus pirkimus tvarko „Apple“ („App Store“) arba „Google“ („Google Play“), kurioms už juos ir mokama. Iš jų gauname pirkimo identifikatorių, informaciją apie įsigytą produktą ir, jei taikoma, apie pinigų grąžinimą; šie duomenys susiejami su jūsų paskyra. Jie tvarkomi pagal <a href="https://www.apple.com/legal/privacy/lt/" target="_blank" rel="noopener">„Apple“ privatumo politiką</a> ir <a href="https://policies.google.com/privacy?hl=lt" target="_blank" rel="noopener">„Google“</a> privatumo politiką.
+</div>
+{% endif %}

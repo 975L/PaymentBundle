@@ -1,0 +1,12 @@
+{# Payment providers and app stores for UiBundle's "france/privacy-policy", payment unit keeping its historic id #}
+{% set policies = {'stripe': 'https://stripe.com/ie/privacy'} %}
+<h3 data-legal-id="third-parties.stripe">Greiðslur</h3>
+<div>
+	Greiðslur fara fram hjá greiðslumiðlun okkar{% if payment_gateways() is not empty %} ({% for slug in payment_gateways() %}{% if policies[slug] is defined %}<a href="{{ policies[slug] }}" target="_blank" rel="noopener">{{ slug|capitalize }}</a>{% else %}{{ slug|capitalize }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}, sem er með PCI-DSS-vottun. Þú slærð kortaupplýsingar þínar inn hjá henni og þær berast okkur aldrei: við fáum aðeins staðfestingu á greiðslunni ásamt netfangi og nafni greiðanda. Unnið er með þessi gögn samkvæmt persónuverndarstefnu greiðslumiðlunarinnar.
+</div>
+{% if payment_in_app_stores() is not empty %}
+<h3 data-legal-id="third-parties.app-stores">Kaup í appinu (Apple, Google)</h3>
+<div>
+	Kaup í appinu fara fram hjá Apple (App Store) eða Google (Google Play) og er greitt fyrir þau þar. Við fáum frá þeim auðkenni kaupanna, upplýsingar um keypta vöru og, ef við á, endurgreiðslu hennar, og tengjum þetta við aðganginn þinn. Unnið er með þessi gögn samkvæmt <a href="https://www.apple.com/legal/privacy/is/" target="_blank" rel="noopener">persónuverndarstefnu Apple</a> og persónuverndarstefnu <a href="https://policies.google.com/privacy?hl=is" target="_blank" rel="noopener">Google</a>.
+</div>
+{% endif %}

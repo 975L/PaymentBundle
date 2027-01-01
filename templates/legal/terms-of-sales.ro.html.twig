@@ -1,0 +1,38 @@
+{# In-app purchases section of UiBundle's "france/terms-of-sales", shown only once a store is fully set up #}
+{% if payment_in_app_stores() is not empty %}
+<section data-legal-id="in-app-purchases">
+	<h2>Achiziții în aplicație</h2>
+	<div>
+		Achizițiile efectuate în aplicația mobilă a site-ului
+		<strong>{{ legal_var('site-name') }}</strong>
+		sunt plătite către Apple (App Store) sau Google (Google Play), care asigură încasarea și facturarea: o cerere de rambursare a plății se adresează platformei respective. Garanțiile legale de conformitate datorate pentru conținutul cumpărat rămân în sarcina noastră, în condițiile secțiunii „Garanții legale” de mai jos.
+		<br>
+		Conținutul cumpărat este pus la dispoziție în contul utilizatorului de îndată ce platforma confirmă achiziția și este retras dacă aceasta o rambursează. Întrucât conținutul este furnizat de la confirmarea achiziției, utilizatorul solicită, prin validarea achiziției, această executare imediată și renunță în mod expres la dreptul său de retragere, în temeiul articolului L 221-28 din Codul francez al consumului. În rest, se aplică prezentele CGV.
+	</div>
+</section>
+{% endif %}
+{# The subscriptions section, shown only on a site selling one it can charge #}
+{% if payment_sells_subscriptions() %}
+<section data-legal-id="subscriptions">
+	<h2>Abonamente</h2>
+	<div>
+		Un abonament încheiat pe
+		<strong>{{ legal_var('site-name') }}</strong>
+		oferă acces, pe durata fiecărei perioade plătite, la conținutul descris în oferta sa, inclusiv la cel adăugat după încheierea abonamentului. Se plătește în avans, lunar sau anual, în funcție de formula aleasă, și se reînnoiește prin prelungire tacită, la prețul afișat la încheierea abonamentului.
+		<br>
+		Fiecare perioadă plătită face obiectul unei comenzi și al unei facturi, confirmate prin e-mail. Utilizatorul alege, la încheierea abonamentului, când începe acesta.
+		<br>
+		Prin bifarea casetei prevăzute în acest scop, utilizatorul solicită executarea imediată a abonamentului și renunță în mod expres la dreptul său de retragere, în temeiul articolului L 221-28 din Codul francez al consumului: accesul este deschis, iar prima perioadă este debitată de la încheierea abonamentului. Același lucru este valabil și la schimbarea ofertei, care produce efecte imediat.
+		<br>
+		Dacă nu bifează această casetă, utilizatorul își păstrează dreptul de retragere timp de paisprezece zile: accesul este deschis și prima perioadă este debitată numai la expirarea acestui termen, la data indicată prin e-mail. Până la acea dată, abonamentul se anulează cu un singur clic din pagina „Abonamentele mele” a contului, fără motiv și fără costuri.
+		<br>
+		Utilizatorul poate opri reînnoirea în orice moment, cu un singur clic, din pagina „Abonamentele mele” a contului său: accesul rămâne deschis până la sfârșitul perioadei plătite, fără nicio altă debitare. Pentru un abonament anual, un e-mail amintește, cel mai devreme cu trei luni și cel mai târziu cu o lună înainte de scadență, data reînnoirii și posibilitatea de a nu-l prelungi, în temeiul articolului L 215-1 din Codul francez al consumului.
+		<br>
+		Dacă o debitare eșuează, accesul rămâne deschis pe durata noilor încercări ale procesatorului de plăți, apoi se închide dacă niciuna nu reușește. Ștergerea contului pune capăt abonamentului imediat.
+		{% if payment_in_app_stores() is not empty %}
+		<br>
+		Un abonament încheiat în aplicația mobilă este reînnoit, facturat și amintit înainte de scadență de Apple sau de Google: se modifică și se oprește din setările de abonament ale contului Apple sau Google, iar ștergerea contului de pe site nu îi pune capăt.
+		{% endif %}
+	</div>
+</section>
+{% endif %}

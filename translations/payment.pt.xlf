@@ -268,7 +268,7 @@
             </trans-unit>
             <trans-unit id="3Uhjrrk">
                 <source>description.guided_step_payment_gift_card_issue_start</source>
-                <target>O botão Emitir, por cima da lista, e nenhum botão Novo: o saldo nasce do montante em vez de ser introduzido, e depois não se altera.</target>
+                <target>O botão «Emitir um cartão», por cima da lista, e nenhum botão Novo: o saldo nasce do montante em vez de ser introduzido, e depois não se altera.</target>
             </trans-unit>
             <trans-unit id="tOpIhxB">
                 <source>description.guided_step_payment_gift_card_issue_validity</source>

@@ -232,7 +232,7 @@
             </trans-unit>
             <trans-unit id="NCe._ZM">
                 <source>description.guided_step_payment_gateway_setup_webhook</source>
-                <target>Without it the site refuses the provider's notifications and no order is ever marked paid. Stripe hands it over when the webhook is created on its dashboard, where checkout.session.completed, charge.refunded and charge.dispute.closed; on a site selling subscriptions, also tick customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid and invoice.payment_failed are to be ticked; for Revolut, a command declares it with ORDER_COMPLETED and DISPUTE_LOST and stores it (see its procedure).</target>
+                <target>Without it the site refuses the provider's notifications and no order is ever marked paid. Stripe hands it over when the webhook is created on its dashboard, where you tick checkout.session.completed, charge.refunded and charge.dispute.closed; on a site selling subscriptions, also tick customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid and invoice.payment_failed; for Revolut, a command declares it with ORDER_COMPLETED and DISPUTE_LOST and stores it (see its procedure).</target>
             </trans-unit>
             <trans-unit id="pMNxMMT">
                 <source>description.guided_step_payment_gift_card_issue_amount</source>
@@ -268,7 +268,7 @@
             </trans-unit>
             <trans-unit id="3Uhjrrk">
                 <source>description.guided_step_payment_gift_card_issue_start</source>
-                <target>The Issue button, above the listing - and no New one: the balance is minted from the amount rather than typed, and never edited afterwards.</target>
+                <target>The "Issue a card" button, above the listing - and no New one: the balance is minted from the amount rather than typed, and never edited afterwards.</target>
             </trans-unit>
             <trans-unit id="tOpIhxB">
                 <source>description.guided_step_payment_gift_card_issue_validity</source>
