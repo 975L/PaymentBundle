@@ -34,6 +34,9 @@ class AppleCatalogWriter
     // How far ahead a price change is scheduled, Apple asking for one to two days by time zone
     private const string PRICE_NOTICE = '+2 days';
 
+    // The state of a product's version placed in a submission not sent yet, its names locked until that submission is over
+    private const string SUBMISSION_PREPARED = 'READY_FOR_REVIEW';
+
     // Apple's name of each period a subscription is sold by
     private const array PERIODS = ['month' => 'ONE_MONTH', 'year' => 'ONE_YEAR'];
 
@@ -62,11 +65,29 @@ class AppleCatalogWriter
         }
 
         $id = $found['id'] ?? $this->create($product);
-        $this->writeLocalized('/v2/inAppPurchases/' . $id . '/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', ['inAppPurchaseV2' => ['type' => 'inAppPurchases', 'id' => $id]], $product->names, $product->descriptions);
+        $this->writeNames($id, $product);
         $this->writePrice($id, $product->price);
         if (null !== $product->screenshot) {
             $this->writeScreenshot($id, $product->screenshot);
         }
+    }
+
+    // The names of a product, left for a later run when a prepared submission locks them, the product still going to review
+    private function writeNames(string $id, InAppProduct $product): void
+    {
+        try {
+            $this->writeLocalized('/v2/inAppPurchases/' . $id . '/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', ['inAppPurchaseV2' => ['type' => 'inAppPurchases', 'id' => $id]], $product->names, $product->descriptions);
+        } catch (ClientExceptionInterface $e) {
+            if (409 !== $e->getResponse()->getStatusCode() || !$this->isSubmissionPrepared($id)) {
+                throw $e;
+            }
+        }
+    }
+
+    // Whether a version of the product waits in a submission not sent yet
+    private function isSubmissionPrepared(string $id): bool
+    {
+        return [] !== $this->call('GET', '/v2/inAppPurchases/' . $id . '/versions', query: ['filter[state]' => self::SUBMISSION_PREPARED, 'limit' => 1])['data'];
     }
 
     // Creates the subscription, and its offer's group, if Apple does not have them, then brings price and names up to date, the names of one under review waiting for its end

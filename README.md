@@ -1000,8 +1000,9 @@ written, the prices of the other countries being converted when the French one c
   price point matching the price (1,00 € is one), else the one a cent below (138,00 € is sold at 137,99 €), any other price
   being refused, and given its review screenshot, without which Apple reviews nothing. The
   products ready are then sent to review together (`AppleReviewSubmitter`). Apple takes the first one of an app with a
-  version of the app only: its submission is left prepared, for the next version to be added to it. A product in review is
-  left alone until it is over, which the command tells without failing, as it does for a store down, tried again the next day.
+  version of the app only: its submission is left prepared, for the next version to be added to it. Until that submission is
+  over Apple locks the names, a new language or wording being written by a later run. A product in review is left alone until
+  it is over, which the command tells without failing, as it does for a store down, tried again the next day.
 - A **subscription** Apple has approved changes price two days later, Apple asking for a date ahead. A member
   already subscribed keeps their price when it goes up, and moves to the new one when it goes down, which Apple imposes.
 - At **Google** it is a one-time product (`monetization.onetimeproducts`) with one option to buy it, priced exactly in

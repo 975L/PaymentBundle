@@ -146,6 +146,44 @@ class AppleCatalogWriterTest extends TestCase
         $this->writer(['GET /v1/apps/123/inAppPurchasesV2' => ['data' => [['id' => 'iap1', 'attributes' => ['state' => 'WAITING_FOR_REVIEW']]]]])->write(new InAppProduct('back.a', 100, ['fr' => 'A']));
     }
 
+    // Names locked by a prepared submission wait without failing, the price still written, for the product to go on to review
+    public function testNamesLockedByAPreparedSubmissionWait(): void
+    {
+        $this->writer($this->refusedNames([['id' => 'V1']]))->write(new InAppProduct('back.a', 100, ['fr' => 'A']));
+
+        $this->assertCount(1, $this->body('POST', '/v1/inAppPurchasePriceSchedules'));
+    }
+
+    // The same refusal without a prepared submission is an error
+    public function testNamesRefusedWithoutAPreparedSubmissionAreAnError(): void
+    {
+        $this->expectException(ClientExceptionInterface::class);
+
+        $this->writer($this->refusedNames([]))->write(new InAppProduct('back.a', 100, ['fr' => 'A']));
+    }
+
+    // Any refusal other than a conflict is an error, even with a prepared submission
+    public function testNamesRefusedForAnotherReasonAreAnError(): void
+    {
+        $this->expectException(ClientExceptionInterface::class);
+
+        $this->writer($this->refusedNames([['id' => 'V1']], 403))->write(new InAppProduct('back.a', 100, ['fr' => 'A']));
+    }
+
+    // The answers of a known product whose names Apple refuses
+    /**
+     * @param list<array<string, string>> $versions those Apple holds in a prepared submission
+     *
+     * @return array<string, mixed>
+     */
+    private function refusedNames(array $versions, int $status = 409): array
+    {
+        return [
+            'POST /v1/inAppPurchaseLocalizations' => new MockResponse('{"errors":[]}', ['http_code' => $status]),
+            'GET /v2/inAppPurchases/iap1/versions' => static fn (string $url): array => ['data' => str_contains(urldecode($url), 'filter[state]=READY_FOR_REVIEW&') ? $versions : []],
+        ] + self::KNOWN_PRODUCT;
+    }
+
     public function testAPriceWithoutAPricePointIsReported(): void
     {
         $this->expectExceptionMessageIsOrContains('no price point at 1.50');

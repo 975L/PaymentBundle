@@ -1,5 +1,15 @@
 [
     {
+        "date": "2027-01-02",
+        "description": [
+            {
+                "en": "In-app purchases: a product waiting to be sent to Apple's review no longer raises an alert every day when a language is added; its new names are sent later.",
+                "fr": "Achats dans l'application : un produit en attente d'envoi à la validation d'Apple ne déclenche plus d'alerte chaque jour quand une langue est ajoutée ; ses nouveaux noms partent plus tard.",
+                "es": "Compras en la aplicación: un producto pendiente de envío a la revisión de Apple ya no genera una alerta diaria al añadir un idioma; sus nuevos nombres se envían más tarde."
+            }
+        ]
+    },
+    {
         "date": "2027-01-01",
         "description": [
             {

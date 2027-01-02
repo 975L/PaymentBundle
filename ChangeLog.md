@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.47.1
+
+Apple: names locked by a prepared submission wait
+
+- `c975l:payment:store:publish`: names locked by an Apple submission not sent yet left for a later run, the product still sent to review (02/01/2027)
+
 ## v6.47.0
 
 Interface and stores in twelve more languages
